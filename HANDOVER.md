@@ -4,7 +4,7 @@ Where the last session stopped. Rewrite it at the end of a session; git is the l
 what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross-project list is one line per thread in
 `~/projects/dotclaude/HUB.md`.
 
-**Updated:** 2026-11-30 (daily refresh red 25–30 Nov, fixed 6643f37; earlier: frozen list audited and locked; bounce ≠ kill model fix 3570cc2; guides to coaching depth with 12 matchup chapters, e4ac839)
+**Updated:** 2026-11-30 (post-ban re-read, re-count and calibration; daily refresh red 25–30 Nov, fixed 6643f37; earlier: frozen list audited and locked; bounce ≠ kill model fix 3570cc2; guides to coaching depth with 12 matchup chapters, e4ac839)
 
 ## State
 
@@ -68,22 +68,19 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 ## Next
 
-1. **After the 29–30 Nov weekend (the first post-ban one):**
-   - One fresh model column, since the saved one predates Flow and the last fixes: `scripts/rift calibrate --legends 20
-     --save docs/calibration-model.json --real-since 2026-11-23` (15 min).
-   - Then `calibrate --model-from docs/calibration-model.json` against the rebuilt `field.json` (post-ban RiftAtlas
-     events, `--atlas-since 2026-11-23`) and the grown RiftLite archive. Record it in `docs/model-calibration.md`.
-2. **Sivir (Trying Her Best) after that weekend:**
-   - `rift lifts --legend "battle mistress"`. Only 11 placed lists ever, so lifts may stay too thin; say so. Sabotage is
-     first in line: +1.53 copies in Sivir's good finishes (interval above 0, since August), neutral in the model as a
-     swap for Existential Dread (27 Nov).
-   - **Re-count the matchup file:** `rift meta <legend> --since 2026-11-23` for its 12 legends, then update the
-     percentages there and in the guide's §9 note (`notes/handover.md` has the line).
+1. **Model calibration, post-ban (done 30 Nov, `docs/model-calibration.md` "30 Nov"):** fresh column saved; model r
+   0.05 vs RiftLite and −0.06 vs post-ban RiftAtlas, while the two real sources agree (r 0.56). Bar not met; seven
+   legends off by 20+ points. Next: trace the biggest misses (Ornn, Irelia, Diana, Mordekaiser, Viktor) before any
+   play-policy change.
+2. **Sivir:**
+   - `rift lifts` can't run any more: 10 placed lists and 4 good finishes left in the 60-day archive (30 Nov). The Sabotage
+     signal (+1.53) was from lists that have aged out. Lifts come back only with new Sivir results.
+   - Matchup file re-counted from post-ban lists (261cf8b): 107 shares changed. Read the drops that touch advice: Kennen's
+     Up from the Deep 58% to 20% (chapter 4's "engine" line), Vex's Mutated Mouser 51% to 17% (chapter 6's holders).
    - No list changes before 5–10 logged games with the locked list (Jay, 28 Nov: "we'll just keep it locked in").
-   - Jay's pasted Battle Mistress list (close to his own; in this session's chat, 25 Nov) is parked at his word. It goes
-     through `deck-build` when he asks.
-3. **After 29–30 Nov (the refresh is green again, so post-ban data is current):** re-read Riven, Irelia and Renata Glasc, Chem-Baroness in `docs/archetypes.md` from post-ban
-   lists and take them off `KNOWN_MISSES` (`lib/engines.test.mjs`, TEMPORARY).
+   - Jay's pasted Battle Mistress list (25 Nov) is parked at his word; it goes through `deck-build` when he asks.
+3. **Archetypes:** Riven and Irelia re-read from post-ban lists and off `KNOWN_MISSES` (6792357). Renata stays on it: 8
+   lists since the bans, 1 vouched. Re-read her at 10+ placed legal lists.
 4. **Reading gaps left:**
    - Flow inside a fight (the fight solver casts from hand only), and the opponent's Flow.
    - Kennen's [Burn] (mills our own deck, whose order the solver doesn't know).

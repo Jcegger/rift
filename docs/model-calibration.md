@@ -28,6 +28,28 @@ So the jobs are split:
 - **Misreads are fixed whatever the numbers do.** Play-policy changes need a trace that shows a clear, general mistake,
   and a calibration that doesn't get worse.
 
+## 30 Nov: the first post-ban weekend
+
+A fresh model column on current master (after Flow and the 27–28 Nov fixes), against post-ban real data:
+`scripts/rift calibrate --legends 20 --save docs/calibration-model.json --real-since 2026-11-23` (4560 games, 0 solver
+errors, 1454 s), then `--model-from docs/calibration-model.json --real-since 2026-11-23 --atlas-since 2026-11-23`.
+
+| real source | legends | model r (95%) | mean error | right side of 50% |
+|---|---|---|---|---|
+| RiftLite since 23 Nov, fitted (4117 matches; Bradley–Terry, lib/realfit.mjs) | 20 | 0.05 (bootstrap −0.09 to 0.17) | | |
+| RiftLite matrix | 20 | 0.04 (−0.41 to 0.48) | 15.4 points | 13 of 20 |
+| RiftAtlas events since 23 Nov (data/field.json) | 16 | −0.06 (−0.54 to 0.45) | 15.1 points | 8 of 16 |
+| RiftAtlas, field.json's default window | 18 | 0.24 (−0.25 to 0.64) | 14.0 points | 12 of 18 |
+
+- **The bar isn't met.** No interval sits above 0, and seven legends miss by more than 20 points (model vs RiftLite
+  fitted): Ornn 15% vs 49%, Irelia 32% vs 61%, Diana 24% vs 53%, Mordekaiser 70% vs 42%, Volibear 63% vs 36%,
+  Viktor 77% vs 51%, Azir 30% vs 51%.
+- **The real sources now agree with each other:** RiftLite vs RiftAtlas r 0.56 on post-ban events (0.58 on the wider
+  window), against the disagreement of 25 Nov below. So the gap is the model's, not noise in the targets.
+- **Next:** trace the biggest misses before any play-policy change (the rule above). A lead, not a finding: Irelia
+  and Diana, both underrated, lean on fight tricks (Defiant Dance, Moonfall); Mordekaiser and Viktor are both
+  overrated. Until then the model stays a mechanism tool, as decided 25 Nov.
+
 ## 28 Nov audit: a bounce isn't a kill
 
 The code review of 27 Nov's change found that −0.4 per enemy unit on the board, with nothing for their hand, scored a
