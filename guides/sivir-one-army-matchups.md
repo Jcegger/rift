@@ -8,7 +8,7 @@ date: 2026-11-28
 **Companion to [the main guide](sivir-one-army.md).** The guide's §9 table is the one-page summary, and the table sheet carries the same sideboard lines. This file explains them. The list is the one frozen on 27 Nov: Sivir; Faefolk ×3, Evelynn, Stranger ×2, Tideturner ×2, Innovator ×3, Ezreal ×3, Nidalee ×3, Ember Monk, Vex ×2, Rengar ×2; Punch First ×3, Switcheroo ×3, Gust ×2, Rebuke ×2, Star-Crossed ×2, Rampage ×2, Existential Dread; Boots, Edge of Night.
 
 **How to read the numbers.**
-- **"85%"** is the share of that legend's legal lists from 29 Oct to 28 Nov 2026 that run at least one copy (`rift meta <legend> --since 2026-10-29`; lists holding a card banned on 23 Nov are dropped). "×2.4" is the average copies in those lists. Only 6 to 32 lists per legend have been posted since the ban, so the window starts a month back. **Re-count after 30 Nov**, when the first post-ban weekend lands.
+- **"85%"** is the share of that legend's legal lists since the 23 Nov bans that run at least one copy (`rift meta <legend> --since 2026-11-23`, re-counted 30 Nov after the first post-ban weekend: 38 lists for Jayce to 166 for Evelynn). "×2.4" is the average copies in those lists. Card counts the scripted re-count couldn't place unambiguously (a name shared by two printings) keep their 28 Nov value.
 - **Speed** is the goldfish's units and Might by turn 4, on the play (`rift versus`). Yours: **3.4 units, 15.8 Might.**
 - **Model** numbers are paired games from the 27–28 Nov audit (`decklab/sivir-tune.md`): this list against the 26 Nov list, on the corrected model. The model tracks real results only moderately (legends r about 0.2), so read them as a lean, not a win rate.
 - **Real** results: RiftLite has 0 to 2 logged games for each of these pairs, too few to quote. Your journal games were played with earlier versions of the list.
@@ -44,15 +44,15 @@ date: 2026-11-28
 
 **The matchup you lost twice at the 24 Nov Nexus Night, and the one the 27 Nov changes were built for.** It's winnable when you fight on your terms: every one of his units loses its legend bonus the moment it attacks.
 
-**Their plan.** *"While a friendly unit defends alone, it gets +2 Might."* Yi holds battlefields with one unit and makes each one hard to attack. Master Yi, Tempered (71%) gains 2 XP each time he conquers or holds, and at Level 6 he gets Deflect and Ganking. Scuttle Crab (56%) is his cheap holder. The top end is Rengar, Trophy Hunter (42%), Ruin Runner (42%) and Master Yi, Unstoppable (26%, 12 Might). He's slower than you on board: **2.9 units and 13.2 Might** by turn 4, against your 15.8.
+**Their plan.** *"While a friendly unit defends alone, it gets +2 Might."* Yi holds battlefields with one unit and makes each one hard to attack. Master Yi, Tempered (93%) gains 2 XP each time he conquers or holds, and at Level 6 he gets Deflect and Ganking. Scuttle Crab (87%) is his cheap holder. The top end is Rengar, Trophy Hunter (60%), Ruin Runner (42%) and Master Yi, Unstoppable (33%, 12 Might). He's slower than you on board: **2.9 units and 13.2 Might** by turn 4, against your 15.8.
 
 **The cards that beat you.**
-- **Charm** (57%, 1E 1P, his turn): *"Move an enemy unit."* It pulls your lone holder out of A, or drags a unit from your base into his battlefield, where *you* attack his lone defender at +2 (the guide's 27 Nov ruling, §190.3.a.1).
-- **His tricks on a lone defender:** Discipline (77%, +2 and a card), En Garde (66%, +1, and +1 more when alone: so +4 with the legend), Punch First (65%, +5), Onslaught (37%, +6 on his turn), Grim Resolve (28%, +3).
-- **Defy** (76%) counters Gust, Star-Crossed, Rampage and Dread.
-- **Ruin Runner** (42%) can't be chosen: no pull, bounce, swap or Recital move touches it.
-- **Alpha Strike** (40%): his unit deals its Might split among your units at battlefields. One cast can clear your two-drops off A.
-- **Back Off** (29%), hidden: a stun from his battlefield's face-down slot.
+- **Charm** (62%, 1E 1P, his turn): *"Move an enemy unit."* It pulls your lone holder out of A, or drags a unit from your base into his battlefield, where *you* attack his lone defender at +2 (the guide's 27 Nov ruling, §190.3.a.1).
+- **His tricks on a lone defender:** Discipline (98%, +2 and a card), En Garde (66%, +1, and +1 more when alone: so +4 with the legend), Punch First (65%, +5), Onslaught (37%, +6 on his turn), Grim Resolve (28%, +3).
+- **Defy** (96%) counters Gust, Star-Crossed, Rampage and Dread.
+- **Ruin Runner** (59%) can't be chosen: no pull, bounce, swap or Recital move touches it.
+- **Alpha Strike** (57%): his unit deals its Might split among your units at battlefields. One cast can clear your two-drops off A.
+- **Back Off** (54%), hidden: a stun from his battlefield's face-down slot.
 
 **Your role: the beatdown at his battlefield, the trap at yours.** A lone defender of his wins its fight at B. The same unit pulled into A is an attacker, not alone as a defender, and fights at its printed Might. **Every fight you want is at A.**
 
@@ -61,7 +61,7 @@ date: 2026-11-28
 **On the play.** Turn 1: a two-drop to a battlefield; it becomes A. Turn 2: a second unit at A, so a Charm can't strand a lone holder. Turn 3: hide Switcheroo at A (fights against Yi are one-on-one, so it beats Stranger here), and keep Gust open.
 **On the draw.** He gets a battlefield first; let him. Turn 1: a two-drop to the other battlefield, Gust up with your third rune. Turn 2: second holder at A. Turn 3: hide, and leave nothing precious in base.
 
-**Battlefield.** **Game 1: Forbidding Waste.** *"While a unit here is defending alone, it has −2 Might,"* which cancels his legend's +2 there. Win game 1 and Waste is retired: Sigil after a win, Recital after a loss. His own picks: Grove of the God-Willow (47%, draws on hold) and Gardens of Becoming (28%). Contest Grove early: every hold is a card for him.
+**Battlefield.** **Game 1: Forbidding Waste.** *"While a unit here is defending alone, it has −2 Might,"* which cancels his legend's +2 there. Win game 1 and Waste is retired: Sigil after a win, Recital after a loss. His own picks: Grove of the God-Willow (45%, draws on hold) and Gardens of Becoming (35%). Contest Grove early: every hold is a card for him.
 
 **Sideboard.** **Graves in, a Rampage out.** Graves defends A against a wide attack. Rampage is a Defy target, and the one you need least here.
 
@@ -85,18 +85,18 @@ date: 2026-11-28
 **The hardest matchup in the model, and the one where the close needs the most care.** She won't attack your trap. She kills what you leave on the board and waits for Sivir.
 
 **Their plan.** Her legend exhausts to add 1 Power of any colour *for spells only*, so she always has one more spell than her runes suggest. She holds a battlefield, kills your units from range, and wins late. She has the field's deepest removal:
-- **Hextech Ray** (93%): 3 damage to a unit at a battlefield, Action.
-- **Falling Star** (86%): 3 damage, twice, her turn only.
-- **Singularity** (71%): 6 to each of up to two units, her turn only.
-- **Bellows Breath** (72%): 1 to up to three units at one place, with Repeat.
-- **Void Seeker** (51%): 4 damage and a card, Action.
+- **Hextech Ray** (99%): 3 damage to a unit at a battlefield, Action.
+- **Falling Star** (97%): 3 damage, twice, her turn only.
+- **Singularity** (68%): 6 to each of up to two units, her turn only.
+- **Bellows Breath** (88%): 1 to up to three units at one place, with Repeat.
+- **Void Seeker** (47%): 4 damage and a card, Action.
 
-The tricks are Stupefy (92%, −1 and a card), **Smoke Screen** (85%, −4 to a minimum of 1) and Temporal Breach (47%). **Thousand-Tailed Watcher** (81%) gives all your units −3 (to a minimum of 1) the turn it lands. Her late game is **Time Warp** (72%): 10 Energy and 4 Power for an extra turn. She counters nothing of yours. **2.7 units and 14.9 Might** by turn 4.
+The tricks are Stupefy (99%, −1 and a card), **Smoke Screen** (97%, −4 to a minimum of 1) and Temporal Breach (67%). **Thousand-Tailed Watcher** (97%) gives all your units −3 (to a minimum of 1) the turn it lands. Her late game is **Time Warp** (90%): 10 Energy and 4 Power for an extra turn. She counters nothing of yours. **2.7 units and 14.9 Might** by turn 4.
 
 **Her battlefields matter more than anyone's.**
-- **Void Gate** (90%): *"Spells and abilities affecting units here each deal 1 Bonus Damage."* Bellows Breath there deals 2 to three units, which clears every two-drop you own; Hextech Ray deals 4.
-- **Rockfall Path** (77%): *"Units can't be played here,"* so no Ambush and no face-down unit can be played there.
-- **Frozen Fortress** (57%): 1 to each unit there at each Beginning Phase; Faefolk dies to it.
+- **Void Gate** (96%): *"Spells and abilities affecting units here each deal 1 Bonus Damage."* Bellows Breath there deals 2 to three units, which clears every two-drop you own; Hextech Ray deals 4.
+- **Rockfall Path** (84%): *"Units can't be played here,"* so no Ambush and no face-down unit can be played there.
+- **Frozen Fortress** (58%): 1 to each unit there at each Beginning Phase; Faefolk dies to it.
 - **Never make Void Gate or Rockfall your A.** Frozen Fortress only with units of 2+ Might, never Faefolk.
 
 **Your role: the beatdown.** She's control, so the trap idles. Bring it to her: Faefolk and Evelynn pull her B holder into A, and you race to hold at 7.
@@ -132,17 +132,17 @@ The tricks are Stupefy (92%, −1 and a card), **Smoke Screen** (85%, −4 to a 
 **A race against one card.** Before Baron Nashor, this is a fight you win with the trap. After Baron, you win only by holding at 7.
 
 **Their plan.** *"Units you play to battlefields you control enter ready,"* so her units can be played and attack in the same turn. **Expect one more attacker than her board shows.**
-- **Her engine:** Reckless Innovator (96%), Riven, Deserter (76%, exhausts a friendly unit to ready another), Blade of the Exile (88%, +3 equipment) and The Good Stuff (64%).
+- **Her engine:** Reckless Innovator (97%), Riven, Deserter (76%, exhausts a friendly unit to ready another), Blade of the Exile (88%, +3 equipment) and The Good Stuff (79%).
 - **The same hidden tricks you run:** Stranger (79%), Tideturner (65%), Switcheroo (57%), Gust (69%), Star-Crossed (64%), Rebuke (49%).
-- **The top end:** Blitzcrank (63%), Astral Heron (40%, 7 Might, discounts her next card) and **Baron Nashor** (41%, 10E 3P, can't be chosen, +2 to her other units, and adds a third battlefield).
+- **The top end:** Blitzcrank (79%), Astral Heron (40%, 7 Might, discounts her next card) and **Baron Nashor** (69%, 10E 3P, can't be chosen, +2 to her other units, and adds a third battlefield).
 
-**2.7 units and 13.0 Might** by turn 4. Only 7 lists have been posted since the ban took Riven, Broken Blade, so expect fewer Rivens than her S tier suggests.
+**2.7 units and 13.0 Might** by turn 4. 62 lists have been posted since the ban took Riven, Broken Blade (45 of them vouched), so she's still played, without her old payoff.
 
 **The cards that beat you.**
-- **Defy** (92%) and **Discipline** (89%).
+- **Defy** (95%) and **Discipline** (89%).
 - **Her face-down cards:** your own tricks, aimed back at you.
 - **Blitzcrank:** *"When you play me to a battlefield, you may move an enemy unit to here,"* which drags your lone holder away.
-- **Scuttle Crab** (72%): when it dies, she sees your hand and face-down cards for the turn. **Bounce it, don't kill it**, on the turn you need the trap hidden.
+- **Scuttle Crab** (69%): when it dies, she sees your hand and face-down cards for the turn. **Bounce it, don't kill it**, on the turn you need the trap hidden.
 
 **Your role: the beatdown before Baron, then control.** Press her battlefield early. **Rebuke the first Astral Heron**: its discount is how Baron comes down a turn early.
 
@@ -151,7 +151,7 @@ The tricks are Stupefy (92%, −1 and a card), **Smoke Screen** (85%, −4 to a 
 **On the play.** Turn 1: a two-drop to a battlefield. Turn 2: a second unit at A. Turn 3: hide **Stranger**: ready units mean wide attacks, and wide attacks are Stranger's.
 **On the draw.** She can play to her battlefield and attack A on her turn 2. Keep two at A from your turn 2, and Gust up for her Stranger (it misses if Stranger leaves before its bounce resolves, §811.1.d.3.a).
 
-**Battlefield.** **Sigil of the Storm** in game 1. Her conquests there recycle a rune, and Baron needs 13 resources. Her own picks: Hunters' Circle (81%), Rakelstake (69%) and Windswept Hillock (43%, Ganking there).
+**Battlefield.** **Sigil of the Storm** in game 1. Her conquests there recycle a rune, and Baron needs 13 resources. Her own picks: Hunters' Circle (92%), Rakelstake (69%) and Windswept Hillock (16%, Ganking there).
 
 **Sideboard.** **In:** An Offer You Can't Refuse and Acceptable Losses for the Blade, Ruin Runner ×2 as holders Blitzcrank can't move. **Out:** Rampage ×2 (Defy), a Faefolk and Evelynn. You'll pull less and race more.
 
@@ -172,20 +172,20 @@ The tricks are Stupefy (92%, −1 and a card), **Smoke Screen** (85%, −4 to a 
 **Wide and small, and it fights with face-down cards.** Your trap is at its best against wide boards, and Rampage is clean.
 
 **Their plan.** *"When you play a card from anywhere other than your hand, empower me."* Face-down cards and Flow spells from the trash power his legend, which then gives a unit Assault 2.
-- **The engine:** Lightning Rush (75%) and Up from the Deep (58%, two 1-Might Tentacles), both replayable with Flow; Fizz (60%).
-- **The units:** Trifarian Captain (47%), Traveling Merchant (42%), Tail-Cloaked Matriarch (40%).
-- **Face down:** Kennen, Keeper of Balance (53%, a 2-Might unit that stuns for 2 Energy) and Tornado Warrior (33%).
-- **The top end:** Baron Nashor (32%).
+- **The engine:** Lightning Rush (93%) and Up from the Deep (20%, two 1-Might Tentacles), both replayable with Flow; Fizz (91%).
+- **The units:** Trifarian Captain (67%), Traveling Merchant (42%), Tail-Cloaked Matriarch (40%).
+- **Face down:** Kennen, Keeper of Balance (28%, a 2-Might unit that stuns for 2 Energy) and Tornado Warrior (56%).
+- **The top end:** Baron Nashor (39%).
 
 **3.4 units but only 11.8 Might** by turn 4: as many bodies as you, each smaller.
 
 **The cards that beat you.**
 - **Kennen, Keeper of Balance, face down:** a stun in the middle of your fight, from his battlefield.
-- **Hidden Blade** (30%): kills a unit at a battlefield. Its controller draws 2, but Sivir in B is dead.
-- **Cull the Weak** (42%): each player kills one of their own units. **Keep a spare unit** (a Faefolk in base) so it never takes a holder.
-- **Hard Bargain** (32%): counters a spell unless you pay 2. Keep 2 Energy spare when the spell matters.
-- **Star-Crossed** (61%) and **Gust** (46%) on your Stranger before it resolves.
-- **Baron Nashor** (32%).
+- **Hidden Blade** (19%): kills a unit at a battlefield. Its controller draws 2, but Sivir in B is dead.
+- **Cull the Weak** (33%): each player kills one of their own units. **Keep a spare unit** (a Faefolk in base) so it never takes a holder.
+- **Hard Bargain** (52%): counters a spell unless you pay 2. Keep 2 Energy spare when the spell matters.
+- **Star-Crossed** (85%) and **Gust** (76%) on your Stranger before it resolves.
+- **Baron Nashor** (39%).
 
 **Your role: control.** You win the early fights on Might. Let him come to A, where Stranger's four units come easily against his wide board.
 
@@ -194,7 +194,7 @@ The tricks are Stupefy (92%, −1 and a card), **Smoke Screen** (85%, −4 to a 
 **On the play.** Turn 1: a two-drop. Turn 2: a second unit at A, or Ezreal. Turn 3: hide Stranger at A.
 **On the draw.** Same. His Tentacles are 1 Might each, so a 2-Might holder survives their attack.
 
-**Battlefield.** Game 1: **Sigil of the Storm**. His picks are Zaun Warrens (53%, loot on conquest) and Minefield (44%, mills him on conquest: it feeds his Flow).
+**Battlefield.** Game 1: **Sigil of the Storm**. His picks are Zaun Warrens (70%, loot on conquest) and Minefield (57%, mills him on conquest: it feeds his Flow).
 
 **Sideboard.** **In:** Sabotage (takes Hidden Blade or Hard Bargain out of his hand) and Ruin Runner. **Out:** Edge of Night and a Stranger. His Star-Crossed and Gust answer Stranger, and one copy is enough against his board.
 
@@ -214,15 +214,15 @@ The tricks are Stupefy (92%, −1 and a card), **Smoke Screen** (85%, −4 to a 
 **She answers more of your cards than any S-tier deck.** She answers every targeted card you own, and some twice.
 
 **Their plan.** *"When you choose a friendly unit, you may exhaust me and pay 1 to ready it."* Every trick she casts can also ready the unit. Her board is small and sticky:
-- **Irelia, Fervent** (98%): Deflect, +1 whenever chosen or readied.
-- **Vex, Apathetic** (76%).
-- **Tideturner** (92%), Reckless Innovator (82%), Scuttle Crab (90%).
-- **Akali, Silent** (34%): can't be chosen.
+- **Irelia, Fervent** (100%): Deflect, +1 whenever chosen or readied.
+- **Vex, Apathetic** (87%).
+- **Tideturner** (94%), Reckless Innovator (82%), Scuttle Crab (90%).
+- **Akali, Silent** (23%): can't be chosen.
 
 The tricks:
 - Discipline (100%), **Defiant Dance** (98%, +2 to hers and −2 to yours: a 4-point swing for 1E 1P), En Garde (80%), Battle Preparations (40%);
-- **Not So Fast** (80%), **Defy** (98%), **Charm** (80%);
-- Twilight Shroud (48%, a unit can't be chosen this turn).
+- **Not So Fast** (77%), **Defy** (100%), **Charm** (81%);
+- Twilight Shroud (56%, a unit can't be chosen this turn).
 
 **Only 2.4 units and 10.6 Might** by turn 4: she's the slowest board in the S tier.
 
@@ -240,7 +240,7 @@ The tricks:
 **On the play.** Turn 1: a two-drop to the battlefield that isn't Targon's Peak. Turn 2: a second unit at A, or a three-drop. Turn 3: two more plays. Hide Switcheroo only when she's spent her Power for the turn.
 **On the draw.** Same. She rarely attacks before turn 3.
 
-**Battlefield.** **Sigil** in game 1, as usual. Hers: Targon's Peak (92%, readies 2 runes on conquest), Abandoned Hall (90%, every spell pumps her unit there) and Sunken Temple (88%). **Don't fight at Abandoned Hall** when she has cards in hand.
+**Battlefield.** **Sigil** in game 1, as usual. Hers: Targon's Peak (85%, readies 2 runes on conquest), Abandoned Hall (90%, every spell pumps her unit there) and Sunken Temple (90%). **Don't fight at Abandoned Hall** when she has cards in hand.
 
 **Sideboard.** **Ruin Runner ×2 in, Rampage ×2 out.** Ruin Runner can't be chosen, so Charm, Gust, Star-Crossed and Defiant Dance's −2 all miss it.
 
@@ -260,10 +260,10 @@ The tricks:
 **A race to hold at 7.** She won't walk into A, and her own Vex shuts off your closing turn until she's gone.
 
 **Their plan.** *"When you or an ally hold, you may exhaust me to draw 1."* She holds, draws, and answers.
-- **Vex, Apathetic** (98%): every unit you play while she's at a battlefield is stunned and can't move that turn.
-- **Face down:** Back Off (83%, a stun), Switcheroo (70%), Stranger (58%) and Evelynn (60%), paid by Bandle Scouts' Academy (55%, a Gold for each hide).
-- **Reactions:** Defy (83%), Discipline (77%), Star-Crossed (68%), Gust (53%), Not So Fast (45%).
-- **Holders:** Mutated Mouser (51%, 3 defending, Tank) and Steel Paws (41%).
+- **Vex, Apathetic** (99%): every unit you play while she's at a battlefield is stunned and can't move that turn.
+- **Face down:** Back Off (82%, a stun), Switcheroo (70%), Stranger (58%) and Evelynn (64%), paid by Bandle Scouts' Academy (85%, a Gold for each hide).
+- **Reactions:** Defy (94%), Discipline (77%), Star-Crossed (68%), Gust (53%), Not So Fast (45%).
+- **Holders:** Mutated Mouser (17%, 3 defending, Tank) and Steel Paws (76%).
 
 **3.3 units and 13.8 Might** by turn 4.
 
@@ -279,7 +279,7 @@ The tricks:
 **On the play.** Turn 1: a two-drop to a battlefield. Turn 2: Faefolk to base, or a second holder. Turn 3: a three-drop and a hide. Her Vex costs 4 Energy, so it can land as early as her turn 2: get your units down first.
 **On the draw.** Same, one turn behind her: her Vex can already be out when your turn 2 starts. Play units before it where you can, and Ambush after it only if the stun doesn't matter.
 
-**Battlefield.** Sigil in game 1. Hers: Startipped Peak (58%, a rune on hold) and the Academy (55%). **Taking her Academy** trashes her face-down card there (§107.3.d) and stops the Gold.
+**Battlefield.** Sigil in game 1. Hers: Startipped Peak (75%, a rune on hold) and the Academy (55%). **Taking her Academy** trashes her face-down card there (§107.3.d) and stops the Gold.
 
 **Sideboard.** **Sabotage and Ruin Runner in, Rampage ×2 out.** Sabotage strips Back Off or Defy before the closing turn.
 
@@ -301,11 +301,11 @@ The tricks:
 **He attacks A with everything, and A is where your cards are.** Your best matchup in the room.
 
 **Their plan.** *"When you play a unit, give a unit +1 Might this turn."* Every unit he plays pumps another, and most of them can arrive mid-fight.
-- **Ambush:** Inferna (90%, +2 attacking), Nidalee (83%), Grim Apothecary (81%), Rengar, Trophy Hunter (92%).
-- **Hidden:** Elnuk Herd (65%, +3 to a friend).
-- **Thrill of the Hunt** (90%): banishes his unit and replays it at any battlefield, for free.
-- **Your own card:** Irresistible Faefolk (81%).
-- **His spells:** Punch First (81%), Rampage (77%) and Sabotage (65%).
+- **Ambush:** Inferna (95%, +2 attacking), Nidalee (83%), Grim Apothecary (81%), Rengar, Trophy Hunter (92%).
+- **Hidden:** Elnuk Herd (92%, +3 to a friend).
+- **Thrill of the Hunt** (97%): banishes his unit and replays it at any battlefield, for free.
+- **Your own card:** Irresistible Faefolk (99%).
+- **His spells:** Punch First (99%), Rampage (77%) and Sabotage (77%).
 
 **3.5 units and 16.1 Might** by turn 4: the one deck here faster than yours. He counters nothing.
 
@@ -321,7 +321,7 @@ The tricks:
 **On the play.** Turn 1: a two-drop. Turn 2: a second holder at A. Turn 3: hide Stranger at A; keep Gust up for Inferna or Pit Rookie.
 **On the draw.** He'll attack on his turn 2 with a pumped two-drop. Keep Gust open from your turn 1 (you have three runes).
 
-**Battlefield.** **Game 1: Sigil of the Storm.** His: Seat of Power (75%, draws on conquest for each other battlefield he controls) and Hunters' Circle (52%).
+**Battlefield.** **Game 1: Sigil of the Storm.** His: Seat of Power (94%, draws on conquest for each other battlefield he controls) and Hunters' Circle (70%).
 
 **Sideboard.** **Graves ×2 in, Rebuke and a Switcheroo out.** Graves defending A deals his 4 Might to every attacker there.
 
@@ -341,11 +341,11 @@ The tricks:
 **Everything of hers wants to die,** so the matchup turns on bouncing instead of killing.
 
 **Their plan.** *"When you conquer or hold, you may discard 1 and exhaust me to play a ready Reflection token there. It becomes a copy of another unit there."* The Reflection has Temporary.
-- **Death engines:** LeBlanc, Fragmented (90%, a card on death), Karthus, Eternal (89%, every Deathknell triggers twice), Glasc Mixologist (88%, replays a 3-cost unit from the trash), Ruined Rex (83%, 4 damage to your unit on death).
-- **Ways to kill her own units:** Sacrifice (81%), Deathgrip (80%), Dusk Rose Lab (92%).
-- **Removal:** Hidden Blade (80%), Vi, Peacekeeper (84%, Ambush, stuns your unit when she attacks), Cull the Weak (59%).
-- **Thousand-Tailed Watcher** (69%): −3 to all your units.
-- **Windswept Hillock** (89%): every unit there has Ganking, hers and yours.
+- **Death engines:** LeBlanc, Fragmented (81%, a card on death), Karthus, Eternal (89%, every Deathknell triggers twice), Glasc Mixologist (88%, replays a 3-cost unit from the trash), Ruined Rex (83%, 4 damage to your unit on death).
+- **Ways to kill her own units:** Sacrifice (82%), Deathgrip (80%), Dusk Rose Lab (92%).
+- **Removal:** Hidden Blade (78%), Vi, Peacekeeper (84%, Ambush, stuns your unit when she attacks), Cull the Weak (59%).
+- **Thousand-Tailed Watcher** (89%): −3 to all your units.
+- **Windswept Hillock** (94%): every unit there has Ganking, hers and yours.
 
 **3.3 units and 13.4 Might** by turn 4. She counters none of your spells.
 
@@ -382,16 +382,16 @@ The tricks:
 **The face-down mirror**, and the most-posted deck in the field (414 lists). Whoever owns the other's battlefield owns the other's face-down card.
 
 **Their plan.** *"Once each turn, when you play a card from face down, draw 1. Then, if it's not your turn, discard 1."* She hides every turn and draws off it.
-- **Paying for it:** Bandle Scouts' Academy (95%, a Gold each time she hides there) and Bandle Tree (43%, a second face-down slot).
-- **Hidden units:** Evelynn, Entrancing (93%), Gutter Guardian (80%), Pyke, Returned (70%, Gold when your units die), Momentary Companion (53%).
-- **Tricks:** Hold 'Em (79%, +3), Edge of Night (64%), Switcheroo (63%), Punch First (54%), Rampage (64%), Star-Crossed (62%), Vex (58%).
-- **Last Caress** (38%): her next unit can be played to any battlefield, even from face down.
+- **Paying for it:** Bandle Scouts' Academy (96%, a Gold each time she hides there) and Bandle Tree (22%, a second face-down slot).
+- **Hidden units:** Evelynn, Entrancing (96%), Gutter Guardian (80%), Pyke, Returned (70%, Gold when your units die), Momentary Companion (53%).
+- **Tricks:** Hold 'Em (95%, +3), Edge of Night (64%), Switcheroo (63%), Punch First (54%), Rampage (64%), Star-Crossed (62%), Vex (58%).
+- **Last Caress** (20%): her next unit can be played to any battlefield, even from face down.
 
 **3.4 units and 15.7 Might** by turn 4: the same speed as yours.
 
 **The cards that beat you.**
 - **Her face-down card at her battlefield:** Evelynn, Gutter Guardian, Pyke, Momentary Companion, Switcheroo or Edge, flipped at Reaction speed.
-- **Vex, Apathetic** (58%), the same problem as against Vex.
+- **Vex, Apathetic** (74%), the same problem as against Vex.
 - **Last Caress:** a surprise unit on your B in the closing showdown.
 
 **Your role: the beatdown at her battlefield.** **Conquering her battlefield trashes her face-down card there** (§107.3.d). The Academy is usually her A; take it and her engine stops.
@@ -401,7 +401,7 @@ The tricks:
 **On the play.** Turn 1: a two-drop toward her likely battlefield, or the neutral one. Turn 2: a second unit; walk Faefolk at her Academy when she holds it with one unit. Turn 3: hide your own card at A.
 **On the draw.** She'll hide on turn 1 or 2. Plan your first conquest of her battlefield for turn 3.
 
-**Battlefield.** **Game 1: Sigil of the Storm.** Her picks: the Academy (95%), Rakelstake (44%), Bandle Tree (43%) and Startipped Peak (34%).
+**Battlefield.** **Game 1: Sigil of the Storm.** Her picks: the Academy (95%), Rakelstake (44%), Bandle Tree (43%) and Startipped Peak (46%).
 
 **Sideboard.** **Ruin Runner in, Edge of Night out.** Her Switcheroo and Rampage aim at your holders; Ruin Runner can't be chosen by either.
 
@@ -424,11 +424,11 @@ The tricks:
 **Ramp with a slow start.** The trap barely matters; the race does.
 
 **Their plan.** *"1 Energy, exhaust: Ready a gear"* (two gear when empowered).
-- **Ramp:** Platewyrm Egg (65%, gear that makes Energy) and Acceleration Gate (70%, readies up to 4 units, gear or runes).
-- **The top end:** Jayce, Brilliant Inventor (55%, 6 Might), Elder Dragon (32%, 10 Might: *"Any amount of your damage is enough to kill enemy units"*), The Empyrean and Gentle Gemdragon (30% each, 8 Might).
-- **Tricks:** Retreat (42%): returns his own unit to hand and channels a rune, so it saves a unit from your Rampage and ramps him.
+- **Ramp:** Platewyrm Egg (79%, gear that makes Energy) and Acceleration Gate (53%, readies up to 4 units, gear or runes).
+- **The top end:** Jayce, Brilliant Inventor (76%, 6 Might), Elder Dragon (32%, 10 Might: *"Any amount of your damage is enough to kill enemy units"*), The Empyrean and Gentle Gemdragon (68% each, 8 Might).
+- **Tricks:** Retreat (50%): returns his own unit to hand and channels a rune, so it saves a unit from your Rampage and ramps him.
 
-**2.2 units and 12.4 Might** by turn 4: tied with Azir for the fewest units of these twelve. His removal is light (Wages of Pain 22%, Shock Blast 18%).
+**2.2 units and 12.4 Might** by turn 4: tied with Azir for the fewest units of these twelve. His removal is light (Wages of Pain 18%, Shock Blast 18%).
 
 **The cards that beat you.** His late units outsize everything you own: Elder Dragon kills any unit it damages. Acceleration Gate gives him a second attack in one turn.
 
@@ -459,11 +459,11 @@ The tricks:
 **Gear, then a board of tokens in one turn.** Your bounces are removal here, and his gear is what matters.
 
 **Their plan.** *"Your Sand Soldiers have Weaponmaster,"* and his legend makes a 2-Might Sand Soldier (1 Energy and exhaust) on any turn he's played an Equipment.
-- **Gear in every list:** B.F. Sword, Brutalizer, Doran's Shield and Eye of the Herald (100% each); Hand Hammer and Soul Sword (86%).
-- **Soldiers:** Guards! (99%, hidden) and **Arise!** (97%, 6E 1P: a Soldier for each Equipment he controls, two of them ready).
-- **The champion:** Azir, Sovereign (97%) moves his tokens to the fight when he attacks.
-- **Answers:** Discipline (99%), Defy (99%), Back Off (83%) and Hidden Blade (82%).
-- **Battlefield:** Trifarian War Camp (96%, +1 Might to every unit there).
+- **Gear in every list:** B.F. Sword, Brutalizer, Doran's Shield and Eye of the Herald (99% each); Hand Hammer and Soul Sword (90%).
+- **Soldiers:** Guards! (96%, hidden) and **Arise!** (93%, 6E 1P: a Soldier for each Equipment he controls, two of them ready).
+- **The champion:** Azir, Sovereign (96%) moves his tokens to the fight when he attacks.
+- **Answers:** Discipline (100%), Defy (99%), Back Off (83%) and Hidden Blade (88%).
+- **Battlefield:** Trifarian War Camp (93%, +1 Might to every unit there).
 
 **2.2 units and 12.6 Might** by turn 4: slow until Arise!.
 
@@ -500,11 +500,11 @@ The tricks:
 **B tier in the wider field, and your worst matchup at Sip & Play.** She answers every fight.
 
 **Their plan.** *"Exhaust: Add 1 Energy. Spend this Energy only during showdowns."* Her extra Energy is always there for your fights, and her deck is made of answers:
-- **Reaction bounces:** Gust (98%), Star-Crossed (98%).
-- **Reaction shrinks:** Stupefy (97%), Eclipse (91%, −4), Smoke Screen (58%).
-- **Counters:** Hard Bargain (86%, *"Counter a spell unless its controller pays 2"*).
-- **Moonfall** (94%, Action): *"Choose a battlefield where you have units. You may move up to one enemy unit to that battlefield. Then give enemy units there −2 Might this turn."*
-- **Her units:** Vex, Apathetic (86%), Hwei (96%, 5 Might), Diana, Lunari (100%), Ravenbloom Student (91%), Tideturner (90%).
+- **Reaction bounces:** Gust (100%), Star-Crossed (98%).
+- **Reaction shrinks:** Stupefy (100%), Eclipse (91%, −4), Smoke Screen (58%).
+- **Counters:** Hard Bargain (94%, *"Counter a spell unless its controller pays 2"*).
+- **Moonfall** (100%, Action): *"Choose a battlefield where you have units. You may move up to one enemy unit to that battlefield. Then give enemy units there −2 Might this turn."*
+- **Her units:** Vex, Apathetic (95%), Hwei (96%, 5 Might), Diana, Lunari (100%), Ravenbloom Student (91%), Tideturner (90%).
 
 **3.1 units and 13.0 Might** by turn 4.
 
@@ -521,7 +521,7 @@ The tricks:
 **On the play.** Turn 1: a two-drop not on Targon's Peak. Turn 2: a second unit at A, or a three-drop. Turn 3: two more plays. Hide only what she can't Gust (Switcheroo, Edge of Night).
 **On the draw.** Same. Diana, Lunari (3 Energy) comes early; Hwei (5 Might) from turn 3.
 
-**Battlefield.** **Game 1: Sigil of the Storm.** Hers: Abandoned Hall (89%) and Targon's Peak (80%).
+**Battlefield.** **Game 1: Sigil of the Storm.** Hers: Abandoned Hall (95%) and Targon's Peak (91%).
 
 **Sideboard.** **Ruin Runner ×2 in, Stranger ×2 out.** Ruin Runner at A has nothing for Moonfall, Gust or Star-Crossed to aim at. Stranger is 2 Might, and her Gust is everywhere.
 
@@ -541,7 +541,7 @@ The tricks:
 
 ## Sources and method
 
-- **Counts:** `scripts/rift meta <legend> --since 2026-10-29` and `scripts/rift versus <legend> --deck "Sivir Is Trying Her Best" --since 2026-10-29`, run 28 Nov 2026 on the data built 25–28 Nov. Card text is quoted from `data/cards.json` with errata applied.
+- **Counts:** card shares re-counted 30 Nov 2026 with `scripts/rift meta <legend> --since 2026-11-23` (82 numbers changed; the biggest drops: Kennen, Keeper of Balance 53% to 28%, Mutated Mouser in Vex 51% to 17%, Last Caress 38% to 20%, Akali, Silent 34% to 23%). Speed is still the 28 Nov `scripts/rift versus <legend> --deck "Sivir Is Trying Her Best" --since 2026-10-29`. Card text is quoted from `data/cards.json` with errata applied.
 - **Tiers:** `rift field --tiers` (results-led).
 - **Model:** `decklab/sivir-tune.md`, "Audit, 27–28 Nov".
 - **Rules:** the main guide §4 and §10 and `docs/rules-rulings.md`. Two claims new to this file: §186.1 (a token that goes to hand stops existing) and §111 with §488.5 (legends are placed before battlefields are picked).

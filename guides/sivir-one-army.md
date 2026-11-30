@@ -453,7 +453,7 @@ What comes out depends on the matchup: §9's table has the exact ins and outs.
 
 ### By legend
 
-**The twelve that matter most have their own chapters in [the matchup file](sivir-one-army-matchups.md),** counted on 28 Nov from the lists of 29 Oct–28 Nov (banned cards out). Most numbers have moved since this table's 1 Nov counts, and the matchup file is current. For example, Master Yi's Charm is in 57% of lists now (90% here), Kai'Sa's Smoke Screen in 85% (97%), Frozen Fortress in 57% (89%) and Rockfall Path in 77% (90%); Riven's Baron in 41% (54%). The plans and sideboard lines are the same in both.
+**The twelve that matter most have their own chapters in [the matchup file](sivir-one-army-matchups.md),** re-counted on 30 Nov from the lists played since the 23 Nov bans. Most numbers have moved since this table's 1 Nov counts, and the matchup file is current. For example, Master Yi's Charm is in 62% of lists now (90% here), Kai'Sa's Smoke Screen in 97% (97%), Frozen Fortress in 58% (89%) and Rockfall Path in 84% (90%); Riven's Baron in 69% (54%). The plans and sideboard lines are the same in both.
 
 From the legal lists played since 23 October (`scripts/rift meta <legend> --since 2026-10-23`, run 1 November; % = lists running at least one copy). **None of this is tested at a table.**
 
