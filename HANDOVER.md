@@ -100,6 +100,8 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 ## Decided
 
+- 2026-11-30: promo printings under their own set code resolve through `cards.json` `aliases` (from dotgg's
+  "<card> (<promo>)" names), not hand entries in `extras.json`. Why: a new promo set then needs no hand edit.
 - 2026-11-25: the model's job is mechanisms; list and swap verdicts start from real data (`rift lifts`). The model's
   bar is directional against tournaments. Why: whole-game sims can't resolve one-card swaps, and the real sources
   disagree with each other.
