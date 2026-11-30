@@ -2241,8 +2241,29 @@ section('Deck row provenance');
        evBad.length === 0, evBad.slice(0, 3).join('; ') || `${shown.length} rows agree`);
   }
 
+  // The per-row check above only proves something when both kinds of row are on screen.
+  // From 28 Nov 2026 the live data had none without a record (every surfaced archetype had
+  // a tournament result), so the marker's own path is exercised on a fixture instead: one
+  // shown archetype with its records and claims taken off must read "no tournament record",
+  // and the decks are put back as they were.
+  let viaFixture = false;
+  if (!sawNoRecord){
+    A.S.deckSort = 'tier';
+    A.renderNext();
+    const nm = Object.keys(rowChunks())[0];
+    const decks = (byName.get(nm)?.rows || []).map((r) => r.deck);
+    const KEYS = ['tour', 'ev', 'es', 'ec', 'pl', 'cp', 'ce', 'cm'];
+    const saved = decks.map((d) => KEYS.map((k) => [k in d, d[k]]));
+    for (const d of decks) for (const k of KEYS) d[k] = null;
+    A.forgetDeckCaches();
+    A.renderNext();
+    sawNoRecord = viaFixture = decks.length > 0 && (rowChunks()[nm] || '').includes('no tournament record');
+    decks.forEach((d, i) => KEYS.forEach((k, j) => { if (saved[i][j][0]) d[k] = saved[i][j][1]; else delete d[k]; }));
+    A.forgetDeckCaches();
+  }
   ok('the no-record marker distinguishes something', sawNoRecord && sawRecord,
-     'the table shows rows both with and without a tournament record');
+     viaFixture ? 'every live row has a record; a row with its records removed reads "no tournament record"'
+                : 'the table shows rows both with and without a tournament record');
 
   A.S.deckSort = 'tier';
 }

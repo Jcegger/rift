@@ -82,8 +82,10 @@ const main = async () => {
   for (const l of lists) for (const n of l.names) count.set(n, (count.get(n) || 0) + 1);
   const big = new Set([...count].filter(([, n]) => n >= MIN_LISTS).map(([n]) => n));
   const co = new Map();   // a -> Map(b -> lists with both)
+  const listsOf = new Map(); // a -> the lists that play a
   for (const l of lists) {
     const ns = [...l.names].filter((n) => big.has(n));
+    for (const a of ns) (listsOf.get(a) || listsOf.set(a, []).get(a)).push(l);
     for (const a of ns) {
       const m = co.get(a) || co.set(a, new Map()).get(a);
       for (const b of ns) if (a !== b) m.set(b, (m.get(b) || 0) + 1);
@@ -111,9 +113,14 @@ const main = async () => {
     }
     legends.sort((x, y) => y.share - x.share || y.lift - x.lift);
     const withs = [];
-    for (const [b, both] of co.get(a) || []) {
-      if (both < MIN_CO) continue;
+    for (const [b, anyBoth] of co.get(a) || []) {
+      if (anyBoth < MIN_CO) continue;
       const doms = [...new Set([...da, ...(domainsOf.get(b) || [])])];
+      // Count the pair over the same lists as the denominator: lists whose identity covers both
+      // cards. A list off its legend's domains (a public list playing an off-color card) would
+      // otherwise count on top only, and push the share past 1 (Mordekaiser + Scuttle Crab, 4 of 3).
+      const both = listsOf.get(a).filter((l) => l.names.has(b) && fits(l.ident, doms)).length;
+      if (both < MIN_CO) continue;
       // P(b | a), over the lists with a that could also play b; against P(b) over every
       // list that could play both.
       let aCanB = 0;

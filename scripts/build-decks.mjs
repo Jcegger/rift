@@ -397,7 +397,13 @@ const main = async () => {
   const legendNames = [...new Set(cat.cards.filter((c) => c.t === "Legend").map((c) => c.n))]
     .sort((a, b) => b.length - a.length);
 
+  // Promos under a set code of their own ("KDA-001-P" is Ahri), from build-catalog.
+  const byCode = new Map(cat.cards.map((c) => [c.c, c]));
+  // Matched on the code as cited, before keyOf: "T1A" and "163-W26-P" are not shapes it parses.
+  const aliasOf = new Map(Object.entries(cat.aliases || {}).map(([from, to]) => [from, byCode.get(to)]).filter(([, c]) => c));
   const lookup = (code) => {
+    const raw = String(code ?? "").trim();
+    if (aliasOf.has(raw)) return aliasOf.get(raw);
     const k = keyOf(code);
     if (!k) return null;
     if (byKey.has(k)) return byKey.get(k);

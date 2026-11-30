@@ -309,6 +309,36 @@ const main = async () => {
   }
   cards.sort((a, b) => (a.s === b.s ? (a.no - b.no) || a.c.localeCompare(b.c) : a.s.localeCompare(b.s)));
 
+  /* Promo printings under a set code of their own (K/DA Couture "KDA-001-P", T1's Worlds bundles
+     "T1A-003-P", Worlds 2026 "RAD-163-W26-P", Regional Championship "OGS-025-RC-P") are reprints:
+     dotgg names them "<card> (<promo>)". Decklists cite them, and build-decks can only fold a
+     promo onto a base printing in the same set, so from 25 Nov 2026 they read as unknown cards.
+     `aliases` maps each to the base printing of the same card, matched on the catalog's own name
+     and type; a promo with no single match is left out and stays reported as unknown. */
+  const aliases = {};
+  {
+    const byNameType = new Map();
+    for (const c of cards) {
+      const k = `${c.t}|${c.n}`;
+      (byNameType.get(k) || byNameType.set(k, []).get(k)).push(c);
+    }
+    const known = new Set(cards.map((c) => c.c.split("/")[0]));
+    for (const x of dgRows) {
+      const id = String(x.id || "");
+      if (!id || known.has(id.split("/")[0]) || !/\([^)]*\)\s*$/.test(String(x.name))) continue;
+      const type = Array.isArray(x.type) ? x.type[0] : null;
+      // "Annie - Dark Child - Starter": the catalog keeps everything after the champion.
+      const name = String(x.name).replace(/\s*\([^)]*\)\s*$/, "");
+      const [who, ...rest] = name.split(" - ");
+      const epithet = rest.join(" - ");
+      const n = !epithet ? name : type === "Legend" ? epithet : x.supertype === "Signature" ? who : `${who}, ${epithet}`;
+      const hits = byNameType.get(`${type}|${n}`) || [];
+      // The base printing: the plainest variant, then the lowest number.
+      const base = hits.slice().sort((a, b) => (a.v === "base" ? 0 : 1) - (b.v === "base" ? 0 : 1) || a.no - b.no)[0];
+      if (base) aliases[id] = base.c;
+    }
+  }
+
   const out = {
     generatedAt: new Date().toISOString().slice(0, 10),
     source: "content.publishing.riotgames.com / riftbound_gallery_cards" +
@@ -316,8 +346,10 @@ const main = async () => {
     imagePrefix: IMG_PREFIX,
     sets,
     cards,
+    aliases,
   };
   await writeFile(new URL("../data/cards.json", import.meta.url), JSON.stringify(out) + "\n");
+  console.log(`${Object.keys(aliases).length} promo printings under their own set code, aliased to a base printing`);
 
   // ── report, so a bad upstream change is obvious instead of silent ──
   const tally = (fn) => cards.reduce((m, c) => ((m[fn(c)] = (m[fn(c)] || 0) + 1), m), {});
