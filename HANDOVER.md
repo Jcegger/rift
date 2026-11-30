@@ -76,10 +76,10 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
    - a granted [Temporary] (Shadow's Call, Last Stand) was dropped.
    Each has a match test that fails without the fix. Plus `calibrate --legal` (lists with no banned card: the 30 Nov run
    played Riven's Broken Blade lists as every legend's opponent).
-   **Next:** run `scripts/rift calibrate --legends 20 --legal --save docs/calibration-model.json --real-since 2026-11-23`,
-   then `--model-from docs/calibration-model.json --real-since 2026-11-23 --atlas-since 2026-11-23`, and the same without
-   `--legal` to split the two effects; record in `docs/model-calibration.md`. (A run started 30 Nov evening in the
-   session scratchpad; if it was cut off, rerun.) Then: one careful pass over the rest of the solver→match mapping (granted
+   **Recalibrated 30 Nov evening** (`docs/model-calibration.md` "30 Nov, evening"; column saved): no gain, r −0.17
+   (RiftLite fitted) and −0.14 (RiftAtlas post-ban). The model is too extreme (20–82% vs real 32–66%): proactive legends
+   overrated (Viktor, Mordekaiser, Volibear, Rengar), reactive ones underrated (Ornn, Diana, Irelia, Lillia, Azir).
+   Card-reading fixes no longer move it; **next is play policy**, measured against the saved column with `--model-from`. Leads: one careful pass over the rest of the solver→match mapping (granted
    keywords other than Temporary, copy effects on existing units), and trace the overrated legends (Mordekaiser, Volibear)
    and `match.mjs` "Main 4" (every ready unit sent to defend). Ornn/Irelia's low numbers were traced 25 Nov
    (`notes/miss-trace-2026-11-25.md`): the model never holds runes for reactions; that's policy and waits on the bar.

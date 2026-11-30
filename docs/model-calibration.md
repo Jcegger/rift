@@ -50,6 +50,30 @@ errors, 1454 s), then `--model-from docs/calibration-model.json --real-since 202
   and Diana, both underrated, lean on fight tricks (Defiant Dance, Moonfall); Mordekaiser and Viktor are both
   overrated. Until then the model stays a mechanism tool, as decided 25 Nov.
 
+## 30 Nov, evening: three state-loss fixes and legal lists don't move r
+
+After 435cc25 (printed and granted [Temporary] now die, buffs persist) on the same data, `calibrate --legends 20
+--real-since 2026-11-23`, with and without `--legal`, each then `--model-from … --atlas-since 2026-11-23`. 4560 games
+each, 0 solver errors. The `--legal` column is saved as `docs/calibration-model.json`.
+
+| real source | `--legal` | all lists | 30 Nov (before the fixes) |
+|---|---|---|---|
+| RiftLite matrix (20) | −0.15 (−0.55 to 0.32), error 16.7 | −0.14, error 15.8 | 0.04, error 15.4 |
+| RiftLite fitted (20) | −0.17 (bootstrap −0.27 to −0.03) | −0.17 | 0.05 |
+| RiftAtlas since 23 Nov (16) | −0.14 (−0.59 to 0.38), error 15.4 | −0.06, error 14.3 | −0.06, error 15.1 |
+| RiftAtlas default window (18) | 0.18, error 14.1 | 0.24, error 13.2 | 0.24, error 14.0 |
+
+- **No gain, a little worse on RiftLite.** The fixes are misreads, so they stay (the bar). `--legal` changes little:
+  Riven 63% → 59%, Orianna 45% → 55%, the rest within a few points.
+- **The model is too extreme, in a consistent direction.** Its spread is 20–82% against a real 32–66%.
+  - Overrated: Viktor 80% (real 51), Mordekaiser 71 (42), Volibear 64 (36), Rengar 67 (56). Proactive boards.
+  - Underrated: Ornn 20 (49), Diana 20 (53), Irelia 32 (61), Lillia 36 (66), Azir 30 (51), Pyke 31 (44).
+  - Viktor went up, not down, despite his Sprites now dying (his 40-game trace margin fell 3.67 → 2.25; the
+    calibration's mix of opponents differs).
+- **Reading:** card-reading fixes have stopped moving the ranking. What's left looks like how the model *plays*: one side
+  develops and attacks while the other never answers on the opponent's turn (25 Nov: runes are never held for
+  reactions) and "Main 4" sends every ready unit to defend. The next work is that policy, measured against this column.
+
 ## 28 Nov audit: a bounce isn't a kill
 
 The code review of 27 Nov's change found that −0.4 per enemy unit on the board, with nothing for their hand, scored a
