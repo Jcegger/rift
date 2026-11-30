@@ -4,10 +4,18 @@ Where the last session stopped. Rewrite it at the end of a session; git is the l
 what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross-project list is one line per thread in
 `~/projects/dotclaude/HUB.md`.
 
-**Updated:** 2026-11-28 (frozen list audited and locked; bounce ≠ kill model fix 3570cc2; guides to coaching depth with 12 matchup chapters, e4ac839)
+**Updated:** 2026-11-30 (daily refresh red 25–30 Nov, fixed 6643f37; earlier: frozen list audited and locked; bounce ≠ kill model fix 3570cc2; guides to coaching depth with 12 matchup chapters, e4ac839)
 
 ## State
 
+- **Daily refresh: red 25–30 Nov, green again 30 Nov** (6643f37, run 46450879522: 11 of 11, all checks pass, site
+  report pushed, issue #31 closed). Found by dotclaude's new status digest, not by us. Three checks, all new data:
+  synergy share over 1 (off-domain public lists; builder now counts both sides over the same lists); promo printings
+  under their own set code (KDA, T1A/T1S, W26, RC) read as unknown: `cards.json` now carries `aliases` from dotgg and
+  build-decks resolves through it (21 unknown codes → 4 tokens); the no-record marker check now uses a fixture when
+  every live row has a record. 25–27 Nov came back thin (18, 79, 90 decks against ~250–300 a day): a `backfill_since=2026-11-25` run
+  was started 30 Nov; check those days' counts. The bot's commit said "undefined decks" (summary step, cosmetic).
+  `lib/cardtext.test.mjs` fails on master (report-only step); not looked at yet.
 - Main deck: **Sivir Is Trying Her Best**, **locked 28 Nov** (−3 Ride the Wind: +2 Switcheroo, +1 Ezreal). Audited
   27–28 Nov (`decklab/sivir-tune.md` "Audit, 27–28 Nov"): against the 26 Nov list it gains beyond noise on the field
   (69→75%), Yi (69→76%), Kai'Sa (47→54%) and Evelynn (61→71%); closing from 7 dips 35→32%, within noise. Everything is
@@ -73,7 +81,7 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
    - No list changes before 5–10 logged games with the locked list (Jay, 28 Nov: "we'll just keep it locked in").
    - Jay's pasted Battle Mistress list (close to his own; in this session's chat, 25 Nov) is parked at his word. It goes
      through `deck-build` when he asks.
-3. **After 29–30 Nov:** re-read Riven, Irelia and Renata Glasc, Chem-Baroness in `docs/archetypes.md` from post-ban
+3. **After 29–30 Nov (the refresh is green again, so post-ban data is current):** re-read Riven, Irelia and Renata Glasc, Chem-Baroness in `docs/archetypes.md` from post-ban
    lists and take them off `KNOWN_MISSES` (`lib/engines.test.mjs`, TEMPORARY).
 4. **Reading gaps left:**
    - Flow inside a fight (the fight solver casts from hand only), and the opponent's Flow.
