@@ -1929,7 +1929,8 @@ async function cmdCalibrate(S, cat, args) {
   const holdUp = Number(opt("--hold-up")) || 0, caution = Number(opt("--caution")) || 0, defendAll = !args.includes("--no-defend-all");   // see calibrate --swaps
   let W = await readJson(url("winrates.json"));
   const snap = await readJson(url("decks.json"));
-  const { legends, by } = calibrationSet(cat, snap.decks, W, { since, N });   // the set: the whole window's most-played
+  const legal = args.includes("--legal");   // --legal: only lists with no banned card, for a post-ban real side
+  const { legends, by } = calibrationSet(cat, snap.decks, W, { since, N, banned: legal ? cat.bannedNames : null });   // the set: the whole window's most-played
   // --real-since D: the real side from the match records on or after D (the 23 Nov bans), not the whole window.
   const realSince = opt("--real-since");
   if (realSince) {

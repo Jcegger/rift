@@ -4,7 +4,7 @@ Where the last session stopped. Rewrite it at the end of a session; git is the l
 what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross-project list is one line per thread in
 `~/projects/dotclaude/HUB.md`.
 
-**Updated:** 2026-11-30 (post-ban re-read, re-count and calibration; daily refresh red 25–30 Nov, fixed 6643f37; earlier: frozen list audited and locked; bounce ≠ kill model fix 3570cc2; guides to coaching depth with 12 matchup chapters, e4ac839)
+**Updated:** 2026-11-30 (three state-loss bugs in model games fixed, `calibrate --legal`; post-ban re-read, re-count and calibration; daily refresh red 25–30 Nov, fixed 6643f37)
 
 ## State
 
@@ -68,10 +68,21 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 ## Next
 
-1. **Model calibration, post-ban (done 30 Nov, `docs/model-calibration.md` "30 Nov"):** fresh column saved; model r
-   0.05 vs RiftLite and −0.06 vs post-ban RiftAtlas, while the two real sources agree (r 0.56). Bar not met; seven
-   legends off by 20+ points. Next: trace the biggest misses (Ornn, Irelia, Diana, Mordekaiser, Viktor) before any
-   play-policy change.
+1. **Make the model good enough to build from** (Jay, 30 Nov: "i'd like to be able to build from the model; we spent a lot
+   of resources on it"). The 30 Nov calibration (model r 0.05 / −0.06 post-ban, `docs/model-calibration.md` "30 Nov")
+   led to three state-loss bugs, all where `lib/match.mjs` maps the turn solver's end state back onto the board:
+   - printed [Temporary] units and gear never died (Viktor's and Lillia's Sprites, Sprite Fountain, Reflections);
+   - buffs (§702) lasted one turn (not passed into the solver, not read back);
+   - a granted [Temporary] (Shadow's Call, Last Stand) was dropped.
+   Each has a match test that fails without the fix. Plus `calibrate --legal` (lists with no banned card: the 30 Nov run
+   played Riven's Broken Blade lists as every legend's opponent).
+   **Next:** run `scripts/rift calibrate --legends 20 --legal --save docs/calibration-model.json --real-since 2026-11-23`,
+   then `--model-from docs/calibration-model.json --real-since 2026-11-23 --atlas-since 2026-11-23`, and the same without
+   `--legal` to split the two effects; record in `docs/model-calibration.md`. (A run started 30 Nov evening in the
+   session scratchpad; if it was cut off, rerun.) Then: one careful pass over the rest of the solver→match mapping (granted
+   keywords other than Temporary, copy effects on existing units), and trace the overrated legends (Mordekaiser, Volibear)
+   and `match.mjs` "Main 4" (every ready unit sent to defend). Ornn/Irelia's low numbers were traced 25 Nov
+   (`notes/miss-trace-2026-11-25.md`): the model never holds runes for reactions; that's policy and waits on the bar.
 2. **Sivir:**
    - `rift lifts` can't run any more: 10 placed lists and 4 good finishes left in the 60-day archive (30 Nov). The Sabotage
      signal (+1.53) was from lists that have aged out. Lifts come back only with new Sivir results.
@@ -97,6 +108,8 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 ## Decided
 
+- 2026-11-30: post-ban calibrations use `--legal`. Why: a banned list as an opponent skews every legend's column.
+- 2026-11-30: the goal is a model good enough to build decks from (Jay); until it meets the bar, verdicts stay on real data.
 - 2026-11-30: promo printings under their own set code resolve through `cards.json` `aliases` (from dotgg's
   "<card> (<promo>)" names), not hand entries in `extras.json`. Why: a new promo set then needs no hand edit.
 - 2026-11-25: the model's job is mechanisms; list and swap verdicts start from real data (`rift lifts`). The model's
