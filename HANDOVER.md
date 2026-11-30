@@ -13,8 +13,9 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
   synergy share over 1 (off-domain public lists; builder now counts both sides over the same lists); promo printings
   under their own set code (KDA, T1A/T1S, W26, RC) read as unknown: `cards.json` now carries `aliases` from dotgg and
   build-decks resolves through it (21 unknown codes → 4 tokens); the no-record marker check now uses a fixture when
-  every live row has a record. 25–27 Nov came back thin (18, 79, 90 decks against ~250–300 a day): a `backfill_since=2026-11-25` run
-  was started 30 Nov; check those days' counts. The bot's commit said "undefined decks" (summary step, cosmetic).
+  every live row has a record. 25–27 Nov came back thin (18, 79, 90 decks against ~250–300 a day): the `backfill_since=2026-11-25` run (46455367441,
+  green) recovered none: every domain walk hits the feed's 26-page end at 26–28 Nov. Those days stay thin; Thanksgiving
+  (26 Nov) may account for part of it. The bot's commit said "undefined decks" (summary step, cosmetic).
   `lib/cardtext.test.mjs` fails on master (report-only step); not looked at yet.
 - Main deck: **Sivir Is Trying Her Best**, **locked 28 Nov** (−3 Ride the Wind: +2 Switcheroo, +1 Ezreal). Audited
   27–28 Nov (`decklab/sivir-tune.md` "Audit, 27–28 Nov"): against the 26 Nov list it gains beyond noise on the field
