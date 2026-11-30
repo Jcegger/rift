@@ -215,15 +215,19 @@ The legend hides for [1] instead of [A] and returns Teemos to hand to re-hide; T
 **Tempo · Movement:** Irelia, Blade Dancer, Miss Fortune, Bounty Hunter, Yasuo, Unforgiven.
 
 ### Irelia, Blade Dancer — Tempo · Movement
-*Calm / Chaos.* **Evidence:** **No one-on-one Radiance results yet** (28 Oct 2026): the plan below is Vendetta evidence and the cards' text.
-- **Plan:** when you choose a friendly unit, the legend can exhaust itself and take [A] to ready
-  it, and it readies itself when you conquer — so a unit attacks or moves, a spell chooses it, and
-  it goes again. Stellacorn Herder (98% of lists) draws every time it moves; Irelia, Fervent grows
-  whenever chosen or readied; Defiant Dance and En Garde win fights on the opponent's commit.
+*Calm / Chaos.* **Evidence (post-ban, 30 Nov 2026):** 52 legal lists since the 23 Nov bans, 33 vouched
+(`rift meta Irelia --since 2026-11-23`). The bans took Stellacorn Herder (98% of her lists before), the card her
+movement engine drew from.
+- **Plan:** when you choose a friendly unit, the legend can exhaust itself and pay to ready it, and it readies itself
+  when you conquer, so a unit attacks or moves, a spell or equip chooses it, and it goes again. In every post-ban
+  list: Defiant Dance (×3), Defy (×2.9), Discipline (×3), Boots of Swiftness (×2.6), Guardian Angel (×2.6) and Irelia,
+  Fervent (grows each time she's chosen or readied). Around them: Scuttle Crab (50 of 52), Tideturner (49), The Good
+  Stuff (48), Vex, Apathetic (45), Ride the Wind (44), Charm (42).
 - **Wins by:** out-acting the opponent: more moves, more fights, more cards drawn from them.
 - **From Sivir:** *press; attack with two.* The slowest S deck on board (10.9 Might by turn 4); she wins fights with Reactions; Defy 98% **and** Not So Fast 80% hit your targeted spells. Bring in 1 Graves, Siren's Song; take out 2 Sabotage, 1 Rampage. (the retired v1 Sivir guide §10; from the cards and online lists, not tested., in git history; the live matchup plan is [sivir-one-army.md §9](../guides/sivir-one-army.md))
-- **Engine:** ready → move → draw (Herder). Her idea page's Engines panel lists the Radiance
-  cards that would feed it (Lulu, Whimsical is the one the experiment tries).
+- **Engine:** exhaust → ready: spells and gear choose a friendly unit, the legend exhausts itself to ready it, and
+  Irelia, Fervent pays off both. Since the bans there's no move engine (no Herder); her idea page's Engines panel
+  still lists the Radiance cards that would add one.
 - **Fears:** answers that do not choose (mass effects), and stuns that stop the readied unit acting.
 
 ### Miss Fortune, Bounty Hunter — Tempo · Movement
@@ -489,17 +493,18 @@ Applied Researchers (spells cost less while Empowered), Shock Blast (cheaper wit
 **Midrange · Holds:** Riven, The Exile, Ivern, Green Father, Poppy, Keeper of the Hammer.
 
 ### Riven, The Exile — Midrange · Holds *(Radiance)*
-*Calm / Chaos.* **Evidence:** Radiance results, 46 good finishes from 2 events (LDXP
-Sacramento 25k; Club9 Clash #3), as of 28 Oct 2026 — the most of any legend.
-- **Plan:** **units you play to battlefields you control enter ready**, so a battlefield she
-  holds is a launchpad: play there, act at once. Riven, Broken Blade (100% of results) and
-  Reckless Innovator (98%) pay off becoming exhausted; Blade of the Exile (100%, ×3) equips by
-  exhausting a unit. Cheap bodies to take battlefields: Bedeviling Stranger and Tideturner
-  (96%), Stellacorn Herder (89%) drawing as they move. The top end is **Astral Heron (91%, ×3)
-  into Baron Nashor (80%)**: Heron discounts the next card by 2 Energy and 2 Power.
-- **Interaction behind it:** Defy and Discipline in every list; Star-Crossed 89%, Rebuke 87%,
-  Switcheroo 83%, Zhonya's Hourglass 93%, Blitzcrank, Impassive 83% (pulls a unit to her
-  battlefield). Ki Burst is in only 33% of results, Riven, Deserter 9%.
+*Calm / Chaos.* **Evidence (post-ban, 30 Nov 2026):** 62 legal lists since the 23 Nov bans, 45 vouched
+(`rift meta Riven --since 2026-11-23`). Before the bans: 46 good finishes from 2 events (LDXP Sacramento 25k; Club9
+Clash #3) as of 28 Oct, the most of any legend. The bans took Riven, Broken Blade (in 100% of those results),
+Zhonya's Hourglass (93%) and Stellacorn Herder (89%).
+- **Plan:** **units you play to battlefields you control enter ready**, so a battlefield she holds is a launchpad:
+  play there, act at once. What's left of the exhaust package: Reckless Innovator (60 of 62 lists, ×3) makes Gold when
+  it becomes exhausted; Blade of the Exile (58, ×2.9) equips by exhausting a unit; Riven, Deserter (59, ×1.1) exhausts
+  a unit once a turn to ready one. Cheap bodies to take battlefields: Bedeviling Stranger (55), Scuttle Crab (43),
+  Traveling Merchant (42), Tideturner (40). The top end is still **Astral Heron (42, ×2.9) into Baron Nashor (43)**.
+- **Interaction behind it:** Defy (59, ×2.7) and Discipline (55, ×2.8); Blitzcrank, Impassive, Gust and Switcheroo
+  (49 each); Vex, Apathetic (46, ×2.3), now in her own lists; Rebuke (45). The Good Stuff (49, ×2.1) refills from a
+  battlefield she holds.
 - **Wins by:** holding the battlefields it develops onto, then Heron and Baron outsizing the
   board late. Baron can't be chosen, and his Baron Pit is a third battlefield.
 - **Fears:** Vex, Apathetic (stuns what she plays and stops it moving, cancelling "enter
@@ -507,8 +512,10 @@ Sacramento 25k; Club9 Clash #3), as of 28 Oct 2026 — the most of any legend.
 - **From Sivir:** press, and deny her battlefields. Rebuke the first Heron the turn after it
   lands, before it pays for Baron. Once the Baron Pit exists, the final point by conquer needs
   all three battlefields (§473.1.b.1): win by holding at 7. (the retired v1 Sivir guide §10, "Against Riven, in detail"., in git history; the live matchup plan is [sivir-one-army.md §9](../guides/sivir-one-army.md))
-- **Engine:** exhaust — Riven, Broken Blade and Reckless Innovator pay off becoming exhausted;
-  attacking, moving and Blade of the Exile's equip feed them.
+- **Engine:** none since the bans. Exhaust is still there (Reckless Innovator's Gold, fed by Blade of the Exile and
+  Riven, Deserter), but with Broken Blade gone it's one payoff at about 3 copies, under the reader's loop (4 copies of
+  a payoff and 4 of what feeds it). The legend's "enter ready" is the plan, not a pattern. Re-read if Deserter or a
+  new exhaust payoff climbs past that.
 - **Sources:** riftbound.gg (Radiance theorycraft, 12 Oct 2026): "hold oriented legend".
 - **Call (28 Oct 2026):** Midrange · Holds. The shape is midrange (Heron and Baron, 11 draw);
   the legend pays off battlefields she controls (Holds). The measured tempo is
