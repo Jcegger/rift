@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30",
+ "generatedAt": "2026-12-01",
  "source": "guides/*.md in this repo",
  "note": "Manifest only. The app fetches the .md body on demand; the .md is the source of truth.",
  "guides": [
@@ -39,7 +39,7 @@
     "12. Diana, Scorn of the Moon",
     "Sources and method"
    ],
-   "words": 7385
+   "words": 7412
   },
   {
    "slug": "sivir-one-army-sheet",
@@ -80,7 +80,7 @@
     "Sources and method",
     "What this guide does not claim"
    ],
-   "words": 12746
+   "words": 12745
   },
   {
    "slug": "fundamentals",
@@ -165,7 +165,7 @@
     "Mind / Order — Deathknell and answers",
     "What would change this page"
    ],
-   "words": 12543
+   "words": 12692
   },
   {
    "slug": "deckbuilding",
