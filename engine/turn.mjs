@@ -1,12 +1,11 @@
 // The turn loop: setup, the six phases (§315–317), paying (§164, §357), the options a player may choose from, scoring (§471–473),
-// cleanup (§323) and showdowns (§342–348). Phase 2 slice 1 of engine/README.md: no chain, spells or combat yet, so a showdown's
-// plays are Action and Reaction permanents (they resolve at once, §337.2), and a move into a battlefield that holds enemy
-// units is not offered until slice 2 gives combat its steps.
+// cleanup (§323), the chain (§327–340), showdowns (§342–348) and combat (§461–468). Phase 2 of engine/README.md.
 //
 // A player is `{ choose({ view, kind, options }) → option id }` (sync or async). Every decision goes through `ask`, which
 // accepts only an offered id, so a player (random, heuristic or an agent) can only ever make a legal move.
 import { VICTORY, other, unitsAt, log, draw, who, viewFor } from "./state.mjs";
 import { next, shuffle } from "./rng.mjs";
+import { fxOf, targetsFor, resolve } from "./effects.mjs";
 
 const MAX_HAND_SETASIDE = 2;   // §117: set aside up to 2 cards at the mulligan
 
@@ -60,7 +59,7 @@ export function score(s, side, bf, how) {
 
 // ── cleanup (§323): repeats until nothing changes ───────────────────────────────────────
 // The steps that need a player's choice (§323.11–323.12: which staged showdown or combat begins) are `settle`'s, below.
-// No chain exists before slice 3, so the turn is always in an Open state here.
+// While a chain exists the turn is Closed (§309.1): control doesn't lapse (§323.5) and nothing begins (§323.11–323.13).
 const ongoingAt = (s, i) => (s.showdown && s.showdown.bf === i) || (s.combat && s.combat.bf === i);
 export function cleanup(s) {
   for (let again = true; again;) {
@@ -77,9 +76,10 @@ export function cleanup(s) {
     for (const p of s.players) for (const u of p.units.slice()) {     // §323.4: lethal damage kills (§142.4: non-zero, at least Might)
       if (u.damage > 0 && u.damage >= might(u)) { kill(s, u); again = true; }
     }
+    const open = !s.chain.length;
     s.bfs.forEach((b, i) => {
-      // §323.5, §190.4.b–c: no units there, no control, unless a showdown or combat is ongoing there
-      if (b.ctrl != null && !unitsAt(s, b.ctrl, i).length && !ongoingAt(s, i)) { b.ctrl = null; again = true; log(s, `${b.name} is uncontrolled`); }
+      // §323.5, §190.4.b–c: no units there, no control, if the turn is Open and no showdown or combat is ongoing there
+      if (open && b.ctrl != null && !unitsAt(s, b.ctrl, i).length && !ongoingAt(s, i)) { b.ctrl = null; again = true; log(s, `${b.name} is uncontrolled`); }
       const both = unitsAt(s, 0, i).length > 0 && unitsAt(s, 1, i).length > 0;
       const fighting = !!(s.combat && s.combat.bf === i);
       // §323.7, §323.7.a: a showdown is staged while Contested and the side that applied it has units there
@@ -97,7 +97,7 @@ export function cleanup(s) {
     });
     // §323.13, §344.1: a combat staged where a non-combat showdown is ongoing turns it into a combat showdown
     // (§466.2.c.1.b: the player with Focus keeps it.)
-    if (s.showdown && !s.showdown.combat && s.bfs[s.showdown.bf].stagedCombat) {
+    if (open && s.showdown && !s.showdown.combat && s.bfs[s.showdown.bf].stagedCombat) {
       const bf = s.showdown.bf; s.showdown.combat = true; beginCombat(s, bf); again = true;
       log(s, `the showdown at ${s.bfs[bf].name} becomes a combat showdown`);
     }
@@ -138,16 +138,27 @@ export function timing(card, { ambushing = false } = {}) {
 }
 
 // ── the options for the side with priority ───────────────────────────────────────────────
-// In the Main Phase's Neutral Open state that is the turn player (§312.2.a); in a showdown it is the player with Focus
-// (§312.2.b, §313.2), who may play only Action and Reaction cards (§308.1.a) and may not move (§144.1.c).
+// In the Main Phase's Neutral Open state that is the turn player (§312.2.a), who may play anything; in a Showdown Open state
+// it is the player with Focus (§312.2.b, §313.2), who may play only Action and Reaction cards (§308.1.a); in a Closed state
+// (a chain exists) it is whoever priority has passed to (§312.2.c–d), on either player's turn, who may play only Reaction
+// cards (§309.1.a, §338.1.a.2). Moves only in Neutral Open (§144.1.c).
 export function options(s, side) {
-  const p = s.players[side], sd = s.showdown;
-  const out = [{ id: "pass", label: sd ? "Pass focus" : "Pass (end the Main Phase)" }];
+  const p = s.players[side], sd = s.showdown, closed = s.chain.length > 0;
+  const out = [{ id: "pass", label: closed ? "Pass priority" : sd ? "Pass focus" : "Pass (end the Main Phase)" }];
+  const timed = (tm) => (closed ? tm === "reaction" : sd ? !!tm : true);
   const bfLabel = (i) => `battlefield ${i} (${s.bfs[i].name})`;
   const castable = [...p.hand, ...(p.champ ? [p.champ] : [])];
   for (const c of castable) {
     const t = c.card.t;
-    if (!/^(Unit|Gear)$/.test(t) || !canPlay(p, c.card)) continue;
+    if (!/^(Unit|Gear|Spell)$/.test(t) || !canPlay(p, c.card)) continue;
+    if (t === "Spell") {
+      const fx = fxOf(c.card);                                          // phase 3 gives every spell its effect
+      if (!fx || !timed(timing(c.card))) continue;
+      for (const g of targetsFor(s, side, fx)) {
+        out.push({ id: `cast:${c.id}:${g.key}`, label: `Play ${c.card.n}${g.label}`, act: { type: "play", card: c.id, target: g.ref } });
+      }
+      continue;
+    }
     // Units go to base or a battlefield their side controls (§355.2.a); [Ambush] adds a battlefield where it has units.
     const places = [-1];
     if (t === "Unit") s.bfs.forEach((b, i) => {
@@ -155,12 +166,12 @@ export function options(s, side) {
     });
     for (const at of places) {
       const ambushing = at >= 0 && s.bfs[at].ctrl !== side;
-      if (sd && !timing(c.card, { ambushing })) continue;
-      if (!sd && ambushing && !timing(c.card, { ambushing })) continue;
+      const tm = timing(c.card, { ambushing });
+      if (!timed(tm) || (ambushing && !tm)) continue;
       out.push({ id: `play:${c.id}:${at}`, label: `Play ${c.card.n} to ${at === -1 ? "your base" : bfLabel(at)}`, act: { type: "play", card: c.id, at } });
     }
   }
-  if (sd) return out;
+  if (sd || closed) return out;
   for (const u of p.units) {
     if (!u.ready) continue;
     const dests = u.at === -1 ? s.bfs.map((_, i) => i) : [-1];      // §144.4.a–b (Ganking comes with phase 3)
@@ -192,7 +203,12 @@ export function apply(s, side, o) {
     const k = costOf(c.card), plan = payPlan(p, k.e, k.dom, k.q);
     pay(p, plan);
     if (p.champ === c) p.champ = null; else p.hand.splice(p.hand.indexOf(c), 1);
-    if (c.card.t === "Gear") { p.gear.push({ id: c.id, card: c.card, owner: side, ready: true }); log(s, `${who(side)} plays ${c.card.n}`); }
+    // §354, §359.3: a spell is finalized onto the chain and lingers there; a permanent resolves at once (§337.2, §359.2)
+    if (c.card.t === "Spell") {
+      const on = s.chain.at(-1);
+      s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: side, target: a.target || null });
+      log(s, `${who(side)} plays ${c.card.n}${o.label.slice(`Play ${c.card.n}`.length)}${on ? ` in response to ${on.card.n}` : ""}`);
+    } else if (c.card.t === "Gear") { p.gear.push({ id: c.id, card: c.card, owner: side, ready: true }); log(s, `${who(side)} plays ${c.card.n}`); }
     else { const u = { id: c.id, card: c.card, owner: side, at: -1, ready: false, damage: 0 }; p.units.push(u); arrive(s, u, a.at); log(s, `${who(side)} plays ${c.card.n} to ${a.at === -1 ? "base" : s.bfs[a.at].name}`); }   // §143.4: units enter exhausted
   } else if (a.type === "move") {
     const us = (a.units || [a.unit]).map((id) => p.units.find((x) => x.id === id));
@@ -203,11 +219,37 @@ export function apply(s, side, o) {
   cleanup(s);
 }
 
+// ── the chain (§327–340): Finalize, Execute, Pass, Resolve ─────────────────────────────────
+// Runs after a play leaves items on the chain, until the chain is empty. Priority goes to the controller of the newest item
+// after it is finalized (§337.4) and after each resolution that leaves the chain non-empty (§340.4); a player who adds an
+// item keeps priority (§338.1.a.5). A pass hands priority on (§338.1.b.1); all players passing in sequence resolves the
+// newest item (§339.1, §340.1). A resolution's cleanup is an outstanding task, handled before the chain goes on (§321.1, §334).
+export async function runChain(s, players) {
+  let pri = null, passes = 0;
+  for (let guard = 0; guard < 400 && s.chain.length && s.winner == null; guard++) {
+    if (pri == null) { pri = s.chain.at(-1).ctrl; passes = 0; }
+    const o = await ask(s, players, pri, "chain", options(s, pri));
+    if (o.id !== "pass") { apply(s, pri, o); pri = null; continue; }   // §338.1.a.7: back to Finalize
+    if (++passes < 2) { pri = other(pri); continue; }                  // §339.2
+    const item = s.chain.pop();
+    log(s, `${item.card.n} resolves`);
+    resolve(s, item);
+    cleanup(s);
+    pri = null;
+  }
+}
+
+// One discretionary action and everything it sets off on the chain (HOT FEPR, §334).
+export async function act(s, players, side, o) {
+  apply(s, side, o);
+  await runChain(s, players);
+}
+
 // ── showdowns (§342–348) and what cleanup stages (§323.11–323.12) ──────────────────────────
 // Begins each staged showdown in turn, the turn player choosing where when there is more than one (§323.11).
 export async function settle(s, players) {
   cleanup(s);
-  for (let guard = 0; guard < 20 && s.winner == null && !s.showdown && !s.combat; guard++) {
+  for (let guard = 0; guard < 20 && s.winner == null && !s.showdown && !s.combat && !s.chain.length; guard++) {   // §323.11–323.12: Neutral Open only
     const sds = s.bfs.map((_, i) => i).filter((i) => s.bfs[i].stagedShowdown && !s.bfs[i].stagedCombat);
     const cbs = s.bfs.map((_, i) => i).filter((i) => s.bfs[i].stagedCombat);
     if (sds.length) {
@@ -237,9 +279,9 @@ export async function showdown(s, players, bf) {
       s.showdown.focus = other(side);                                 // §347.2.b
       continue;
     }
-    apply(s, side, o);                                                // a permanent resolves at once (§337.2); the chain closes
+    await act(s, players, side, o);                                   // §347.1.a: it starts a chain as normal
     passes = 0;
-    s.showdown.focus = other(side);                                   // §347.1.b, §346
+    s.showdown.focus = other(side);                                   // §347.1.b, §346, §340.2.a: the chain closed, focus passes
   }
   const done = s.showdown; s.showdown = null;
   if (s.winner != null) return;
@@ -337,7 +379,7 @@ export async function mainPhase(s, players) {
     let o = await ask(s, players, side, "main", options(s, side));
     if (o.id === "pass") return;
     if (o.act?.type === "move") o = await groupMove(s, players, side, o);
-    apply(s, side, o);
+    await act(s, players, side, o);
     await settle(s, players);
   }
 }

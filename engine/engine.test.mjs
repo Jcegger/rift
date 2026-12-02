@@ -1,10 +1,10 @@
-// Phase 1 of the new engine (engine/README.md): setup, turn phases, paying, scoring, cleanup, the hidden view, and a fuzz of
-// random games. A small synthetic catalog, so every test pins one rule by its § number and none depends on card data.
+// The new engine (engine/README.md), phases 1–2: setup, turn phases, paying, scoring, cleanup, showdowns, combat, the chain,
+// the hidden view, and a fuzz of random games. A small synthetic catalog, so every test pins one rule by its § number and none depends on card data.
 //
 //   node engine/engine.test.mjs
 import assert from "node:assert/strict";
 import { newGame, viewFor, VICTORY } from "./state.mjs";
-import { startTurn, endTurn, setup, options, apply, payPlan, score, cleanup, playGame, ask, settle, groupMove } from "./turn.mjs";
+import { startTurn, endTurn, setup, options, apply, payPlan, score, cleanup, playGame, ask, settle, groupMove, act as engineAct } from "./turn.mjs";
 import { randomPlayer } from "./players/random.mjs";
 import { loadCatalog } from "../scripts/state.mjs";
 
@@ -31,12 +31,13 @@ const give = (s, side, card, n = 1) => { for (let i = 0; i < n; i++) s.players[s
 const runes = (s, side, n, ready = true) => { for (let i = 0; i < n; i++) s.players[side].runes.push({ id: s.nid++, d: "Order", ready }); };
 const unit = (s, side, card, at = -1, ready = true) => { const u = { id: s.nid++, card, owner: side, at, ready, damage: 0 }; s.players[side].units.push(u); return u; };
 const mainOf = (s) => { s.active = 0; s.phase = "main"; };
-// Takes a Main Phase option the way mainPhase does: a move gathers its group, then the action, then any showdown it stages.
+// Takes a Main Phase option the way mainPhase does: a move gathers its group, then the action and any chain it starts, then
+// any showdown it stages.
 const act = async (s, side, id, players = [keep, keep]) => {
   let o = options(s, side).find((x) => x.id === id);
   assert.ok(o, `${id} is offered`);
   if (o.act?.type === "move") o = await groupMove(s, players, side, o);
-  apply(s, side, o); await settle(s, players);
+  await engineAct(s, players, side, o); await settle(s, players);
 };
 
 console.log("setup (§103, §111–117)");
@@ -314,6 +315,110 @@ await t("cross-check: Evelynn, Entrancing (Backline) is assigned last; the Skulk
   const { s } = await attack(R("Vanguard Sergeant"), R("Evelynn, Entrancing", "Shipyard Skulker")); assert.equal(alive(s, 1), "Evelynn, Entrancing");
 });
 
+console.log("the chain (§309, §327–340, §426, §359.3.e)");
+// Synthetic spells: `fx` is what phase 3's executor will read from the card text.
+const spell = (c, n, x, fx) => ({ c, n, t: "Spell", d: ["Order"], e: 1, x, fx });
+const zap = spell("T-ZP", "Zap", "Deal 3 to a unit at a battlefield.", { op: "damage", n: 3, target: "unit-bf" });
+const bolt = spell("T-BO", "Bolt", "[Action] Deal 2 to a unit at a battlefield.", { op: "damage", n: 2, target: "unit-bf" });
+const nope = spell("T-NO", "Nope", "[Reaction] Counter a spell.", { op: "counter", target: "spell" });
+const dodge = spell("T-DG", "Dodge", "[Reaction] Recall a friendly unit at a battlefield.", { op: "recall", target: "friendly-unit-bf" });
+const study = spell("T-ST", "Study", "Draw 2.", { op: "draw", n: 2 });
+const quick = spell("T-QI", "Insight", "[Reaction] Draw 1.", { op: "draw", n: 1 });
+const jab = spell("T-JB", "Jab", "[Reaction] Deal 3 to a unit at a battlefield.", { op: "damage", n: 3, target: "unit-bf" });
+const handId = (s, side, card) => s.players[side].hand.filter((c) => c.card === card).at(-1).id;
+// The setup most chain tests share: A's turn, B's 3 at B's battlefield 0, A holding a Zap.
+const zapTable = (aRunes = 1, bRunes = 1) => {
+  const s = game(); mainOf(s); s.bfs[0].ctrl = 1; const target = unit(s, 1, plain(3), 0);
+  runes(s, 0, aRunes); give(s, 0, zap); runes(s, 1, bRunes);
+  return { s, target, zapId: handId(s, 0, zap) };
+};
+
+await t("a spell in the Main Phase: its controller has priority first, then the other player; two passes resolve it (§337.4, §339.1)", async () => {
+  const { s, target, zapId } = zapTable(2, 1); give(s, 0, quick); give(s, 1, quick);   // each holds a live answer, so each is really asked
+  const seen = [];
+  await act(s, 0, `cast:${zapId}:u${target.id}`, [scripted(0, [], seen), scripted(1, [], seen)]);
+  assert.deepEqual(seen.filter((q) => q.kind === "chain").map((q) => q.side), [0, 1]);
+  assert.equal(s.chain.length, 0); assert.equal(alive(s, 1), "", "3 damage killed the 3 in the cleanup after it resolved (§321.1, §323.4)");
+  assert.ok(s.players[0].trash.some((c) => c.card === zap), "the spell goes to its owner's trash (§359.3.d)");
+  assert.equal(s.bfs[0].ctrl, null, "once the chain is gone, control lapses (§323.5)");
+});
+await t("a counter in response resolves first: B adds it and keeps priority, then A gets it back (§338.1.a.5, §340, §426)", async () => {
+  const { s, target, zapId } = zapTable(2, 2); give(s, 0, quick); give(s, 1, nope); give(s, 1, quick);
+  const seen = [];
+  await act(s, 0, `cast:${zapId}:u${target.id}`, [scripted(0, [], seen), scripted(1, [`cast:${handId(s, 1, nope)}:i${zapId}`], seen)]);
+  assert.deepEqual(seen.filter((q) => q.kind === "chain").map((q) => q.side), [0, 1, 1, 0], "A, B plays, B again (newest is B's), A");
+  assert.equal(alive(s, 1), "M3", "the Zap was countered");
+  assert.ok(s.players[0].trash.some((c) => c.card === zap) && s.players[1].trash.some((c) => c.card === nope), "both in their owners' trash (§426.1.a.1)");
+  assert.equal(s.players[0].runes.filter((r) => r.ready).length, 1, "the Zap's rune stays spent: no refund (§426.1.c)");
+  assert.ok(s.log.some((e) => e.text === "B plays Nope targeting A's Zap in response to Zap"));
+});
+await t("last in, first out: A's counter to B's counter resolves first, and the Zap lands (§340.1)", async () => {
+  const { s, target, zapId } = zapTable(2, 1); give(s, 1, nope); give(s, 0, nope);
+  const bNope = handId(s, 1, nope), aNope = handId(s, 0, nope);
+  await act(s, 0, `cast:${zapId}:u${target.id}`, [scripted(0, ["pass", `cast:${aNope}:i${bNope}`]), scripted(1, [`cast:${bNope}:i${zapId}`])]);
+  const order = s.log.filter((e) => / resolves$/.test(e.text)).map((e) => e.text);
+  assert.deepEqual(order, ["Nope resolves", "Zap resolves"], "A's Nope, then the Zap; B's Nope was cleared, so it never resolves");
+  assert.equal(alive(s, 1), "");
+});
+await t("a target gone by resolution is ignored, the spell still played: Dodge recalls the unit, Zap mistargets (§359.3.e.5, §359.3.e.10)", async () => {
+  const { s, target, zapId } = zapTable(); give(s, 1, dodge);
+  await act(s, 0, `cast:${zapId}:u${target.id}`, [keep, scripted(1, [`cast:${handId(s, 1, dodge)}:u${target.id}`])]);
+  assert.equal(target.at, -1); assert.equal(target.damage, 0); assert.equal(alive(s, 1), "M3");
+  assert.ok(s.log.some((e) => /^Zap mistargets/.test(e.text))); assert.ok(s.players[0].trash.some((c) => c.card === zap));
+});
+await t("holding runes is the choice: with every rune spent on her own turn, B can't answer (§309.1.a, §357)", async () => {
+  const { s, target, zapId } = zapTable(1, 0); runes(s, 1, 1, false); give(s, 1, nope);
+  const seen = [];
+  await act(s, 0, `cast:${zapId}:u${target.id}`, [scripted(0, [], seen), scripted(1, [], seen)]);
+  assert.ok(!seen.some((q) => q.side === 1), "B is never asked: passing is all she could do");
+  assert.equal(alive(s, 1), "");
+});
+await t("a Closed state offers only Reaction cards, to either player, and no moves (§309.1.a, §338.1.a.2)", () => {
+  const { s, target, zapId } = zapTable(1, 6);
+  apply(s, 0, options(s, 0).find((o) => o.id === `cast:${zapId}:u${target.id}`));
+  for (const c of [zap, bolt, study, quick, C.grunt, shen]) give(s, 1, c);
+  unit(s, 1, C.grunt);                                                 // a ready unit at base: not movable now
+  assert.deepEqual(options(s, 1).map((o) => o.label), ["Pass priority", "Play Insight", "Play Quick Guard to your base", `Play Quick Guard to battlefield 0 (${s.bfs[0].name})`]);
+});
+await t("timing by state: Neutral Open takes any spell; a showdown, Action or Reaction only (§310.1.a, §308.1.a)", () => {
+  const s = game(); mainOf(s); runes(s, 0, 4); unit(s, 1, C.grunt, 0); for (const c of [study, bolt, quick, zap]) give(s, 0, c);
+  const spells = () => options(s, 0).filter((o) => o.id.startsWith("cast:")).map((o) => o.label.split(" ")[1]);
+  assert.deepEqual([...new Set(spells())], ["Study", "Bolt", "Insight", "Zap"]);
+  s.showdown = { bf: 1, combat: false, focus: 0 };
+  assert.deepEqual([...new Set(spells())], ["Bolt", "Insight"]);
+});
+await t("a spell with no legal target can't be played; a counter can't target itself (§358.1, §355.9.c)", () => {
+  const s = game(); mainOf(s); runes(s, 0, 2); give(s, 0, zap); give(s, 0, nope);
+  assert.ok(!options(s, 0).some((o) => o.id.startsWith("cast:")), "no unit at a battlefield, no spell on the chain");
+  unit(s, 1, C.grunt, 0); const z = options(s, 0).find((o) => o.id.startsWith("cast:")); apply(s, 0, z);
+  assert.deepEqual(options(s, 0).filter((o) => o.id.startsWith("cast:")).map((o) => o.label), ["Play Nope targeting A's Zap"]);
+});
+await t("a Reaction unit in a Closed state resolves at once; priority returns to the newest item's controller (§337.2, §340.4)", async () => {
+  const { s, target, zapId } = zapTable(2, 2); give(s, 0, quick); give(s, 1, shen); give(s, 1, quick); const g = handId(s, 1, shen);
+  const seen = [];
+  await act(s, 0, `cast:${zapId}:u${target.id}`, [scripted(0, [], seen), scripted(1, [`play:${g}:0`], seen)]);
+  assert.deepEqual(seen.filter((q) => q.kind === "chain").map((q) => q.side), [0, 1, 0, 1], "A, B plays the unit, A (the Zap is newest), B");
+  assert.ok(s.players[1].units.some((u) => u.id === g && u.at === 0)); assert.equal(s.bfs[0].ctrl, 1, "B's Guard still holds it");
+});
+await t("control doesn't lapse while the chain is open, only after (§323.5)", async () => {
+  const { s, target } = zapTable(2, 0); give(s, 0, study); give(s, 0, jab);
+  // A plays Study, then Jabs on top of it: the Jab resolves and kills with Study still on the chain.
+  const a = scripted(0, [`cast:${handId(s, 0, jab)}:u${target.id}`]);  // A keeps priority after Study and adds the Jab (§338.1.a.5)
+  await act(s, 0, `cast:${handId(s, 0, study)}:-`, [a, keep]);
+  assert.equal(alive(s, 1), ""); assert.equal(s.bfs[0].ctrl, null, "lapsed after the chain closed");
+  assert.ok(s.log.findIndex((e) => /is uncontrolled/.test(e.text)) > s.log.findIndex((e) => e.text === "Study resolves"), "and not before Study resolved");
+});
+await t("in a showdown, a chain that closes passes focus (§346, §347.1.b); the defender's Zap kills the attacker first", async () => {
+  const s = game(); mainOf(s); const u = unit(s, 0, C.grunt); runes(s, 1, 1); give(s, 1, bolt); runes(s, 0, 1); give(s, 0, quick);
+  const seen = [];
+  const b = { choose: (q) => { seen.push({ side: 1, kind: q.kind }); return (q.options.find((o) => o.id.startsWith("cast:")) || q.options.find((o) => o.id === "pass")).id; } };
+  await act(s, 0, `move:${u.id}:0`, [{ choose: (q) => { seen.push({ side: 0, kind: q.kind }); return "pass"; } }, b]);
+  assert.deepEqual(seen.map((q) => `${q.side}${q.kind}`), ["0showdown", "1showdown", "0chain", "0showdown"],
+    "A passes focus, B Bolts (then has only a pass, so isn't asked), A passes priority, the Bolt resolves, focus to A, who passes");
+  assert.equal(alive(s, 0), ""); assert.equal(s.bfs[0].ctrl, null); assert.equal(s.players[0].score, 0);
+});
+
+
 console.log("winning (§194.2, §473.1.b, §432)");
 await t("the Final Point by Conquer needs every other battlefield Scored this turn, else you draw (§473.1.b)", () => {
   const s = game(); s.players[0].score = VICTORY - 1; const hand = s.players[0].hand.length;
@@ -353,16 +458,19 @@ await t("a game replays exactly from its seed", async () => {
 });
 
 console.log("fuzz: 300 random games");
-// The fuzz lists carry Reaction and Ambush units, so showdowns see plays by both sides.
-for (const c of [shen, ambusher]) cat.BY.set(c.c, c);
-const FUZZ = { ...LIST, "T-G": 17, "T-S": 4, "T-M": 3 };
+// The fuzz lists carry Reaction and Ambush units and the synthetic spells, so showdowns and chains see plays by both sides.
+for (const c of [shen, ambusher, zap, bolt, nope, dodge, study, quick]) cat.BY.set(c.c, c);
+const FUZZ = { ...LIST, "T-G": 7, "T-S": 4, "T-M": 3, "T-ZP": 2, "T-BO": 2, "T-NO": 2, "T-DG": 2, "T-ST": 1, "T-QI": 1 };
 await t("300 random games end without a crash, an illegal answer, or a card out of place", async () => {
-  let ended = 0, reactions = 0, ambushes = 0; const combats = {};
+  let ended = 0, reactions = 0, ambushes = 0, responses = 0, mistargets = 0; const combats = {};
   for (let i = 0; i < 300; i++) {
     const s = newGame(FUZZ, FUZZ, cat, { seed: 1000 + i, first: i % 2 });
     await playGame(s, [randomPlayer(2 * i + 1), randomPlayer(2 * i + 2)]);
     assert.equal(s.showdown, null, "no showdown left open"); assert.ok(!s.combat, "no combat left open");
     assert.ok(s.players.every((p) => p.units.every((u) => !u.role)), "no designation outlives its combat");
+    assert.ok(s.winner >= 0 || !s.chain.length, "no chain left open");
+    responses += s.log.filter((e) => / in response to /.test(e.text)).length;
+    mistargets += s.log.filter((e) => / mistargets/.test(e.text)).length;
     for (const e of s.log) { const m = /^combat at .* ends: (.*)$/.exec(e.text); if (m) combats[m[1].replace(/^[AB] /, "")] = (combats[m[1].replace(/^[AB] /, "")] || 0) + 1; }
     let inShowdown = false;
     for (const e of s.log) {
@@ -373,7 +481,8 @@ await t("300 random games end without a crash, an illegal answer, or a card out 
     assert.ok(s.winner != null, "ended");
     assert.equal(s.badAnswers || 0, 0, "random only picks offered ids");
     s.players.forEach((p, side) => {
-      const cards = p.deck.length + p.hand.length + p.trash.length + p.banish.length + p.units.length + p.gear.length + (p.champ ? 1 : 0);
+      const cards = p.deck.length + p.hand.length + p.trash.length + p.banish.length + p.units.length + p.gear.length + (p.champ ? 1 : 0)
+        + s.chain.filter((i) => i.owner === side).length;
       assert.equal(cards, 40, `side ${side} holds 40 cards, game ${i}`);
       assert.equal(p.runes.length + p.runeDeck.length, 12, "12 runes");
       assert.ok(p.score >= 0);
@@ -383,7 +492,8 @@ await t("300 random games end without a crash, an illegal answer, or a card out 
   assert.ok(ended > 0, "some games reach a winner");
   assert.ok(reactions > 0 && ambushes > 0, `showdowns saw plays (${reactions} Reactions, ${ambushes} Ambushes)`);
   assert.ok(combats.wins > 0, "combats are fought and won");
-  console.log(`       (${ended} of 300 reached a winner; ${reactions} Reaction and ${ambushes} Ambush plays in showdowns; combats: ${JSON.stringify(combats)})`);
+  assert.ok(responses > 0 && mistargets > 0, "chains see responses, and some targets are gone by resolution");
+  console.log(`       (${ended} of 300 reached a winner; ${reactions} Reaction and ${ambushes} Ambush plays in showdowns; ${responses} responses on a chain, ${mistargets} mistargets; combats: ${JSON.stringify(combats)})`);
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");

@@ -27,7 +27,7 @@ forth. This engine has one state and gives both players priority wherever the ru
 | | | state |
 |---|---|---|
 | 1 | state, setup, mulligan, the six phases, paying, move and play of units and gear, scoring (Hold, Conquer, the eighth-point gate), burn out, cleanup, the hidden view, a random player | done 2 Dec |
-| 2 | chain, priority, showdowns, combat (§330–348, §461–468): reactions on the opponent's turn and holding runes become real choices | slices 1–2 done 2 Dec; slice 3 (the chain) next |
+| 2 | chain, priority, showdowns, combat (§330–348, §461–468): reactions on the opponent's turn and holding runes become real choices | done 2 Dec |
 | 3 | card effects: an executor over `compile()`; a game refuses to start when a card in either list has an op it can't run | |
 | 4 | players: heuristic and a `claude -p` agent (capped), with a shared playbook per legend | |
 | 5 | the deciding test: agent Viktor against Diana and Ornn, 10 games each | |
@@ -54,16 +54,29 @@ If the agents also give him 9 or more, missing reactive play isn't the cause.
    fights from `lib/fight.test.mjs` agree.
 3. **The chain:** Reaction and Action cards in response, last in first out (§330–340, HOT FEPR); Add abilities resolve at
    once (§337.2); a spell resolves from the chain. Test with a few synthetic spells; real card effects are phase 3.
-   This slice is what makes holding runes on the opponent's turn a real choice.
+   This slice is what makes holding runes on the opponent's turn a real choice. **Done 2 Dec:** `s.chain` (newest last; the
+   turn is Closed while it has items, §309); timing by state (Neutral Open: any card on your own turn; Showdown Open: Action or
+   Reaction; Closed: Reaction only, to either player); `runChain` does Finalize/Execute/Pass/Resolve: priority to the newest
+   item's controller after each addition and each resolution (§337.4, §340.4), all passing in sequence resolves the newest
+   (§339.1), its cleanup runs before the chain goes on (§321.1); a Reaction permanent played into a chain resolves at once
+   (§337.2); control doesn't lapse and nothing stages into a showdown while Closed (§323.5, §323.11–13); a chain closing in a
+   showdown passes focus (§346). Spells target as they're played (§355, never themselves, §355.9.c), can't be played without
+   a legal target (§358.1), and mistarget when the target is gone (§359.3.e); counters clear to the trash without refund (§426).
+   Synthetic ops (`engine/effects.mjs`: damage, recall, counter, draw) carried as `card.fx`; a catalog spell has none, so
+   real-card games are unchanged until phase 3.
 
 Run phase 2 on Opus (`/model opus`): the priority and focus ordering is where a quiet mistake would rebuild the old
 model's blind spot. Phases 3 and 4 are repetitive and well tested, so the default `opusplan` is enough.
 
 ## Limits so far (so the next slice knows where to start)
 
-- Showdown plays are permanents only: card-level [Action]/[Reaction] and [Ambush]. Spells and activated abilities wait for the
-  chain (slice 3); [Quick-Draw] and granted timing (Kai'Sa, Jarvan) for phase 3.
-- Only units and gear are played; spells, legend abilities, Hidden, Accelerate and Gold come with phases 2 and 3.
+- Spells are played only when they carry a synthetic `fx` (`engine/effects.mjs`); phase 3 replaces `fxOf` with an executor
+  over `compile()`, and then every catalog spell is offered. Activated abilities (including Add abilities, which resolve at
+  once, §337.2, and may be used while paying, §357.1.a), triggered abilities (a chain they open keeps focus, §346.1), legend
+  abilities, Hidden, Accelerate, Gold, [Quick-Draw] and granted timing (Kai'Sa, Jarvan) are phase 3.
+- A player whose only option is a pass isn't asked (`ask`); it counts as their pass.
+- A target is matched by its unit id. A unit that leaves the board and comes back would keep its id, though by §359.3.e.4 it's
+  a new object; nothing returns a unit from a non-board zone before phase 3, which must give it a fresh id.
 - Power is paid in the card's first domain (or any, for a domainless card); a two-domain card's symbols aren't read yet.
   Phase 3 reads the real cost symbols.
 - The Temporary check reads the printed keyword only (tokens come with phase 3).

@@ -38,6 +38,7 @@ export function newGame(listA, listB, cat, { seed = 1, first = 0 } = {}) {
     scored: [[false, false], [false, false]],   // scored[side][battlefield]: §472, once per battlefield per turn
     channelled: [false, false],                  // has this side had its first Channel Phase (§487.7)
     showdown: null,                              // { bf, combat, focus } while a showdown is open (§342–348)
+    chain: [],                                   // §327–340: { id, card, owner, ctrl, target }, newest last; the turn is Closed while it has items
     bfs: [], players: [] };
   const decks = [deckFor(listA, cat), deckFor(listB, cat)];
   decks.forEach((d, side) => {
@@ -89,6 +90,7 @@ export function viewFor(s, side) {
     champion: p.champ ? p.champ.card.n : null });
   return { side, turn: s.turn, active: s.active, phase: s.phase, victory: VICTORY,
     showdown: s.showdown ? { ...s.showdown } : null,
+    chain: s.chain.map((i) => ({ id: i.id, name: i.card.n, text: i.card.x || "", controller: i.ctrl, target: i.target })),   // public (§328)
     bfs: s.bfs.map((b, i) => ({ i, name: b.name, ctrl: b.ctrl, contested: b.contested, scoredThisTurn: s.scored[side][i] })),
     me: { ...pub(me), hand: me.hand.map((c) => ({ id: c.id, name: c.card.n, text: c.card.x || "", cost: { e: c.card.e || 0, p: c.card.p || 0, d: c.card.d || [] }, type: c.card.t, might: c.card.m ?? null })) },
     opponent: pub(op), log: s.log.slice(-40).map((e) => `T${e.turn} ${e.text}`) };
