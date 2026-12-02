@@ -103,7 +103,14 @@ slice so each op is pinned by a § number, and `unrunnable(card)` names every ca
    §167's emptying never loses anything. Restricted Adds pay only what they say (rulings 9.3): Scorn of the Moon's Energy only in a
    showdown, Fire Below the Mountain's Power only for gear, Daughter of the Void's only for spells. An object's {T} can't pay for
    its own {T} ability. Gear play triggers ("When you play this, …") run. Not done: an Add with a cost beyond {T}, Adds paying a
-   Hide or a trigger's Deflect tax (runes only there), [Legion] on abilities, Equip (gear step). **Next in this slice, by count:** Weaponmaster 20, Hunt 15, Vision 12, Disarm 12; then attack/defend/conquer/hold triggers, activated abilities (incl. Add),
+   Hide or a trigger's Deflect tax (runes only there), [Legion] on abilities, Equip (gear step). **Then (2 Dec) tokens (§185–187):** a clause
+   "play N [ready] N M <Recruit|Mech|Bird|Sprite|Sand Soldier|Tentacle> unit token(s) [with [kw]] [to/at/into/in your base | here]"
+   and "play N Gold gear token(s) exhausted". A token is a card object with `token: true`, built from §187 (tags; Sprite's
+   [Temporary] and Bird's [Deflect] are part of the token). Units enter exhausted unless "ready" (§185.2.d); with no place named,
+   each goes where its controller picks, base or a battlefield they control (§355.2.a, `token-at`); a hidden card's go to its
+   battlefield (FAQ); "here" is the source's location. A token leaving the board ceases to exist (§186.1: `toTrash` in
+   `units.mjs`, and `bounce`). Gold (§187.5) is an Add source whose cost kills it. Not done: "there", "to a battlefield", Bomb
+   gear tokens, replacement effects on tokens (Zilean), Mech-instead effects. **Next in this slice, by count:** Weaponmaster 20, Hunt 15, Vision 12, Disarm 12; then attack/defend/conquer/hold triggers, activated abilities (incl. Add),
    Deathknell, Equip and gear, tokens, Legion; "you may" as a trigger's first words (§383.3.a, decided at finalization).
 3. **Statics and the rest:** auras, cost reducers, legends, real cost symbols, conditions and modes, then the startup gate
    (a game refuses to start on a card with an op it can't run) over every list in the pool.
@@ -117,7 +124,7 @@ The pool-wide counts ("Hunt 15, Vision 12") are not the worklist: Viktor, Diana 
 to 30 Nov, `engine/target-lists.json`) need about 100 specific cards, and the next keywords by pool count (Weaponmaster, Hunt,
 Vision, Disarm) are in none of them. `node engine/target.mjs` prints how many cards of each list run, then what blocks the rest by
 mechanic (legends and battlefields included); `-v` names each card. **That output is the worklist**; `coverage.mjs` is the pool view.
-Order of building: activated abilities and [Add] (all three legends; done 2 Dec: Diana's and Ornn's legends run, Viktor's waits on tokens), tokens (Viktor), moves (Diana), "you may" and linked
+Order of building: activated abilities and [Add] (all three legends; done 2 Dec: Diana's and Ornn's legends run, Viktor's waits on tokens), tokens (Viktor; done 2 Dec: Herald and Vanguard Armory run), moves (Diana), "you may" and linked
 instructions, Deathknell and more triggers, gear (Equip, Quick-Draw, Deploy; Ornn), Repeat/Predict/conditional counters, then the
 one-off cards as `engine/cards/<name>.mjs` handlers (a whole card or nothing, each with its own test). When one Viktor list and one
 Diana list run, play 50 random games between them to catch engine faults (not a verdict).
@@ -141,7 +148,7 @@ Real lists are refused until their cards run, so a game can never be played as a
   stale, as it should; nothing returns a unit from the trash yet.
 - Triggered abilities beyond "when you play me/this" (a chain they open keeps focus, §346.1), legend triggers and statics, Gold,
   [Quick-Draw] and granted timing (Kai'Sa, Jarvan) are still to come. Activated abilities and Add are done (slice 2).
-- The Temporary check reads the printed keyword only (tokens come with slice 2).
+- The Temporary check reads the printed keyword only (a token's [Temporary] is part of its card text, so it counts).
 
 ## Run
 

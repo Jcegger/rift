@@ -7,7 +7,7 @@ import { VICTORY, other, unitsAt, log, draw, who } from "./state.mjs";
 import { next, shuffle } from "./rng.mjs";
 import { planOf, targetsFor, resolve } from "./effects.mjs";
 import { ask } from "./ask.mjs";
-import { might, strike, kill, hasKw, expire } from "./units.mjs";
+import { might, strike, kill, hasKw, expire, arrive, toTrash } from "./units.mjs";
 const ANY = "rainbow";
 const HIDDEN = /(^|\n)\s*\[Hidden\]/i;
 export { ask, might, kill };
@@ -38,7 +38,10 @@ export function payPlan(p, e, dom, q, x = 0) {
 export function pay(p, plan) {
   for (const r of plan.spent) r.ready = false;
   for (const r of plan.recycle) { p.runes.splice(p.runes.indexOf(r), 1); p.runeDeck.push(r.d); }
-  for (const a of plan.adds || []) a.obj.ready = false;               // an Add's {T} (§430.2: it finalizes and resolves at once)
+  for (const a of plan.adds || []) {                                  // an Add's {T} (§430.2: it finalizes and resolves at once), and a Gold's "Kill this"
+    a.obj.ready = false;
+    if (a.ab.cost.killThis) { const zone = a.obj.card.t === "Gear" ? p.gear : p.units; zone.splice(zone.indexOf(a.obj), 1); if (!a.obj.card.token) p.trash.push({ id: a.obj.id, card: a.obj.card, owner: a.obj.owner }); }   // §186.1
+  }
 }
 const costOf = (c) => ({ e: c.e || 0, q: c.p || 0, dom: (c.d || [])[0] || "rainbow" });
 export const canPlay = (p, card) => { const k = costOf(card); return payPlan(p, k.e, k.dom, k.q); };
@@ -271,14 +274,6 @@ export function options(s, side) {
 // Ready units of `side` that may join a standard move to `to` (§144.3: one destination, origins may differ; §144.4).
 export const movable = (s, side, to) => s.players[side].units.filter((u) => u.ready && (to >= 0 ? u.at === -1 || (hasKw(u, "Ganking") && u.at !== to) : u.at >= 0));
 
-// A unit arrives at a location. At a battlefield its side doesn't control, it applies Contested if the battlefield isn't
-// Contested already (§190.3.a.1); the showdown that follows decides control (§323.7, §348.2.a).
-function arrive(s, u, at) {
-  u.at = at;
-  if (at < 0) return;
-  const b = s.bfs[at];
-  if (b.ctrl !== u.owner && b.contested == null) b.contested = u.owner;
-}
 
 // Does the action and the cleanup after it. Showdowns it stages begin in `settle` (they ask players to choose).
 export function apply(s, side, o) {
@@ -304,7 +299,7 @@ export function apply(s, side, o) {
       const plan = planOf(c.card);
       const u = { id: c.id, card: c.card, owner: side, at: -1, ready: plan.enters === "ready" || !!a.accelerate, damage: 0 };   // §178.1.a.1: units enter exhausted; "I enter ready" replaces that (§369.3)
       p.units.push(u); arrive(s, u, a.at); log(s, `${who(side)} plays ${c.card.n} to ${a.at === -1 ? "base" : s.bfs[a.at].name}`);
-      if (plan.effects.length) s.pending.push({ card: c.card, owner: side, ctrl: side, plan, ...(down ? { from: a.from } : {}) });   // §383.3: "When you play me" goes on the chain once the unit is on the board
+      if (plan.effects.length) s.pending.push({ card: c.card, owner: side, ctrl: side, plan, src: u.id, srcAt: u.at, ...(down ? { from: a.from } : {}) });   // §383.3: "When you play me" goes on the chain once the unit is on the board
     }
   } else if (a.type === "hide") {                                     // §811.1.b: [A] is one Power of any Domain; §811.1.c.2: no chain
     const c = [...p.hand, p.champ].find((x) => x && x.id === a.card);
@@ -318,10 +313,10 @@ export function apply(s, side, o) {
     if (ab.cost.tap) obj.ready = false;                               // §135.2.e.2
     if (ab.cost.killThis) {                                           // "Kill this" (§429): the source goes to its owner's trash
       const zone = obj.card.t === "Gear" ? p.gear : p.units;
-      zone.splice(zone.indexOf(obj), 1); s.players[obj.owner].trash.push({ id: obj.id, card: obj.card, owner: obj.owner }); log(s, `${obj.card.n} dies`);
+      zone.splice(zone.indexOf(obj), 1); toTrash(s, obj); log(s, `${obj.card.n} dies`);
     }
     const on = s.chain.at(-1);
-    s.chain.push({ id: s.nid++, card: obj.card, owner: side, ctrl: side, targets: a.targets || [], ability: true, plan: ab });
+    s.chain.push({ id: s.nid++, card: obj.card, owner: side, ctrl: side, targets: a.targets || [], ability: true, plan: ab, src: obj.id, srcAt: obj.at ?? -1 });
     log(s, `${who(side)} uses ${obj.card.n}${o.label.slice(`Use ${obj.card.n}`.length)}${on ? ` in response to ${on.card.n}` : ""}`);
   } else if (a.type === "move") {
     const us = (a.units || [a.unit]).map((id) => p.units.find((x) => x.id === id));
@@ -372,7 +367,7 @@ async function flushTriggers(s, players) {
     if (!gs.length) { log(s, `${t.card.n}'s trigger has no legal target`); continue; }
     const g = gs.length === 1 ? gs[0] : (await ask(s, players, t.ctrl, "trigger-target", gs.map((x) => ({ id: `tgt:${x.key}`, label: `${t.card.n}${x.label}`, g: x })))).g;
     if (g.tax) pay(s.players[t.ctrl], payPlan(s.players[t.ctrl], 0, ANY, 0, g.tax));
-    s.chain.push({ id, card: t.card, owner: t.owner, ctrl: t.ctrl, targets: g.refs, trigger: true, plan: t.plan, ...(t.from != null ? { from: t.from } : {}) });
+    s.chain.push({ id, card: t.card, owner: t.owner, ctrl: t.ctrl, targets: g.refs, trigger: true, plan: t.plan, src: t.src, srcAt: t.srcAt ?? -1, ...(t.from != null ? { from: t.from } : {}) });
     log(s, `${who(t.ctrl)}'s ${t.card.n} triggers${g.label}`);
   }
 }
@@ -487,7 +482,7 @@ export function startTurn(s) {
   s.phase = "awaken";                                                 // §315.1.b: ready everything
   for (const x of [...p.units, ...p.gear, ...p.runes, p.legend]) x.ready = true;
   s.phase = "beginning";                                              // §315.2: Temporary dies first, then the Scoring Step (Holds)
-  for (const u of p.units.filter((x) => /\[Temporary\]/i.test(x.card.x || ""))) { p.units.splice(p.units.indexOf(u), 1); p.trash.push({ id: u.id, card: u.card, owner: side }); log(s, `${u.card.n} (Temporary) dies`); }
+  for (const u of p.units.filter((x) => /\[Temporary\]/i.test(x.card.x || ""))) { p.units.splice(p.units.indexOf(u), 1); toTrash(s, u); log(s, `${u.card.n} (Temporary) dies`); }
   cleanup(s);
   s.bfs.forEach((b, i) => { if (b.ctrl === side) score(s, side, i, "hold"); });
   cleanup(s);

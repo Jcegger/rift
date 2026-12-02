@@ -11,7 +11,7 @@
 import { readSpell, readPermanent } from "./read.mjs";
 import { draw, log, who } from "./state.mjs";
 import { ask } from "./ask.mjs";
-import { might, kill, bounce, kwN } from "./units.mjs";
+import { might, kill, bounce, kwN, arrive } from "./units.mjs";
 
 const SYN = {
   "unit-bf": { who: "unit", kind: "unit", side: "any", where: "bf", choose: true },
@@ -128,10 +128,32 @@ export async function resolve(s, players, item) {
     else if (e.slot != null) { const t = objs[e.slot]; if (!t) { ignored = true; continue; } us = [t]; }
     for (const u of us) run(s, item, e, u, n);
     if (e.op === "draw") { draw(s, item.ctrl, e.n); log(s, `${who(item.ctrl)} draws ${e.n}`); }       // §414
+    if (e.op === "token") await playTokens(s, players, item, e);
     if (e.op === "score") { s.players[item.ctrl].score += e.n; log(s, `${n}: ${who(item.ctrl)} scores ${e.n}`); }   // §473.1.a.1: not bound by the Final Point rule
   }
   if (ignored) log(s, `${n} mistargets: ignored (§359.3.e.5)`);
   if (!item.trigger && !item.ability) s.players[item.owner].trash.push({ id: item.id, card: item.card, owner: item.owner });   // a trigger or an ability has no card to bin (§377.3.a.1)
+}
+
+// Tokens are created as they are played (§440.2.c) and, being permanents, resolve at once (§337.2). With no place named, each
+// goes where its controller picks among base and the battlefields they control (§355.2.a; Vanguard Armory: "You may play them to
+// different locations"); a hidden card's tokens must enter at its battlefield (FAQ, Hidden: "you must choose to have that unit
+// enter the board at that battlefield"). "here" is where the source is now, or was when it left the board.
+async function playTokens(s, players, item, e) {
+  const side = item.ctrl, p = s.players[side];
+  for (let i = 0; i < e.n; i++) {
+    const tk = { id: s.nid++, card: e.token, owner: side, ready: e.ready };
+    if (e.token.t === "Gear") { p.gear.push(tk); log(s, `${who(side)} plays a ${e.token.n} token${e.ready ? "" : " exhausted"}`); continue; }
+    let at = -1;
+    if (e.place === "here") { const src = units(s).find((u) => u.id === item.src); at = src ? src.at : item.srcAt ?? -1; }
+    else if (e.place === "choose") {
+      const places = item.from != null ? [item.from] : [-1, ...s.bfs.map((_, j) => j).filter((j) => s.bfs[j].ctrl === side)];
+      const o = await ask(s, players, side, "token-at", places.map((j) => ({ id: `at:${j}`, label: `Play the ${e.token.n} to ${j < 0 ? "your base" : `battlefield ${j} (${s.bfs[j].name})`}`, at: j })));
+      at = o.at;
+    }
+    Object.assign(tk, { at: -1, damage: 0 }); p.units.push(tk); arrive(s, tk, at);
+    log(s, `${who(side)} plays a ${e.token.n} to ${at < 0 ? "base" : s.bfs[at].name}${e.ready ? " ready" : ""}`);
+  }
 }
 
 function run(s, item, e, t, n) {

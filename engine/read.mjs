@@ -9,6 +9,7 @@
 //            all units | all enemy units | all friendly units | your units, then the same place words
 //   clause   deal N to T · kill T · stun T · buff T · ready T · exhaust T · heal T · recall T · return T to its owner's hand
 //            give T ±N M this turn[, to a minimum of 1 M] · draw N · counter a spell
+//            play N [ready] N M <kind> unit token(s) [with [kw]] [to your base | here] · play N Gold gear token(s) exhausted
 //   sentence one clause, or clauses joined by ", then "; a card is its sentences in order, plus its [Action]/[Reaction]/[Hidden] lines
 import { sentencesOf } from "../lib/cardtext.mjs";
 
@@ -37,7 +38,27 @@ const CLAUSES = [
   [/^give (.+?) ([+-]\d+) M this turn(, to a minimum of 1 M)?$/i, (m, t) => ({ op: "might", n: Number(m[2]), until: "turn", ...(m[3] ? { floor: 1 } : {}), target: t(m[1]) })],
   [/^draw (\d+|a card)$/i, (m) => ({ op: "draw", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1 })],
   [/^counter a spell$/i, () => ({ op: "counter", target: { who: "unit", kind: "spell", side: "any", where: "any" } })],
+  // Tokens (§185–187): played as a card is (§185.2.a), so with no place named the player picks base or a battlefield they
+  // control (§355.2.a), each token on its own; "here" is where the source is; units enter exhausted unless "ready" (§185.2.d).
+  [/^play (a|an|one|two|three|four) (ready )?(\d+) M (Recruit|Mech|Bird|Sprite|Sand Soldier|Tentacle) unit tokens?(?: with \[(Temporary|Deflect)\])?(?: (?:(?:to|at|into|in) (your base)|(here)))?$/i,
+    (m) => ({ op: "token", n: COUNT[m[1].toLowerCase()], ready: !!m[2], token: unitToken(m[4], Number(m[3]), m[5]), place: m[6] ? "base" : m[7] ? "here" : "choose" })],
+  [/^play (a|one|two|three) Gold gear tokens? exhausted$/i, (m) => ({ op: "token", n: COUNT[m[1].toLowerCase()], ready: false, token: GOLD, place: "base" })],
 ];
+const COUNT = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4 };
+// §187: what each token is. One object per kind, so the engine's plan cache (a WeakMap on the card) reads each once.
+const TAGS = { Recruit: "Recruit", Mech: "Mech", Bird: "Bird", Sprite: "Fae", "Sand Soldier": "Shurima", Tentacle: "Bilgewater" };
+const IMPLIED = { Sprite: "Temporary", Bird: "Deflect" };                // §187.2, §187.7: part of the token itself
+const tokens = new Map();
+function unitToken(kind, m, kw) {
+  const k = kind.replace(/\b\w/g, (c) => c.toUpperCase()), key = `${k}/${m}/${kw || ""}`;
+  if (!tokens.has(key)) {
+    const kws = [...new Set([IMPLIED[k], kw].filter(Boolean))];
+    tokens.set(key, { n: `${k} token`, t: "Unit", m, e: 0, d: [], g: [TAGS[k]], x: kws.map((x) => `[${x}]`).join(", "), token: true });
+  }
+  return tokens.get(key);
+}
+// §187.5: "a domainless gear token with '[Reaction][>] Kill this, [E]: [Add] [A].'"
+export const GOLD = { n: "Gold", t: "Gear", e: 0, d: [], g: [], x: "[Reaction][>] Kill this, {T}: [Add] {A}.", token: true };
 
 // One clause → an effect, or null when it isn't exactly one of the shapes.
 function clause(text) {
@@ -134,8 +155,8 @@ export function readAbility(text) {
   if (post) { if (timing) return { why: `reads "${text}"` }; timing = post[1].toLowerCase(); eff = post[2]; }
   const add = /^\[Add\] ((?:\[e\d+\]|\{[A-Za-z]+\})+)\.$/i.exec(eff);
   if (add) {
-    // An Add the engine uses only while paying (§357.1.a, §430.3), so its own cost may only be {T} (none of the target's has more).
-    if (cost.e || cost.q || cost.killThis || !cost.tap) return { why: `reads "${text}" (an Add with a cost beyond {T})` };
+    // An Add the engine uses only while paying (§357.1.a, §430.3), so its own cost may only be {T} and "Kill this" (Gold, §187.5).
+    if (cost.e || cost.q || !cost.tap) return { why: `reads "${text}" (an Add with a cost beyond {T})` };
     const e = Number(/\[e(\d+)\]/.exec(add[1])?.[1] || 0);
     return { timing, cost, add: { e, p: syms(add[1]) } };
   }

@@ -25,18 +25,30 @@ export function might(u) {
 // What it adds to the combat damage step: its Might, unless Stunned (§424.1.b). Killing it still takes its full Might (§424.1.c).
 export const strike = (u) => (u.stun ? 0 : might(u));
 
+// To its owner's trash, unless it is a token: a token put in any non-board zone but the chain ceases to exist (§186.1).
+export function toTrash(s, x) { if (!x.card.token) s.players[x.owner].trash.push({ id: x.id, card: x.card, owner: x.owner }); }
+
 export function kill(s, u) {
   const p = s.players[u.owner];
   p.units.splice(p.units.indexOf(u), 1);
-  p.trash.push({ id: u.id, card: u.card, owner: u.owner });
+  toTrash(s, u);
   log(s, `${u.card.n} dies`);
 }
 
-// Back to its owner's hand: a new object, so a new id (§359.3.e.4); its buff and grants stay behind (§705).
+// Back to its owner's hand: a new object, so a new id (§359.3.e.4); its buff and grants stay behind (§705). A token ceases to exist (§186.1).
 export function bounce(s, u) {
   const p = s.players[u.owner];
   p.units.splice(p.units.indexOf(u), 1);
-  p.hand.push({ id: s.nid++, card: u.card, owner: u.owner });
+  if (!u.card.token) p.hand.push({ id: s.nid++, card: u.card, owner: u.owner });
+}
+
+// A unit arrives at a location. At a battlefield its side doesn't control, it applies Contested if the battlefield isn't
+// Contested already (§190.3.a.1); the showdown that follows decides control (§323.7, §348.2.a).
+export function arrive(s, u, at) {
+  u.at = at;
+  if (at < 0) return;
+  const b = s.bfs[at];
+  if (b.ctrl !== u.owner && b.contested == null) b.contested = u.owner;
 }
 
 // "This turn" effects and Stun end in the ending phase (§317.2, §424.1.a.2); "this combat" ones when the combat does.

@@ -690,9 +690,9 @@ const calmSpell = { ...S("Calm Thought", "Draw 1."), d: ["Calm"], p: 1 };
 // A showdown at battlefield 0 on A's turn, B with focus and no runes; A's Grunt is there.
 const sdTable = () => { const s = game(); mainOf(s); const g = unit(s, 0, C.grunt, 0); s.bfs[0].contested = 0; s.showdown = { bf: 0, combat: false, focus: 1 }; s.players[1].runes.length = 0; return { s, g }; };
 console.log("activated abilities and [Add] (§377, §430)");
-await t("the real Add cards and Poro Snax read in full; Herald and The Syren wait on tokens and moves, and say so", () => {
+await t("the real Add cards, Poro Snax and Herald read in full; The Syren waits on moves, and says so", () => {
   for (const c of [scorn, fireBelow, seal, poroSnax]) assert.deepEqual(unrunnable(c), [], c.n);
-  assert.match(unrunnable(herald).join(), /Recruit unit token/); assert.match(unrunnable(syren).join(), /Move a friendly unit/);
+  assert.deepEqual(unrunnable(herald), [], "tokens are read"); assert.match(unrunnable(syren).join(), /Move a friendly unit/);
   assert.deepEqual(unrunnable(looper), [], "two abilities on one card");
 });
 await t("Seal of Focus pays a Calm Power the runes can't; it exhausts and the runes it spared stay (§357.1.a, §430.3)", async () => {
@@ -755,6 +755,56 @@ await t("Daughter of the Void's Power plays spells, never gear (rulings 9.3)", (
   assert.ok(!ids.some((x) => x.startsWith(`play:${handId(s, 0, bauble)}`)), "not the gear");
 });
 
+// ── tokens (§185–187, §440.2.c) ─────────────────────────────────────────────────────────
+const [armory, wages] = R("Vanguard Armory", "Wages of Pain");
+const fountain = G("Fountain", "When you play this, play a ready 3 M Sprite unit token with [Temporary] to your base.");
+const caller = U("Caller", "When you play me, play a 1 M Recruit unit token here."), goldSpell = { ...S("Gold Rush", "Play a Gold gear token exhausted."), c: "T-GoldRush" };
+const tokensOf = (s, side) => s.players[side].units.filter((u) => u.card.token);
+console.log("tokens (§185–187)");
+await t("Herald of the Arcane: [1], {T}: a 1 M Recruit token (§187.1), exhausted (§185.2.d), where its controller picks: base or a battlefield they control (§355.2.a)", async () => {
+  const s = game(); mainOf(s); runes(s, 0, 1); s.players[0].legend.card = herald; s.bfs[1].ctrl = 0; unit(s, 0, C.grunt, 1);
+  const seen = [];
+  await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`use:${s.players[0].legend.id}:`)).id, [scripted(0, ["at:1"], seen), keep]);
+  const q = seen.find((x) => x.kind === "token-at"); assert.deepEqual(q.ids, ["at:-1", "at:1"], "not battlefield 0, which B holds");
+  const [r] = tokensOf(s, 0); assert.equal(r.card.n, "Recruit token"); assert.equal(r.card.m, 1); assert.deepEqual(r.card.g, ["Recruit"]);
+  assert.equal(r.at, 1); assert.equal(r.ready, false); assert.equal(s.players[0].legend.ready, false);
+});
+await t("Vanguard Armory: three Recruits, each to its own pick (its reminder text)", async () => {
+  const s = game(); mainOf(s); s.bfs[1].ctrl = 0; unit(s, 0, C.grunt, 1); const a = onBoard(s, 0, armory);
+  await act(s, 0, `use:${a.id}:0:-`, [scripted(0, ["at:1", "at:-1", "at:1"]), keep]);
+  assert.deepEqual(tokensOf(s, 0).map((u) => u.at), [1, -1, 1]);
+});
+await t("a token that leaves the board ceases to exist: not in the trash, not in the hand (§186.1)", async () => {
+  const s = game(); mainOf(s); runes(s, 0, 1); s.players[0].legend.card = herald; const trash = s.players[0].trash.length, hand = s.players[0].hand.length;
+  await act(s, 0, options(s, 0).find((o) => o.id.startsWith("use:")).id);
+  const [r] = tokensOf(s, 0); might(r); (await import("./units.mjs")).kill(s, r);
+  assert.equal(s.players[0].trash.length, trash); assert.equal(tokensOf(s, 0).length, 0);
+  const s2 = game(); mainOf(s2); s2.players[0].legend.card = herald; runes(s2, 0, 1); await act(s2, 0, options(s2, 0).find((o) => o.id.startsWith("use:")).id);
+  (await import("./units.mjs")).bounce(s2, tokensOf(s2, 0)[0]); assert.equal(s2.players[0].hand.length, hand);
+});
+await t("a ready Sprite with [Temporary] (§187.2) enters ready in base and is gone at its controller's next Beginning Phase, trash unchanged", async () => {
+  const s = game(); mainOf(s); runes(s, 0, 1); give(s, 0, fountain);
+  await act(s, 0, playId(s, 0, fountain));
+  const [sp] = tokensOf(s, 0); assert.equal(sp.ready, true); assert.equal(sp.at, -1); assert.equal(sp.card.m, 3); assert.match(sp.card.x, /\[Temporary\]/);
+  const trash = s.players[0].trash.length; endTurn(s); startTurn(s); assert.equal(s.active, 0, "A's next turn");
+  assert.equal(tokensOf(s, 0).length, 0); assert.equal(s.players[0].trash.length, trash);
+});
+await t("\"here\" is where the source is: a unit played to a battlefield makes its token there", async () => {
+  const s = game(); mainOf(s); runes(s, 0, 1); s.bfs[1].ctrl = 0; unit(s, 0, C.grunt, 1); give(s, 0, caller);
+  await act(s, 0, playId(s, 0, caller, 1));
+  assert.equal(tokensOf(s, 0)[0].at, 1);
+});
+await t("Gold (§187.5): played exhausted; once ready it pays Rainbow Power by killing itself, and is gone (§430.3, §186.1)", async () => {
+  assert.deepEqual(unrunnable(wages), [], "Wages of Pain reads: deal, then a Gold");
+  const s = game(); mainOf(s); allRunes(s, 0); give(s, 0, goldSpell);
+  await act(s, 0, `cast:${handId(s, 0, goldSpell)}:-`);
+  const gold = s.players[0].gear.find((g) => g.card.n === "Gold"); assert.ok(gold); assert.equal(gold.ready, false);
+  const s2 = game(); mainOf(s2); s2.players[0].gear.push({ ...gold, ready: true }); const spell = { ...calmSpell, e: 0 }; give(s2, 0, spell);
+  const o = options(s2, 0).find((x) => x.id.startsWith(`cast:${handId(s2, 0, spell)}:-@`)); assert.ok(o, "paid with the Gold alone"); assert.match(o.label, /using Gold/);
+  const trash = s2.players[0].trash.length; await act(s2, 0, o.id);
+  assert.ok(!s2.players[0].gear.some((g) => g.card.n === "Gold")); assert.equal(s2.players[0].trash.length, trash + 1, "only the spell");
+});
+
 console.log("the gate: a game refuses to start with a card it can't run");
 await t("a list with a card the engine can't read refuses to start, naming it; allowPartial lets a test through", () => {
   const odd = U("Oddity", "Whenever the moon is full, win."); cat.BY.set(odd.c, odd);
@@ -800,12 +850,13 @@ for (const c of fuzzSpells) cat.BY.set(c.c, c);
 for (const c of [drawer, quickDrawer, striker, eager, rusher, ganker, deflected]) cat.BY.set(c.c, c);   // units with play triggers: the fuzz asks for targets and chains triggers too
 const FUZZ = { ...LIST, "T-G": 1, "T-B": 2, "T-S": 2, "T-M": 2, "T-P": 3, "T-ZP": 2, "T-BO": 2, "T-NO": 2, "T-DG": 2, "T-ST": 1, "T-QI": 1, "T-Scholar": 1, "T-Quick Scholar": 1, "T-Striker": 1, "T-Eager": 2, "T-Rusher": 1, "T-Ganker": 1, "T-Warded": 1, ...Object.fromEntries(fuzzSpells.map((c) => [c.c, 1])) };
 // Gear with activated abilities and Adds, and a legend whose Add pays only in showdowns, so abilities and Add payments are fuzzed too.
+const recruiter = G("Recruiter", "{T}: Play a 1 M Recruit unit token.");
 const snack = G("Snack", "[e1], {T}, Kill this: Draw 1."), moonLegend = { ...C.legend, c: "T-LM", n: "Moon Legend", x: "[Reaction][>] {T}: [Add] [e1]. Spend this Energy only during showdowns." };
-for (const c of [tapper, pinger, quickPinger, looper, snack, moonLegend]) cat.BY.set(c.c, c);
-const GEARED = { "T-T": 1, "T-Pinger": 1, "T-Quick Pinger": 1, "T-Looper": 1, "T-Snack": 1 };
-const FUZZ_B = { ...FUZZ, "T-L": 0, "T-LM": 1, "T-G": 0, "T-B": 0, "T-P": 1, ...GEARED };   // 40 cards: five gear for the Grunt, two Big Units and two Pricey
+for (const c of [tapper, pinger, quickPinger, looper, snack, moonLegend, recruiter, goldSpell, fountain, caller]) cat.BY.set(c.c, c);
+const GEARED = { "T-T": 1, "T-Pinger": 1, "T-Quick Pinger": 1, "T-Looper": 1, "T-Snack": 1, "T-Recruiter": 1, "T-GoldRush": 2, "T-Fountain": 1, "T-Caller": 1 };
+const FUZZ_B = { ...FUZZ, "T-L": 0, "T-LM": 1, "T-G": 0, "T-B": 0, "T-P": 1, "T-ZP": 0, "T-BO": 0, "T-DG": 1, ...GEARED };   // 40 cards: ten gear, token makers and Gold for the Grunt, two Big Units, two Pricey, two Zaps, two Bolts and a Dodge
 await t("300 random games end without a crash, an illegal answer, or a card out of place", async () => {
-  let ended = 0, reactions = 0, ambushes = 0, responses = 0, mistargets = 0, realCasts = 0, uses = 0, adds = 0, moon = 0; const combats = {}; const realNames = new Set(fuzzSpells.map((c) => c.n));
+  let ended = 0, reactions = 0, ambushes = 0, responses = 0, mistargets = 0, realCasts = 0, uses = 0, adds = 0, moon = 0, toks = 0, golds = 0; const combats = {}; const realNames = new Set(fuzzSpells.map((c) => c.n));
   for (let i = 0; i < 300; i++) {
     const s = newGame(FUZZ, FUZZ_B, cat, { seed: 1000 + i, first: i % 2 });
     await playGame(s, [randomPlayer(2 * i + 1), randomPlayer(2 * i + 2)]);
@@ -816,6 +867,7 @@ await t("300 random games end without a crash, an illegal answer, or a card out 
     mistargets += s.log.filter((e) => / mistargets/.test(e.text)).length;
     uses += s.log.filter((e) => /^[AB] uses /.test(e.text)).length; adds += s.log.filter((e) => / \(using /.test(e.text)).length;
     moon += s.log.filter((e) => /using [^)]*Moon Legend/.test(e.text)).length;
+    toks += s.log.filter((e) => /plays a (Recruit|Sprite) token/.test(e.text)).length; golds += s.log.filter((e) => /using [^)]*Gold/.test(e.text)).length;
     realCasts += s.log.filter((e) => / resolves$/.test(e.text) && realNames.has(e.text.replace(/ resolves$/, ""))).length;
     for (const e of s.log) { const m = /^combat at .* ends: (.*)$/.exec(e.text); if (m) combats[m[1].replace(/^[AB] /, "")] = (combats[m[1].replace(/^[AB] /, "")] || 0) + 1; }
     let inShowdown = false;
@@ -827,7 +879,7 @@ await t("300 random games end without a crash, an illegal answer, or a card out 
     assert.ok(s.winner != null, "ended");
     assert.equal(s.badAnswers || 0, 0, "random only picks offered ids");
     s.players.forEach((p, side) => {
-      const cards = s.bfs.filter((b) => b.down[side]).length + p.deck.length + p.hand.length + p.trash.length + p.banish.length + p.units.length + p.gear.length + (p.champ ? 1 : 0)
+      const cards = s.bfs.filter((b) => b.down[side]).length + p.deck.length + p.hand.length + p.trash.length + p.banish.length + p.units.filter((u) => !u.card.token).length + p.gear.filter((g) => !g.card.token).length + (p.champ ? 1 : 0)
         + s.chain.filter((i) => i.owner === side && !i.trigger && !i.ability).length;
       assert.equal(cards, 40, `side ${side} holds 40 cards, game ${i}`);
       assert.equal(p.runes.length + p.runeDeck.length, 12, "12 runes");
@@ -840,8 +892,9 @@ await t("300 random games end without a crash, an illegal answer, or a card out 
   assert.ok(combats.wins > 0, "combats are fought and won");
   assert.ok(responses > 0 && mistargets > 0, "chains see responses, and some targets are gone by resolution");
   assert.ok(realCasts > 100, `real spells resolve in random games (${realCasts})`);
+  assert.ok(toks > 0 && golds > 0, `tokens are played (${toks}) and Gold pays (${golds})`);
   assert.ok(uses > 0 && adds > 0 && moon > 0, `abilities are used (${uses}), Adds pay (${adds}), the showdown-only legend Add among them (${moon})`);
-  console.log(`       (${ended} of 300 reached a winner; ${reactions} Reaction and ${ambushes} Ambush plays in showdowns; ${responses} responses on a chain, ${mistargets} mistargets; ${realCasts} real spells resolved; ${uses} abilities used, ${adds} payments with an Add, ${moon} by the showdown-only legend; combats: ${JSON.stringify(combats)})`);
+  console.log(`       (${ended} of 300 reached a winner; ${reactions} Reaction and ${ambushes} Ambush plays in showdowns; ${responses} responses on a chain, ${mistargets} mistargets; ${realCasts} real spells resolved; ${uses} abilities used, ${adds} payments with an Add, ${moon} by the showdown-only legend; ${toks} unit tokens, ${golds} Gold payments; combats: ${JSON.stringify(combats)})`);
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
