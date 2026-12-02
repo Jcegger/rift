@@ -3,6 +3,7 @@
 // Design and phases: engine/README.md. Rules cited by § number come from docs/rules.md and docs/rules-full.md.
 import { next, shuffle } from "./rng.mjs";
 import { might } from "./units.mjs";
+import { unrunnable } from "./effects.mjs";
 
 export const VICTORY = 8;          // §487.3 (1v1)
 export const BATTLEFIELDS = 2;     // §487.4
@@ -32,9 +33,27 @@ export function deckFor(list, cat) {
   return { legend, champ, main, runes, battlefields };
 }
 
+// Every card of a list the engine can't run yet, with why: [{ name, why: [sentence…] }] (the same card once). A legend and a
+// battlefield have no plan yet, so only one with no text runs; a rune has no text. engine/README.md phase 3: a game
+// refuses to start with such a card in either list, because a card the engine silently skips makes it play a different deck.
+export function unrunnableIn(list, cat) {
+  const out = new Map();
+  for (const code of Object.keys(list)) {
+    const c = cardOf(cat, code);
+    if (!c || c.t === "Rune") continue;
+    const why = c.t === "Battlefield" || c.t === "Legend" ? (c.x ? [`reads "${c.x}"`] : []) : unrunnable(c);
+    if (why.length) out.set(c.n, { name: c.n, why });
+  }
+  return [...out.values()];
+}
+
 // ── a new game ──────────────────────────────────────────────────────────────────────────
 // first: which side takes the first turn (0 or 1). §111–117 (setup), §487.5 (each player's battlefield).
-export function newGame(listA, listB, cat, { seed = 1, first = 0 } = {}) {
+export function newGame(listA, listB, cat, { seed = 1, first = 0, allowPartial = false } = {}) {
+  if (!allowPartial) {
+    const bad = [listA, listB].flatMap((l, side) => unrunnableIn(l, cat).map((b) => `${"AB"[side]}: ${b.name} (${b.why[0]})`));
+    if (bad.length) throw new Error(`engine: a game won't start with cards it can't run (${bad.length}): ${bad.slice(0, 8).join("; ")}${bad.length > 8 ? "; …" : ""}`);
+  }
   const s = { rng: seed >>> 0, nid: 1, turn: 0, active: first, first, phase: "setup", winner: null, log: [],
     scored: [[false, false], [false, false]],   // scored[side][battlefield]: §472, once per battlefield per turn
     channelled: [false, false],                  // has this side had its first Channel Phase (§487.7)

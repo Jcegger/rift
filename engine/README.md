@@ -99,12 +99,27 @@ slice so each op is pinned by a § number, and `unrunnable(card)` names every ca
 Run phase 2 on Opus (`/model opus`): the priority and focus ordering is where a quiet mistake would rebuild the old
 model's blind spot. Phases 3 and 4 are repetitive and well tested, so the default `opusplan` is enough.
 
+## The target (decided 2 Dec): work the cards phase 5 needs, in the order it needs them
+
+The pool-wide counts ("Hunt 15, Vision 12") are not the worklist: Viktor, Diana and Ornn's top 3 lists each (frozen: legal lists
+to 30 Nov, `engine/target-lists.json`) need about 100 specific cards, and the next keywords by pool count (Weaponmaster, Hunt,
+Vision, Disarm) are in none of them. `node engine/target.mjs` prints how many cards of each list run, then what blocks the rest by
+mechanic (legends and battlefields included); `-v` names each card. **That output is the worklist**; `coverage.mjs` is the pool view.
+Order of building: activated abilities and [Add] (all three legends), tokens (Viktor), moves (Diana), "you may" and linked
+instructions, Deathknell and more triggers, gear (Equip, Quick-Draw, Deploy; Ornn), Repeat/Predict/conditional counters, then the
+one-off cards as `engine/cards/<name>.mjs` handlers (a whole card or nothing, each with its own test). When one Viktor list and one
+Diana list run, play 50 random games between them to catch engine faults (not a verdict).
+
+**The gate (done 2 Dec):** `newGame` throws, naming the cards, when either list has a card `unrunnableIn` (`state.mjs`) lists:
+the legend and battlefields are cards too, and one with text has no plan yet. `{ allowPartial: true }` lets a test through.
+Real lists are refused until their cards run, so a game can never be played as a different deck.
+
 ## Limits so far (so the next slice knows where to start)
 
 - A spell is played only when `engine/read.mjs` reads every sentence of it. Gear targets, "choose X, then …it…", two-target
   effects (Challenge), modes, conditions ("if it dies", "if you do"), Move, tokens, [Repeat], [Flow], [Temporary] and look-at-the-deck
   effects are slices 2–3. Costs: power is paid in the first domain; a two-domain card's symbols aren't read yet (slice 3).
-- Hidden (playing face down) isn't offered; the [Hidden] line is ignored, so such a spell is played normally.
+- Hidden is done (see slice 2); not read: "played from facedown" conditions, Show Off, hidden gear.
 - `data/errata.json` can lose the brackets on a keyword: Disintegrate's errata text reads "Action (…)" with no `[Action]`, so
   `timing()` finds no timing for it. One card today, and the strict reader refuses it anyway ("If this kills it, do this: …").
 - Statics are not read: cost reducers, "can't be chosen", damage prevention, [Deflect], untargetable. A spell can target a unit

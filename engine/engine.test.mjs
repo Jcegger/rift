@@ -678,6 +678,24 @@ await t("losing the battlefield removes the facedown card to its owner's trash a
   assert.equal(s.bfs[0].down[0], null); assert.ok(s.players[0].trash.some((c) => c.card === sneak));
 });
 
+
+console.log("the gate: a game refuses to start with a card it can't run");
+await t("a list with a card the engine can't read refuses to start, naming it; allowPartial lets a test through", () => {
+  const odd = U("Oddity", "Whenever the moon is full, win."); cat.BY.set(odd.c, odd);
+  const bad = { ...LIST, [odd.c]: 1 };
+  assert.throws(() => newGame(bad, LIST, cat, { seed: 1 }), /A: Oddity/);
+  assert.throws(() => newGame(LIST, bad, cat, { seed: 1 }), /B: Oddity/);
+  assert.doesNotThrow(() => newGame(bad, LIST, cat, { seed: 1, allowPartial: true }));
+  const lg = { ...C.legend, c: "T-LX", x: "{T}: Draw 1." }; cat.BY.set(lg.c, lg);
+  assert.throws(() => newGame({ ...LIST, "T-L": 0, "T-LX": 1 }, LIST, cat), /Test Legend/, "a legend with text has no plan yet");
+  cat.BY.delete(odd.c); cat.BY.delete(lg.c);
+});
+await t("a real list is refused today, and says which cards (the worklist is `node engine/target.mjs`)", async () => {
+  const { lists } = JSON.parse(await (await import("node:fs/promises")).readFile(new URL("./target-lists.json", import.meta.url), "utf8"));
+  const L = lists.Diana[0].cards;
+  assert.throws(() => newGame(L, L, real), /won't start with cards it can't run/);
+});
+
 console.log("what a player may see and do");
 await t("the view hides the opponent's hand and deck order, showing only counts (§108.7.e)", () => {
   const s = game(); give(s, 1, { ...C.grunt, n: "Secret Card" }, 1);
