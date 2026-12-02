@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01",
+ "generatedAt": "2026-12-02",
  "source": "api.dotgg.gg/cgfw/getposts, filtered to riftbound.gg",
  "note": "Titles only; the endpoint carries no body text. Champion matching is done in the app so the name fold is not duplicated.",
  "pagesRead": 8,
@@ -7,15 +7,24 @@
  "cutShort": null,
  "carriedFromPrevious": 77,
  "tags": {
+  "Metagame": 27,
   "Events": 23,
   "News": 62,
-  "Metagame": 26,
   "Guides": 9,
   "Legends": 24,
   "Sets": 4,
   "Rules": 2
  },
  "posts": [
+  {
+   "title": "Riftbound Meta Report - Best Decks for Post-Ban Radiance - New Meta Tier List Page Now Live!",
+   "dt": "2026-12-01",
+   "url": "https://riftbound.gg/riftbound-meta-report-december-2-2026",
+   "tags": [
+    "Metagame"
+   ],
+   "author": "Den"
+  },
   {
    "title": "Manila & Budapest Showdown Tournament Report: Is this the Post-Ban Metagame?",
    "dt": "2026-11-29",
