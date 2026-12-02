@@ -68,10 +68,12 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 ## Next
 
-1. **Rebuild the model in `engine/`** (phase 1 done 2 Dec; phase 2, chain and combat, is next; `engine/README.md`). Until it
-   passes its bar the notes below describe the old engine, which stays the baseline. **Start of the next session:** `/start`
-   in rift on the personal login (`ccp`, never the SBG seat), then phase 2 slice 1 (showdowns; the three slices are in
-   `engine/README.md`). Use `/model opus` for phase 2.
+1. **Rebuild the model in `engine/`** (phase 1 done 2 Dec; phase 2 slices 1–2, showdowns and combat, done 2 Dec: e06c18b,
+   5a4ba50; slice 3, the chain, is next; `engine/README.md`). Until it passes its bar the notes below describe the old
+   engine, which stays the baseline. **Start of the next session:** `/start` in rift on the personal login (`ccp`, never the
+   SBG seat), then phase 2 slice 3 (the chain: §330–340, HOT FEPR, Reaction/Action spells, synthetic spells only).
+   **Needs Opus** (`/model opus`; saved as the default on 2 Dec, so it should already be on: check the status line).
+   After phase 2, phases 3–4 run on `opusplan`: switch back then.
    **Make the model good enough to build from** (Jay, 30 Nov: "i'd like to be able to build from the model; we spent a lot
    of resources on it"). The 30 Nov calibration (model r 0.05 / −0.06 post-ban, `docs/model-calibration.md` "30 Nov")
    led to three state-loss bugs, all where `lib/match.mjs` maps the turn solver's end state back onto the board:
