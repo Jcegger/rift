@@ -1,0 +1,92 @@
+// The new engine's game state: one plain, serialisable object (JSON in, JSON out), so a game can be saved, replayed from a
+// seed, and shown to a player agent through `viewFor` without anything hidden leaking.
+// Design and phases: engine/README.md. Rules cited by § number come from docs/rules.md and docs/rules-full.md.
+import { next, shuffle } from "./rng.mjs";
+
+export const VICTORY = 8;          // §487.3 (1v1)
+export const BATTLEFIELDS = 2;     // §487.4
+
+// ── lists → decks ───────────────────────────────────────────────────────────────────────
+const cardOf = (cat, code) => cat.BY.get(code) || null;
+
+// One catalog card per main-deck copy, in a fixed order (name, then code) so a list is the same deck under every seed.
+// The Chosen Champion (§103.3.a.2) comes out of the main deck: the legend's champion tag matches the unit's name before ", ".
+export function deckFor(list, cat) {
+  const main = [], runes = [], battlefields = [];
+  let legend = null;
+  for (const [code, q] of Object.entries(list)) {
+    const c = cardOf(cat, code);
+    if (!c) throw new Error(`engine: unknown card code ${code}`);
+    if (c.t === "Legend") legend = c;
+    else if (c.t === "Battlefield") battlefields.push(c);
+    else if (c.t === "Rune") for (let i = 0; i < q; i++) runes.push((c.d || [])[0]);
+    else for (let i = 0; i < q; i++) main.push(c);
+  }
+  if (!legend) throw new Error("engine: a list needs a Legend");
+  main.sort((a, b) => (a.n < b.n ? -1 : a.n > b.n ? 1 : a.c < b.c ? -1 : a.c > b.c ? 1 : 0));
+  const tags = new Set(legend.g || []);
+  const champs = main.filter((c) => c.t === "Unit" && c.n.includes(", ") && tags.has(c.n.split(", ")[0]));
+  const champ = champs.slice().sort((a, b) => (a.e || 0) - (b.e || 0) || a.n.localeCompare(b.n))[0] || null;
+  if (champ) main.splice(main.indexOf(champ), 1);
+  return { legend, champ, main, runes, battlefields };
+}
+
+// ── a new game ──────────────────────────────────────────────────────────────────────────
+// first: which side takes the first turn (0 or 1). §111–117 (setup), §487.5 (each player's battlefield).
+export function newGame(listA, listB, cat, { seed = 1, first = 0 } = {}) {
+  const s = { rng: seed >>> 0, nid: 1, turn: 0, active: first, first, phase: "setup", winner: null, log: [],
+    scored: [[false, false], [false, false]],   // scored[side][battlefield]: §472, once per battlefield per turn
+    channelled: [false, false],                  // has this side had its first Channel Phase (§487.7)
+    bfs: [], players: [] };
+  const decks = [deckFor(listA, cat), deckFor(listB, cat)];
+  decks.forEach((d, side) => {
+    const make = (card) => ({ id: s.nid++, card, owner: side });
+    s.players.push({ side, legend: { id: s.nid++, card: d.legend, ready: true }, champ: d.champ ? make(d.champ) : null,
+      deck: shuffle(s, d.main.map(make)), hand: [], trash: [], banish: [],
+      runeDeck: shuffle(s, d.runes.slice()), runes: [], units: [], gear: [], gold: 0, score: 0 });
+  });
+  // Each player brings one of their registered battlefields, chosen at random (§487.5).
+  decks.forEach((d, side) => {
+    const pool = d.battlefields.length ? d.battlefields : [{ n: "Plain battlefield", t: "Battlefield", x: "" }];
+    const card = pool[Math.floor(next(s) * pool.length)];
+    s.bfs.push({ card, name: card.n, ctrl: null, down: [null, null], contested: false });
+  });
+  return s;
+}
+
+// ── small helpers the whole engine shares ───────────────────────────────────────────────
+export const other = (side) => 1 - side;
+export const unitsAt = (s, side, at) => s.players[side].units.filter((u) => u.at === at);
+export const log = (s, text) => { s.log.push({ turn: s.turn, side: s.active, text }); };
+
+export function draw(s, side, n = 1) {
+  const p = s.players[side];
+  for (let i = 0; i < n; i++) {
+    if (!p.deck.length) burnOut(s, side);
+    if (p.deck.length) p.hand.push(p.deck.shift());
+  }
+}
+
+// Burn Out (§432): the trash goes back into the Main Deck, an opponent gains 1 point, and the draw finishes.
+// An empty trash burns out again, point after point (§432.3), so the loop ends only because someone wins.
+export function burnOut(s, side) {
+  const p = s.players[side];
+  p.deck = shuffle(s, p.trash.splice(0));
+  s.players[other(side)].score += 1;
+  log(s, `${who(side)} burns out; ${who(other(side))} gains 1 point`);
+}
+export const who = (side) => (side === 0 ? "A" : "B");
+
+// The most a side may see of the game: everything public, its own hand, and only the count of the other's (§108.7.e).
+export function viewFor(s, side) {
+  const me = s.players[side], op = s.players[other(side)];
+  const unit = (u) => ({ id: u.id, name: u.card.n, might: u.card.m ?? 0, damage: u.damage || 0, ready: u.ready, at: u.at });
+  const pub = (p) => ({ score: p.score, handCount: p.hand.length, deckCount: p.deck.length, runes: p.runes.map((r) => ({ id: r.id, d: r.d, ready: r.ready })),
+    runeDeckCount: p.runeDeck.length, units: p.units.map(unit), gear: p.gear.map((g) => ({ id: g.id, name: g.card.n, ready: g.ready })),
+    trash: p.trash.map((c) => c.card.n), banish: p.banish.map((c) => c.card.n), legend: { name: p.legend.card.n, ready: p.legend.ready },
+    champion: p.champ ? p.champ.card.n : null });
+  return { side, turn: s.turn, active: s.active, phase: s.phase, victory: VICTORY,
+    bfs: s.bfs.map((b, i) => ({ i, name: b.name, ctrl: b.ctrl, scoredThisTurn: s.scored[side][i] })),
+    me: { ...pub(me), hand: me.hand.map((c) => ({ id: c.id, name: c.card.n, text: c.card.x || "", cost: { e: c.card.e || 0, p: c.card.p || 0, d: c.card.d || [] }, type: c.card.t, might: c.card.m ?? null })) },
+    opponent: pub(op), log: s.log.slice(-40).map((e) => `T${e.turn} ${e.text}`) };
+}

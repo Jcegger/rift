@@ -4,7 +4,7 @@ Where the last session stopped. Rewrite it at the end of a session; git is the l
 what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross-project list is one line per thread in
 `~/projects/dotclaude/HUB.md`.
 
-**Updated:** 2026-12-02 (Viktor trace: first three turns legal, no misread; calibration now replays exactly: `--until`/`--legend-set`; Main 4 and the defender's legend Energy tried, neither moves r; miss trace started, `notes/miss-trace-2026-12-02/`; Sivir list still locked)
+**Updated:** 2026-12-02 (rebuild started: `engine/` phase 1 done, one state and a rules-pinned turn loop; Viktor trace: first three turns legal, no misread; calibration now replays exactly: `--until`/`--legend-set`; Main 4 and the defender's legend Energy tried, neither moves r; miss trace started, `notes/miss-trace-2026-12-02/`; Sivir list still locked)
 
 ## State
 
@@ -68,7 +68,9 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 ## Next
 
-1. **Make the model good enough to build from** (Jay, 30 Nov: "i'd like to be able to build from the model; we spent a lot
+1. **Rebuild the model in `engine/`** (phase 1 done 2 Dec; phase 2, chain and combat, is next; `engine/README.md`). Until it
+   passes its bar the notes below describe the old engine, which stays the baseline.
+   **Make the model good enough to build from** (Jay, 30 Nov: "i'd like to be able to build from the model; we spent a lot
    of resources on it"). The 30 Nov calibration (model r 0.05 / −0.06 post-ban, `docs/model-calibration.md` "30 Nov")
    led to three state-loss bugs, all where `lib/match.mjs` maps the turn solver's end state back onto the board:
    - printed [Temporary] units and gear never died (Viktor's and Lillia's Sprites, Sprite Fountain, Reflections);
@@ -116,6 +118,12 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 ## Decided
 
+- 2026-12-02: rebuild the model as `engine/` (Jay: "working from scratch"): one game state, both players get priority
+  (chain, showdowns, combat from the handbook), players pluggable (random, heuristic, a capped `claude -p` agent on the
+  personal login, a shared playbook per legend). Why: the misses track proactive against reactive (Viktor 23/24 against
+  Diana in the model, 9/18 real), the old opponent never reacts outside fights, and card-reading fixes stopped moving r.
+  The old engine stays as the baseline. Phase 5 decides: agent Viktor at 6 of 10 or fewer against Diana and Ornn, or
+  reactive play isn't the cause. Plan: `engine/README.md`.
 - 2026-12-02: model changes are compared on frozen inputs (`calibrate --until D --legend-set <saved.json>`), against
   `docs/calibration-model-step1.json`. Why: the same command on live data moved r by about 0.2 in two days.
 - 2026-12-02: a defending Diana gets her legend's showdown Energy in our fights (09394bd; §430.3, §445.2.c). Why: a

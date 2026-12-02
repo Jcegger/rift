@@ -3621,6 +3621,15 @@ section('The goldfish');
   ok('scripts/sim.test.mjs passes', r.status === 0, fails.slice(0, 3).join('; ') || (r.status ? (r.stderr || '').slice(0, 200) : ''));
 }
 
+section('The engine');
+{
+  // engine/ is the rebuild (engine/README.md): its own state, turn loop and rules tests, plus a fuzz of random games.
+  const { spawnSync } = await import('node:child_process');
+  const r = spawnSync(process.execPath, ['engine/engine.test.mjs'], { encoding: 'utf8' });
+  const fails = (r.stdout || '').split('\n').filter((l) => /FAIL/.test(l));
+  ok('engine/engine.test.mjs passes', r.status === 0, fails.slice(0, 3).join('; ') || (r.status ? (r.stderr || '').slice(0, 200) : ''));
+}
+
 section('Model games');
 {
   // lib/match.mjs's solver policy catches a solver error and skips that Main Phase (solveErrors), so a crash reads as a
