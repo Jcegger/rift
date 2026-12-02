@@ -4,7 +4,7 @@
 //   node engine/engine.test.mjs
 import assert from "node:assert/strict";
 import { newGame, viewFor, VICTORY } from "./state.mjs";
-import { startTurn, endTurn, setup, options, apply, payPlan, score, cleanup, playGame, ask, settle, groupMove, might, act as engineAct } from "./turn.mjs";
+import { startTurn, endTurn, setup, options, apply, payPlan, score, cleanup, playGame, ask, settle, groupMove, movable, might, act as engineAct } from "./turn.mjs";
 import { unrunnable } from "./effects.mjs";
 import { randomPlayer } from "./players/random.mjs";
 import { loadCatalog } from "../scripts/state.mjs";
@@ -536,15 +536,15 @@ const drawer = U("Scholar", "When you play me, draw 1.");
 const quickDrawer = U("Quick Scholar", "[Reaction]\nWhen you play me, draw 1.");
 const striker = U("Striker", "When you play me, deal 2 to an enemy unit at a battlefield.");
 const eager = U("Eager", "I enter ready.");
-const deflector = U("Shielded", "[Deflect]");
+const deflector = U("Shielded", "[Hidden]");
 const smith = U("Smith", "When you play me, you may draw 1.");
 const playId = (s, side, card, at = -1) => `play:${handId(s, side, card)}:${at}`;
-await t("a unit with only keywords the engine runs is offered; one with [Deflect], or a sentence it can't read, is not", () => {
+await t("a unit with only keywords the engine runs is offered; one with [Hidden], or a sentence it can't read, is not", () => {
   const s = table(); runes(s, 0, 3); give(s, 0, deflector); give(s, 0, smith); give(s, 0, eager);
   const ids = options(s, 0).filter((o) => o.id.startsWith("play:")).map((o) => o.label);
   assert.ok(ids.some((l) => l.startsWith("Play Eager")), "Eager is offered");
-  assert.ok(!ids.some((l) => /Shielded|Smith/.test(l)), "Shielded ([Deflect]) and Smith (\"you may\") are not");
-  assert.deepEqual(unrunnable(deflector), ["keyword [Deflect]"]);
+  assert.ok(!ids.some((l) => /Shielded|Smith/.test(l)), "Shielded ([Hidden]) and Smith (\"you may\") are not");
+  assert.deepEqual(unrunnable(deflector), ["keyword [Hidden]"]);
 });
 await t("\"I enter ready.\" replaces entering exhausted (§369.3, §178.1.a.1); other units enter exhausted", async () => {
   const s = table(eager, C.grunt); await act(s, 0, playId(s, 0, eager)); await act(s, 0, playId(s, 0, C.grunt));
@@ -582,7 +582,35 @@ await t("a Reaction unit's trigger keeps focus: the chain it opened closes witho
 await t("coverage: the strict reader runs at least 35 real units, and a unit with an unread keyword is not among them", () => {
   const units = real.cards.filter((c) => c.t === "Unit" && !c.v), ok = units.filter((c) => !unrunnable(c).length);
   assert.ok(ok.length >= 35, `only ${ok.length} run`);
-  assert.ok(units.filter((c) => /\[Deflect/.test(c.x || "")).every((c) => unrunnable(c).length));
+  assert.ok(units.filter((c) => /\[Hidden/.test(c.x || "")).every((c) => unrunnable(c).length));
+});
+
+const rusher = U("Rusher", "[Accelerate]"), ganker = U("Ganker", "[Ganking]"), deflected = U("Warded", "[Deflect 2]"), prick = S("Prick", "Deal 1 to an enemy unit at a battlefield.");
+await t("Accelerate: an optional extra [1][C]; if paid the unit enters ready (§805.1.b, §805.6); not offered without the runes", async () => {
+  const s = game(); mainOf(s); runes(s, 0, 1); give(s, 0, rusher);
+  assert.ok(!options(s, 0).some((o) => /Accelerate/.test(o.label)), "1 rune can't pay 1 + [1][C]");
+  runes(s, 0, 1);
+  await act(s, 0, `play:${handId(s, 0, rusher)}:-1:acc`);
+  assert.equal(s.players[0].units[0].ready, true); assert.equal(s.players[0].runes.length, 1, "one rune recycled for the Power");
+  const s2 = game(); mainOf(s2); runes(s2, 0, 2); give(s2, 0, rusher); await act(s2, 0, playId(s2, 0, rusher));
+  assert.equal(s2.players[0].units[0].ready, false, "without paying it enters exhausted");
+});
+await t("Ganking adds a move from one battlefield to another, and keeps the base move (§810.1.b–c); others can't", async () => {
+  const s = game(); mainOf(s); const g = unit(s, 0, ganker, 0), n = unit(s, 0, C.grunt, 0);
+  const mine = (u) => options(s, 0).filter((o) => o.id.startsWith(`move:${u.id}:`)).map((o) => o.id.split(":")[2]).sort();
+  assert.deepEqual(mine(g), ["-1", "1"]); assert.deepEqual(mine(n), ["-1"]);
+  assert.deepEqual(movable(s, 0, 1).map((u) => u.id), [g.id], "a group move to battlefield 1 may include it");
+});
+await t("Deflect N: an opponent's spell or trigger that chooses the unit costs N more Power of any Domain, per choice (§809.1.c, §356.2.a.2)", async () => {
+  const s = game(); mainOf(s); const w = unit(s, 1, deflected, 0); runes(s, 0, 1); give(s, 0, prick);
+  assert.ok(!options(s, 0).some((o) => o.id.startsWith("cast:")), "2 Power for Deflect needs 2 runes to recycle (a rune exhausted for Energy may be recycled too)");
+  runes(s, 0, 1);
+  const o = options(s, 0).find((x) => x.id.startsWith("cast:")); assert.ok(o && /Deflect/.test(o.label));
+  await act(s, 0, o.id); assert.equal(w.damage, 1); assert.equal(s.players[0].runes.length, 0, "two runes recycled");
+  const s2 = game(); mainOf(s2); const own = unit(s2, 0, deflected, 0); runes(s2, 0, 1); give(s2, 0, S("Mend", "Heal a friendly unit at a battlefield."));
+  assert.ok(options(s2, 0).some((x) => x.id.startsWith("cast:")), "your own unit's Deflect costs you nothing");
+  const s3 = table(striker); unit(s3, 1, deflected, 0); s3.players[0].runes.length = 0; runes(s3, 0, 1);
+  await act(s3, 0, playId(s3, 0, striker)); assert.ok(s3.log.some((e) => e.text.includes("no legal target")), "a trigger that can't pay Deflect has no legal target");
 });
 
 console.log("what a player may see and do");
@@ -607,8 +635,8 @@ for (const c of [shen, ambusher, zap, bolt, nope, dodge, study, quick]) cat.BY.s
 // Eight real spells (read from their text), their cost moved to the fuzz's one domain so the runes can pay them.
 const fuzzSpells = [voidSeeker, fallingStar, discipline, smokeScreen, runePrison, gust, firestorm, windWall].map((c, i) => ({ ...c, c: `T-R${i}`, d: ["Order"], p: Math.min(c.p || 0, 1) }));
 for (const c of fuzzSpells) cat.BY.set(c.c, c);
-for (const c of [drawer, quickDrawer, striker, eager]) cat.BY.set(c.c, c);   // units with play triggers: the fuzz asks for targets and chains triggers too
-const FUZZ = { ...LIST, "T-G": 1, "T-B": 2, "T-S": 2, "T-M": 2, "T-P": 3, "T-ZP": 2, "T-BO": 2, "T-NO": 2, "T-DG": 2, "T-ST": 1, "T-QI": 1, "T-Scholar": 2, "T-Quick Scholar": 2, "T-Striker": 2, "T-Eager": 2, ...Object.fromEntries(fuzzSpells.map((c) => [c.c, 1])) };
+for (const c of [drawer, quickDrawer, striker, eager, rusher, ganker, deflected]) cat.BY.set(c.c, c);   // units with play triggers: the fuzz asks for targets and chains triggers too
+const FUZZ = { ...LIST, "T-G": 1, "T-B": 2, "T-S": 2, "T-M": 2, "T-P": 3, "T-ZP": 2, "T-BO": 2, "T-NO": 2, "T-DG": 2, "T-ST": 1, "T-QI": 1, "T-Scholar": 1, "T-Quick Scholar": 1, "T-Striker": 1, "T-Eager": 2, "T-Rusher": 1, "T-Ganker": 1, "T-Warded": 1, ...Object.fromEntries(fuzzSpells.map((c) => [c.c, 1])) };
 await t("300 random games end without a crash, an illegal answer, or a card out of place", async () => {
   let ended = 0, reactions = 0, ambushes = 0, responses = 0, mistargets = 0, realCasts = 0; const combats = {}; const realNames = new Set(fuzzSpells.map((c) => c.n));
   for (let i = 0; i < 300; i++) {

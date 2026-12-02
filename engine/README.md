@@ -89,8 +89,9 @@ slice so each op is pinned by a § number, and `unrunnable(card)` names every ca
    trigger is a chain item (`trigger: true`, no card to bin) put on after the unit is on the board (§383.3): `s.pending`, then
    `flushTriggers` in `turn.mjs`, where the controller chooses its target (§355.5.b) and one with no legal target never goes
    on (§355.8). A chain opened by a trigger doesn't pass focus when it closes (§346.1: `act` returns it). A trigger isn't a
-   spell, so "counter a spell" can't pick it. **Next in this slice, by count:** Accelerate 48, Deflect 45, Ganking 28, Hidden 25,
-   Weaponmaster 20, Hunt 15, Vision, Disarm; then attack/defend/conquer/hold triggers, activated abilities (incl. Add),
+   spell, so "counter a spell" can't pick it. **Then (2 Dec) Accelerate, Deflect and Ganking:** 52 of 749 units run. Accelerate is a second play option (+[1][C], enters ready, §805); Deflect
+   N adds N any-domain Power for each choice by an opponent's spell or trigger, part of the cost (§809, §356.2.a.2; `payPlan`'s `x`);
+   Ganking adds battlefield-to-battlefield moves (§810). **Next in this slice, by count:** Hidden 25, Weaponmaster 20, Hunt 15, Vision 12, Disarm 12; then attack/defend/conquer/hold triggers, activated abilities (incl. Add),
    Deathknell, Equip and gear, tokens, Legion; "you may" as a trigger's first words (§383.3.a, decided at finalization).
 3. **Statics and the rest:** auras, cost reducers, legends, real cost symbols, conditions and modes, then the startup gate
    (a game refuses to start on a card with an op it can't run) over every list in the pool.

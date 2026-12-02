@@ -10,7 +10,7 @@ export const kwValue = (text, kw) => { let n = 0; for (const m of (text || "").m
 
 // A keyword the unit has: printed on the card, or granted by an effect still running.
 export const hasKw = (u, kw) => new RegExp(`\\[${kw}(?:\\s+\\d+)?\\]`, "i").test(u.card.x || "") || (u.mods || []).some((m) => m.kw && m.kw.toLowerCase() === kw.toLowerCase());
-const kwN = (u, kw) => kwValue(u.card.x, kw) + (u.mods || []).filter((m) => m.kw && m.kw.toLowerCase() === kw.toLowerCase()).reduce((n, m) => n + (m.kn ?? 1), 0);
+export const kwN = (u, kw) => kwValue(u.card.x, kw) + (u.mods || []).filter((m) => m.kw && m.kw.toLowerCase() === kw.toLowerCase()).reduce((n, m) => n + (m.kn ?? 1), 0);
 
 // Might now: printed, plus Buff (§703) and every Might grant, plus [Assault X] while an attacker (§807.1.c) and [Shield X]
 // while a defender (§814.1); X omitted is 1.

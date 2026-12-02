@@ -11,7 +11,7 @@
 import { readSpell, readPermanent } from "./read.mjs";
 import { draw, log, who } from "./state.mjs";
 import { ask } from "./ask.mjs";
-import { might, kill, bounce } from "./units.mjs";
+import { might, kill, bounce, kwN } from "./units.mjs";
 
 const SYN = {
   "unit-bf": { who: "unit", kind: "unit", side: "any", where: "bf", choose: true },
@@ -90,7 +90,10 @@ export function targetsFor(s, side, plan, selfId) {
     const cs = candidates(s, side, spec, selfId);
     acc = acc.flatMap((x) => cs.map((c) => ({ keys: [...x.keys, c.key], labels: [...x.labels, c.label], refs: [...x.refs, c.ref] })));
   }
-  return acc.map((x) => ({ key: x.keys.join(","), label: ` targeting ${x.labels.join(" and ")}`, refs: x.refs }));
+  // Deflect (§809.1.c): each time an opponent's spell or ability chooses a unit with Deflect N, it costs N more Power, of any Domain
+  // (§356.2.a.2). Two instructions choosing one unit pay twice. A choice the side can't afford isn't offered.
+  const tax = (refs) => refs.reduce((n, r) => { const u = r.kind === "unit" ? unitById(s, r.id) : null; return n + (u && u.owner !== side ? kwN(u, "Deflect") : 0); }, 0);
+  return acc.map((x) => ({ key: x.keys.join(","), label: ` targeting ${x.labels.join(" and ")}`, refs: x.refs, tax: tax(x.refs) }));
 }
 
 // ── resolving (§340.1, §359.3) ──────────────────────────────────────────────────────────

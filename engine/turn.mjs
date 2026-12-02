@@ -8,24 +8,31 @@ import { next, shuffle } from "./rng.mjs";
 import { planOf, targetsFor, resolve } from "./effects.mjs";
 import { ask } from "./ask.mjs";
 import { might, strike, kill, hasKw, expire } from "./units.mjs";
+const ANY = "rainbow";
 export { ask, might, kill };
 
 const MAX_HAND_SETASIDE = 2;   // §117: set aside up to 2 cards at the mulligan
 
 // ── paying (§164.2, §357): Energy by exhausting ready runes, Power by recycling runes of the cost's domain ──────────────
 // "max(E, P) runes on the board, at least E of them READY": a rune exhausted for Energy may then be recycled for Power.
-export function payPlan(p, e, dom, q) {
+// `x` more Power of any Domain (a Deflect tax, §809.1.c.1) comes from runes the domain Power doesn't use.
+export function payPlan(p, e, dom, q, x = 0) {
   const ready = p.runes.filter((r) => r.ready);
   if (ready.length < e) return null;
   const any = !dom || dom === "rainbow";
   const matches = p.runes.filter((r) => any || r.d === dom);
-  if (matches.length < q) return null;
+  if (matches.length < q || p.runes.length < q + x) return null;
   // Exhaust for Energy the runes Power will need least (not of the cost's domain) first.
   const order = ready.slice().sort((a, b) => (!any && a.d === dom) - (!any && b.d === dom));
   const spent = new Set(order.slice(0, e));
   // Recycle runes that are already exhausted first (spent or not ready), so the ready ones stay for later plays.
   const pool = matches.slice().sort((a, b) => (spent.has(b) || !b.ready) - (spent.has(a) || !a.ready));
-  return { spent, recycle: pool.slice(0, q) };
+  const recycle = pool.slice(0, q);
+  if (x) {
+    const rest = p.runes.filter((r) => !recycle.includes(r)).sort((a, b) => (spent.has(b) || !b.ready) - (spent.has(a) || !a.ready));
+    recycle.push(...rest.slice(0, x));
+  }
+  return { spent, recycle };
 }
 export function pay(p, plan) {
   for (const r of plan.spent) r.ready = false;
@@ -131,8 +138,10 @@ export function options(s, side) {
     if (t === "Spell") {
       const plan = planOf(c.card);                                      // null while the engine can't run the card (`unrunnable`)
       if (!plan || !timed(timing(c.card))) continue;
+      const k = costOf(c.card);
       for (const g of targetsFor(s, side, plan, c.id)) {
-        out.push({ id: `cast:${c.id}:${g.key}`, label: `Play ${c.card.n}${g.label}`, act: { type: "play", card: c.id, targets: g.refs } });
+        if (!payPlan(p, k.e, k.dom, k.q, g.tax)) continue;               // Deflect's Power is part of the cost (§356.2.a.2)
+        out.push({ id: `cast:${c.id}:${g.key}`, label: `Play ${c.card.n}${g.label}${g.tax ? ` (+${g.tax} Power for Deflect)` : ""}`, act: { type: "play", card: c.id, targets: g.refs, tax: g.tax } });
       }
       continue;
     }
@@ -146,12 +155,18 @@ export function options(s, side) {
       const tm = timing(c.card, { ambushing });
       if (!timed(tm) || (ambushing && !tm)) continue;
       out.push({ id: `play:${c.id}:${at}`, label: `Play ${c.card.n} to ${at === -1 ? "your base" : bfLabel(at)}`, act: { type: "play", card: c.id, at } });
+      // Accelerate (§805.1.b): an optional additional [1][C], Power of the unit's domain; if paid, it enters ready (§805.6)
+      const k = costOf(c.card);
+      if (t === "Unit" && /\[Accelerate\]/i.test(c.card.x || "") && payPlan(p, k.e + 1, k.dom, k.q + 1)) {
+        out.push({ id: `play:${c.id}:${at}:acc`, label: `Play ${c.card.n} to ${at === -1 ? "your base" : bfLabel(at)} with Accelerate`, act: { type: "play", card: c.id, at, accelerate: true } });
+      }
     }
   }
   if (sd || closed) return out;
   for (const u of p.units) {
     if (!u.ready) continue;
-    const dests = u.at === -1 ? s.bfs.map((_, i) => i) : [-1];      // §144.4.a–b (Ganking comes with phase 3)
+    // §144.4.a–b; Ganking adds a move from one battlefield to another (§810.1.b–c) and removes nothing
+    const dests = u.at === -1 ? s.bfs.map((_, i) => i) : [-1, ...(hasKw(u, "Ganking") ? s.bfs.map((_, i) => i).filter((i) => i !== u.at) : [])];
     for (const d of dests) {
       out.push({ id: `move:${u.id}:${d}`, label: `Move ${u.card.n} (${u.id}) to ${d === -1 ? "your base" : bfLabel(d)}`, act: { type: "move", unit: u.id, to: d } });
     }
@@ -160,7 +175,7 @@ export function options(s, side) {
 }
 
 // Ready units of `side` that may join a standard move to `to` (§144.3: one destination, origins may differ; §144.4).
-export const movable = (s, side, to) => s.players[side].units.filter((u) => u.ready && (to >= 0 ? u.at === -1 : u.at >= 0));
+export const movable = (s, side, to) => s.players[side].units.filter((u) => u.ready && (to >= 0 ? u.at === -1 || (hasKw(u, "Ganking") && u.at !== to) : u.at >= 0));
 
 // A unit arrives at a location. At a battlefield its side doesn't control, it applies Contested if the battlefield isn't
 // Contested already (§190.3.a.1); the showdown that follows decides control (§323.7, §348.2.a).
@@ -177,8 +192,8 @@ export function apply(s, side, o) {
   if (!a) return;
   if (a.type === "play") {
     const c = [...p.hand, p.champ].find((x) => x && x.id === a.card);
-    const k = costOf(c.card), plan = payPlan(p, k.e, k.dom, k.q);
-    pay(p, plan);
+    const k = costOf(c.card), acc = a.accelerate ? 1 : 0, paid = payPlan(p, k.e + acc, k.dom, k.q + acc, a.tax || 0);
+    pay(p, paid);
     if (p.champ === c) p.champ = null; else p.hand.splice(p.hand.indexOf(c), 1);
     // §354, §359.3: a spell is finalized onto the chain and lingers there; a permanent resolves at once (§337.2, §359.2)
     if (c.card.t === "Spell") {
@@ -188,7 +203,7 @@ export function apply(s, side, o) {
     } else if (c.card.t === "Gear") { p.gear.push({ id: c.id, card: c.card, owner: side, ready: true }); log(s, `${who(side)} plays ${c.card.n}`); }
     else {
       const plan = planOf(c.card);
-      const u = { id: c.id, card: c.card, owner: side, at: -1, ready: plan.enters === "ready", damage: 0 };   // §178.1.a.1: units enter exhausted; "I enter ready" replaces that (§369.3)
+      const u = { id: c.id, card: c.card, owner: side, at: -1, ready: plan.enters === "ready" || !!a.accelerate, damage: 0 };   // §178.1.a.1: units enter exhausted; "I enter ready" replaces that (§369.3)
       p.units.push(u); arrive(s, u, a.at); log(s, `${who(side)} plays ${c.card.n} to ${a.at === -1 ? "base" : s.bfs[a.at].name}`);
       if (plan.effects.length) s.pending.push({ card: c.card, owner: side, ctrl: side, plan });   // §383.3: "When you play me" goes on the chain once the unit is on the board
     }
@@ -237,9 +252,10 @@ export async function act(s, players, side, o) {
 async function flushTriggers(s, players) {
   while (s.pending.length && s.winner == null) {
     const t = s.pending.shift(), id = s.nid++;
-    const gs = targetsFor(s, t.ctrl, t.plan, id);
+    const gs = targetsFor(s, t.ctrl, t.plan, id).filter((g) => payPlan(s.players[t.ctrl], 0, ANY, 0, g.tax));   // Deflect applies to abilities too (§809.1.c)
     if (!gs.length) { log(s, `${t.card.n}'s trigger has no legal target`); continue; }
     const g = gs.length === 1 ? gs[0] : (await ask(s, players, t.ctrl, "trigger-target", gs.map((x) => ({ id: `tgt:${x.key}`, label: `${t.card.n}${x.label}`, g: x })))).g;
+    if (g.tax) pay(s.players[t.ctrl], payPlan(s.players[t.ctrl], 0, ANY, 0, g.tax));
     s.chain.push({ id, card: t.card, owner: t.owner, ctrl: t.ctrl, targets: g.refs, trigger: true, plan: t.plan });
     log(s, `${who(t.ctrl)}'s ${t.card.n} triggers${g.label}`);
   }

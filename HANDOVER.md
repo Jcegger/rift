@@ -4,7 +4,7 @@ Where the last session stopped. Rewrite it at the end of a session; git is the l
 what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross-project list is one line per thread in
 `~/projects/dotclaude/HUB.md`.
 
-**Updated:** 2026-12-02 (engine phase 3 slice 2, first cut: permanents read strictly, 40 of 749 units run, play triggers on the chain; before that: engine phase 3 slice 1: spells read strictly, 31 of 271 run; before that: rebuild started: `engine/` phase 1 done, one state and a rules-pinned turn loop; Viktor trace: first three turns legal, no misread; calibration now replays exactly: `--until`/`--legend-set`; Main 4 and the defender's legend Energy tried, neither moves r; miss trace started, `notes/miss-trace-2026-12-02/`; Sivir list still locked)
+**Updated:** 2026-12-02 (engine phase 3 slice 2: permanents read strictly, 52 of 749 units run (Accelerate, Deflect, Ganking), play triggers on the chain; before that: engine phase 3 slice 1: spells read strictly, 31 of 271 run; before that: rebuild started: `engine/` phase 1 done, one state and a rules-pinned turn loop; Viktor trace: first three turns legal, no misread; calibration now replays exactly: `--until`/`--legend-set`; Main 4 and the defender's legend Energy tried, neither moves r; miss trace started, `notes/miss-trace-2026-12-02/`; Sivir list still locked)
 
 ## State
 
@@ -75,8 +75,7 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
    Spell -v`). **Slice 2, first cut (permanents):** `readPermanent` reads keyword lines (Reaction, Action, Ambush, Tank, Backline,
    Assault, Shield, Temporary), "I enter ready." and "When you play me, <spell sentence>"; 40 of 749 units run, and a unit or gear
    it can't read is no longer offered. A play trigger is a chain item (`s.pending` → `flushTriggers`, target chosen when it
-   triggers, §355.5.b/§383.3; keeps focus, §346.1). **Next:** the rest of slice 2 by count: Accelerate 48, Deflect 45, Ganking 28,
-   Hidden 25, Weaponmaster 20; then attack/defend/conquer/hold triggers, activated abilities and Add, Deathknell, Equip and gear
+   triggers, §355.5.b/§383.3; keeps focus, §346.1). Accelerate, Deflect and Ganking done (52 of 749 units run). **Next:** the rest of slice 2 by count: Hidden 25, Weaponmaster 20, Hunt 15, Vision 12, Disarm 12; then attack/defend/conquer/hold triggers, activated abilities and Add, Deathknell, Equip and gear
    (all 140 gear blocked), tokens, "you may" triggers. Same strict rule: read the sentence in full or don't run the card. Run on
    `opusplan` via the personal login (`ccp`). Upstream quirk: `data/errata.json` drops the brackets on Disintegrate's `[Action]`.
    **Make the model good enough to build from** (Jay, 30 Nov: "i'd like to be able to build from the model; we spent a lot
