@@ -27,7 +27,7 @@ forth. This engine has one state and gives both players priority wherever the ru
 | | | state |
 |---|---|---|
 | 1 | state, setup, mulligan, the six phases, paying, move and play of units and gear, scoring (Hold, Conquer, the eighth-point gate), burn out, cleanup, the hidden view, a random player | done 2 Dec |
-| 2 | chain, priority, showdowns, combat (§330–348, §461–468): reactions on the opponent's turn and holding runes become real choices | next |
+| 2 | chain, priority, showdowns, combat (§330–348, §461–468): reactions on the opponent's turn and holding runes become real choices | slice 1 done 2 Dec; slice 2 next |
 | 3 | card effects: an executor over `compile()`; a game refuses to start when a card in either list has an op it can't run | |
 | 4 | players: heuristic and a `claude -p` agent (capped), with a shared playbook per legend | |
 | 5 | the deciding test: agent Viktor against Diana and Ornn, 10 games each | |
@@ -39,7 +39,11 @@ If the agents also give him 9 or more, missing reactive play isn't the cause.
 
 1. **Showdowns:** a move into a battlefield holding enemy units opens one (§342–348, §190.3.a.1). The player who applied
    Contested gets focus first (§345); players alternate play or pass, and everyone passing in sequence closes it. A
-   non-combat showdown closes with control to the one player left there (§348.2.a). Lift the "not offered" limit below.
+   non-combat showdown closes with control to the one player left there (§348.2.a). **Done 2 Dec:** Contested and the
+   staging steps of cleanup (§323.5–323.13), `settle` (the turn player picks among staged showdowns), the focus loop,
+   group moves (§144.3), and showdown plays limited to Action/Reaction permanents and [Ambush] (they resolve at once,
+   §337.2, so no chain is needed yet). The move into enemy units stays off until slice 2: a combat showdown can't end
+   without combat steps, and `settle`/`showdown` throw if one is reached.
 2. **Combat:** staged in cleanup at a Contested battlefield with both sides present (§323.8, §462); attacker and defender
    designations (§466.2.c); damage assigned attacker first (§467.2.c: lethal before moving on, no overkill, Tank and Backline);
    resolution (§468): deaths, heal, recall attackers if a defender stands, No Result, control. Reuse nothing from
@@ -53,7 +57,9 @@ model's blind spot. Phases 3 and 4 are repetitive and well tested, so the defaul
 
 ## Phase 1's limits (so phase 2 knows where to start)
 
-- A move into a battlefield holding enemy units isn't offered; there's no fight yet.
+- A move into a battlefield holding enemy units isn't offered; there's no fight yet (slice 2 lifts it).
+- Showdown plays are permanents only: card-level [Action]/[Reaction] and [Ambush]. Spells and activated abilities wait for the
+  chain (slice 3); [Quick-Draw] and granted timing (Kai'Sa, Jarvan) for phase 3.
 - Only units and gear are played; spells, legend abilities, Hidden, Accelerate and Gold come with phases 2 and 3.
 - Power is paid in the card's first domain (or any, for a domainless card); a two-domain card's symbols aren't read yet.
   Phase 3 reads the real cost symbols.

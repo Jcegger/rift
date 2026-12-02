@@ -37,6 +37,7 @@ export function newGame(listA, listB, cat, { seed = 1, first = 0 } = {}) {
   const s = { rng: seed >>> 0, nid: 1, turn: 0, active: first, first, phase: "setup", winner: null, log: [],
     scored: [[false, false], [false, false]],   // scored[side][battlefield]: §472, once per battlefield per turn
     channelled: [false, false],                  // has this side had its first Channel Phase (§487.7)
+    showdown: null,                              // { bf, combat, focus } while a showdown is open (§342–348)
     bfs: [], players: [] };
   const decks = [deckFor(listA, cat), deckFor(listB, cat)];
   decks.forEach((d, side) => {
@@ -49,7 +50,8 @@ export function newGame(listA, listB, cat, { seed = 1, first = 0 } = {}) {
   decks.forEach((d, side) => {
     const pool = d.battlefields.length ? d.battlefields : [{ n: "Plain battlefield", t: "Battlefield", x: "" }];
     const card = pool[Math.floor(next(s) * pool.length)];
-    s.bfs.push({ card, name: card.n, ctrl: null, down: [null, null], contested: false });
+    // contested: the side that applied Contested (§190.3.a), or null. stagedShowdown / stagedCombat: §323.7–323.9.
+    s.bfs.push({ card, name: card.n, ctrl: null, down: [null, null], contested: null, stagedShowdown: false, stagedCombat: false });
   });
   return s;
 }
@@ -86,7 +88,8 @@ export function viewFor(s, side) {
     trash: p.trash.map((c) => c.card.n), banish: p.banish.map((c) => c.card.n), legend: { name: p.legend.card.n, ready: p.legend.ready },
     champion: p.champ ? p.champ.card.n : null });
   return { side, turn: s.turn, active: s.active, phase: s.phase, victory: VICTORY,
-    bfs: s.bfs.map((b, i) => ({ i, name: b.name, ctrl: b.ctrl, scoredThisTurn: s.scored[side][i] })),
+    showdown: s.showdown ? { ...s.showdown } : null,
+    bfs: s.bfs.map((b, i) => ({ i, name: b.name, ctrl: b.ctrl, contested: b.contested, scoredThisTurn: s.scored[side][i] })),
     me: { ...pub(me), hand: me.hand.map((c) => ({ id: c.id, name: c.card.n, text: c.card.x || "", cost: { e: c.card.e || 0, p: c.card.p || 0, d: c.card.d || [] }, type: c.card.t, might: c.card.m ?? null })) },
     opponent: pub(op), log: s.log.slice(-40).map((e) => `T${e.turn} ${e.text}`) };
 }

@@ -1,6 +1,7 @@
-// The turn loop: setup, the six phases (§315–317), paying (§164, §357), the options a player may choose from, scoring (§471–473)
-// and cleanup (§323). Phase 1 of engine/README.md: no chain, spells or combat yet; a move into a battlefield that holds enemy
-// units is not offered until phase 2 gives it a showdown.
+// The turn loop: setup, the six phases (§315–317), paying (§164, §357), the options a player may choose from, scoring (§471–473),
+// cleanup (§323) and showdowns (§342–348). Phase 2 slice 1 of engine/README.md: no chain, spells or combat yet, so a showdown's
+// plays are Action and Reaction permanents (they resolve at once, §337.2), and a move into a battlefield that holds enemy
+// units is not offered until slice 2 gives combat its steps.
 //
 // A player is `{ choose({ view, kind, options }) → option id }` (sync or async). Every decision goes through `ask`, which
 // accepts only an offered id, so a player (random, heuristic or an agent) can only ever make a legal move.
@@ -58,6 +59,9 @@ export function score(s, side, bf, how) {
 }
 
 // ── cleanup (§323): repeats until nothing changes ───────────────────────────────────────
+// The steps that need a player's choice (§323.11–323.12: which staged showdown or combat begins) are `settle`'s, below.
+// No chain exists before slice 3, so the turn is always in an Open state here.
+const ongoingAt = (s, i) => (s.showdown && s.showdown.bf === i) || (s.combat && s.combat.bf === i);
 export function cleanup(s) {
   for (let again = true; again;) {
     again = false;
@@ -66,45 +70,88 @@ export function cleanup(s) {
       if (a >= VICTORY && a > b) s.winner = 0; else if (b >= VICTORY && b > a) s.winner = 1;
       if (s.winner != null) { log(s, `${who(s.winner)} wins ${a}-${b}`); return; }
     }
-    s.bfs.forEach((b, i) => {                                         // §323.5: no units there, no control (Open state, no fight)
-      if (b.ctrl != null && !unitsAt(s, b.ctrl, i).length) { b.ctrl = null; again = true; log(s, `${who(s.active)}: ${b.name} is uncontrolled`); }
+    s.bfs.forEach((b, i) => {
+      // §323.5, §190.4.b–c: no units there, no control, unless a showdown or combat is ongoing there
+      if (b.ctrl != null && !unitsAt(s, b.ctrl, i).length && !ongoingAt(s, i)) { b.ctrl = null; again = true; log(s, `${b.name} is uncontrolled`); }
+      const both = unitsAt(s, 0, i).length > 0 && unitsAt(s, 1, i).length > 0;
+      const fighting = !!(s.combat && s.combat.bf === i);
+      // §323.7, §323.7.a: a showdown is staged while Contested and the side that applied it has units there
+      const sd = b.contested != null && !fighting && !(s.showdown && s.showdown.bf === i) && unitsAt(s, b.contested, i).length > 0;
+      // §323.8, §323.9: a combat is staged while Contested with both sides present
+      const cb = b.contested != null && !fighting && both;
+      if (sd !== b.stagedShowdown || cb !== b.stagedCombat) { b.stagedShowdown = sd; b.stagedCombat = cb; again = true; }
+      // §323.10: Contested goes when its side has no units there and nothing is ongoing
+      if (b.contested != null && !unitsAt(s, b.contested, i).length && !ongoingAt(s, i)) { b.contested = null; again = true; }
+      // §323.10.a: units at an uncontested battlefield their side doesn't control apply Contested
+      if (b.contested == null && !ongoingAt(s, i)) {
+        const side = [s.active, other(s.active)].find((x) => b.ctrl !== x && unitsAt(s, x, i).length);
+        if (side != null) { b.contested = side; again = true; }
+      }
     });
+    // §323.13, §344.1: a combat staged where a non-combat showdown is ongoing turns it into a combat showdown
+    if (s.showdown && !s.showdown.combat && s.bfs[s.showdown.bf].stagedCombat) { s.showdown.combat = true; again = true; log(s, `the showdown at ${s.bfs[s.showdown.bf].name} becomes a combat showdown`); }
   }
 }
 
-// ── the options in the Main Phase ────────────────────────────────────────────────────────
+// ── timing (§308.1.a): what a permanent may be played into a showdown ─────────────────────
+// A card-level [Reaction] or [Action] keyword (a line that starts with it, not an ability's "[Reaction] —"), or [Ambush] when
+// played to a battlefield where its side has units (§822.1.b: "I have [Reaction] as long as I’m being played to a battlefield where you control Units").
+const KEYWORD_TIMING = /(^|\n)\s*\[(Reaction|Action)\](?!\s*(—|\[>\]))/i;
+export function timing(card, { ambushing = false } = {}) {
+  const m = KEYWORD_TIMING.exec(card.x || "");
+  if (m) return m[2].toLowerCase();
+  if (ambushing && /\[Ambush\]/i.test(card.x || "")) return "reaction";
+  return null;
+}
+
+// ── the options for the side with priority ───────────────────────────────────────────────
+// In the Main Phase's Neutral Open state that is the turn player (§312.2.a); in a showdown it is the player with Focus
+// (§312.2.b, §313.2), who may play only Action and Reaction cards (§308.1.a) and may not move (§144.1.c).
 export function options(s, side) {
-  const p = s.players[side], opp = s.players[other(side)], out = [{ id: "pass", label: "Pass (end the Main Phase)" }];
-  const mine = s.bfs.map((b, i) => i).filter((i) => s.bfs[i].ctrl === side);
-  const places = [{ at: -1, label: "your base" }, ...mine.map((i) => ({ at: i, label: `battlefield ${i} (${s.bfs[i].name})` }))];
+  const p = s.players[side], sd = s.showdown;
+  const out = [{ id: "pass", label: sd ? "Pass focus" : "Pass (end the Main Phase)" }];
+  const bfLabel = (i) => `battlefield ${i} (${s.bfs[i].name})`;
   const castable = [...p.hand, ...(p.champ ? [p.champ] : [])];
   for (const c of castable) {
     const t = c.card.t;
     if (!/^(Unit|Gear)$/.test(t) || !canPlay(p, c.card)) continue;
-    for (const pl of t === "Gear" ? [places[0]] : places) out.push({ id: `play:${c.id}:${pl.at}`, label: `Play ${c.card.n} to ${pl.label}`, act: { type: "play", card: c.id, at: pl.at } });
+    // Units go to base or a battlefield their side controls (§355.2.a); [Ambush] adds a battlefield where it has units.
+    const places = [-1];
+    if (t === "Unit") s.bfs.forEach((b, i) => {
+      if (b.ctrl === side || (/\[Ambush\]/i.test(c.card.x || "") && unitsAt(s, side, i).length)) places.push(i);
+    });
+    for (const at of places) {
+      const ambushing = at >= 0 && s.bfs[at].ctrl !== side;
+      if (sd && !timing(c.card, { ambushing })) continue;
+      if (!sd && ambushing && !timing(c.card, { ambushing })) continue;
+      out.push({ id: `play:${c.id}:${at}`, label: `Play ${c.card.n} to ${at === -1 ? "your base" : bfLabel(at)}`, act: { type: "play", card: c.id, at } });
+    }
   }
+  if (sd) return out;
   for (const u of p.units) {
     if (!u.ready) continue;
-    const dests = u.at === -1 ? s.bfs.map((_, i) => i) : [-1];
+    const dests = u.at === -1 ? s.bfs.map((_, i) => i) : [-1];      // §144.4.a–b (Ganking comes with phase 3)
     for (const d of dests) {
-      if (d >= 0 && unitsAt(s, other(side), d).length) continue;      // a fight there: phase 2
-      out.push({ id: `move:${u.id}:${d}`, label: `Move ${u.card.n} (${u.id}) to ${d === -1 ? "your base" : `battlefield ${d} (${s.bfs[d].name})`}`, act: { type: "move", unit: u.id, to: d } });
+      if (d >= 0 && unitsAt(s, other(side), d).length) continue;      // a fight there: combat is slice 2
+      out.push({ id: `move:${u.id}:${d}`, label: `Move ${u.card.n} (${u.id}) to ${d === -1 ? "your base" : bfLabel(d)}`, act: { type: "move", unit: u.id, to: d } });
     }
   }
   return out;
 }
 
-// A unit arrives at a location. At a battlefield its side does not control, with no enemy there, the (non-combat) showdown
-// closes in its favour (§348.2.a) and control is a Conquer if the battlefield wasn't scored this turn (§348.2.a.1).
+// Ready units of `side` that may join a standard move to `to` (§144.3: one destination, origins may differ; §144.4).
+export const movable = (s, side, to) => s.players[side].units.filter((u) => u.ready && (to >= 0 ? u.at === -1 : u.at >= 0));
+
+// A unit arrives at a location. At a battlefield its side doesn't control, it applies Contested if the battlefield isn't
+// Contested already (§190.3.a.1); the showdown that follows decides control (§323.7, §348.2.a).
 function arrive(s, u, at) {
   u.at = at;
   if (at < 0) return;
   const b = s.bfs[at];
-  if (b.ctrl === u.owner) return;
-  b.ctrl = u.owner;
-  score(s, u.owner, at, "conquer");
+  if (b.ctrl !== u.owner && b.contested == null) b.contested = u.owner;
 }
 
+// Does the action and the cleanup after it. Showdowns it stages begin in `settle` (they ask players to choose).
 export function apply(s, side, o) {
   const p = s.players[side], a = o.act;
   if (!a) return;
@@ -116,11 +163,60 @@ export function apply(s, side, o) {
     if (c.card.t === "Gear") { p.gear.push({ id: c.id, card: c.card, owner: side, ready: true }); log(s, `${who(side)} plays ${c.card.n}`); }
     else { const u = { id: c.id, card: c.card, owner: side, at: -1, ready: false, damage: 0 }; p.units.push(u); arrive(s, u, a.at); log(s, `${who(side)} plays ${c.card.n} to ${a.at === -1 ? "base" : s.bfs[a.at].name}`); }   // §143.4: units enter exhausted
   } else if (a.type === "move") {
-    const u = p.units.find((x) => x.id === a.unit);
-    u.ready = false;                                                  // §144: exhaust to move
-    log(s, `${who(side)} moves ${u.card.n} to ${a.to === -1 ? "base" : s.bfs[a.to].name}`);
-    arrive(s, u, a.to);
+    const us = (a.units || [a.unit]).map((id) => p.units.find((x) => x.id === id));
+    for (const u of us) u.ready = false;                              // §144.2, §144.3.c: exhausting is the cost, paid together
+    log(s, `${who(side)} moves ${us.map((u) => u.card.n).join(", ")} to ${a.to === -1 ? "base" : s.bfs[a.to].name}`);
+    for (const u of us) arrive(s, u, a.to);                           // §144.3: one game action on all of them
   }
+  cleanup(s);
+}
+
+// ── showdowns (§342–348) and what cleanup stages (§323.11–323.12) ──────────────────────────
+// Begins each staged showdown in turn, the turn player choosing where when there is more than one (§323.11).
+export async function settle(s, players) {
+  cleanup(s);
+  for (let guard = 0; guard < 20 && s.winner == null && !s.showdown && !s.combat; guard++) {
+    const sds = s.bfs.map((_, i) => i).filter((i) => s.bfs[i].stagedShowdown && !s.bfs[i].stagedCombat);
+    const cbs = s.bfs.map((_, i) => i).filter((i) => s.bfs[i].stagedCombat);
+    if (sds.length) {
+      const o = await ask(s, players, s.active, "showdown-at", sds.map((i) => ({ id: `at:${i}`, label: `Showdown at ${s.bfs[i].name}`, bf: i })));
+      await showdown(s, players, o.bf);
+    } else if (cbs.length) {
+      throw new Error("engine: a combat was staged; combat steps come with phase 2 slice 2");   // §323.12
+    } else return;
+    cleanup(s);
+  }
+}
+
+export async function showdown(s, players, bf) {
+  const b = s.bfs[bf];
+  s.showdown = { bf, combat: b.stagedCombat, focus: b.contested };    // §345: the side that applied Contested gains Focus
+  b.stagedShowdown = false;
+  log(s, `showdown at ${b.name}; ${who(b.contested)} has focus`);
+  let passes = 0;
+  for (let guard = 0; guard < 200 && s.winner == null; guard++) {
+    const side = s.showdown.focus;
+    const o = await ask(s, players, side, "showdown", options(s, side));
+    if (o.id === "pass") {
+      if (++passes >= 2) break;                                       // §347.2.a, §348: all players passed in sequence
+      s.showdown.focus = other(side);                                 // §347.2.b
+      continue;
+    }
+    apply(s, side, o);                                                // a permanent resolves at once (§337.2); the chain closes
+    passes = 0;
+    s.showdown.focus = other(side);                                   // §347.1.b, §346
+  }
+  const done = s.showdown; s.showdown = null;
+  if (s.winner != null) return;
+  if (done.combat) throw new Error("engine: a combat showdown closed; combat steps come with phase 2 slice 2");   // §348.1
+  // §348.2.a: one side's units alone there establish control; a Conquer if it hasn't scored here this turn (§348.2.a.1)
+  const present = [0, 1].filter((x) => unitsAt(s, x, bf).length);
+  if (present.length === 1) {
+    const side = present[0];
+    b.contested = null;                                               // §190.3.b: Contested until control is established
+    if (b.ctrl !== side) { b.ctrl = side; score(s, side, bf, "conquer"); }
+  }
+  log(s, `the showdown at ${b.name} closes`);
   cleanup(s);
 }
 
@@ -154,10 +250,27 @@ export function endTurn(s) {
 export async function mainPhase(s, players) {
   const side = s.active;
   for (let guard = 0; guard < 200 && s.winner == null; guard++) {
-    const o = await ask(s, players, side, "main", options(s, side));
+    let o = await ask(s, players, side, "main", options(s, side));
     if (o.id === "pass") return;
+    if (o.act?.type === "move") o = await groupMove(s, players, side, o);
     apply(s, side, o);
+    await settle(s, players);
   }
+}
+
+// §144.3: a standard move may take several units to one destination. The first is the chosen option; the rest are added
+// one at a time, so every answer is still one offered id.
+export async function groupMove(s, players, side, o) {
+  const units = [o.act.unit];
+  for (;;) {
+    const more = movable(s, side, o.act.to).filter((u) => !units.includes(u.id));
+    if (!more.length) break;
+    const m = await ask(s, players, side, "move-with", [{ id: "done", label: "Move them now" },
+      ...more.map((u) => ({ id: `with:${u.id}`, label: `Also move ${u.card.n} (${u.id})`, unit: u.id }))]);
+    if (m.id === "done") break;
+    units.push(m.unit);
+  }
+  return { ...o, act: { ...o.act, units } };
 }
 
 // ── setup (§111–117) ────────────────────────────────────────────────────────────────────
