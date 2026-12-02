@@ -38,9 +38,63 @@ export function payPlan(p, e, dom, q, x = 0) {
 export function pay(p, plan) {
   for (const r of plan.spent) r.ready = false;
   for (const r of plan.recycle) { p.runes.splice(p.runes.indexOf(r), 1); p.runeDeck.push(r.d); }
+  for (const a of plan.adds || []) a.obj.ready = false;               // an Add's {T} (§430.2: it finalizes and resolves at once)
 }
 const costOf = (c) => ({ e: c.e || 0, q: c.p || 0, dom: (c.d || [])[0] || "rainbow" });
 export const canPlay = (p, card) => { const k = costOf(card); return payPlan(p, k.e, k.dom, k.q); };
+
+// ── Add abilities as payment (§357.1.a, §430.3, §445.2.c) ──────────────────────────────────
+// A Reaction Add may be activated whenever a cost is being paid, even without priority; an untagged one only when its controller
+// could activate it now (its own turn, Neutral Open, §310.1.a) — the same as activating it just before paying. The engine
+// uses Adds only inside a payment, and only one that pays part of the cost, so the rune pool never holds anything past the
+// payment and its emptying (§167) never loses anything. Restricted Adds pay only what they say (rulings 9.3):
+// "showdown" Energy only while a showdown is in progress, "gear" only to play gear or use a gear's ability, "spell" only to play a spell.
+// ctx: { gear: the cost is a gear's or a gear ability's, spell: a spell's, self: the object whose own {T} is part of this cost }.
+const permanents = (s, side) => { const p = s.players[side]; return [p.legend, ...p.gear, ...p.units].filter(Boolean); };
+export const abilitiesOf = (obj) => planOf(obj.card)?.abilities || [];
+export function abTimed(s, side, ab) {
+  if (s.chain.length) return ab.timing === "reaction";                // §309.1.a
+  if (s.showdown) return !!ab.timing;                                 // §308.1.a
+  return s.active === side && s.phase === "main";                     // §310.1.a, §381.1
+}
+function addSources(s, side, ctx) {
+  const out = [];
+  for (const obj of permanents(s, side)) {
+    if (obj === ctx.self || !obj.ready) continue;
+    for (const ab of abilitiesOf(obj)) {
+      if (!ab.add || !(ab.timing === "reaction" || abTimed(s, side, ab))) continue;
+      if (ab.add.only === "showdown" && !s.showdown) continue;
+      if (ab.add.only === "gear" && !ctx.gear) continue;
+      if (ab.add.only === "spell" && !ctx.spell) continue;
+      out.push({ obj, ab });
+      break;                                                          // one {T} per object: its first usable Add
+    }
+  }
+  return out;
+}
+// Every way to pay e Energy and q Power of `dom` (plus x Power of any domain): runes alone, and with each set of Add sources
+// in which every source pays something. → [{ key, label, spent, recycle, adds }], runes-only first.
+export function payWays(s, side, { e, dom, q, x = 0 }, ctx = {}) {
+  const p = s.players[side], srcs = addSources(s, side, ctx).slice(0, 4), out = [];
+  for (let mask = 0; mask < 1 << srcs.length; mask++) {
+    const adds = srcs.filter((_, i) => mask & (1 << i));
+    let [ee, qq, xx] = [e, q, x], useful = true;
+    for (const a of adds) {
+      let did = false;
+      if (a.ab.add.e && ee > 0) { ee = Math.max(0, ee - a.ab.add.e); did = true; }
+      for (const d of a.ab.add.p) {                                   // Power of a domain pays that domain; Rainbow pays any (§135.2.e.5)
+        if (qq > 0 && (d === "rainbow" || dom === "rainbow" || d === dom)) { qq--; did = true; } else if (xx > 0) { xx--; did = true; }
+      }
+      if (!did) { useful = false; break; }
+    }
+    if (!useful) continue;
+    const plan = payPlan(p, ee, dom, qq, xx);
+    if (!plan) continue;
+    out.push({ ...plan, adds, key: adds.map((a) => a.obj.id).join("+"), label: adds.length ? ` (using ${adds.map((a) => a.obj.card.n).join(" and ")})` : "" });
+  }
+  return out;
+}
+const via = (w) => (w.key ? `@${w.key}` : "");
 
 // ── scoring (§471–473) ──────────────────────────────────────────────────────────────────
 // Returns what happened: "point", "draw" (the eighth point's gate was shut), or "none" (already scored this battlefield).
@@ -137,16 +191,15 @@ export function options(s, side) {
   const bfLabel = (i) => `battlefield ${i} (${s.bfs[i].name})`;
   const castable = [...p.hand, ...(p.champ ? [p.champ] : [])];
   for (const c of castable) {
-    const t = c.card.t;
-    if (!/^(Unit|Gear|Spell)$/.test(t) || !canPlay(p, c.card)) continue;
-    if (t !== "Spell" && !planOf(c.card)) continue;                     // a permanent the engine can't read in full isn't played (`unrunnable`)
+    const t = c.card.t, k = costOf(c.card), ctx = { gear: t === "Gear", spell: t === "Spell" };
+    if (!/^(Unit|Gear|Spell)$/.test(t) || !planOf(c.card)) continue;   // a card the engine can't read in full isn't played (`unrunnable`)
     if (t === "Spell") {
-      const plan = planOf(c.card);                                      // null while the engine can't run the card (`unrunnable`)
-      if (!plan || !timed(timing(c.card))) continue;
-      const k = costOf(c.card);
+      const plan = planOf(c.card);
+      if (!timed(timing(c.card))) continue;
       for (const g of targetsFor(s, side, plan, c.id)) {
-        if (!payPlan(p, k.e, k.dom, k.q, g.tax)) continue;               // Deflect's Power is part of the cost (§356.2.a.2)
-        out.push({ id: `cast:${c.id}:${g.key}`, label: `Play ${c.card.n}${g.label}${g.tax ? ` (+${g.tax} Power for Deflect)` : ""}`, act: { type: "play", card: c.id, targets: g.refs, tax: g.tax } });
+        for (const w of payWays(s, side, { ...k, x: g.tax }, ctx)) {     // Deflect's Power is part of the cost (§356.2.a.2)
+          out.push({ id: `cast:${c.id}:${g.key}${via(w)}`, label: `Play ${c.card.n}${g.label}${g.tax ? ` (+${g.tax} Power for Deflect)` : ""}${w.label}`, act: { type: "play", card: c.id, targets: g.refs, tax: g.tax, pay: w } });
+        }
       }
       continue;
     }
@@ -159,13 +212,25 @@ export function options(s, side) {
       const ambushing = at >= 0 && s.bfs[at].ctrl !== side;
       const tm = timing(c.card, { ambushing });
       if (!timed(tm) || (ambushing && !tm)) continue;
-      out.push({ id: `play:${c.id}:${at}`, label: `Play ${c.card.n} to ${at === -1 ? "your base" : bfLabel(at)}`, act: { type: "play", card: c.id, at } });
+      const to = at === -1 ? "your base" : bfLabel(at);
+      for (const w of payWays(s, side, k, ctx)) out.push({ id: `play:${c.id}:${at}${via(w)}`, label: `Play ${c.card.n} to ${to}${w.label}`, act: { type: "play", card: c.id, at, pay: w } });
       // Accelerate (§805.1.b): an optional additional [1][C], Power of the unit's domain; if paid, it enters ready (§805.6)
-      const k = costOf(c.card);
-      if (t === "Unit" && /\[Accelerate\]/i.test(c.card.x || "") && payPlan(p, k.e + 1, k.dom, k.q + 1)) {
-        out.push({ id: `play:${c.id}:${at}:acc`, label: `Play ${c.card.n} to ${at === -1 ? "your base" : bfLabel(at)} with Accelerate`, act: { type: "play", card: c.id, at, accelerate: true } });
+      if (t === "Unit" && /\[Accelerate\]/i.test(c.card.x || "")) {
+        for (const w of payWays(s, side, { ...k, e: k.e + 1, q: k.q + 1 }, ctx)) out.push({ id: `play:${c.id}:${at}:acc${via(w)}`, label: `Play ${c.card.n} to ${to} with Accelerate${w.label}`, act: { type: "play", card: c.id, at, accelerate: true, pay: w } });
       }
     }
+  }
+  // Activated abilities (§377) of the permanents and legend this side controls; an Add is used only while paying (above).
+  for (const obj of permanents(s, side)) {
+    abilitiesOf(obj).forEach((ab) => {
+      if (ab.add || !abTimed(s, side, ab) || (ab.cost.tap && !obj.ready)) return;
+      const ctx = { gear: obj.card.t === "Gear", self: ab.cost.tap ? obj : null };
+      for (const g of targetsFor(s, side, ab, -1)) {
+        for (const w of payWays(s, side, { e: ab.cost.e, dom: ab.cost.dom, q: ab.cost.q, x: g.tax }, ctx)) {
+          out.push({ id: `use:${obj.id}:${ab.i}:${g.key}${via(w)}`, label: `Use ${obj.card.n}${g.label}${w.label}`, act: { type: "use", obj: obj.id, ab: ab.i, targets: g.refs, pay: w } });
+        }
+      }
+    });
   }
   // Hidden (§811): hide a card with [Hidden] from hand or Champion Zone at a battlefield you control that has no facedown card, for [A],
   // on your turn in an Open State (§811.1.b); not a play, no chain (§811.1.c). Gear isn't hidden yet: no gear that runs has [Hidden].
@@ -222,15 +287,19 @@ export function apply(s, side, o) {
   if (a.type === "play") {
     const down = a.from != null;
     const c = down ? s.bfs[a.from].down[side] : [...p.hand, p.champ].find((x) => x && x.id === a.card);
-    const k = down ? { e: 0, q: 0, dom: ANY } : costOf(c.card), acc = a.accelerate ? 1 : 0, paid = payPlan(p, k.e + acc, k.dom, k.q + acc, a.tax || 0);
-    pay(p, paid);
+    const k = down ? { e: 0, q: 0, dom: ANY } : costOf(c.card), acc = a.accelerate ? 1 : 0;
+    pay(p, a.pay || payPlan(p, k.e + acc, k.dom, k.q + acc, a.tax || 0));
     if (down) s.bfs[a.from].down[side] = null; else if (p.champ === c) p.champ = null; else p.hand.splice(p.hand.indexOf(c), 1);
     // §354, §359.3: a spell is finalized onto the chain and lingers there; a permanent resolves at once (§337.2, §359.2)
     if (c.card.t === "Spell") {
       const on = s.chain.at(-1);
       s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: side, targets: a.targets || [], ...(down ? { from: a.from } : {}) });
       log(s, `${who(side)} plays ${c.card.n}${o.label.slice(`Play ${c.card.n}`.length)}${on ? ` in response to ${on.card.n}` : ""}`);
-    } else if (c.card.t === "Gear") { p.gear.push({ id: c.id, card: c.card, owner: side, ready: true }); log(s, `${who(side)} plays ${c.card.n}`); }
+    } else if (c.card.t === "Gear") {
+      p.gear.push({ id: c.id, card: c.card, owner: side, ready: true }); log(s, `${who(side)} plays ${c.card.n}`);
+      const plan = planOf(c.card);
+      if (plan.effects.length) s.pending.push({ card: c.card, owner: side, ctrl: side, plan });   // "When you play this" (§383.3)
+    }
     else {
       const plan = planOf(c.card);
       const u = { id: c.id, card: c.card, owner: side, at: -1, ready: plan.enters === "ready" || !!a.accelerate, damage: 0 };   // §178.1.a.1: units enter exhausted; "I enter ready" replaces that (§369.3)
@@ -243,6 +312,17 @@ export function apply(s, side, o) {
     if (p.champ === c) p.champ = null; else p.hand.splice(p.hand.indexOf(c), 1);
     s.bfs[a.at].down[side] = { id: c.id, card: c.card, owner: side, turn: s.turn };
     log(s, `${who(side)} hides a card at ${s.bfs[a.at].name}`);        // facedown: the log is public, so it names no card (§107.3.f)
+  } else if (a.type === "use") {                                      // §377.3: declared, costs paid, then it is a chain item with no card
+    const obj = permanents(s, side).find((x) => x.id === a.obj), ab = abilitiesOf(obj)[a.ab];
+    pay(p, a.pay);
+    if (ab.cost.tap) obj.ready = false;                               // §135.2.e.2
+    if (ab.cost.killThis) {                                           // "Kill this" (§429): the source goes to its owner's trash
+      const zone = obj.card.t === "Gear" ? p.gear : p.units;
+      zone.splice(zone.indexOf(obj), 1); s.players[obj.owner].trash.push({ id: obj.id, card: obj.card, owner: obj.owner }); log(s, `${obj.card.n} dies`);
+    }
+    const on = s.chain.at(-1);
+    s.chain.push({ id: s.nid++, card: obj.card, owner: side, ctrl: side, targets: a.targets || [], ability: true, plan: ab });
+    log(s, `${who(side)} uses ${obj.card.n}${o.label.slice(`Use ${obj.card.n}`.length)}${on ? ` in response to ${on.card.n}` : ""}`);
   } else if (a.type === "move") {
     const us = (a.units || [a.unit]).map((id) => p.units.find((x) => x.id === id));
     for (const u of us) u.ready = false;                              // §144.2, §144.3.c: exhausting is the cost, paid together
@@ -267,7 +347,7 @@ export async function runChain(s, players) {
     if (o.id !== "pass") { apply(s, pri, o); pri = null; continue; }   // §338.1.a.7: back to Finalize
     if (++passes < 2) { pri = other(pri); continue; }                  // §339.2
     const item = s.chain.pop();
-    log(s, `${item.card.n}${item.trigger ? " (trigger)" : ""} resolves`);
+    log(s, `${item.card.n}${item.trigger ? " (trigger)" : item.ability ? " (ability)" : ""} resolves`);
     await resolve(s, players, item);
     cleanup(s);
     pri = null;

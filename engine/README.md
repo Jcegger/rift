@@ -91,7 +91,19 @@ slice so each op is pinned by a § number, and `unrunnable(card)` names every ca
    on (§355.8). A chain opened by a trigger doesn't pass focus when it closes (§346.1: `act` returns it). A trigger isn't a
    spell, so "counter a spell" can't pick it. **Then (2 Dec) Accelerate, Deflect and Ganking:** 52 of 749 units run. Accelerate is a second play option (+[1][C], enters ready, §805); Deflect
    N adds N any-domain Power for each choice by an opponent's spell or trigger, part of the cost (§809, §356.2.a.2; `payPlan`'s `x`);
-   Ganking adds battlefield-to-battlefield moves (§810). **Then (2 Dec) Hidden (§811):** Hide is an option (`hide:<card>:<bf>`: [A] = one Power, own turn, chain empty, a battlefield you control with no facedown card, no chain); the card sits in `bfs[i].down[side]` (private in `viewFor`, nameless in the log) and is lost with the battlefield (§107.3.d, cleanup); from the next turn `fd:<id>` plays it for [0] as a Reaction, a unit to that battlefield, a spell or play trigger choosing only units there (`from` on the chain item, re-checked on resolution, §811.1.d.2–3; a spec "in a base" is exempt). 54 of 749 units run (Pakaa Cub, Blastcone Fae joined; the other Hidden cards still wait on their own sentences; no gear hides yet). Not done: "played from facedown" conditions (Elnuk Herd, Evelynn, Teemo), Show Off, Hidden reveal rules (Noxus Saboteur). **Next in this slice, by count:** Weaponmaster 20, Hunt 15, Vision 12, Disarm 12; then attack/defend/conquer/hold triggers, activated abilities (incl. Add),
+   Ganking adds battlefield-to-battlefield moves (§810). **Then (2 Dec) Hidden (§811):** Hide is an option (`hide:<card>:<bf>`: [A] = one Power, own turn, chain empty, a battlefield you control with no facedown card, no chain); the card sits in `bfs[i].down[side]` (private in `viewFor`, nameless in the log) and is lost with the battlefield (§107.3.d, cleanup); from the next turn `fd:<id>` plays it for [0] as a Reaction, a unit to that battlefield, a spell or play trigger choosing only units there (`from` on the chain item, re-checked on resolution, §811.1.d.2–3; a spec "in a base" is exempt). 54 of 749 units run (Pakaa Cub, Blastcone Fae joined; the other Hidden cards still wait on their own sentences; no gear hides yet). Not done: "played from facedown" conditions (Elnuk Herd, Evelynn, Teemo), Show Off, Hidden reveal rules (Noxus Saboteur). **Then (2 Dec) activated abilities and [Add] (§377, §430):** `readAbility` reads "COST: EFFECT" on units, gear and legends
+   (a legend is now read like a permanent, abilities only): cost = Energy and one domain's Power (or {A}), {T}, "Kill this"; timing tag
+   before the cost ("[Reaction][>]") or after the colon ("[Reaction] —"); effect = "[Add] …" or a spell sentence. An untagged
+   ability is its controller's turn, Neutral Open only (§310.1.a, §381.1); [Action] adds showdowns on any turn, [Reaction] closed
+   states (§806.1.c.2, §813.1.c.2). A used ability is a chain item with no card (`ability: true`, §377.3.a.1): the opponent may
+   respond, "counter a spell" can't choose it, and its chain passes focus as usual (§346.1 spares only triggers and Adds).
+   **Adds are used only inside a payment** (`payWays` in `turn.mjs`, §357.1.a, §430.3, §445.2.c): every option that costs
+   something is offered once per way to pay it, runes alone and with each set of the side's usable Add sources in which every
+   source pays something (`@<ids>` in the option id, "(using …)" in its label). So the pool never holds anything past a payment and
+   §167's emptying never loses anything. Restricted Adds pay only what they say (rulings 9.3): Scorn of the Moon's Energy only in a
+   showdown, Fire Below the Mountain's Power only for gear, Daughter of the Void's only for spells. An object's {T} can't pay for
+   its own {T} ability. Gear play triggers ("When you play this, …") run. Not done: an Add with a cost beyond {T}, Adds paying a
+   Hide or a trigger's Deflect tax (runes only there), [Legion] on abilities, Equip (gear step). **Next in this slice, by count:** Weaponmaster 20, Hunt 15, Vision 12, Disarm 12; then attack/defend/conquer/hold triggers, activated abilities (incl. Add),
    Deathknell, Equip and gear, tokens, Legion; "you may" as a trigger's first words (§383.3.a, decided at finalization).
 3. **Statics and the rest:** auras, cost reducers, legends, real cost symbols, conditions and modes, then the startup gate
    (a game refuses to start on a card with an op it can't run) over every list in the pool.
@@ -105,13 +117,13 @@ The pool-wide counts ("Hunt 15, Vision 12") are not the worklist: Viktor, Diana 
 to 30 Nov, `engine/target-lists.json`) need about 100 specific cards, and the next keywords by pool count (Weaponmaster, Hunt,
 Vision, Disarm) are in none of them. `node engine/target.mjs` prints how many cards of each list run, then what blocks the rest by
 mechanic (legends and battlefields included); `-v` names each card. **That output is the worklist**; `coverage.mjs` is the pool view.
-Order of building: activated abilities and [Add] (all three legends), tokens (Viktor), moves (Diana), "you may" and linked
+Order of building: activated abilities and [Add] (all three legends; done 2 Dec: Diana's and Ornn's legends run, Viktor's waits on tokens), tokens (Viktor), moves (Diana), "you may" and linked
 instructions, Deathknell and more triggers, gear (Equip, Quick-Draw, Deploy; Ornn), Repeat/Predict/conditional counters, then the
 one-off cards as `engine/cards/<name>.mjs` handlers (a whole card or nothing, each with its own test). When one Viktor list and one
 Diana list run, play 50 random games between them to catch engine faults (not a verdict).
 
 **The gate (done 2 Dec):** `newGame` throws, naming the cards, when either list has a card `unrunnableIn` (`state.mjs`) lists:
-the legend and battlefields are cards too, and one with text has no plan yet. `{ allowPartial: true }` lets a test through.
+the legend and battlefields are cards too: a legend is read like a permanent (its abilities); a battlefield with text has no plan yet. `{ allowPartial: true }` lets a test through.
 Real lists are refused until their cards run, so a game can never be played as a different deck.
 
 ## Limits so far (so the next slice knows where to start)
@@ -127,8 +139,8 @@ Real lists are refused until their cards run, so a game can never be played as a
 - A player whose only option is a pass isn't asked (`ask`); it counts as their pass.
 - A target is matched by its unit id. A unit that bounces gets a new id with its new card (§359.3.e.4), so an old target goes
   stale, as it should; nothing returns a unit from the trash yet.
-- Activated abilities (incl. Add, §337.2, §357.1.a), triggered abilities (a chain they open keeps focus, §346.1), legend
-  abilities, Accelerate, Gold, [Quick-Draw] and granted timing (Kai'Sa, Jarvan) are slice 2.
+- Triggered abilities beyond "when you play me/this" (a chain they open keeps focus, §346.1), legend triggers and statics, Gold,
+  [Quick-Draw] and granted timing (Kai'Sa, Jarvan) are still to come. Activated abilities and Add are done (slice 2).
 - The Temporary check reads the printed keyword only (tokens come with slice 2).
 
 ## Run

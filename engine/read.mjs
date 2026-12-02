@@ -72,15 +72,17 @@ export function readSpell(card) {
 //               Accelerate (§805), Deflect [N] (§809), Ganking (§810), Hidden (§811)
 //   enters      "I enter ready." (§369.3: a replacement effect on how the unit enters; §805.6 is the same event for Accelerate)
 //   play trigger  "When you play me, <sentence>": the sentence is read as a spell's is (§383.3: it goes on the chain when it triggers)
-// Anything else (Deflect, Ganking, Equip, Deathknell, activated abilities, statics, "you may", conditions) makes the card unrunnable.
-// Gear runs only with no text of its own so far.
+//   ability     an activated ability, "COST: EFFECT" (`readAbility`, below), and the restriction sentence after an Add
+//   play trigger on gear: "When you play this, <sentence>"
+// Anything else (Equip, Deathknell, statics, "you may", conditions) makes the card unrunnable.
 const RUN_KW = /^(Reaction|Action|Ambush|Tank|Backline|Assault|Shield|Temporary|Accelerate|Deflect|Ganking|Hidden)$/i;
 const KW_LINE = /^\[([A-Za-z'-]+)(?: \d+)?\](?:,\s*\[([A-Za-z'-]+)(?: \d+)?\])*$/;
 const kwNames = (text) => [...text.matchAll(/\[([A-Za-z'-]+)(?: \d+)?\]/g)].map((m) => m[1]);
 
-// → { effects, enters, why }: `effects` are the play trigger's (a trigger's targets are chosen when it goes on the chain, §355.5.b).
+// → { effects, enters, abilities, why }: `effects` are the play trigger's (a trigger's targets are chosen when it goes on the
+// chain, §355.5.b); `abilities` are its activated abilities (`readAbility`). A Legend is read the same way: abilities only.
 export function readPermanent(card) {
-  const out = { effects: [], enters: null, why: [] };
+  const out = { effects: [], enters: null, abilities: [], why: [] };
   for (const sn of sentencesOf(card)) {
     if (sn.reminderOnly) continue;
     const text = sn.text;
@@ -89,12 +91,57 @@ export function readPermanent(card) {
       if (bad.length) out.why.push(`keyword [${bad[0]}]`);
       continue;
     }
-    if (card.t === "Gear") { out.why.push(`reads "${text}"`); continue; }
-    if (/^I enter ready\.$/i.test(text)) { out.enters = "ready"; continue; }
-    const tr = /^When you play me, (.+)$/i.exec(text);
+    const ab = readAbility(text);
+    if (ab) { if (ab.why) out.why.push(ab.why); else out.abilities.push(ab); continue; }
+    const last = out.abilities.at(-1), only = ADD_ONLY.find(([re]) => re.test(text));
+    if (only && last?.add && !last.add.only) { last.add.only = only[1]; continue; }   // the restriction sentence after an Add (rulings 9.3)
+    if (card.t === "Unit" && /^I enter ready\.$/i.test(text)) { out.enters = "ready"; continue; }
+    const tr = card.t === "Legend" ? null : (card.t === "Gear" ? /^When you play this, (.+)$/i : /^When you play me, (.+)$/i).exec(text);
     const parts = tr && tr[1].replace(/\.$/, "").split(/,? then /i), got = parts && parts.map(clause);
     if (!got || got.some((e) => !e)) { out.why.push(`reads "${text}"`); continue; }
     out.effects.push(...got);
   }
   return out;
 }
+
+// ── activated abilities (§377) and [Add] (§430) ─────────────────────────────────────────
+// "COST: EFFECT" (§377.1), with its timing tag either before the cost ("[Reaction][>] {T}: …", §806.1.d, §813.1.d) or after the
+// colon ("{T}: [Reaction] — …"). Untagged, it is activated only on its controller's turn in a Neutral Open state (§310.1.a, §381.1).
+//   cost    comma-separated: resources ([eN] and/or one domain's {Dom}…, or {A}), {T} (exhaust this, §135.2.e.2), "Kill this"
+//   effect  "[Add] <resources>." (resolves at once, §430.2), or a spell's sentence, read as a spell's is
+// → null when the sentence isn't shaped like an activated ability; { why } when it is but the engine can't run it;
+// else { timing, cost: { e, q, dom, tap, killThis }, add?: { e, p: [dom…] }, effects? }.
+const RES = /^(?:\[e(\d+)\])?((?:\{(?!T\})[A-Za-z]+\})*)$/;
+const syms = (s) => [...s.matchAll(/\{([A-Za-z]+)\}/g)].map((m) => (m[1] === "A" ? "rainbow" : m[1]));
+export function readAbility(text) {
+  let rest = text, timing = null;
+  const pre = /^\[(Reaction|Action)\]\[>\]\s*(.+)$/i.exec(rest);
+  if (pre) { timing = pre[1].toLowerCase(); rest = pre[2]; }
+  const m = /^((?:\[e\d+\]|\{[A-Za-z]+\}|Kill this|,|\s)+):\s+(.+)$/i.exec(rest);
+  if (!m) return null;
+  const cost = { e: 0, q: 0, dom: "rainbow", tap: false, killThis: false };
+  for (const part of m[1].split(/,\s*/).map((x) => x.trim()).filter(Boolean)) {
+    if (part === "{T}") cost.tap = true;
+    else if (/^Kill this$/i.test(part)) cost.killThis = true;
+    else {
+      const r = RES.exec(part), doms = r ? syms(r[2]) : [];
+      if (!r || !part || new Set(doms).size > 1) return { why: `reads "${text}"` };
+      cost.e += Number(r[1] || 0); cost.q += doms.length; if (doms.length) cost.dom = doms[0];
+    }
+  }
+  let eff = m[2];
+  const post = /^\[(Reaction|Action)\] — (.+)$/i.exec(eff);
+  if (post) { if (timing) return { why: `reads "${text}"` }; timing = post[1].toLowerCase(); eff = post[2]; }
+  const add = /^\[Add\] ((?:\[e\d+\]|\{[A-Za-z]+\})+)\.$/i.exec(eff);
+  if (add) {
+    // An Add the engine uses only while paying (§357.1.a, §430.3), so its own cost may only be {T} (none of the target's has more).
+    if (cost.e || cost.q || cost.killThis || !cost.tap) return { why: `reads "${text}" (an Add with a cost beyond {T})` };
+    const e = Number(/\[e(\d+)\]/.exec(add[1])?.[1] || 0);
+    return { timing, cost, add: { e, p: syms(add[1]) } };
+  }
+  const parts = eff.replace(/\.$/, "").split(/,? then /i), got = parts.map(clause);
+  if (got.some((x) => !x)) return { why: `reads "${text}"` };
+  return { timing, cost, effects: got };
+}
+// What an Add's resources may pay for (docs/rules-rulings.md, turn solver premises 9.3).
+const ADD_ONLY = [[/^Spend this Energy only during showdowns\.$/i, "showdown"], [/^Use only to play gear or use gear abilities\.$/i, "gear"], [/^Use only to play spells\.$/i, "spell"]];

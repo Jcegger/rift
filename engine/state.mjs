@@ -33,15 +33,15 @@ export function deckFor(list, cat) {
   return { legend, champ, main, runes, battlefields };
 }
 
-// Every card of a list the engine can't run yet, with why: [{ name, why: [sentence…] }] (the same card once). A legend and a
-// battlefield have no plan yet, so only one with no text runs; a rune has no text. engine/README.md phase 3: a game
+// Every card of a list the engine can't run yet, with why: [{ name, why: [sentence…] }] (the same card once). A legend is read
+// like a permanent (its activated abilities); a battlefield has no plan yet, so only one with no text runs; a rune has no text. engine/README.md phase 3: a game
 // refuses to start with such a card in either list, because a card the engine silently skips makes it play a different deck.
 export function unrunnableIn(list, cat) {
   const out = new Map();
   for (const code of Object.keys(list)) {
     const c = cardOf(cat, code);
     if (!c || c.t === "Rune") continue;
-    const why = c.t === "Battlefield" || c.t === "Legend" ? (c.x ? [`reads "${c.x}"`] : []) : unrunnable(c);
+    const why = c.t === "Battlefield" ? (c.x ? [`reads "${c.x}"`] : []) : unrunnable(c);
     if (why.length) out.set(c.n, { name: c.n, why });
   }
   return [...out.values()];
@@ -64,7 +64,7 @@ export function newGame(listA, listB, cat, { seed = 1, first = 0, allowPartial =
   const decks = [deckFor(listA, cat), deckFor(listB, cat)];
   decks.forEach((d, side) => {
     const make = (card) => ({ id: s.nid++, card, owner: side });
-    s.players.push({ side, legend: { id: s.nid++, card: d.legend, ready: true }, champ: d.champ ? make(d.champ) : null,
+    s.players.push({ side, legend: { id: s.nid++, card: d.legend, owner: side, ready: true }, champ: d.champ ? make(d.champ) : null,
       deck: shuffle(s, d.main.map(make)), hand: [], trash: [], banish: [],
       runeDeck: shuffle(s, d.runes.slice()), runes: [], units: [], gear: [], gold: 0, score: 0 });
   });

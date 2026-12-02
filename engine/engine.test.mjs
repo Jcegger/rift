@@ -679,6 +679,82 @@ await t("losing the battlefield removes the facedown card to its owner's trash a
 });
 
 
+// ── activated abilities (§377, §381, §806, §813) and [Add] (§430, §357.1.a, §445.2.c) ─────────────
+const [scorn, fireBelow, seal, poroSnax, herald, syren] = R("Scorn of the Moon", "Fire Below the Mountain", "Seal of Focus", "Poro Snax", "Herald of the Arcane", "The Syren");
+const G = (n, x, e = 1, p = 0, d = "Order") => ({ c: `T-${n}`, n, t: "Gear", d: [d], e, p, x });
+const onBoard = (s, side, card, ready = true) => { const g = { id: s.nid++, card, owner: side, ready }; s.players[side].gear.push(g); return g; };
+const pinger = G("Pinger", "[e1], {T}: Deal 1 to a unit at a battlefield."), quickPinger = G("Quick Pinger", "[Action][>] {T}: Deal 1 to a unit at a battlefield.");
+const looper = G("Looper", "{T}: [Reaction] — [Add] [e1].\n[e1], {T}: Draw 1.");
+const zip = { ...S("Zip", "[Action]\nDeal 1 to a unit at a battlefield."), c: "T-Zip" };
+const calmSpell = { ...S("Calm Thought", "Draw 1."), d: ["Calm"], p: 1 };
+// A showdown at battlefield 0 on A's turn, B with focus and no runes; A's Grunt is there.
+const sdTable = () => { const s = game(); mainOf(s); const g = unit(s, 0, C.grunt, 0); s.bfs[0].contested = 0; s.showdown = { bf: 0, combat: false, focus: 1 }; s.players[1].runes.length = 0; return { s, g }; };
+console.log("activated abilities and [Add] (§377, §430)");
+await t("the real Add cards and Poro Snax read in full; Herald and The Syren wait on tokens and moves, and say so", () => {
+  for (const c of [scorn, fireBelow, seal, poroSnax]) assert.deepEqual(unrunnable(c), [], c.n);
+  assert.match(unrunnable(herald).join(), /Recruit unit token/); assert.match(unrunnable(syren).join(), /Move a friendly unit/);
+  assert.deepEqual(unrunnable(looper), [], "two abilities on one card");
+});
+await t("Seal of Focus pays a Calm Power the runes can't; it exhausts and the runes it spared stay (§357.1.a, §430.3)", async () => {
+  const s = game(); mainOf(s); runes(s, 0, 2); const sl = onBoard(s, 0, seal); give(s, 0, calmSpell);
+  const casts = options(s, 0).filter((o) => o.id.startsWith(`cast:${handId(s, 0, calmSpell)}`));
+  assert.equal(casts.length, 1, "Order runes alone can't pay Calm"); assert.match(casts[0].id, new RegExp(`@${sl.id}$`)); assert.match(casts[0].label, /using Seal of Focus/);
+  await act(s, 0, casts[0].id);
+  assert.equal(sl.ready, false); assert.equal(s.players[0].runes.length, 2, "no rune recycled"); assert.equal(s.players[0].runes.filter((r) => r.ready).length, 1, "one exhausted for the Energy");
+  assert.ok(!s.log.some((e) => /Seal of Focus.*resolves/.test(e.text)), "an Add never goes on the chain (§430.2)");
+});
+await t("an Add pays only what it says: Scorn of the Moon's Energy only during a showdown (rulings 9.3)", async () => {
+  const s = game(); mainOf(s); s.active = 1; s.players[1].legend.card = scorn; give(s, 1, zip); unit(s, 0, C.grunt, 0);
+  assert.ok(!options(s, 1).some((o) => o.id.startsWith("cast:")), "B's own Main Phase, no showdown: no Energy from Scorn, no runes");
+  const t2 = sdTable(), s2 = t2.s; s2.players[1].legend.card = scorn; give(s2, 1, zip);
+  const o = options(s2, 1).find((x) => x.id.startsWith(`cast:${handId(s2, 1, zip)}:u${t2.g.id}@`));
+  assert.ok(o, "in a showdown on A's turn, B pays Zip with the legend alone"); assert.match(o.label, /using Scorn of the Moon/);
+  await engineAct(s2, [keep, keep], 1, o);
+  assert.equal(s2.players[1].legend.ready, false); assert.ok(!s2.players[0].units.includes(t2.g), "Zip killed the Grunt"); assert.equal(s2.chain.length, 0);
+});
+await t("Fire Below the Mountain's Rainbow Power plays gear, never a spell (rulings 9.3)", () => {
+  const s = game(); mainOf(s); s.players[0].legend.card = fireBelow; s.players[0].runes.length = 0;
+  const bauble = G("Bauble", "", 0, 1, "Calm"), calmOnly = { ...calmSpell, e: 0 }; give(s, 0, bauble); give(s, 0, calmOnly);
+  const ids = options(s, 0).map((o) => o.id);
+  assert.ok(ids.some((x) => x.startsWith(`play:${handId(s, 0, bauble)}:-1@`)), "the gear, with the legend's Power");
+  assert.ok(!ids.some((x) => x.startsWith(`cast:${handId(s, 0, calmOnly)}`)), "not the spell");
+});
+await t("an activated ability goes on the chain with no card; the opponent may respond; it's no spell to counter (§377.3, §426)", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0); const ps = onBoard(s, 0, poroSnax); const hand = s.players[0].hand.length;
+  runes(s, 1, 2); give(s, 1, nope); give(s, 1, quick); const seen = [];
+  await act(s, 0, `use:${ps.id}:0:-`, [keep, scripted(1, [], seen)]);
+  const q = seen.find((x) => x.kind === "chain"); assert.ok(q, "B had priority while it was on the chain");
+  assert.ok(!q.ids.some((x) => x.startsWith(`cast:${handId(s, 1, nope)}`)), "Nope has nothing to counter"); assert.ok(q.ids.some((x) => x.startsWith("cast:")), "Insight is offered");
+  assert.equal(s.players[0].hand.length, hand + 1, "drew 1"); assert.ok(s.players[0].trash.some((c) => c.card === poroSnax), "Kill this: in the trash");
+  assert.ok(!s.players[0].gear.includes(ps)); assert.ok(s.log.some((e) => /Poro Snax \(ability\) resolves/.test(e.text)));
+});
+await t("untagged: its controller's turn, Neutral Open only; [Action][>] adds showdowns on any turn; {T} needs it ready (§310.1.a, §308.1.a, §806.1.c.2)", () => {
+  const s = game(); mainOf(s); runes(s, 0, 2); unit(s, 1, C.grunt, 0); const p1 = onBoard(s, 0, pinger), p2 = onBoard(s, 0, quickPinger, false);
+  const uses = (st, side) => options(st, side).filter((o) => o.id.startsWith("use:")).map((o) => o.id.split(":")[1]);
+  assert.deepEqual(uses(s, 0), [String(p1.id)], "Pinger now; Quick Pinger is exhausted");
+  const { s: s2 } = sdTable(); runes(s2, 1, 2); onBoard(s2, 1, pinger); const qp = onBoard(s2, 1, quickPinger);
+  assert.deepEqual(uses(s2, 1), [String(qp.id)], "B with focus on A's turn: only the [Action] one");
+});
+await t("an object's {T} can't pay for its own {T} ability (Looper's Add can't fund its draw)", () => {
+  const s = game(); mainOf(s); onBoard(s, 0, looper);
+  assert.ok(!options(s, 0).some((o) => o.id.startsWith("use:")));
+  runes(s, 0, 1); assert.ok(options(s, 0).some((o) => o.id.startsWith("use:")), "with a rune it can");
+});
+await t("gear has play triggers too: Poro Snax draws 1 when played (§383.3)", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0); give(s, 0, poroSnax); const n = s.players[0].hand.length;
+  await act(s, 0, `play:${handId(s, 0, poroSnax)}:-1`);
+  assert.equal(s.players[0].hand.length, n, "played one, drew one"); assert.ok(s.players[0].gear.some((g) => g.card === poroSnax));
+});
+
+await t("Daughter of the Void's Power plays spells, never gear (rulings 9.3)", () => {
+  const [daughter] = R("Daughter of the Void"); assert.deepEqual(unrunnable(daughter), []);
+  const s = game(); mainOf(s); s.players[0].legend.card = daughter; s.players[0].runes.length = 0;
+  const bauble = G("Bauble", "", 0, 1, "Calm"), calmOnly = { ...calmSpell, e: 0 }; give(s, 0, bauble); give(s, 0, calmOnly);
+  const ids = options(s, 0).map((o) => o.id);
+  assert.ok(ids.some((x) => x.startsWith(`cast:${handId(s, 0, calmOnly)}:-@`)), "the spell, with the legend's Power");
+  assert.ok(!ids.some((x) => x.startsWith(`play:${handId(s, 0, bauble)}`)), "not the gear");
+});
+
 console.log("the gate: a game refuses to start with a card it can't run");
 await t("a list with a card the engine can't read refuses to start, naming it; allowPartial lets a test through", () => {
   const odd = U("Oddity", "Whenever the moon is full, win."); cat.BY.set(odd.c, odd);
@@ -686,8 +762,11 @@ await t("a list with a card the engine can't read refuses to start, naming it; a
   assert.throws(() => newGame(bad, LIST, cat, { seed: 1 }), /A: Oddity/);
   assert.throws(() => newGame(LIST, bad, cat, { seed: 1 }), /B: Oddity/);
   assert.doesNotThrow(() => newGame(bad, LIST, cat, { seed: 1, allowPartial: true }));
-  const lg = { ...C.legend, c: "T-LX", x: "{T}: Draw 1." }; cat.BY.set(lg.c, lg);
-  assert.throws(() => newGame({ ...LIST, "T-L": 0, "T-LX": 1 }, LIST, cat), /Test Legend/, "a legend with text has no plan yet");
+  const lg = { ...C.legend, c: "T-LX", x: "{T}: Win the game." }; cat.BY.set(lg.c, lg);
+  assert.throws(() => newGame({ ...LIST, "T-L": 0, "T-LX": 1 }, LIST, cat), /Test Legend/, "a legend is read like a permanent: one it can't read is refused");
+  const ok = { ...C.legend, c: "T-LY", x: "{T}: Draw 1." }; cat.BY.set(ok.c, ok);
+  assert.doesNotThrow(() => newGame({ ...LIST, "T-L": 0, "T-LY": 1 }, LIST, cat), "one whose abilities it reads plays");
+  cat.BY.delete(ok.c);
   cat.BY.delete(odd.c); cat.BY.delete(lg.c);
 });
 await t("a real list is refused today, and says which cards (the worklist is `node engine/target.mjs`)", async () => {
@@ -720,16 +799,23 @@ const fuzzSpells = [voidSeeker, fallingStar, discipline, smokeScreen, runePrison
 for (const c of fuzzSpells) cat.BY.set(c.c, c);
 for (const c of [drawer, quickDrawer, striker, eager, rusher, ganker, deflected]) cat.BY.set(c.c, c);   // units with play triggers: the fuzz asks for targets and chains triggers too
 const FUZZ = { ...LIST, "T-G": 1, "T-B": 2, "T-S": 2, "T-M": 2, "T-P": 3, "T-ZP": 2, "T-BO": 2, "T-NO": 2, "T-DG": 2, "T-ST": 1, "T-QI": 1, "T-Scholar": 1, "T-Quick Scholar": 1, "T-Striker": 1, "T-Eager": 2, "T-Rusher": 1, "T-Ganker": 1, "T-Warded": 1, ...Object.fromEntries(fuzzSpells.map((c) => [c.c, 1])) };
+// Gear with activated abilities and Adds, and a legend whose Add pays only in showdowns, so abilities and Add payments are fuzzed too.
+const snack = G("Snack", "[e1], {T}, Kill this: Draw 1."), moonLegend = { ...C.legend, c: "T-LM", n: "Moon Legend", x: "[Reaction][>] {T}: [Add] [e1]. Spend this Energy only during showdowns." };
+for (const c of [tapper, pinger, quickPinger, looper, snack, moonLegend]) cat.BY.set(c.c, c);
+const GEARED = { "T-T": 1, "T-Pinger": 1, "T-Quick Pinger": 1, "T-Looper": 1, "T-Snack": 1 };
+const FUZZ_B = { ...FUZZ, "T-L": 0, "T-LM": 1, "T-G": 0, "T-B": 0, "T-P": 1, ...GEARED };   // 40 cards: five gear for the Grunt, two Big Units and two Pricey
 await t("300 random games end without a crash, an illegal answer, or a card out of place", async () => {
-  let ended = 0, reactions = 0, ambushes = 0, responses = 0, mistargets = 0, realCasts = 0; const combats = {}; const realNames = new Set(fuzzSpells.map((c) => c.n));
+  let ended = 0, reactions = 0, ambushes = 0, responses = 0, mistargets = 0, realCasts = 0, uses = 0, adds = 0, moon = 0; const combats = {}; const realNames = new Set(fuzzSpells.map((c) => c.n));
   for (let i = 0; i < 300; i++) {
-    const s = newGame(FUZZ, FUZZ, cat, { seed: 1000 + i, first: i % 2 });
+    const s = newGame(FUZZ, FUZZ_B, cat, { seed: 1000 + i, first: i % 2 });
     await playGame(s, [randomPlayer(2 * i + 1), randomPlayer(2 * i + 2)]);
     assert.equal(s.showdown, null, "no showdown left open"); assert.ok(!s.combat, "no combat left open");
     assert.ok(s.players.every((p) => p.units.every((u) => !u.role)), "no designation outlives its combat");
     assert.ok(s.winner >= 0 || !s.chain.length, "no chain left open");
     responses += s.log.filter((e) => / in response to /.test(e.text)).length;
     mistargets += s.log.filter((e) => / mistargets/.test(e.text)).length;
+    uses += s.log.filter((e) => /^[AB] uses /.test(e.text)).length; adds += s.log.filter((e) => / \(using /.test(e.text)).length;
+    moon += s.log.filter((e) => /using [^)]*Moon Legend/.test(e.text)).length;
     realCasts += s.log.filter((e) => / resolves$/.test(e.text) && realNames.has(e.text.replace(/ resolves$/, ""))).length;
     for (const e of s.log) { const m = /^combat at .* ends: (.*)$/.exec(e.text); if (m) combats[m[1].replace(/^[AB] /, "")] = (combats[m[1].replace(/^[AB] /, "")] || 0) + 1; }
     let inShowdown = false;
@@ -742,7 +828,7 @@ await t("300 random games end without a crash, an illegal answer, or a card out 
     assert.equal(s.badAnswers || 0, 0, "random only picks offered ids");
     s.players.forEach((p, side) => {
       const cards = s.bfs.filter((b) => b.down[side]).length + p.deck.length + p.hand.length + p.trash.length + p.banish.length + p.units.length + p.gear.length + (p.champ ? 1 : 0)
-        + s.chain.filter((i) => i.owner === side).length;
+        + s.chain.filter((i) => i.owner === side && !i.trigger && !i.ability).length;
       assert.equal(cards, 40, `side ${side} holds 40 cards, game ${i}`);
       assert.equal(p.runes.length + p.runeDeck.length, 12, "12 runes");
       assert.ok(p.score >= 0);
@@ -754,7 +840,8 @@ await t("300 random games end without a crash, an illegal answer, or a card out 
   assert.ok(combats.wins > 0, "combats are fought and won");
   assert.ok(responses > 0 && mistargets > 0, "chains see responses, and some targets are gone by resolution");
   assert.ok(realCasts > 100, `real spells resolve in random games (${realCasts})`);
-  console.log(`       (${ended} of 300 reached a winner; ${reactions} Reaction and ${ambushes} Ambush plays in showdowns; ${responses} responses on a chain, ${mistargets} mistargets; ${realCasts} real spells resolved; combats: ${JSON.stringify(combats)})`);
+  assert.ok(uses > 0 && adds > 0 && moon > 0, `abilities are used (${uses}), Adds pay (${adds}), the showdown-only legend Add among them (${moon})`);
+  console.log(`       (${ended} of 300 reached a winner; ${reactions} Reaction and ${ambushes} Ambush plays in showdowns; ${responses} responses on a chain, ${mistargets} mistargets; ${realCasts} real spells resolved; ${uses} abilities used, ${adds} payments with an Add, ${moon} by the showdown-only legend; combats: ${JSON.stringify(combats)})`);
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
