@@ -70,6 +70,13 @@ export function cleanup(s) {
       if (a >= VICTORY && a > b) s.winner = 0; else if (b >= VICTORY && b > a) s.winner = 1;
       if (s.winner != null) { log(s, `${who(s.winner)} wins ${a}-${b}`); return; }
     }
+    for (const p of s.players) for (const u of p.units) {             // §323.2: designations follow the combat
+      const role = s.combat && u.at === s.combat.bf ? (u.owner === s.combat.attacker ? "attacker" : "defender") : undefined;
+      if (u.role !== role) { if (role) u.role = role; else delete u.role; again = true; }
+    }
+    for (const p of s.players) for (const u of p.units.slice()) {     // §323.4: lethal damage kills (§142.4: non-zero, at least Might)
+      if (u.damage > 0 && u.damage >= might(u)) { kill(s, u); again = true; }
+    }
     s.bfs.forEach((b, i) => {
       // §323.5, §190.4.b–c: no units there, no control, unless a showdown or combat is ongoing there
       if (b.ctrl != null && !unitsAt(s, b.ctrl, i).length && !ongoingAt(s, i)) { b.ctrl = null; again = true; log(s, `${b.name} is uncontrolled`); }
@@ -89,8 +96,34 @@ export function cleanup(s) {
       }
     });
     // §323.13, §344.1: a combat staged where a non-combat showdown is ongoing turns it into a combat showdown
-    if (s.showdown && !s.showdown.combat && s.bfs[s.showdown.bf].stagedCombat) { s.showdown.combat = true; again = true; log(s, `the showdown at ${s.bfs[s.showdown.bf].name} becomes a combat showdown`); }
+    // (§466.2.c.1.b: the player with Focus keeps it.)
+    if (s.showdown && !s.showdown.combat && s.bfs[s.showdown.bf].stagedCombat) {
+      const bf = s.showdown.bf; s.showdown.combat = true; beginCombat(s, bf); again = true;
+      log(s, `the showdown at ${s.bfs[bf].name} becomes a combat showdown`);
+    }
   }
+}
+
+// ── units in combat ─────────────────────────────────────────────────────────────────────
+// Might now: printed, plus [Assault X] while an attacker (§807.1.c) and [Shield X] while a defender (§814.1); X omitted is 1.
+// Buffs and granted keywords come with phase 3.
+const kwValue = (text, kw) => { let n = 0; for (const m of (text || "").matchAll(new RegExp(`\\[${kw}(?:\\s+(\\d+))?\\]`, "gi"))) n += m[1] ? +m[1] : 1; return n; };
+export function might(u) {
+  let m = u.card.m ?? 0;
+  if (u.role === "attacker") m += kwValue(u.card.x, "Assault");
+  if (u.role === "defender") m += kwValue(u.card.x, "Shield");
+  return m;
+}
+export function kill(s, u) {
+  const p = s.players[u.owner];
+  p.units.splice(p.units.indexOf(u), 1);
+  p.trash.push({ id: u.id, card: u.card, owner: u.owner });
+  log(s, `${u.card.n} dies`);
+}
+function beginCombat(s, bf) {                                         // §466.2.c: who applied Contested attacks
+  const att = s.bfs[bf].contested;
+  s.combat = { bf, attacker: att, defender: other(att) };
+  s.bfs[bf].stagedCombat = false;
 }
 
 // ── timing (§308.1.a): what a permanent may be played into a showdown ─────────────────────
@@ -132,7 +165,6 @@ export function options(s, side) {
     if (!u.ready) continue;
     const dests = u.at === -1 ? s.bfs.map((_, i) => i) : [-1];      // §144.4.a–b (Ganking comes with phase 3)
     for (const d of dests) {
-      if (d >= 0 && unitsAt(s, other(side), d).length) continue;      // a fight there: combat is slice 2
       out.push({ id: `move:${u.id}:${d}`, label: `Move ${u.card.n} (${u.id}) to ${d === -1 ? "your base" : bfLabel(d)}`, act: { type: "move", unit: u.id, to: d } });
     }
   }
@@ -181,8 +213,10 @@ export async function settle(s, players) {
     if (sds.length) {
       const o = await ask(s, players, s.active, "showdown-at", sds.map((i) => ({ id: `at:${i}`, label: `Showdown at ${s.bfs[i].name}`, bf: i })));
       await showdown(s, players, o.bf);
-    } else if (cbs.length) {
-      throw new Error("engine: a combat was staged; combat steps come with phase 2 slice 2");   // §323.12
+    } else if (cbs.length) {                                          // §323.12, §463.1, §463.3: it opens with a combat showdown
+      const o = await ask(s, players, s.active, "combat-at", cbs.map((i) => ({ id: `at:${i}`, label: `Combat at ${s.bfs[i].name}`, bf: i })));
+      beginCombat(s, o.bf); cleanup(s);                               // §466.2.c.3: designations
+      await showdown(s, players, o.bf);
     } else return;
     cleanup(s);
   }
@@ -190,9 +224,10 @@ export async function settle(s, players) {
 
 export async function showdown(s, players, bf) {
   const b = s.bfs[bf];
-  s.showdown = { bf, combat: b.stagedCombat, focus: b.contested };    // §345: the side that applied Contested gains Focus
+  const combat = !!(s.combat && s.combat.bf === bf);
+  s.showdown = { bf, combat, focus: b.contested };                    // §345, §466.2.c.1.a: the side that applied Contested gains Focus
   b.stagedShowdown = false;
-  log(s, `showdown at ${b.name}; ${who(b.contested)} has focus`);
+  log(s, `${combat ? "combat " : ""}showdown at ${b.name}; ${who(b.contested)} has focus`);
   let passes = 0;
   for (let guard = 0; guard < 200 && s.winner == null; guard++) {
     const side = s.showdown.focus;
@@ -208,7 +243,7 @@ export async function showdown(s, players, bf) {
   }
   const done = s.showdown; s.showdown = null;
   if (s.winner != null) return;
-  if (done.combat) throw new Error("engine: a combat showdown closed; combat steps come with phase 2 slice 2");   // §348.1
+  if (done.combat) return combatSteps(s, players, bf);                // §348.1
   // §348.2.a: one side's units alone there establish control; a Conquer if it hasn't scored here this turn (§348.2.a.1)
   const present = [0, 1].filter((x) => unitsAt(s, x, bf).length);
   if (present.length === 1) {
@@ -217,6 +252,55 @@ export async function showdown(s, players, bf) {
     if (b.ctrl !== side) { b.ctrl = side; score(s, side, bf, "conquer"); }
   }
   log(s, `the showdown at ${b.name} closes`);
+  cleanup(s);
+}
+
+// ── combat after its showdown (§467–468) ────────────────────────────────────────────────
+// §467.2.c: `side` assigns `total` damage among `targets`. Tank first, Backline last (§815, §826, §467.2.c.6); each unit
+// takes lethal in full before the next (§467.2.c.3), and no more than lethal unless it is the last (§467.2.c.4). Within
+// a tier the assigning player picks the order (§467.2.c.7). Returns Map(unit → damage); nothing is dealt yet (§467.2.c.1).
+const tier = (u) => (/\[Tank\]/i.test(u.card.x || "") ? 0 : /\[Backline\]/i.test(u.card.x || "") ? 2 : 1);
+const lethalNeed = (u) => Math.max(1, might(u) - (u.damage || 0));   // §142.4: non-zero, reaching Might
+export async function assign(s, players, side, total, targets) {
+  const out = new Map(), pool = targets.slice();
+  let left = total;
+  while (left > 0 && pool.length) {
+    const t = Math.min(...pool.map(tier)), now = pool.filter((u) => tier(u) === t);
+    const o = await ask(s, players, side, "assign", now.map((u) => ({ id: `hit:${u.id}`, label: `Assign ${Math.min(left, lethalNeed(u))} to ${u.card.n} (${u.id}, ${might(u)} Might, ${u.damage || 0} damage)`, unit: u })));
+    const u = o.unit, amt = pool.length === 1 ? left : Math.min(left, lethalNeed(u));
+    out.set(u, amt); left -= amt; pool.splice(pool.indexOf(u), 1);
+  }
+  return out;
+}
+
+async function combatSteps(s, players, bf) {
+  const c = s.combat, b = s.bfs[bf];
+  const role = (r) => s.players.flatMap((p) => p.units).filter((u) => u.at === bf && u.role === r);
+  const att = role("attacker"), def = role("defender");
+  if (att.length && def.length) {                                    // §467.1: both still there
+    const sum = (us) => us.reduce((n, u) => n + might(u), 0);
+    const [aSum, dSum] = [sum(att), sum(def)];                        // §467.2.a–b: current Might, summed before anything is dealt
+    const byA = await assign(s, players, c.attacker, aSum, def);      // §467.2.c: the attacker assigns first
+    const byD = await assign(s, players, c.defender, dSum, att);
+    for (const [u, n] of [...byA, ...byD]) u.damage = (u.damage || 0) + n;   // §467.2.d: dealt together
+    log(s, `combat at ${b.name}: ${who(c.attacker)} ${aSum} Might against ${who(c.defender)} ${dSum}`);
+  }
+  // §468.1: the Combat Cleanup: lethal kills (3a), then heal all units (3c), then recall attackers if defenders remain (3d)
+  for (const p of s.players) for (const u of p.units.slice()) if (u.damage > 0 && u.damage >= might(u)) kill(s, u);
+  for (const p of s.players) for (const u of p.units) u.damage = 0;
+  let recalled = false;
+  if (role("defender").length) for (const u of role("attacker")) { u.at = -1; recalled = true; log(s, `${u.card.n} is recalled`); }   // §456: not a move
+  // §468.3: the result
+  const present = [0, 1].filter((x) => unitsAt(s, x, bf).length);
+  const result = recalled || present.length !== 1 ? "no result" : `${who(present[0])} wins`;
+  // §468.5: with nothing staged again here, the side left establishes control (a Conquer if unscored); none left, uncontrolled
+  if (present.length === 1) {
+    const w = present[0]; b.contested = null;
+    if (b.ctrl !== w) { b.ctrl = w; score(s, w, bf, "conquer"); }
+  } else if (!present.length) { b.contested = null; b.ctrl = null; }
+  // (both present can't follow a recall here; §468.3.d.1 would stage another showdown and combat, which cleanup does.)
+  s.combat = null;                                                    // §468.7: combat ends, designations go in cleanup (§323.2)
+  log(s, `combat at ${b.name} ends: ${result}`);
   cleanup(s);
 }
 

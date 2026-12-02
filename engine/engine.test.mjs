@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { newGame, viewFor, VICTORY } from "./state.mjs";
 import { startTurn, endTurn, setup, options, apply, payPlan, score, cleanup, playGame, ask, settle, groupMove } from "./turn.mjs";
 import { randomPlayer } from "./players/random.mjs";
+import { loadCatalog } from "../scripts/state.mjs";
 
 let failed = 0;
 const t = async (label, fn) => { try { await fn(); console.log(`  ok   ${label}`); } catch (e) { failed++; console.log(`  FAIL ${label} — ${e.message.split("\n")[0]}`); } };
@@ -131,11 +132,6 @@ await t("control lapses when the last unit leaves, in an Open state (§323.5)", 
   await act(s, 0, `move:${u.id}:-1`);
   assert.equal(s.bfs[0].ctrl, null);
 });
-await t("a move into a battlefield holding enemy units is not offered yet (combat steps are slice 2)", () => {
-  const s = game(); mainOf(s); const u = unit(s, 0, C.grunt); unit(s, 1, C.grunt, 0); s.bfs[0].ctrl = 1;
-  assert.ok(!options(s, 0).some((x) => x.id === `move:${u.id}:0`)); assert.ok(options(s, 0).some((x) => x.id === `move:${u.id}:1`));
-});
-
 console.log("showdowns (§190.3, §323, §342–348)");
 // A player that answers from a script of ids, then passes (or keeps), and records every question it was asked.
 const scripted = (side, script = [], seen = []) => ({ choose: ({ kind, options }) => {
@@ -212,7 +208,9 @@ await t("Contested goes when its side has no units there and nothing is ongoing 
 await t("both sides at a Contested battlefield stage a combat, and an ongoing showdown becomes a combat showdown (§323.8, §323.13)", () => {
   const s = game(); s.bfs[0].contested = 0; unit(s, 0, C.grunt, 0); unit(s, 1, C.grunt, 0);
   s.showdown = { bf: 0, combat: false, focus: 0 };
-  cleanup(s); assert.equal(s.bfs[0].stagedCombat, true); assert.equal(s.showdown.combat, true);
+  cleanup(s); assert.equal(s.showdown.combat, true); assert.equal(s.showdown.focus, 0, "focus kept (§466.2.c.1.b)");
+  assert.deepEqual(s.combat, { bf: 0, attacker: 0, defender: 1 });
+  assert.deepEqual(s.players.map((p) => p.units[0].role), ["attacker", "defender"], "designations (§323.2, §466.2.c.3)");
 });
 await t("with two showdowns staged, the turn player picks which begins (§323.11)", async () => {
   const s = game(); mainOf(s); unit(s, 0, C.grunt, 0); unit(s, 0, C.grunt, 1); s.bfs[0].contested = 0; s.bfs[1].contested = 0;
@@ -221,6 +219,99 @@ await t("with two showdowns staged, the turn player picks which begins (§323.11
   assert.deepEqual(seen.find((q) => q.kind === "showdown-at").ids, ["at:0", "at:1"]);
   assert.ok(s.log.find((e) => /^showdown at/.test(e.text)).text.startsWith(`showdown at ${s.bfs[1].name}`), "battlefield 1 first, as picked");
   assert.equal(s.bfs[0].ctrl, 0); assert.equal(s.bfs[1].ctrl, 0); assert.equal(s.players[0].score, 2);
+});
+
+
+console.log("combat (§461–468)");
+const tank = { c: "T-K", n: "Wall", t: "Unit", d: ["Order"], e: 1, m: 3, x: "[Tank] (I must be assigned combat damage first.)" };
+const back = { c: "T-K2", n: "Archer", t: "Unit", d: ["Order"], e: 1, m: 1, x: "[Backline] (I must be assigned combat damage last.)" };
+const brute = { c: "T-AS", n: "Brute", t: "Unit", d: ["Order"], e: 1, m: 2, x: "[Assault 2] (+2 :rb_might: while I'm an attacker.)" };
+const guard = { c: "T-SH", n: "Guard", t: "Unit", d: ["Order"], e: 1, m: 1, x: "[Shield] (+1 :rb_might: while I'm a defender.)" };
+const plain = (m, n = `M${m}`) => ({ c: `T-${n}`, n, t: "Unit", d: ["Order"], e: 1, m, x: "" });
+// A at base moves into B's battlefield 0; both pass the showdown unless scripted.
+const attack = async (aCards, dCards, { pa = keep, pb = keep, setup: pre } = {}) => {
+  const s = game(); mainOf(s); s.bfs[0].ctrl = 1;
+  const as = aCards.map((c) => unit(s, 0, c)), ds = dCards.map((c) => unit(s, 1, c, 0));
+  if (pre) pre(s);
+  const [first, ...rest] = as;
+  await act(s, 0, `move:${first.id}:0`, [pa.choose ? pa : scripted(0, rest.map((u) => `with:${u.id}`)), pb]);
+  return { s, as, ds };
+};
+const alive = (s, side) => s.players[side].units.map((u) => u.card.n).sort().join(", ");
+
+await t("a move into enemy units is offered and opens a combat: the mover attacks, with focus first (§316.7.a, §466.2.c)", async () => {
+  const { s } = await attack([plain(1)], [plain(5)]);
+  assert.ok(s.log.some((e) => e.text === `combat showdown at ${s.bfs[0].name}; A has focus`));
+  assert.equal(s.combat, null, "and it ends");
+});
+await t("an attacker that loses dies at the battlefield; the defender holds it (§467, §468.5)", async () => {
+  const { s, ds } = await attack([plain(2)], [plain(5)]);
+  assert.equal(alive(s, 0), ""); assert.equal(ds[0].damage, 0, "the defender is healed (§468.1.a.1)");
+  assert.equal(s.bfs[0].ctrl, 1); assert.equal(s.players[0].score, 0);
+});
+await t("defenders still standing: attackers are recalled, exhausted; No Result; control stays (§468.1.a.2, §468.3.d)", async () => {
+  const { s, as } = await attack([plain(0)], [plain(0)]);              // no damage either way (lethal is non-zero, §142.4)
+  assert.equal(as[0].at, -1); assert.equal(as[0].ready, false);
+  assert.equal(s.bfs[0].ctrl, 1); assert.equal(s.bfs[0].contested, null); assert.equal(s.players[0].score, 0);
+  assert.ok(s.log.some((e) => /ends: no result/.test(e.text)));
+});
+await t("every defender dead, an attacker left: the attacker conquers (§468.5, §468.5.d)", async () => {
+  const { s, as } = await attack([plain(5)], [plain(2), plain(2, "M2b")]);
+  assert.equal(alive(s, 1), ""); assert.equal(as[0].at, 0); assert.equal(s.bfs[0].ctrl, 0); assert.equal(s.players[0].score, 1);
+  assert.equal(as[0].damage, 0, "4 damage on a 5, healed");
+});
+await t("everyone dead: the battlefield is uncontrolled, no one scores (§468.5.b)", async () => {
+  const { s } = await attack([plain(3)], [plain(3)]);
+  assert.equal(alive(s, 0) + alive(s, 1), ""); assert.equal(s.bfs[0].ctrl, null); assert.equal(s.players[0].score + s.players[1].score, 0);
+});
+await t("lethal in full before the next unit, the last takes the rest: 5 into two 3s kills one (§467.2.c.3–4)", async () => {
+  const { s } = await attack([plain(5)], [plain(3, "Left"), plain(3, "Right")], { pa: scripted(0, ["hit:"]) });
+  assert.equal(s.players[1].units.length, 1, "3 then 2: one dies");
+});
+await t("the attacker picks the order within a tier (§467.2.c.7)", async () => {
+  const pick = (name) => ({ choose: ({ kind, options }) => kind === "assign" ? options.find((o) => o.label.includes(name)).id : (options.find((o) => o.id === "pass" || o.id === "done") || options[0]).id });
+  const one = await attack([plain(3)], [plain(3, "Left"), plain(5, "Right")], { pa: pick("Left") });
+  assert.equal(alive(one.s, 1), "Right");
+  const two = await attack([plain(3)], [plain(3, "Left"), plain(5, "Right")], { pa: pick("Right") });
+  assert.equal(alive(two.s, 1), "Left, Right", "3 into the 5 kills nothing");
+});
+await t("Tank is assigned first, Backline last (§815, §826, §467.2.c.6)", async () => {
+  const { s } = await attack([plain(4)], [back, plain(2), tank]);    // the attacker would pick the Archer first if it could
+  assert.equal(alive(s, 1), "Archer, M2", "3 on the Wall, 1 on the 2, nothing on the Archer");
+});
+await t("Assault counts while attacking, Shield while defending (§807.1.c, §814.1)", async () => {
+  const { s } = await attack([brute], [plain(3)]);                    // the Brute attacks at 4: kills the 3, survives its 3
+  assert.equal(alive(s, 1), ""); assert.equal(alive(s, 0), "Brute"); assert.equal(s.players[0].score, 1);
+  const g = await attack([plain(1)], [guard]);                          // Guard defends at 2: survives 1, kills the 1
+  assert.equal(alive(g.s, 1), "Guard"); assert.equal(alive(g.s, 0), "");
+});
+await t("damage is dealt together: both 3s die even though the attacker assigns first (§467.2.c.1.a)", async () => {
+  const { s } = await attack([plain(3)], [plain(3)]);
+  assert.ok(s.log.some((e) => /M3 dies/.test(e.text))); assert.equal(s.players[0].trash.length + s.players[1].trash.length, 2);
+});
+await t("the defender's Reaction unit joins the fight at the battlefield they control, as a defender (§466.2.c.3.a)", async () => {
+  let id;
+  const { s } = await attack([plain(3)], [plain(2)], { setup: (s) => { runes(s, 1, 1); give(s, 1, shen); id = s.players[1].hand.at(-1).id; },
+    pb: { choose: ({ options }) => (options.find((o) => o.id === `play:${id}:0`) || options.find((o) => o.id === "pass") || options[0]).id } });
+  // alone, the 2 dies to the 3 and the 3 conquers; with the Guard, 2 + 2 kill the 3 and one of them lives
+  assert.equal(s.players[1].units.length, 1); assert.equal(alive(s, 0), ""); assert.equal(s.bfs[0].ctrl, 1);
+  assert.ok(s.log.some((e) => /B plays Quick Guard to/.test(e.text)));
+});
+
+// The same fights as lib/fight.test.mjs, with real cards whose text here is Might and keywords only: the two engines agree.
+const real = await loadCatalog();
+const R = (...ns) => ns.map((n) => real.cards.find((c) => c.n === n && !c.v));
+await t("cross-check with lib/fight.test.mjs: Astral Heron (7) beats Staunch Survivor (Shield 2) and Traveling Merchant", async () => {
+  const { s } = await attack(R("Astral Heron"), R("Staunch Survivor", "Traveling Merchant")); assert.equal(s.bfs[0].ctrl, 0); assert.equal(alive(s, 0), "Astral Heron");
+});
+await t("cross-check: Traveling Merchant into Tideturner trades", async () => {
+  const { s } = await attack(R("Traveling Merchant"), R("Tideturner")); assert.equal(alive(s, 0) + alive(s, 1), "");
+});
+await t("cross-check: Vanguard Sergeant's 4 goes on Stormclaw Ursine (Tank) first; the Skulker lives", async () => {
+  const { s } = await attack(R("Vanguard Sergeant"), R("Stormclaw Ursine", "Shipyard Skulker")); assert.equal(alive(s, 1), "Shipyard Skulker, Stormclaw Ursine");
+});
+await t("cross-check: Evelynn, Entrancing (Backline) is assigned last; the Skulker dies, she lives", async () => {
+  const { s } = await attack(R("Vanguard Sergeant"), R("Evelynn, Entrancing", "Shipyard Skulker")); assert.equal(alive(s, 1), "Evelynn, Entrancing");
 });
 
 console.log("winning (§194.2, §473.1.b, §432)");
@@ -266,11 +357,13 @@ console.log("fuzz: 300 random games");
 for (const c of [shen, ambusher]) cat.BY.set(c.c, c);
 const FUZZ = { ...LIST, "T-G": 17, "T-S": 4, "T-M": 3 };
 await t("300 random games end without a crash, an illegal answer, or a card out of place", async () => {
-  let ended = 0, reactions = 0, ambushes = 0;
+  let ended = 0, reactions = 0, ambushes = 0; const combats = {};
   for (let i = 0; i < 300; i++) {
     const s = newGame(FUZZ, FUZZ, cat, { seed: 1000 + i, first: i % 2 });
     await playGame(s, [randomPlayer(2 * i + 1), randomPlayer(2 * i + 2)]);
-    assert.equal(s.showdown, null, "no showdown left open");
+    assert.equal(s.showdown, null, "no showdown left open"); assert.ok(!s.combat, "no combat left open");
+    assert.ok(s.players.every((p) => p.units.every((u) => !u.role)), "no designation outlives its combat");
+    for (const e of s.log) { const m = /^combat at .* ends: (.*)$/.exec(e.text); if (m) combats[m[1].replace(/^[AB] /, "")] = (combats[m[1].replace(/^[AB] /, "")] || 0) + 1; }
     let inShowdown = false;
     for (const e of s.log) {
       if (/^showdown at/.test(e.text)) inShowdown = true; else if (/^the showdown at .* closes/.test(e.text)) inShowdown = false;
@@ -289,7 +382,8 @@ await t("300 random games end without a crash, an illegal answer, or a card out 
   }
   assert.ok(ended > 0, "some games reach a winner");
   assert.ok(reactions > 0 && ambushes > 0, `showdowns saw plays (${reactions} Reactions, ${ambushes} Ambushes)`);
-  console.log(`       (${ended} of 300 reached a winner; ${reactions} Reaction and ${ambushes} Ambush plays in showdowns)`);
+  assert.ok(combats.wins > 0, "combats are fought and won");
+  console.log(`       (${ended} of 300 reached a winner; ${reactions} Reaction and ${ambushes} Ambush plays in showdowns; combats: ${JSON.stringify(combats)})`);
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
