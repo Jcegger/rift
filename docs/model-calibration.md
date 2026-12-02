@@ -28,6 +28,38 @@ So the jobs are split:
 - **Misreads are fixed whatever the numbers do.** Play-policy changes need a trace that shows a clear, general mistake,
   and a calibration that doesn't get worse.
 
+## 2 Dec: replaying a column, and what didn't move it
+
+**A re-run of the same command is not the same model.** `calibrate` plays each legend's best-placed list, and
+`data/decks.json` gains lists every day. Re-running the 30 Nov command on 2 Dec gave r 0.12 (fitted 0.08) instead of
+−0.07 (fitted −0.16), with no code change. Two flags fix it (8e908ad): `--until D` ignores lists dated after D, and
+`--legend-set <saved.json>` takes the saved column's legends. With both, the 30 Nov column reproduces exactly: 0 of 20
+legend entries and 0 of 380 pairs differ. The games are seeded, so any difference after that comes from a code change.
+The command:
+
+```
+scripts/rift calibrate --legends 20 --real-since 2026-11-23 --legal --until 2026-11-30 --legend-set docs/calibration-model.json --save docs/calibration-model-<name>.json
+```
+
+Compare per legend against `docs/calibration-model-step1.json` (the code at 09394bd). Don't use `--write` (it replaces
+this file). Don't compare a live-input run with a saved column.
+
+| Run (frozen inputs) | r (95%) | fitted r (95%) | mean error | spread |
+|---|---|---|---|---|
+| 30 Nov column | −0.11 (−0.53 to 0.35) | −0.16 (−0.28 to 0.03) | 16.5 | 20–80% |
+| Step 1: the defender's Scorn of the Moon Energy (09394bd) | −0.11 | −0.16 | 16.5 | 20–80% |
+| Step 2: Main 4 off (`--no-defend-all`) | −0.11 | −0.17 (−0.29 to 0.03) | 16.5 | 19–80% |
+
+- **Step 1** is a real misread, now fixed: a Reaction Add works whenever its controller must pay (§430.3, §445.2.c), so
+  the defending Diana has the legend's 1 Energy in our showdowns unless her own turn spent it. It moved 6 of 20
+  legends by 0.9 points or less.
+- **Step 2** moved no legend more than 2.9 points (Ornn +2.9, Lillia −2.9). Main 4 stays on.
+- **The top and bottom don't move:** Viktor 80% (real 52%), Mordekaiser 69% (42%), Volibear 65% (29%); Diana 19% (51%),
+  Ornn 23% (48%), Irelia 30% (56%).
+- **List choice doesn't explain it either** (`notes/miss-trace-2026-12-02.md`): Viktor's top five lists win 72–82%,
+  Diana's 18–39%, against the same field. The list picked does move a legend by 10–20 points, though; Diana's
+  best-placed list is her worst in the model.
+
 ## 30 Nov: the first post-ban weekend
 
 A fresh model column on current master (after Flow and the 27–28 Nov fixes), against post-ban real data:

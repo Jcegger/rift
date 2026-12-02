@@ -4,7 +4,7 @@ Where the last session stopped. Rewrite it at the end of a session; git is the l
 what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross-project list is one line per thread in
 `~/projects/dotclaude/HUB.md`.
 
-**Updated:** 2026-11-30 (three state-loss bugs in model games fixed, `calibrate --legal`; post-ban re-read, re-count and calibration; daily refresh red 25–30 Nov, fixed 6643f37)
+**Updated:** 2026-12-02 (calibration now replays exactly: `--until`/`--legend-set`; Main 4 and the defender's legend Energy tried, neither moves r; miss trace started, `notes/miss-trace-2026-12-02/`; Sivir list still locked)
 
 ## State
 
@@ -79,7 +79,14 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
    **Recalibrated 30 Nov evening** (`docs/model-calibration.md` "30 Nov, evening"; column saved): no gain, r −0.17
    (RiftLite fitted) and −0.14 (RiftAtlas post-ban). The model is too extreme (20–82% vs real 32–66%): proactive legends
    overrated (Viktor, Mordekaiser, Volibear, Rengar), reactive ones underrated (Ornn, Diana, Irelia, Lillia, Azir).
-   Card-reading fixes no longer move it; **next is play policy**, measured against the saved column with `--model-from`. Leads: one careful pass over the rest of the solver→match mapping (granted
+   Card-reading fixes no longer move it. **2 Dec (`docs/model-calibration.md` "2 Dec", `notes/miss-trace-2026-12-02/README.md`):**
+   a calibration re-run isn't the same model unless the inputs are frozen (the daily refresh adds lists), so every change
+   is now compared on the frozen 30 Nov inputs against `docs/calibration-model-step1.json` (the code at 09394bd; run the
+   command in "2 Dec"). Main 4 off and the defender's Scorn of the Moon Energy (09394bd) each moved no legend more than
+   2.9 points and left r at −0.11 (fitted −0.16). Discard choice and list choice don't explain the extremes either (Viktor
+   72–82% with every top-5 list against 52% real; Diana 18–39% against 51%). **Next: the Viktor trace**, which is ahead
+   from turn 1 (Recruit each turn, Sprite Fountain ×3); read his first three turns against the rules and compare his real
+   points by turn 4 (list in the README's "Next"). Then Mordekaiser and Volibear, then the reactive side with hold-up. Leads: one careful pass over the rest of the solver→match mapping (granted
    keywords other than Temporary, copy effects on existing units), and trace the overrated legends (Mordekaiser, Volibear)
    and `match.mjs` "Main 4" (every ready unit sent to defend). Ornn/Irelia's low numbers were traced 25 Nov
    (`notes/miss-trace-2026-11-25.md`): the model never holds runes for reactions; that's policy and waits on the bar.
@@ -108,6 +115,15 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 ## Decided
 
+- 2026-12-02: model changes are compared on frozen inputs (`calibrate --until D --legend-set <saved.json>`), against
+  `docs/calibration-model-step1.json`. Why: the same command on live data moved r by about 0.2 in two days.
+- 2026-12-02: a defending Diana gets her legend's showdown Energy in our fights (09394bd; §430.3, §445.2.c). Why: a
+  misread; kept though it moves nothing (reading fixes stand whatever the numbers do).
+- 2026-12-02: no Sivir list verdict from the model, and the list stays locked, until the model's top and bottom are
+  explained. Why: a 20-point error on whole legends rules out one-card swaps. Real data backed only the Ride the Wind cut
+  (−1.27 a copy, now aged out of the archive); the Switcheroo ×3, Ezreal #3, Recital-over-Tomb and v2-shelved calls were
+  model-only, on runs from before the 30 Nov fixes.
+
 - 2026-11-30: post-ban calibrations use `--legal`. Why: a banned list as an opponent skews every legend's column.
 - 2026-11-30: the goal is a model good enough to build decks from (Jay); until it meets the bar, verdicts stay on real data.
 - 2026-11-30: promo printings under their own set code resolve through `cards.json` `aliases` (from dotgg's
@@ -132,6 +148,9 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 ## Rejected
 
+- 2026-12-02: Main 4 off as the default (`--no-defend-all`): largest move 2.9 points, r and mean error unchanged.
+- 2026-12-02: blaming the solver's discard choice (Diana discards about 1 card a game, spread over her list) and the
+  best-placed-list choice (Viktor stays above 70%, Diana below 40% with every top-5 list). Both leave the extremes alone.
 - 2026-11-25: `--equip W` (a value per attached Equipment). Ornn already attaches about 86%; with it he won 3 of 20,
   without it 5.
 - 2026-11-25: chasing r with play-policy tweaks; none passed the bar.
