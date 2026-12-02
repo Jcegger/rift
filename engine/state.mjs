@@ -2,6 +2,7 @@
 // seed, and shown to a player agent through `viewFor` without anything hidden leaking.
 // Design and phases: engine/README.md. Rules cited by § number come from docs/rules.md and docs/rules-full.md.
 import { next, shuffle } from "./rng.mjs";
+import { might } from "./units.mjs";
 
 export const VICTORY = 8;          // §487.3 (1v1)
 export const BATTLEFIELDS = 2;     // §487.4
@@ -38,7 +39,7 @@ export function newGame(listA, listB, cat, { seed = 1, first = 0 } = {}) {
     scored: [[false, false], [false, false]],   // scored[side][battlefield]: §472, once per battlefield per turn
     channelled: [false, false],                  // has this side had its first Channel Phase (§487.7)
     showdown: null,                              // { bf, combat, focus } while a showdown is open (§342–348)
-    chain: [],                                   // §327–340: { id, card, owner, ctrl, target }, newest last; the turn is Closed while it has items
+    chain: [],                                   // §327–340: { id, card, owner, ctrl, targets }, newest last; the turn is Closed while it has items
     bfs: [], players: [] };
   const decks = [deckFor(listA, cat), deckFor(listB, cat)];
   decks.forEach((d, side) => {
@@ -83,14 +84,14 @@ export const who = (side) => (side === 0 ? "A" : "B");
 // The most a side may see of the game: everything public, its own hand, and only the count of the other's (§108.7.e).
 export function viewFor(s, side) {
   const me = s.players[side], op = s.players[other(side)];
-  const unit = (u) => ({ id: u.id, name: u.card.n, might: u.card.m ?? 0, damage: u.damage || 0, ready: u.ready, at: u.at });
+  const unit = (u) => ({ id: u.id, name: u.card.n, might: might(u), damage: u.damage || 0, ready: u.ready, at: u.at, stunned: !!u.stun, buffed: !!u.buff });
   const pub = (p) => ({ score: p.score, handCount: p.hand.length, deckCount: p.deck.length, runes: p.runes.map((r) => ({ id: r.id, d: r.d, ready: r.ready })),
     runeDeckCount: p.runeDeck.length, units: p.units.map(unit), gear: p.gear.map((g) => ({ id: g.id, name: g.card.n, ready: g.ready })),
     trash: p.trash.map((c) => c.card.n), banish: p.banish.map((c) => c.card.n), legend: { name: p.legend.card.n, ready: p.legend.ready },
     champion: p.champ ? p.champ.card.n : null });
   return { side, turn: s.turn, active: s.active, phase: s.phase, victory: VICTORY,
     showdown: s.showdown ? { ...s.showdown } : null,
-    chain: s.chain.map((i) => ({ id: i.id, name: i.card.n, text: i.card.x || "", controller: i.ctrl, target: i.target })),   // public (§328)
+    chain: s.chain.map((i) => ({ id: i.id, name: i.card.n, text: i.card.x || "", controller: i.ctrl, targets: i.targets })),   // public (§328)
     bfs: s.bfs.map((b, i) => ({ i, name: b.name, ctrl: b.ctrl, contested: b.contested, scoredThisTurn: s.scored[side][i] })),
     me: { ...pub(me), hand: me.hand.map((c) => ({ id: c.id, name: c.card.n, text: c.card.x || "", cost: { e: c.card.e || 0, p: c.card.p || 0, d: c.card.d || [] }, type: c.card.t, might: c.card.m ?? null })) },
     opponent: pub(op), log: s.log.slice(-40).map((e) => `T${e.turn} ${e.text}`) };

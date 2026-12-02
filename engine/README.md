@@ -28,7 +28,7 @@ forth. This engine has one state and gives both players priority wherever the ru
 |---|---|---|
 | 1 | state, setup, mulligan, the six phases, paying, move and play of units and gear, scoring (Hold, Conquer, the eighth-point gate), burn out, cleanup, the hidden view, a random player | done 2 Dec |
 | 2 | chain, priority, showdowns, combat (§330–348, §461–468): reactions on the opponent's turn and holding runes become real choices | done 2 Dec |
-| 3 | card effects: an executor over `compile()`; a game refuses to start when a card in either list has an op it can't run | |
+| 3 | card effects: an executor over `compile()`; a game refuses to start when a card in either list has an op it can't run | in three slices, below |
 | 4 | players: heuristic and a `claude -p` agent (capped), with a shared playbook per legend | |
 | 5 | the deciding test: agent Viktor against Diana and Ornn, 10 games each | |
 
@@ -65,25 +65,48 @@ If the agents also give him 9 or more, missing reactive play isn't the cause.
    Synthetic ops (`engine/effects.mjs`: damage, recall, counter, draw) carried as `card.fx`; a catalog spell has none, so
    real-card games are unchanged until phase 3.
 
+## Phase 3 in three slices (each ends with tests, `node engine/coverage.mjs` and a commit)
+
+Census of the pool (`compile()` over 1,423 cards): 104 ops, 75 triggers, 81 statics; spells are 330 `spell` abilities, then
+233 activated, 173 `play`, 39 `attack`, 33 `conquer`. The old executor is `lib/turn.mjs` (2,350 lines); this one is built by
+slice so each op is pinned by a § number, and `unrunnable(card)` names every card the engine can't run yet.
+
+1. **Spells (done 2 Dec): 31 of 271 real spells run.** Not `compile()`: it drops what the old solver didn't need ("Deal 3 to
+   a unit. If this kills it, draw 1." compiled to damage plus an unconditional draw; "Kill an enemy Chaos unit or gear" to "kill
+   a unit"). `engine/read.mjs` reads a spell itself, strictly: every sentence must match one of a few anchored shapes in full
+   (deal, kill, stun, buff, ready, exhaust, heal, recall, return, give ±N M this turn [to a minimum of 1 M], draw, counter a
+   spell, each with a target phrase), or the card is unrunnable and the sentence is the reason. `engine/effects.mjs` turns the
+   reading into a plan: one slot per chosen target, chosen as the spell is played (§355), re-checked as it resolves (§359.3.e);
+   `resolve` is async so an effect may ask (`optional`, unused so far). Units gain `stun`, `buff` and `mods` (`engine/units.mjs`:
+   Might and keyword grants that end with the turn or the combat; a Stunned unit adds no combat damage, §424.1.b).
+   `node engine/coverage.mjs Spell -v` lists every spell it can't run, with the sentence that stops it. Next blockers, by count:
+   [Repeat] 11, "Choose a unit." 8 (a choice that later sentences refer to), the fight sentence 7, modal "Choose one" 7,
+   "Kill a gear." 5, Look at the top N cards 3+3, Move 3, "Give it [Temporary]" 3.
+2. **Permanents:** play triggers, activated abilities (incl. Add), the other triggers (they open a chain that keeps focus,
+   §346.1), the keywords (Deflect, Ganking, Accelerate, Hidden, Ambush, Deathknell, Equip, Temporary), tokens, gear, Legion.
+3. **Statics and the rest:** auras, cost reducers, legends, real cost symbols, conditions and modes, then the startup gate
+   (a game refuses to start on a card with an op it can't run) over every list in the pool.
+
 Run phase 2 on Opus (`/model opus`): the priority and focus ordering is where a quiet mistake would rebuild the old
 model's blind spot. Phases 3 and 4 are repetitive and well tested, so the default `opusplan` is enough.
 
 ## Limits so far (so the next slice knows where to start)
 
-- Spells are played only when they carry a synthetic `fx` (`engine/effects.mjs`); phase 3 replaces `fxOf` with an executor
-  over `compile()`, and then every catalog spell is offered. Activated abilities (including Add abilities, which resolve at
-  once, §337.2, and may be used while paying, §357.1.a), triggered abilities (a chain they open keeps focus, §346.1), legend
-  abilities, Hidden, Accelerate, Gold, [Quick-Draw] and granted timing (Kai'Sa, Jarvan) are phase 3.
+- A spell is played only when `engine/read.mjs` reads every sentence of it. Gear targets, "choose X, then …it…", two-target
+  effects (Challenge), modes, conditions ("if it dies", "if you do"), Move, tokens, [Repeat], [Flow], [Temporary] and look-at-the-deck
+  effects are slices 2–3. Costs: power is paid in the first domain; a two-domain card's symbols aren't read yet (slice 3).
+- Hidden (playing face down) isn't offered; the [Hidden] line is ignored, so such a spell is played normally.
+- `data/errata.json` can lose the brackets on a keyword: Disintegrate's errata text reads "Action (…)" with no `[Action]`, so
+  `timing()` finds no timing for it. One card today, and the strict reader refuses it anyway ("If this kills it, do this: …").
+- Statics are not read: cost reducers, "can't be chosen", damage prevention, [Deflect], untargetable. A spell can target a unit
+  its text should protect until slice 3.
 - A player whose only option is a pass isn't asked (`ask`); it counts as their pass.
-- A target is matched by its unit id. A unit that leaves the board and comes back would keep its id, though by §359.3.e.4 it's
-  a new object; nothing returns a unit from a non-board zone before phase 3, which must give it a fresh id.
-- Power is paid in the card's first domain (or any, for a domainless card); a two-domain card's symbols aren't read yet.
-  Phase 3 reads the real cost symbols.
-- The Temporary check reads the printed keyword only (tokens come with phase 3).
-- Might is printed Might plus printed [Assault]/[Shield]; buffs, granted keywords, "I don't deal combat damage", damage
-  prevention and combat triggers are phase 3. Recall-on-a-standing-defender is tested with 0-Might units, the only way it
-  happens without effects.
+- A target is matched by its unit id. A unit that bounces gets a new id with its new card (§359.3.e.4), so an old target goes
+  stale, as it should; nothing returns a unit from the trash yet.
+- Activated abilities (incl. Add, §337.2, §357.1.a), triggered abilities (a chain they open keeps focus, §346.1), legend
+  abilities, Accelerate, Gold, [Quick-Draw] and granted timing (Kai'Sa, Jarvan) are slice 2.
+- The Temporary check reads the printed keyword only (tokens come with slice 2).
 
 ## Run
 
-`node engine/engine.test.mjs` (also in `scripts/check.mjs`, section "The engine").
+`node engine/engine.test.mjs` (also in `scripts/check.mjs`, section "The engine"); `node engine/coverage.mjs [Spell|Unit|Gear|Legend] [-v]`.

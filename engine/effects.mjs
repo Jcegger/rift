@@ -1,50 +1,144 @@
-// What a spell does: phase 2 slice 3 of engine/README.md. A few synthetic ops, carried on a test card as `fx`, so the chain
-// (§327–340) can be tested before card effects exist. Phase 3 replaces `fxOf` with an executor over `lib/cardtext.mjs`
-// `compile()`; until then a catalog spell has no `fx` and is never offered.
+// What a spell does: phase 3 slice 1 of engine/README.md. `planOf(card)` turns a spell's text into a plan the chain can run: its effects in order,
+// and a slot for each unit (or spell) the player chooses as it is played (§355).
+// The text is read by `engine/read.mjs`, strictly: a card with a sentence it doesn't read in full has no plan and is never offered
+// (`unrunnable(card)` lists the sentences). Not `compile()`, which drops conditions the old solver didn't need.
 //
+// Test cards may carry a synthetic `fx` instead (the chain tests, so each pins one rule without card data):
 //   fx = { op: "damage", n, target: "unit-bf" }           deal n to a unit at a battlefield
 //        { op: "recall", target: "friendly-unit-bf" }      recall a friendly unit at a battlefield (§456: not a move)
 //        { op: "counter", target: "spell" }                counter a spell on the chain (§426)
 //        { op: "draw", n }                                 draw n
+import { readSpell } from "./read.mjs";
 import { draw, log, who } from "./state.mjs";
+import { ask } from "./ask.mjs";
+import { might, kill, bounce } from "./units.mjs";
 
-export const fxOf = (card) => card.fx || null;
+const SYN = {
+  "unit-bf": { who: "unit", kind: "unit", side: "any", where: "bf", choose: true },
+  "friendly-unit-bf": { who: "unit", kind: "unit", side: "friendly", where: "bf", choose: true },
+  spell: { who: "unit", kind: "spell", side: "any", where: "any", choose: true },
+};
+const plans = new WeakMap();
+// → { effects, slots, why }, or null while the engine can't run the card. Only spells so far (permanents: slice 2).
+export function planOf(card) {
+  if (!plans.has(card)) plans.set(card, build(card));
+  const p = plans.get(card);
+  return p.why.length ? null : p;
+}
+// Every reason the engine can't run the card yet: the sentences it doesn't read, in the card's own words.
+export const unrunnable = (card) => { planOf(card); return plans.get(card).why; };
 
-const unitById = (s, id) => s.players.flatMap((p) => p.units).find((u) => u.id === id) || null;
+function build(card) {
+  const plan = { effects: [], slots: [], why: [] };
+  if (card.t !== "Spell") { plan.why.push(`type ${card.t}`); return plan; }
+  if (card.fx) {                                                       // a synthetic test card
+    const t = card.fx.target ? SYN[card.fx.target] : null;
+    if (t) plan.slots.push(t);
+    plan.effects.push({ ...card.fx, target: t, ...(t ? { slot: 0 } : {}) });
+    return plan;
+  }
+  const { effects, why } = readSpell(card);
+  plan.why.push(...why);
+  for (const e of effects) {
+    if (e.target?.who === "each") plan.effects.push({ ...e, each: true });
+    else if (e.target) { plan.slots.push(e.target); plan.effects.push({ ...e, slot: plan.slots.length - 1 }); }
+    else plan.effects.push(e);
+  }
+  if (plan.slots.length > 2) plan.why.push("more than two targets");
+  return plan;
+}
 
-// Does `ref` still meet the target's requirements, for a spell controlled by `ctrl` (§358.1 when played, §359.3.e.2 when it
-// resolves)? A unit that left the board is not the same object, even if it came back (§359.3.e.4).
-function legal(s, kind, ctrl, ref, selfId) {
-  if (kind === "spell") return s.chain.find((i) => i.id === ref.id && i.id !== selfId) || null;   // §355.9.c: never itself
+// ── targets ─────────────────────────────────────────────────────────────────────────────
+const units = (s) => s.players.flatMap((p) => p.units);
+const unitById = (s, id) => units(s).find((u) => u.id === id) || null;
+
+// Does this unit fit what the spec asks, for a spell controlled by `ctrl` (§358.1 when played, §359.3.e.2 when it resolves)?
+function fits(spec, ctrl, u) {
+  if (spec.side === "friendly" && u.owner !== ctrl) return false;
+  if (spec.side === "enemy" && u.owner === ctrl) return false;
+  if (spec.where === "bf" && u.at < 0) return false;
+  if (spec.where === "base" && u.at >= 0) return false;
+  if (spec.tag && !(u.card.g || []).includes(spec.tag)) return false;
+  if (spec.stunned && !u.stun) return false;
+  if (spec.attacking && u.role !== "attacker") return false;
+  if (spec.defending && u.role !== "defender") return false;
+  if (spec.without && new RegExp(`\\[${spec.without}(?:\\s+\\d+)?\\]`, "i").test(u.card.x || "")) return false;
+  if (spec.max != null && might(u) > spec.max) return false;
+  if (spec.min != null && might(u) < spec.min) return false;
+  return true;
+}
+
+// A unit that left the board is not the same object, even if it came back (§359.3.e.4: it gets a new id when it does).
+function legal(s, spec, ctrl, ref, selfId) {
+  if (spec.kind === "spell") return s.chain.find((i) => i.id === ref.id && i.id !== selfId) || null;   // §355.9.c: never itself
   const u = unitById(s, ref.id);
-  if (!u || u.at < 0) return null;
-  if (kind === "friendly-unit-bf" && u.owner !== ctrl) return null;
-  return u;
+  return u && u.at !== undefined && fits(spec, ctrl, u) ? u : null;
 }
 
-// Every legal choice for a spell's target as it is played (§355). One entry with no ref when the spell has no target; none at
-// all when it needs a target and has no legal one, so it can't be played (§358.1).
-export function targetsFor(s, side, fx) {
-  if (!fx.target) return [{ key: "-", label: "", ref: null }];
-  if (fx.target === "spell") return s.chain.map((i) => ({ key: `i${i.id}`, label: ` targeting ${who(i.ctrl)}'s ${i.card.n}`, ref: { kind: "spell", id: i.id } }));
-  return s.players.flatMap((p) => p.units)
-    .filter((u) => legal(s, fx.target, side, { id: u.id }))
-    .map((u) => ({ key: `u${u.id}`, label: ` targeting ${who(u.owner)}'s ${u.card.n} (${u.id})`, ref: { kind: "unit", id: u.id } }));
+function candidates(s, ctrl, spec, selfId) {
+  if (spec.kind === "spell") return s.chain.filter((i) => i.id !== selfId).map((i) => ({ key: `i${i.id}`, label: `${who(i.ctrl)}'s ${i.card.n}`, ref: { kind: "spell", id: i.id } }));
+  return units(s).filter((u) => fits(spec, ctrl, u)).map((u) => ({ key: `u${u.id}`, label: `${who(u.owner)}'s ${u.card.n} (${u.id})`, ref: { kind: "unit", id: u.id } }));
 }
 
-// §340.1, §359.3.d: the newest item resolves and its card goes to its owner's trash. An illegal target makes the instruction
-// Ignored (§359.3.e.5–7); the spell still counts as played (§359.3.e.10). Damage is only marked here: the cleanup after the
-// resolution kills (§321.1, §323.4).
-export function resolve(s, item) {
-  const fx = fxOf(item.card), n = item.card.n;
-  const t = item.target ? legal(s, fx.target, item.ctrl, item.target, item.id) : null;
-  if (item.target && !t) log(s, `${n} mistargets: ignored (§359.3.e.5)`);
-  else if (fx.op === "damage") { t.damage = (t.damage || 0) + fx.n; log(s, `${n} deals ${fx.n} to ${t.card.n}`); }
-  else if (fx.op === "recall") { t.at = -1; log(s, `${n} recalls ${t.card.n}`); }
-  else if (fx.op === "counter") {                                       // §426.1.a: cleared from the chain, to the trash; no refund (§426.1.c)
-    s.chain.splice(s.chain.indexOf(t), 1);
-    s.players[t.owner].trash.push({ id: t.id, card: t.card, owner: t.owner });
-    log(s, `${n} counters ${t.card.n}`);
-  } else if (fx.op === "draw") { draw(s, item.ctrl, fx.n); log(s, `${who(item.ctrl)} draws ${fx.n}`); }
+// Every legal choice of targets as the spell is played (§355): one entry with none when it has no target; none at all when a
+// slot has no legal choice, so it can't be played (§358.1). Two instructions may choose one unit (Falling Star: docs/fundamentals.md).
+export function targetsFor(s, side, plan, selfId) {
+  if (!plan.slots.length) return [{ key: "-", label: "", refs: [] }];
+  let acc = [{ keys: [], labels: [], refs: [] }];
+  for (const spec of plan.slots) {
+    const cs = candidates(s, side, spec, selfId);
+    acc = acc.flatMap((x) => cs.map((c) => ({ keys: [...x.keys, c.key], labels: [...x.labels, c.label], refs: [...x.refs, c.ref] })));
+  }
+  return acc.map((x) => ({ key: x.keys.join(","), label: ` targeting ${x.labels.join(" and ")}`, refs: x.refs }));
+}
+
+// ── resolving (§340.1, §359.3) ──────────────────────────────────────────────────────────
+// The newest item resolves and its card goes to its owner's trash. A chosen target that no longer fits makes the instructions
+// that use it Ignored (§359.3.e.5–7); the spell still counts as played (§359.3.e.10). Damage is only marked here: the cleanup
+// after the resolution kills (§321.1, §323.4).
+export async function resolve(s, players, item) {
+  const plan = planOf(item.card), n = item.card.n;
+  const objs = plan.slots.map((spec, i) => (item.targets[i] ? legal(s, spec, item.ctrl, item.targets[i], item.id) : null));
+  let ignored = false;
+  for (const e of plan.effects) {
+    if (e.op === "choose") continue;
+    if (e.optional) {                                                   // "you may": the controller decides as it resolves
+      const o = await ask(s, players, item.ctrl, "optional", [{ id: "yes", label: `${n}: do it` }, { id: "no", label: `${n}: skip it` }]);
+      if (o.id === "no") continue;
+    }
+    let us = [];
+    if (e.each) us = units(s).filter((u) => fits(e.target, item.ctrl, u));
+    else if (e.slot != null) { const t = objs[e.slot]; if (!t) { ignored = true; continue; } us = [t]; }
+    for (const u of us) run(s, item, e, u, n);
+    if (e.op === "draw") { draw(s, item.ctrl, e.n); log(s, `${who(item.ctrl)} draws ${e.n}`); }       // §414
+    if (e.op === "score") { s.players[item.ctrl].score += e.n; log(s, `${n}: ${who(item.ctrl)} scores ${e.n}`); }   // §473.1.a.1: not bound by the Final Point rule
+  }
+  if (ignored) log(s, `${n} mistargets: ignored (§359.3.e.5)`);
   s.players[item.owner].trash.push({ id: item.id, card: item.card, owner: item.owner });
+}
+
+function run(s, item, e, t, n) {
+  const mod = (m) => { (t.mods ||= []).push(m); };
+  switch (e.op) {
+    case "damage": t.damage = (t.damage || 0) + e.n; log(s, `${n} deals ${e.n} to ${t.card.n}`); break;       // §418.1.b, §418.1.e
+    case "kill": kill(s, t); break;                                                                          // §429.1
+    case "stun": if (!t.stun) { t.stun = true; log(s, `${n} stuns ${t.card.n}`); } break;                      // §424.1.a.1: not again
+    case "buff": if (!t.buff) { t.buff = true; log(s, `${n} buffs ${t.card.n}`); } break;                      // §427.1.b.1: one at most
+    case "might": {                                                                                          // §475 layers aside, a +/- Might grant
+      let d = e.n;
+      if (e.floor != null && d < 0) d = Math.min(0, Math.max(d, e.floor - might(t)));                                      // "to a minimum of N M"
+      mod({ n: d, until: e.until }); if (e.keyword) mod({ kw: e.keyword, kn: e.kn, until: e.until });
+      log(s, `${n} gives ${t.card.n} ${d >= 0 ? "+" : ""}${d} Might`); break;
+    }
+    case "keyword": for (const k of e.keywords || [e.keyword]) mod({ kw: k, kn: e.n ?? 1, until: e.until }); log(s, `${n} gives ${t.card.n} ${(e.keywords || [e.keyword]).join(", ")}`); break;
+    case "bounce": if (t.card) { bounce(s, t); log(s, `${n} returns ${t.card.n} to hand`); } break;
+    case "recall": t.at = -1; log(s, `${n} recalls ${t.card.n}`); break;                                      // §456: not a move
+    case "ready": t.ready = true; break;                                                                     // §416.1.b: already ready, nothing happens
+    case "exhaust": t.ready = false; break;                                                                  // §415.1.b
+    case "heal": t.damage = 0; break;                                                                        // §419.1
+    case "counter":                                                                                          // §426.1.a: cleared from the chain, to the trash; no refund (§426.1.c)
+      s.chain.splice(s.chain.indexOf(t), 1);
+      s.players[t.owner].trash.push({ id: t.id, card: t.card, owner: t.owner });
+      log(s, `${n} counters ${t.card.n}`); break;
+  }
 }

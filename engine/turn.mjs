@@ -3,22 +3,14 @@
 //
 // A player is `{ choose({ view, kind, options }) → option id }` (sync or async). Every decision goes through `ask`, which
 // accepts only an offered id, so a player (random, heuristic or an agent) can only ever make a legal move.
-import { VICTORY, other, unitsAt, log, draw, who, viewFor } from "./state.mjs";
+import { VICTORY, other, unitsAt, log, draw, who } from "./state.mjs";
 import { next, shuffle } from "./rng.mjs";
-import { fxOf, targetsFor, resolve } from "./effects.mjs";
+import { planOf, targetsFor, resolve } from "./effects.mjs";
+import { ask } from "./ask.mjs";
+import { might, strike, kill, hasKw, expire } from "./units.mjs";
+export { ask, might, kill };
 
 const MAX_HAND_SETASIDE = 2;   // §117: set aside up to 2 cards at the mulligan
-
-// ── deciding ────────────────────────────────────────────────────────────────────────────
-export async function ask(s, players, side, kind, options) {
-  if (options.length === 1) return options[0];
-  const id = await players[side].choose({ view: viewFor(s, side), kind, options: options.map((o) => ({ id: o.id, label: o.label })) });
-  const hit = options.find((o) => o.id === id);
-  if (hit) return hit;
-  log(s, `${who(side)} answered ${JSON.stringify(id)}, not offered for ${kind}; the default was used`);
-  s.badAnswers = (s.badAnswers || 0) + 1;
-  return options.find((o) => o.id === "pass" || o.id === "done") || options[0];
-}
 
 // ── paying (§164.2, §357): Energy by exhausting ready runes, Power by recycling runes of the cost's domain ──────────────
 // "max(E, P) runes on the board, at least E of them READY": a rune exhausted for Energy may then be recycled for Power.
@@ -104,22 +96,6 @@ export function cleanup(s) {
   }
 }
 
-// ── units in combat ─────────────────────────────────────────────────────────────────────
-// Might now: printed, plus [Assault X] while an attacker (§807.1.c) and [Shield X] while a defender (§814.1); X omitted is 1.
-// Buffs and granted keywords come with phase 3.
-const kwValue = (text, kw) => { let n = 0; for (const m of (text || "").matchAll(new RegExp(`\\[${kw}(?:\\s+(\\d+))?\\]`, "gi"))) n += m[1] ? +m[1] : 1; return n; };
-export function might(u) {
-  let m = u.card.m ?? 0;
-  if (u.role === "attacker") m += kwValue(u.card.x, "Assault");
-  if (u.role === "defender") m += kwValue(u.card.x, "Shield");
-  return m;
-}
-export function kill(s, u) {
-  const p = s.players[u.owner];
-  p.units.splice(p.units.indexOf(u), 1);
-  p.trash.push({ id: u.id, card: u.card, owner: u.owner });
-  log(s, `${u.card.n} dies`);
-}
 function beginCombat(s, bf) {                                         // §466.2.c: who applied Contested attacks
   const att = s.bfs[bf].contested;
   s.combat = { bf, attacker: att, defender: other(att) };
@@ -152,10 +128,10 @@ export function options(s, side) {
     const t = c.card.t;
     if (!/^(Unit|Gear|Spell)$/.test(t) || !canPlay(p, c.card)) continue;
     if (t === "Spell") {
-      const fx = fxOf(c.card);                                          // phase 3 gives every spell its effect
-      if (!fx || !timed(timing(c.card))) continue;
-      for (const g of targetsFor(s, side, fx)) {
-        out.push({ id: `cast:${c.id}:${g.key}`, label: `Play ${c.card.n}${g.label}`, act: { type: "play", card: c.id, target: g.ref } });
+      const plan = planOf(c.card);                                      // null while the engine can't run the card (`unrunnable`)
+      if (!plan || !timed(timing(c.card))) continue;
+      for (const g of targetsFor(s, side, plan, c.id)) {
+        out.push({ id: `cast:${c.id}:${g.key}`, label: `Play ${c.card.n}${g.label}`, act: { type: "play", card: c.id, targets: g.refs } });
       }
       continue;
     }
@@ -206,7 +182,7 @@ export function apply(s, side, o) {
     // §354, §359.3: a spell is finalized onto the chain and lingers there; a permanent resolves at once (§337.2, §359.2)
     if (c.card.t === "Spell") {
       const on = s.chain.at(-1);
-      s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: side, target: a.target || null });
+      s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: side, targets: a.targets || [] });
       log(s, `${who(side)} plays ${c.card.n}${o.label.slice(`Play ${c.card.n}`.length)}${on ? ` in response to ${on.card.n}` : ""}`);
     } else if (c.card.t === "Gear") { p.gear.push({ id: c.id, card: c.card, owner: side, ready: true }); log(s, `${who(side)} plays ${c.card.n}`); }
     else { const u = { id: c.id, card: c.card, owner: side, at: -1, ready: false, damage: 0 }; p.units.push(u); arrive(s, u, a.at); log(s, `${who(side)} plays ${c.card.n} to ${a.at === -1 ? "base" : s.bfs[a.at].name}`); }   // §143.4: units enter exhausted
@@ -233,7 +209,7 @@ export async function runChain(s, players) {
     if (++passes < 2) { pri = other(pri); continue; }                  // §339.2
     const item = s.chain.pop();
     log(s, `${item.card.n} resolves`);
-    resolve(s, item);
+    await resolve(s, players, item);
     cleanup(s);
     pri = null;
   }
@@ -301,7 +277,7 @@ export async function showdown(s, players, bf) {
 // §467.2.c: `side` assigns `total` damage among `targets`. Tank first, Backline last (§815, §826, §467.2.c.6); each unit
 // takes lethal in full before the next (§467.2.c.3), and no more than lethal unless it is the last (§467.2.c.4). Within
 // a tier the assigning player picks the order (§467.2.c.7). Returns Map(unit → damage); nothing is dealt yet (§467.2.c.1).
-const tier = (u) => (/\[Tank\]/i.test(u.card.x || "") ? 0 : /\[Backline\]/i.test(u.card.x || "") ? 2 : 1);
+const tier = (u) => (hasKw(u, "Tank") ? 0 : hasKw(u, "Backline") ? 2 : 1);
 const lethalNeed = (u) => Math.max(1, might(u) - (u.damage || 0));   // §142.4: non-zero, reaching Might
 export async function assign(s, players, side, total, targets) {
   const out = new Map(), pool = targets.slice();
@@ -320,7 +296,7 @@ async function combatSteps(s, players, bf) {
   const role = (r) => s.players.flatMap((p) => p.units).filter((u) => u.at === bf && u.role === r);
   const att = role("attacker"), def = role("defender");
   if (att.length && def.length) {                                    // §467.1: both still there
-    const sum = (us) => us.reduce((n, u) => n + might(u), 0);
+    const sum = (us) => us.reduce((n, u) => n + strike(u), 0);   // §467.2.a; a Stunned unit adds none (§424.1.b)
     const [aSum, dSum] = [sum(att), sum(def)];                        // §467.2.a–b: current Might, summed before anything is dealt
     const byA = await assign(s, players, c.attacker, aSum, def);      // §467.2.c: the attacker assigns first
     const byD = await assign(s, players, c.defender, dSum, att);
@@ -342,6 +318,7 @@ async function combatSteps(s, players, bf) {
   } else if (!present.length) { b.contested = null; b.ctrl = null; }
   // (both present can't follow a recall here; §468.3.d.1 would stage another showdown and combat, which cleanup does.)
   s.combat = null;                                                    // §468.7: combat ends, designations go in cleanup (§323.2)
+  expire(s, "combat");                                                 // "this combat" effects end with it
   log(s, `combat at ${b.name} ends: ${result}`);
   cleanup(s);
 }
@@ -370,6 +347,7 @@ export function startTurn(s) {
 export function endTurn(s) {
   s.phase = "ending";                                                 // §317.2: heal all units, expire "this turn" effects
   for (const pl of s.players) for (const u of pl.units) u.damage = 0;
+  expire(s, "turn");                                                   // §424.1.a.2: Stun ends; "this turn" Might and keywords end
   cleanup(s);
 }
 

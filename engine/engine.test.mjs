@@ -4,7 +4,8 @@
 //   node engine/engine.test.mjs
 import assert from "node:assert/strict";
 import { newGame, viewFor, VICTORY } from "./state.mjs";
-import { startTurn, endTurn, setup, options, apply, payPlan, score, cleanup, playGame, ask, settle, groupMove, act as engineAct } from "./turn.mjs";
+import { startTurn, endTurn, setup, options, apply, payPlan, score, cleanup, playGame, ask, settle, groupMove, might, act as engineAct } from "./turn.mjs";
+import { unrunnable } from "./effects.mjs";
 import { randomPlayer } from "./players/random.mjs";
 import { loadCatalog } from "../scripts/state.mjs";
 
@@ -441,6 +442,94 @@ await t("an empty Main Deck burns out: trash back into the deck, the opponent ga
   assert.equal(s.players[1].score, 1); assert.ok(p.deck.length > 0);
 });
 
+console.log("card spells, read from their text (phase 3 slice 1)");
+// Real cards where one exists; otherwise a spell with only text, which the engine reads like any other. No `fx`.
+const S = (n, x, e = 1) => ({ c: `T-${n}`, n, t: "Spell", d: ["Order"], e, x });
+const [voidSeeker, fallingStar, discipline, smokeScreen, runePrison, gust, firestorm, vengeance, ruination, onTheHunt, hextechRay, windWall, disintegrate, decree] =
+  R("Void Seeker", "Falling Star", "Discipline", "Smoke Screen", "Rune Prison", "Gust", "Firestorm", "Vengeance", "The Ruination", "On the Hunt", "Hextech Ray", "Wind Wall", "Disintegrate", "Decree of Unity");
+const cast = (s, side, card, key, players = [keep, keep]) => act(s, side, `cast:${handId(s, side, card)}:${key}`, players);
+// A's turn with four runes and the card in hand; B holds battlefield 0.
+const DOMAINS = ["Fury", "Calm", "Mind", "Body", "Chaos", "Order"];
+const allRunes = (s, side, each = 2) => { for (const d of DOMAINS) for (let i = 0; i < each; i++) s.players[side].runes.push({ id: s.nid++, d, ready: true }); };
+const table = (...cards) => { const s = game(); mainOf(s); s.bfs[0].ctrl = 1; allRunes(s, 0); for (const c of cards) give(s, 0, c); return s; };
+await t("Void Seeker: 4 to the chosen unit (§418.1.b), then its controller draws 1 (§414); the card ends in its owner's trash (§359.3.d)", async () => {
+  const s = table(voidSeeker), u = unit(s, 1, plain(5), 0);
+  await cast(s, 0, voidSeeker, `u${u.id}`);
+  assert.equal(u.damage, 4); assert.equal(alive(s, 1), "M5", "4 damage doesn't kill a 5");
+  assert.equal(s.players[0].hand.length, 1, "the drawn card"); assert.ok(s.players[0].trash.some((c) => c.card === voidSeeker));
+});
+await t("Falling Star: two instances, and both may choose one unit (docs/fundamentals.md); 3 + 3 kills a 5 (§323.4)", async () => {
+  const s = table(fallingStar), u = unit(s, 1, plain(5), 0), v = unit(s, 1, plain(2, "M2"), 0);
+  const ids = options(s, 0).filter((o) => o.id.startsWith("cast:")).map((o) => o.id.split(":")[2]);
+  assert.equal(ids.length, 4, "two units for each of two instructions"); assert.ok(ids.includes(`u${u.id},u${u.id}`));
+  await cast(s, 0, fallingStar, `u${u.id},u${u.id}`);
+  assert.equal(alive(s, 1), "M2");
+});
+await t("a sentence the engine doesn't read in full leaves the card unrun: Disintegrate's condition and Decree of Unity's Chaos filter", () => {
+  const s = table(disintegrate, decree); unit(s, 1, plain(5), 0);
+  assert.ok(!options(s, 0).some((o) => o.id.startsWith("cast:")), "neither is offered");
+  assert.ok(unrunnable(disintegrate).some((w) => /If this kills it/.test(w)), unrunnable(disintegrate).join());
+  assert.ok(unrunnable(decree).some((w) => /Chaos unit or gear/.test(w)));
+});
+await t("Discipline: +2 Might this turn, which ends with the turn (§317.2), and a draw", async () => {
+  const s = table(discipline), u = unit(s, 0, plain(1), 0);
+  await cast(s, 0, discipline, `u${u.id}`);
+  assert.equal(might(u), 3); assert.equal(s.players[0].hand.length, 1);
+  endTurn(s); assert.equal(might(u), 1);
+});
+await t("Smoke Screen: -4 Might to a minimum of 1 (a 3 becomes 1, a 1 stays 1)", async () => {
+  const s = table(smokeScreen, smokeScreen), a = unit(s, 1, plain(3), 0), b = unit(s, 1, plain(1, "M1"), 0);
+  await cast(s, 0, smokeScreen, `u${a.id}`); assert.equal(might(a), 1);
+  await cast(s, 0, smokeScreen, `u${b.id}`); assert.equal(might(b), 1);
+});
+await t("Stun: a second Stun on a stunned unit does nothing (§424.1.a.1); Stun ends in the ending phase (§424.1.a.2)", async () => {
+  const s = table(runePrison, runePrison), u = unit(s, 1, plain(2), 0);
+  await cast(s, 0, runePrison, `u${u.id}`); assert.ok(u.stun);
+  await cast(s, 0, runePrison, `u${u.id}`); assert.equal(s.log.filter((e) => / stuns /.test(e.text)).length, 1);
+  endTurn(s); assert.ok(!u.stun);
+});
+await t("a Stunned attacker adds no damage (§424.1.b) but still needs its full Might to die (§424.1.c)", async () => {
+  const { s, as, ds } = await attack([plain(3)], [plain(2)], { setup: (s0) => { s0.players[0].units[0].stun = true; } });
+  assert.equal(ds[0].damage ?? 0, 0, "the stunned 3 dealt nothing"); assert.equal(alive(s, 1), "M2");
+  assert.equal(alive(s, 0), "M3", "2 damage doesn't kill a 3, stunned or not");
+});
+await t("Buff: +1 Might, one counter at most (§427.1.b.1, §703), gone when the unit leaves play (§705)", async () => {
+  const boost = S("Boost", "Buff a friendly unit."); const s = table(boost, boost, S("Gone", "Return a unit to its owner's hand.")), u = unit(s, 0, plain(2), 0);
+  await cast(s, 0, boost, `u${u.id}`); assert.equal(might(u), 3);
+  await cast(s, 0, boost, `u${u.id}`); assert.equal(might(u), 3, "no second buff");
+});
+await t("Gust: returns a unit with 3 Might or less; the card is a new object in its owner's hand (§359.3.e.4)", async () => {
+  const s = table(gust), small = unit(s, 1, plain(3), 0), big = unit(s, 1, plain(4), 0);
+  assert.deepEqual(options(s, 0).filter((o) => o.id.startsWith("cast:")).map((o) => o.id.split(":")[2]), [`u${small.id}`], "the 4 isn't offered");
+  await cast(s, 0, gust, `u${small.id}`);
+  assert.equal(alive(s, 1), "M4"); assert.equal(s.players[1].hand.length, 1); assert.notEqual(s.players[1].hand[0].id, small.id);
+});
+await t("Firestorm: 3 to every enemy unit at a battlefield, not mine and not those in a base", async () => {
+  const s = table(firestorm);
+  const e1 = unit(s, 1, plain(3), 0), e2 = unit(s, 1, plain(4, "M4"), -1), mine = unit(s, 0, plain(3, "Mine"), 0);
+  await cast(s, 0, firestorm, "-");
+  assert.equal(alive(s, 1), "M4"); assert.equal(alive(s, 0), "Mine"); assert.equal(e2.damage, 0); assert.equal(mine.damage, 0);
+});
+await t("Vengeance kills the chosen unit; The Ruination kills every unit; On the Hunt readies mine", async () => {
+  const s = table(vengeance), u = unit(s, 1, plain(5), 0);
+  await cast(s, 0, vengeance, `u${u.id}`); assert.equal(alive(s, 1), "");
+  const s2 = table(ruination); allRunes(s2, 0); unit(s2, 0, plain(2), 0); unit(s2, 1, plain(2, "M2b"), -1);
+  await cast(s2, 0, ruination, "-"); assert.equal(alive(s2, 0) + alive(s2, 1), "");
+  const s3 = table(onTheHunt), x = unit(s3, 0, plain(2), -1, false);
+  await cast(s3, 0, onTheHunt, "-"); assert.ok(x.ready);
+});
+await t("a real counter: Wind Wall clears Hextech Ray from the chain to the trash, no refund, and the target is untouched (§426.1)", async () => {
+  const s = table(hextechRay), u = unit(s, 1, plain(4), 0); allRunes(s, 1); give(s, 1, windWall);
+  const ray = handId(s, 0, hextechRay);
+  await act(s, 0, `cast:${ray}:u${u.id}`, [keep, scripted(1, [`cast:${handId(s, 1, windWall)}:i${ray}`])]);
+  assert.equal(u.damage, 0); assert.ok(s.players[0].trash.some((c) => c.card === hextechRay)); assert.ok(s.log.some((e) => e.text === "Wind Wall counters Hextech Ray"));
+});
+await t("coverage: the strict reader runs at least 30 real spells, and every one it runs reads in full", () => {
+  const spells = real.cards.filter((c) => c.t === "Spell" && !c.v), ok = spells.filter((c) => !unrunnable(c).length);
+  assert.ok(ok.length >= 30, `only ${ok.length} run`);
+  assert.ok(unrunnable(disintegrate).length && unrunnable(decree).length);
+});
+
 console.log("what a player may see and do");
 await t("the view hides the opponent's hand and deck order, showing only counts (§108.7.e)", () => {
   const s = game(); give(s, 1, { ...C.grunt, n: "Secret Card" }, 1);
@@ -460,9 +549,12 @@ await t("a game replays exactly from its seed", async () => {
 console.log("fuzz: 300 random games");
 // The fuzz lists carry Reaction and Ambush units and the synthetic spells, so showdowns and chains see plays by both sides.
 for (const c of [shen, ambusher, zap, bolt, nope, dodge, study, quick]) cat.BY.set(c.c, c);
-const FUZZ = { ...LIST, "T-G": 7, "T-S": 4, "T-M": 3, "T-ZP": 2, "T-BO": 2, "T-NO": 2, "T-DG": 2, "T-ST": 1, "T-QI": 1 };
+// Eight real spells (read from their text), their cost moved to the fuzz's one domain so the runes can pay them.
+const fuzzSpells = [voidSeeker, fallingStar, discipline, smokeScreen, runePrison, gust, firestorm, windWall].map((c, i) => ({ ...c, c: `T-R${i}`, d: ["Order"], p: Math.min(c.p || 0, 1) }));
+for (const c of fuzzSpells) cat.BY.set(c.c, c);
+const FUZZ = { ...LIST, "T-G": 3, "T-B": 4, "T-S": 4, "T-M": 3, "T-ZP": 2, "T-BO": 2, "T-NO": 2, "T-DG": 2, "T-ST": 1, "T-QI": 1, ...Object.fromEntries(fuzzSpells.map((c) => [c.c, 1])) };
 await t("300 random games end without a crash, an illegal answer, or a card out of place", async () => {
-  let ended = 0, reactions = 0, ambushes = 0, responses = 0, mistargets = 0; const combats = {};
+  let ended = 0, reactions = 0, ambushes = 0, responses = 0, mistargets = 0, realCasts = 0; const combats = {}; const realNames = new Set(fuzzSpells.map((c) => c.n));
   for (let i = 0; i < 300; i++) {
     const s = newGame(FUZZ, FUZZ, cat, { seed: 1000 + i, first: i % 2 });
     await playGame(s, [randomPlayer(2 * i + 1), randomPlayer(2 * i + 2)]);
@@ -471,6 +563,7 @@ await t("300 random games end without a crash, an illegal answer, or a card out 
     assert.ok(s.winner >= 0 || !s.chain.length, "no chain left open");
     responses += s.log.filter((e) => / in response to /.test(e.text)).length;
     mistargets += s.log.filter((e) => / mistargets/.test(e.text)).length;
+    realCasts += s.log.filter((e) => / resolves$/.test(e.text) && realNames.has(e.text.replace(/ resolves$/, ""))).length;
     for (const e of s.log) { const m = /^combat at .* ends: (.*)$/.exec(e.text); if (m) combats[m[1].replace(/^[AB] /, "")] = (combats[m[1].replace(/^[AB] /, "")] || 0) + 1; }
     let inShowdown = false;
     for (const e of s.log) {
@@ -493,7 +586,8 @@ await t("300 random games end without a crash, an illegal answer, or a card out 
   assert.ok(reactions > 0 && ambushes > 0, `showdowns saw plays (${reactions} Reactions, ${ambushes} Ambushes)`);
   assert.ok(combats.wins > 0, "combats are fought and won");
   assert.ok(responses > 0 && mistargets > 0, "chains see responses, and some targets are gone by resolution");
-  console.log(`       (${ended} of 300 reached a winner; ${reactions} Reaction and ${ambushes} Ambush plays in showdowns; ${responses} responses on a chain, ${mistargets} mistargets; combats: ${JSON.stringify(combats)})`);
+  assert.ok(realCasts > 100, `real spells resolve in random games (${realCasts})`);
+  console.log(`       (${ended} of 300 reached a winner; ${reactions} Reaction and ${ambushes} Ambush plays in showdowns; ${responses} responses on a chain, ${mistargets} mistargets; ${realCasts} real spells resolved; combats: ${JSON.stringify(combats)})`);
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");

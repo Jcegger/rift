@@ -1,0 +1,48 @@
+// What a unit is right now: its Might and keywords, and how it leaves the board. Shared by turn.mjs (combat, cleanup) and
+// effects.mjs (what spells do to units), so neither imports the other for these.
+import { log } from "./state.mjs";
+
+// A unit carries three kinds of state beyond the card (phase 3 slice 1):
+//   u.stun   §424: a binary state; a Stunned unit adds no Might to combat damage (§424.1.b) and loses it at end of turn (§424.1.a.2)
+//   u.buff   §427, §702: one counter at most (§427.1.b.1, §702.3), worth +1 Might (§703); gone when the unit leaves play (§705)
+//   u.mods   [{ n?, kw?, kn?, until: "turn" | "combat" | "lasting" }]: Might and keyword grants, each with its own expiry
+export const kwValue = (text, kw) => { let n = 0; for (const m of (text || "").matchAll(new RegExp(`\\[${kw}(?:\\s+(\\d+))?\\]`, "gi"))) n += m[1] ? +m[1] : 1; return n; };
+
+// A keyword the unit has: printed on the card, or granted by an effect still running.
+export const hasKw = (u, kw) => new RegExp(`\\[${kw}(?:\\s+\\d+)?\\]`, "i").test(u.card.x || "") || (u.mods || []).some((m) => m.kw && m.kw.toLowerCase() === kw.toLowerCase());
+const kwN = (u, kw) => kwValue(u.card.x, kw) + (u.mods || []).filter((m) => m.kw && m.kw.toLowerCase() === kw.toLowerCase()).reduce((n, m) => n + (m.kn ?? 1), 0);
+
+// Might now: printed, plus Buff (§703) and every Might grant, plus [Assault X] while an attacker (§807.1.c) and [Shield X]
+// while a defender (§814.1); X omitted is 1.
+export function might(u) {
+  let m = u.card.m ?? 0;
+  if (u.buff) m += 1;
+  for (const x of u.mods || []) if (x.n) m += x.n;
+  if (u.role === "attacker") m += kwN(u, "Assault");
+  if (u.role === "defender") m += kwN(u, "Shield");
+  return m;
+}
+// What it adds to the combat damage step: its Might, unless Stunned (§424.1.b). Killing it still takes its full Might (§424.1.c).
+export const strike = (u) => (u.stun ? 0 : might(u));
+
+export function kill(s, u) {
+  const p = s.players[u.owner];
+  p.units.splice(p.units.indexOf(u), 1);
+  p.trash.push({ id: u.id, card: u.card, owner: u.owner });
+  log(s, `${u.card.n} dies`);
+}
+
+// Back to its owner's hand: a new object, so a new id (§359.3.e.4); its buff and grants stay behind (§705).
+export function bounce(s, u) {
+  const p = s.players[u.owner];
+  p.units.splice(p.units.indexOf(u), 1);
+  p.hand.push({ id: s.nid++, card: u.card, owner: u.owner });
+}
+
+// "This turn" effects and Stun end in the ending phase (§317.2, §424.1.a.2); "this combat" ones when the combat does.
+export function expire(s, until) {
+  for (const p of s.players) for (const u of p.units) {
+    if (u.mods) u.mods = u.mods.filter((m) => m.until === "lasting" || (until === "combat" && m.until === "turn"));
+    if (until === "turn") u.stun = false;
+  }
+}

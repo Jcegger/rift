@@ -4,7 +4,7 @@ Where the last session stopped. Rewrite it at the end of a session; git is the l
 what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross-project list is one line per thread in
 `~/projects/dotclaude/HUB.md`.
 
-**Updated:** 2026-12-02 (rebuild started: `engine/` phase 1 done, one state and a rules-pinned turn loop; Viktor trace: first three turns legal, no misread; calibration now replays exactly: `--until`/`--legend-set`; Main 4 and the defender's legend Energy tried, neither moves r; miss trace started, `notes/miss-trace-2026-12-02/`; Sivir list still locked)
+**Updated:** 2026-12-02 (engine phase 3 slice 1: spells read strictly, 31 of 271 run; before that: rebuild started: `engine/` phase 1 done, one state and a rules-pinned turn loop; Viktor trace: first three turns legal, no misread; calibration now replays exactly: `--until`/`--legend-set`; Main 4 and the defender's legend Energy tried, neither moves r; miss trace started, `notes/miss-trace-2026-12-02/`; Sivir list still locked)
 
 ## State
 
@@ -68,11 +68,15 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 ## Next
 
-1. **Rebuild the model in `engine/`** (phase 1 and all of phase 2 done 2 Dec: showdowns e06c18b, combat 5a4ba50, the chain
-   with synthetic spells after; `engine/README.md`). Until it passes its bar the notes below describe the old engine, which
-   stays the baseline. **Start of the next session:** `/start` in rift on the personal login (`ccp`, never the SBG seat), then
-   phase 3: card effects, an executor over `compile()` replacing `engine/effects.mjs` `fxOf`, so catalog spells are offered.
-   Phase 3 runs on `opusplan` (switch back from Opus: `/model opusplan`).
+1. **Rebuild the model in `engine/`** (phases 1–2 and phase 3 slice 1 done 2 Dec; `engine/README.md`). Until it passes its bar
+   the notes below describe the old engine, which stays the baseline. **Slice 1 (spells):** the engine reads a spell itself and
+   strictly (`engine/read.mjs`: every sentence must match an anchored shape in full, else the card isn't run and the sentence is
+   the reason), because `compile()` drops conditions and filters ("If this kills it, draw 1" became an unconditional draw).
+   31 of 271 real spells run (`node engine/coverage.mjs Spell -v`); 1,529 real spells resolved in the 300-game fuzz. **Next:**
+   slice 2, permanents (play and other triggers, activated abilities, Add, keywords, tokens, gear), same strict rule: read the
+   sentence in full or don't run the card. The same strictness must reach slice 1's gaps (choose-then-it, [Repeat], modes) as they
+   are added. Run on `opusplan` via the personal login (`ccp`). Upstream quirk: `data/errata.json` drops the brackets on
+   Disintegrate's `[Action]`.
    **Make the model good enough to build from** (Jay, 30 Nov: "i'd like to be able to build from the model; we spent a lot
    of resources on it"). The 30 Nov calibration (model r 0.05 / −0.06 post-ban, `docs/model-calibration.md` "30 Nov")
    led to three state-loss bugs, all where `lib/match.mjs` maps the turn solver's end state back onto the board:
