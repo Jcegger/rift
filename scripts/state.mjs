@@ -1930,7 +1930,11 @@ async function cmdCalibrate(S, cat, args) {
   let W = await readJson(url("winrates.json"));
   const snap = await readJson(url("decks.json"));
   const legal = args.includes("--legal");   // --legal: only lists with no banned card, for a post-ban real side
-  const { legends, by } = calibrationSet(cat, snap.decks, W, { since, N, banned: legal ? cat.bannedNames : null });   // the set: the whole window's most-played
+  // --until D: only lists dated on or before D; --legend-set <saved.json>: the legends of a saved column. Together they replay
+  // a saved run's decks while the daily refresh adds new lists and moves the games ranking.
+  const until = opt("--until"), legendSet = opt("--legend-set");
+  const { legends, by } = calibrationSet(cat, snap.decks, W, { since, N: legendSet ? 99 : N, banned: legal ? cat.bannedNames : null, until });   // the set: the whole window's most-played
+  if (legendSet) { const keep = JSON.parse(await readFile(legendSet, "utf8")).legends; legends.splice(0, legends.length, ...keep.filter((L) => by[L]?.length)); }
   // --real-since D: the real side from the match records on or after D (the 23 Nov bans), not the whole window.
   const realSince = opt("--real-since");
   if (realSince) {
