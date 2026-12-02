@@ -39,12 +39,29 @@ step 1/2 numbers: `docs/model-calibration.md` "2 Dec".
   and a token played ready can move and conquer the same turn. That's plausible under the text, and not checked against
   the rules.
 
+## Viktor's first turns, read against the rules (2 Dec, game 27 vs Diana; no misread found)
+
+- **The Recruit is paid.** Herald of the Arcane's `[e1], {T}` goes through `pay` in `lib/turn.mjs` like any ability. The
+  trace's `runes` is the board *after* recycling, so it looked like a free Recruit. T2: 3 runes (the second player's extra
+  rune, §487.7; `match.mjs` `turn === 2 ? 3 : 2`) pay Stupefy, Herald and Bellows Breath's Energy, and one recycle pays its
+  Mind Power; 2 runes are left, as printed. T4: 2 + 2 = 4 runes pay Hunting Dog (3) and Herald (1); hiding Hidden Blade
+  recycles one; 3 are left.
+- **The Recruit enters exhausted** (§143.4; §184.1: a token enters ready only when its effect says so, and Herald's
+  doesn't). The T2 Recruit first conquers on T4. Sprite Fountain says "ready", so its Sprite may move and conquer the turn
+  it comes: the model does that, and it's right under §184.1.
+- **Diana isn't stuck**: she empties her hand (4 cards on T7, 2 on T9) and draws one a turn, so the 7–11 runes with
+  almost nothing cast is tempo, not a solver that won't cast.
+- **No real pace to compare**: `data/matches.json` holds only winner, legends, format and date per match, so "points by turn
+  4" isn't there to read.
+- Viktor wins 19 of 20 pairings in the model, 14 of 24 at worst (Riven, Mordekaiser, Orianna), 23 of 24 against Diana and
+  Ornn. With his opening legal, what's left is the model's whole-game result, not a misread in his first turns.
+
 ## Next
 
-1. Read Viktor's first three turns token by token against the rules: does the Recruit ability get paid each turn, and
-   does anything let a ready token conquer on turn 1 that real play wouldn't? Same for Mordekaiser and Volibear.
-2. Compare a real game: RiftLite matches are in `data/matches.json`; look for Viktor's real turn-by-turn pace
-   (points by turn 4) against the model's 4.8–1.9.
+1. Viktor's turns 5 onward, and Mordekaiser and Volibear's first turns, against the rules (Viktor's first three turns are
+   done above).
+2. Real pace: needs a source with turn data (RiftAtlas tournament games, if they list points by turn); RiftLite's archive
+   has none.
 3. For the reactive side (Diana, Ornn, Irelia), the open question from 25 Nov still stands: the model never holds
    runes (`notes/miss-trace-2026-11-25.md`), and `--hold-up` alone made things worse. Try it with the defender-side
    gaps in `HANDOVER.md` fixed first.

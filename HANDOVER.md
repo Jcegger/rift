@@ -4,7 +4,7 @@ Where the last session stopped. Rewrite it at the end of a session; git is the l
 what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross-project list is one line per thread in
 `~/projects/dotclaude/HUB.md`.
 
-**Updated:** 2026-12-02 (calibration now replays exactly: `--until`/`--legend-set`; Main 4 and the defender's legend Energy tried, neither moves r; miss trace started, `notes/miss-trace-2026-12-02/`; Sivir list still locked)
+**Updated:** 2026-12-02 (Viktor trace: first three turns legal, no misread; calibration now replays exactly: `--until`/`--legend-set`; Main 4 and the defender's legend Energy tried, neither moves r; miss trace started, `notes/miss-trace-2026-12-02/`; Sivir list still locked)
 
 ## State
 
@@ -84,9 +84,10 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
    is now compared on the frozen 30 Nov inputs against `docs/calibration-model-step1.json` (the code at 09394bd; run the
    command in "2 Dec"). Main 4 off and the defender's Scorn of the Moon Energy (09394bd) each moved no legend more than
    2.9 points and left r at −0.11 (fitted −0.16). Discard choice and list choice don't explain the extremes either (Viktor
-   72–82% with every top-5 list against 52% real; Diana 18–39% against 51%). **Next: the Viktor trace**, which is ahead
-   from turn 1 (Recruit each turn, Sprite Fountain ×3); read his first three turns against the rules and compare his real
-   points by turn 4 (list in the README's "Next"). Then Mordekaiser and Volibear, then the reactive side with hold-up. Leads: one careful pass over the rest of the solver→match mapping (granted
+   72–82% with every top-5 list against 52% real; Diana 18–39% against 51%). **Viktor's first three turns are read (2 Dec): no misread**
+   (the Recruit is paid and enters exhausted, the extra rune is §487.7, a ready Sprite may conquer at once; RiftLite's archive
+   has no turn data, so his real pace can't be compared; `notes/miss-trace-2026-12-02/README.md`). **Next:** his turns 5 onward,
+   then Mordekaiser and Volibear's first turns, then the reactive side with hold-up. Leads: one careful pass over the rest of the solver→match mapping (granted
    keywords other than Temporary, copy effects on existing units), and trace the overrated legends (Mordekaiser, Volibear)
    and `match.mjs` "Main 4" (every ready unit sent to defend). Ornn/Irelia's low numbers were traced 25 Nov
    (`notes/miss-trace-2026-11-25.md`): the model never holds runes for reactions; that's policy and waits on the bar.
