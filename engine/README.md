@@ -35,6 +35,22 @@ forth. This engine has one state and gives both players priority wherever the ru
 Phase 5's bar: agent Viktor wins 6 of 10 or fewer in each pairing (real play: about 50% and 36%; the old model: 96%).
 If the agents also give him 9 or more, missing reactive play isn't the cause.
 
+## Phase 2 in three slices (each ends with tests and a commit)
+
+1. **Showdowns:** a move into a battlefield holding enemy units opens one (§342–348, §190.3.a.1). The player who applied
+   Contested gets focus first (§345); players alternate play or pass, and everyone passing in sequence closes it. A
+   non-combat showdown closes with control to the one player left there (§348.2.a). Lift the "not offered" limit below.
+2. **Combat:** staged in cleanup at a Contested battlefield with both sides present (§323.8, §462); attacker and defender
+   designations (§466.2.c); damage assigned attacker first (§467.2.c: lethal before moving on, no overkill, Tank and Backline);
+   resolution (§468): deaths, heal, recall attackers if a defender stands, No Result, control. Reuse nothing from
+   `lib/fight.mjs`; compare its answers against `lib/fight.test.mjs`'s cases as a cross-check.
+3. **The chain:** Reaction and Action cards in response, last in first out (§330–340, HOT FEPR); Add abilities resolve at
+   once (§337.2); a spell resolves from the chain. Test with a few synthetic spells; real card effects are phase 3.
+   This slice is what makes holding runes on the opponent's turn a real choice.
+
+Run phase 2 on Opus (`/model opus`): the priority and focus ordering is where a quiet mistake would rebuild the old
+model's blind spot. Phases 3 and 4 are repetitive and well tested, so the default `opusplan` is enough.
+
 ## Phase 1's limits (so phase 2 knows where to start)
 
 - A move into a battlefield holding enemy units isn't offered; there's no fight yet.

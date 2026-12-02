@@ -69,7 +69,9 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 ## Next
 
 1. **Rebuild the model in `engine/`** (phase 1 done 2 Dec; phase 2, chain and combat, is next; `engine/README.md`). Until it
-   passes its bar the notes below describe the old engine, which stays the baseline.
+   passes its bar the notes below describe the old engine, which stays the baseline. **Start of the next session:** `/start`
+   in rift on the personal login (`ccp`, never the SBG seat), then phase 2 slice 1 (showdowns; the three slices are in
+   `engine/README.md`). Use `/model opus` for phase 2.
    **Make the model good enough to build from** (Jay, 30 Nov: "i'd like to be able to build from the model; we spent a lot
    of resources on it"). The 30 Nov calibration (model r 0.05 / −0.06 post-ban, `docs/model-calibration.md` "30 Nov")
    led to three state-loss bugs, all where `lib/match.mjs` maps the turn solver's end state back onto the board:
@@ -118,6 +120,11 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 ## Decided
 
+- 2026-12-02: the engine's agent players run `claude -p` on the personal login, Haiku for players and Sonnet for the
+  referee-side checks, with a hard `--max-budget-usd` per game, and the first agent game stops to show Jay its real cost,
+  time and call count before any batch. Why: rift is personal, and cost is conversation length times calls.
+- 2026-12-02: build the engine's phases one careful builder at a time; agents come in at phase 4, once there is an engine
+  for them to play on. Why: phases 2 and 3 are rules and tests, which agents can't speed up.
 - 2026-12-02: rebuild the model as `engine/` (Jay: "working from scratch"): one game state, both players get priority
   (chain, showdowns, combat from the handbook), players pluggable (random, heuristic, a capped `claude -p` agent on the
   personal login, a shared playbook per legend). Why: the misses track proactive against reactive (Viktor 23/24 against
