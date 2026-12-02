@@ -69,12 +69,12 @@ export function readSpell(card) {
 // ── permanents (phase 3 slice 2) ────────────────────────────────────────────────────────
 // A unit or gear is read the same strict way: each sentence is one of
 //   keywords    a comma list of keywords the engine runs: Reaction, Action, Ambush, Tank, Backline, Assault [N], Shield [N], Temporary,
-//               Accelerate (§805), Deflect [N] (§809), Ganking (§810)
+//               Accelerate (§805), Deflect [N] (§809), Ganking (§810), Hidden (§811)
 //   enters      "I enter ready." (§369.3: a replacement effect on how the unit enters; §805.6 is the same event for Accelerate)
 //   play trigger  "When you play me, <sentence>": the sentence is read as a spell's is (§383.3: it goes on the chain when it triggers)
 // Anything else (Deflect, Ganking, Equip, Deathknell, activated abilities, statics, "you may", conditions) makes the card unrunnable.
 // Gear runs only with no text of its own so far.
-const RUN_KW = /^(Reaction|Action|Ambush|Tank|Backline|Assault|Shield|Temporary|Accelerate|Deflect|Ganking)$/i;
+const RUN_KW = /^(Reaction|Action|Ambush|Tank|Backline|Assault|Shield|Temporary|Accelerate|Deflect|Ganking|Hidden)$/i;
 const KW_LINE = /^\[([A-Za-z'-]+)(?: \d+)?\](?:,\s*\[([A-Za-z'-]+)(?: \d+)?\])*$/;
 const kwNames = (text) => [...text.matchAll(/\[([A-Za-z'-]+)(?: \d+)?\]/g)].map((m) => m[1]);
 

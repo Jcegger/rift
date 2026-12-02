@@ -9,6 +9,7 @@ import { planOf, targetsFor, resolve } from "./effects.mjs";
 import { ask } from "./ask.mjs";
 import { might, strike, kill, hasKw, expire } from "./units.mjs";
 const ANY = "rainbow";
+const HIDDEN = /(^|\n)\s*\[Hidden\]/i;
 export { ask, might, kill };
 
 const MAX_HAND_SETASIDE = 2;   // §117: set aside up to 2 cards at the mulligan
@@ -79,6 +80,10 @@ export function cleanup(s) {
     s.bfs.forEach((b, i) => {
       // §323.5, §190.4.b–c: no units there, no control, if the turn is Open and no showdown or combat is ongoing there
       if (open && b.ctrl != null && !unitsAt(s, b.ctrl, i).length && !ongoingAt(s, i)) { b.ctrl = null; again = true; log(s, `${b.name} is uncontrolled`); }
+      for (const side of [0, 1]) {                                    // §107.3.d, §323.6.a: a facedown card stays only while its controller controls the battlefield
+        const d = b.down[side];
+        if (d && b.ctrl !== side) { b.down[side] = null; s.players[side].trash.push({ id: d.id, card: d.card, owner: side }); log(s, `a facedown card at ${b.name} is removed`); again = true; }
+      }
       const both = unitsAt(s, 0, i).length > 0 && unitsAt(s, 1, i).length > 0;
       const fighting = !!(s.combat && s.combat.bf === i);
       // §323.7, §323.7.a: a showdown is staged while Contested and the side that applied it has units there
@@ -162,6 +167,30 @@ export function options(s, side) {
       }
     }
   }
+  // Hidden (§811): hide a card with [Hidden] from hand or Champion Zone at a battlefield you control that has no facedown card, for [A],
+  // on your turn in an Open State (§811.1.b); not a play, no chain (§811.1.c). Gear isn't hidden yet: no gear that runs has [Hidden].
+  if (!closed && s.active === side && payPlan(p, 0, ANY, 1)) {
+    for (const c of castable) {
+      if (!HIDDEN.test(c.card.x || "") || c.card.t === "Gear" || !planOf(c.card)) continue;
+      s.bfs.forEach((b, i) => {
+        if (b.ctrl === side && !b.down[0] && !b.down[1]) out.push({ id: `hide:${c.id}:${i}`, label: `Hide ${c.card.n} at ${bfLabel(i)}`, act: { type: "hide", card: c.id, at: i } });
+      });
+    }
+  }
+  // Played from facedown, from the turn after it was hidden: it has [Reaction] then (§811.6) and its base cost is ignored (§811.1.b).
+  // A permanent goes to that battlefield (§811.1.d.1); a spell's, and a play trigger's, chosen targets must be there (§811.1.d.2–3).
+  s.bfs.forEach((b, i) => {
+    const d = b.down[side];
+    if (!d || s.turn <= d.turn) return;
+    const plan = planOf(d.card);
+    if (!plan) return;
+    if (d.card.t === "Spell") {
+      for (const g of targetsFor(s, side, plan, d.id, i)) {
+        if (!payPlan(p, 0, ANY, 0, g.tax)) continue;
+        out.push({ id: `fd:${d.id}:${g.key}`, label: `Play ${d.card.n} from facedown at ${bfLabel(i)}${g.label}`, act: { type: "play", card: d.id, from: i, targets: g.refs, tax: g.tax } });
+      }
+    } else if (d.card.t === "Unit") out.push({ id: `fd:${d.id}`, label: `Play ${d.card.n} from facedown at ${bfLabel(i)}`, act: { type: "play", card: d.id, from: i, at: i } });
+  });
   if (sd || closed) return out;
   for (const u of p.units) {
     if (!u.ready) continue;
@@ -191,22 +220,29 @@ export function apply(s, side, o) {
   const p = s.players[side], a = o.act;
   if (!a) return;
   if (a.type === "play") {
-    const c = [...p.hand, p.champ].find((x) => x && x.id === a.card);
-    const k = costOf(c.card), acc = a.accelerate ? 1 : 0, paid = payPlan(p, k.e + acc, k.dom, k.q + acc, a.tax || 0);
+    const down = a.from != null;
+    const c = down ? s.bfs[a.from].down[side] : [...p.hand, p.champ].find((x) => x && x.id === a.card);
+    const k = down ? { e: 0, q: 0, dom: ANY } : costOf(c.card), acc = a.accelerate ? 1 : 0, paid = payPlan(p, k.e + acc, k.dom, k.q + acc, a.tax || 0);
     pay(p, paid);
-    if (p.champ === c) p.champ = null; else p.hand.splice(p.hand.indexOf(c), 1);
+    if (down) s.bfs[a.from].down[side] = null; else if (p.champ === c) p.champ = null; else p.hand.splice(p.hand.indexOf(c), 1);
     // §354, §359.3: a spell is finalized onto the chain and lingers there; a permanent resolves at once (§337.2, §359.2)
     if (c.card.t === "Spell") {
       const on = s.chain.at(-1);
-      s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: side, targets: a.targets || [] });
+      s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: side, targets: a.targets || [], ...(down ? { from: a.from } : {}) });
       log(s, `${who(side)} plays ${c.card.n}${o.label.slice(`Play ${c.card.n}`.length)}${on ? ` in response to ${on.card.n}` : ""}`);
     } else if (c.card.t === "Gear") { p.gear.push({ id: c.id, card: c.card, owner: side, ready: true }); log(s, `${who(side)} plays ${c.card.n}`); }
     else {
       const plan = planOf(c.card);
       const u = { id: c.id, card: c.card, owner: side, at: -1, ready: plan.enters === "ready" || !!a.accelerate, damage: 0 };   // §178.1.a.1: units enter exhausted; "I enter ready" replaces that (§369.3)
       p.units.push(u); arrive(s, u, a.at); log(s, `${who(side)} plays ${c.card.n} to ${a.at === -1 ? "base" : s.bfs[a.at].name}`);
-      if (plan.effects.length) s.pending.push({ card: c.card, owner: side, ctrl: side, plan });   // §383.3: "When you play me" goes on the chain once the unit is on the board
+      if (plan.effects.length) s.pending.push({ card: c.card, owner: side, ctrl: side, plan, ...(down ? { from: a.from } : {}) });   // §383.3: "When you play me" goes on the chain once the unit is on the board
     }
+  } else if (a.type === "hide") {                                     // §811.1.b: [A] is one Power of any Domain; §811.1.c.2: no chain
+    const c = [...p.hand, p.champ].find((x) => x && x.id === a.card);
+    pay(p, payPlan(p, 0, ANY, 1));
+    if (p.champ === c) p.champ = null; else p.hand.splice(p.hand.indexOf(c), 1);
+    s.bfs[a.at].down[side] = { id: c.id, card: c.card, owner: side, turn: s.turn };
+    log(s, `${who(side)} hides a card at ${s.bfs[a.at].name}`);        // facedown: the log is public, so it names no card (§107.3.f)
   } else if (a.type === "move") {
     const us = (a.units || [a.unit]).map((id) => p.units.find((x) => x.id === id));
     for (const u of us) u.ready = false;                              // §144.2, §144.3.c: exhausting is the cost, paid together
@@ -252,11 +288,11 @@ export async function act(s, players, side, o) {
 async function flushTriggers(s, players) {
   while (s.pending.length && s.winner == null) {
     const t = s.pending.shift(), id = s.nid++;
-    const gs = targetsFor(s, t.ctrl, t.plan, id).filter((g) => payPlan(s.players[t.ctrl], 0, ANY, 0, g.tax));   // Deflect applies to abilities too (§809.1.c)
+    const gs = targetsFor(s, t.ctrl, t.plan, id, t.from).filter((g) => payPlan(s.players[t.ctrl], 0, ANY, 0, g.tax));   // Deflect applies to abilities too (§809.1.c)
     if (!gs.length) { log(s, `${t.card.n}'s trigger has no legal target`); continue; }
     const g = gs.length === 1 ? gs[0] : (await ask(s, players, t.ctrl, "trigger-target", gs.map((x) => ({ id: `tgt:${x.key}`, label: `${t.card.n}${x.label}`, g: x })))).g;
     if (g.tax) pay(s.players[t.ctrl], payPlan(s.players[t.ctrl], 0, ANY, 0, g.tax));
-    s.chain.push({ id, card: t.card, owner: t.owner, ctrl: t.ctrl, targets: g.refs, trigger: true, plan: t.plan });
+    s.chain.push({ id, card: t.card, owner: t.owner, ctrl: t.ctrl, targets: g.refs, trigger: true, plan: t.plan, ...(t.from != null ? { from: t.from } : {}) });
     log(s, `${who(t.ctrl)}'s ${t.card.n} triggers${g.label}`);
   }
 }

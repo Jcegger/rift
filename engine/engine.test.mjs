@@ -536,15 +536,15 @@ const drawer = U("Scholar", "When you play me, draw 1.");
 const quickDrawer = U("Quick Scholar", "[Reaction]\nWhen you play me, draw 1.");
 const striker = U("Striker", "When you play me, deal 2 to an enemy unit at a battlefield.");
 const eager = U("Eager", "I enter ready.");
-const deflector = U("Shielded", "[Hidden]");
+const deflector = U("Shielded", "[Hidden]\n[Gleam]");
 const smith = U("Smith", "When you play me, you may draw 1.");
 const playId = (s, side, card, at = -1) => `play:${handId(s, side, card)}:${at}`;
-await t("a unit with only keywords the engine runs is offered; one with [Hidden], or a sentence it can't read, is not", () => {
+await t("a unit with only keywords the engine runs is offered; one with a keyword or sentence it can't read is not", () => {
   const s = table(); runes(s, 0, 3); give(s, 0, deflector); give(s, 0, smith); give(s, 0, eager);
   const ids = options(s, 0).filter((o) => o.id.startsWith("play:")).map((o) => o.label);
   assert.ok(ids.some((l) => l.startsWith("Play Eager")), "Eager is offered");
-  assert.ok(!ids.some((l) => /Shielded|Smith/.test(l)), "Shielded ([Hidden]) and Smith (\"you may\") are not");
-  assert.deepEqual(unrunnable(deflector), ["keyword [Hidden]"]);
+  assert.ok(!ids.some((l) => /Shielded|Smith/.test(l)), "Shielded ([Gleam]) and Smith (\"you may\") are not");
+  assert.deepEqual(unrunnable(deflector), ["keyword [Gleam]"]);
 });
 await t("\"I enter ready.\" replaces entering exhausted (§369.3, §178.1.a.1); other units enter exhausted", async () => {
   const s = table(eager, C.grunt); await act(s, 0, playId(s, 0, eager)); await act(s, 0, playId(s, 0, C.grunt));
@@ -582,7 +582,9 @@ await t("a Reaction unit's trigger keeps focus: the chain it opened closes witho
 await t("coverage: the strict reader runs at least 35 real units, and a unit with an unread keyword is not among them", () => {
   const units = real.cards.filter((c) => c.t === "Unit" && !c.v), ok = units.filter((c) => !unrunnable(c).length);
   assert.ok(ok.length >= 35, `only ${ok.length} run`);
-  assert.ok(units.filter((c) => /\[Hidden/.test(c.x || "")).every((c) => unrunnable(c).length));
+  const hid = units.filter((c) => /\[Hidden/.test(c.x || ""));
+  assert.ok(hid.some((c) => !unrunnable(c).length) && hid.some((c) => unrunnable(c).length), "Hidden units run when their other lines read, and not otherwise");
+  assert.ok(hid.filter((c) => !unrunnable(c).length).every((c) => c.x.split("\n").every((l) => /^\[Hidden\]|^When you play me, /.test(l.replace(/^\s+/, "")))), "…and only then");
 });
 
 const rusher = U("Rusher", "[Accelerate]"), ganker = U("Ganker", "[Ganking]"), deflected = U("Warded", "[Deflect 2]"), prick = S("Prick", "Deal 1 to an enemy unit at a battlefield.");
@@ -611,6 +613,69 @@ await t("Deflect N: an opponent's spell or trigger that chooses the unit costs N
   assert.ok(options(s2, 0).some((x) => x.id.startsWith("cast:")), "your own unit's Deflect costs you nothing");
   const s3 = table(striker); unit(s3, 1, deflected, 0); s3.players[0].runes.length = 0; runes(s3, 0, 1);
   await act(s3, 0, playId(s3, 0, striker)); assert.ok(s3.log.some((e) => e.text.includes("no legal target")), "a trigger that can't pay Deflect has no legal target");
+});
+
+
+// ── Hidden (§811, §107.3, §422) ─────────────────────────────────────────────────────────
+const sneak = U("Sneak", "[Hidden]\nWhen you play me, give a unit -2 M this turn, to a minimum of 1 M."), ambushBolt = S("Hidden Bolt", "[Hidden]\n[Action]\nDeal 2 to a unit at a battlefield.");
+const hideTable = (...cards) => { const s = table(...cards); s.bfs[0].ctrl = 0; unit(s, 0, C.grunt, 0); return s; };   // a battlefield with no unit of its controller is lost (§323.5)
+console.log("Hidden (§811)");
+await t("Hide: [A] is one Power; a card with [Hidden], on your turn, at a battlefield you control with no facedown card; no chain (§811.1.b–c)", async () => {
+  const s = hideTable(sneak, C.grunt); const before = s.players[0].runes.length;
+  const hides = options(s, 0).filter((o) => o.id.startsWith("hide:"));
+  assert.deepEqual(hides.map((o) => o.id.split(":")[2]), ["0"], "only battlefield 0 is controlled, and only the Hidden card hides");
+  await act(s, 0, hides[0].id);
+  assert.equal(s.players[0].runes.length, before - 1, "one rune recycled"); assert.equal(s.bfs[0].down[0].card, sneak);
+  assert.equal(s.chain.length, 0); assert.ok(!s.players[0].hand.some((c) => c.card === sneak));
+  assert.ok(!options(s, 0).some((o) => o.id.startsWith("hide:")), "a battlefield holds one facedown card (§107.3.b)");
+});
+await t("no Hide without a controlled battlefield, off your turn, or with a chain open; the log never names the card (§107.3.c, §811.1.b, §107.3.f)", async () => {
+  const s = table(sneak); assert.ok(!options(s, 0).some((o) => o.id.startsWith("hide:")), "battlefield 0 is the opponent's");
+  const s2 = hideTable(sneak); s2.chain.push({ id: 99, card: prick, owner: 1, ctrl: 1, targets: [] });
+  assert.ok(!options(s2, 0).some((o) => o.id.startsWith("hide:")), "Closed");
+  const s3 = hideTable(sneak); await act(s3, 0, options(s3, 0).find((o) => o.id.startsWith("hide:")).id);
+  assert.ok(!JSON.stringify(s3.log).includes("Sneak")); assert.ok(!JSON.stringify(viewFor(s3, 1)).includes("Sneak"), "the opponent's view");
+  assert.equal(viewFor(s3, 0).bfs[0].facedown[0].name, "Sneak", "its controller's view names it"); assert.deepEqual(viewFor(s3, 1).bfs[0].facedown[0], { hidden: true });
+  assert.ok(!options(s3, 1).some((o) => o.id.startsWith("hide:")), "not the opponent's turn");
+});
+await t("a hidden card can't be played the turn it was hidden; from the next turn it's a Reaction for [0], to that battlefield (§811.1.b, §811.6, §811.1.d.1)", async () => {
+  const s = hideTable(sneak); await act(s, 0, options(s, 0).find((o) => o.id.startsWith("hide:")).id);
+  assert.ok(!options(s, 0).some((o) => o.id.startsWith("fd:")), "same turn");
+  s.turn += 1;
+  s.players[0].runes.length = 0;                                          // no runes at all: the base cost is ignored
+  const o = options(s, 0).filter((x) => x.id.startsWith("fd:")); assert.equal(o.length, 1);
+  await act(s, 0, o[0].id);
+  assert.equal(s.bfs[0].down[0], null); const u = s.players[0].units.at(-1); assert.equal(u.card, sneak); assert.equal(u.at, 0);
+});
+await t("played from facedown, a play trigger chooses only among units at that battlefield (§811.1.d.3)", async () => {
+  const s = hideTable(sneak); await act(s, 0, options(s, 0).find((o) => o.id.startsWith("hide:")).id); s.turn += 1;
+  const near = unit(s, 0, C.big, 0), far = unit(s, 1, C.big, 1), base = unit(s, 1, C.big, -1);
+  const seen = []; await act(s, 0, options(s, 0).find((x) => x.id.startsWith("fd:")).id, [scripted(0, [], seen), keep]);
+  assert.equal(near.card.m, 3); assert.ok(s.log.some((e) => /Sneak's trigger targeting B's Big Unit/.test(e.text) || /Sneak triggers/.test(e.text)));
+  const q = seen.find((x) => x.kind === "trigger-target");
+  const ids = (q ? q.ids : []).join(","); assert.ok(!ids.includes(`u${far.id}`) && !ids.includes(`u${base.id}`), "the far and base units aren't offered");
+});
+await t("a hidden spell's targets must be at its battlefield, and it can't be played with none there (§811.1.d, §811.1.d.2)", async () => {
+  const s = hideTable(ambushBolt); await act(s, 0, options(s, 0).find((o) => o.id.startsWith("hide:")).id); s.turn += 1;
+  const far = unit(s, 1, C.big, 1), guard = s.players[0].units[0]; guard.at = -1;   // the battlefield's holder steps back to base
+  assert.ok(!options(s, 0).some((o) => o.id.startsWith("fd:")), "the only targets are at the other battlefield or in a base");
+  guard.at = 0; const near = unit(s, 0, C.big, 0), fd = options(s, 0).filter((o) => o.id.startsWith("fd:"));
+  assert.equal(fd.length, 2, "my two units at battlefield 0, never the far one"); assert.ok(fd.some((o) => o.id.includes(`u${near.id}`)) && !fd.some((o) => o.id.includes(`u${far.id}`)));
+  await act(s, 0, fd.find((o) => o.id.includes(`u${near.id}`)).id); assert.equal(near.damage, 2); assert.equal(far.damage, 0); assert.equal(s.bfs[0].down[0], null);
+  assert.ok(s.players[0].trash.some((c) => c.card === ambushBolt));
+});
+await t("a facedown card is a Reaction: the opponent's turn, with a chain open, it can answer (§811.6)", async () => {
+  const s = hideTable(S("Hidden Hit", "[Hidden]\nDeal 1 to a unit at a battlefield.")); await act(s, 0, options(s, 0).find((o) => o.id.startsWith("hide:")).id);
+  s.turn += 1; s.active = 1;
+  s.chain.push({ id: 98, card: prick, owner: 1, ctrl: 1, targets: [] });
+  assert.ok(options(s, 0).some((o) => o.id.startsWith("fd:")), "A may answer in Closed on B's turn");
+  s.chain.length = 0;
+  assert.ok(options(s, 0).some((o) => o.id.startsWith("fd:")), "…and in the Open showdown state");
+});
+await t("losing the battlefield removes the facedown card to its owner's trash at the next cleanup (§107.3.d, §323.6.a)", async () => {
+  const s = hideTable(sneak); await act(s, 0, options(s, 0).find((o) => o.id.startsWith("hide:")).id);
+  s.bfs[0].ctrl = 1; cleanup(s);
+  assert.equal(s.bfs[0].down[0], null); assert.ok(s.players[0].trash.some((c) => c.card === sneak));
 });
 
 console.log("what a player may see and do");
@@ -658,7 +723,7 @@ await t("300 random games end without a crash, an illegal answer, or a card out 
     assert.ok(s.winner != null, "ended");
     assert.equal(s.badAnswers || 0, 0, "random only picks offered ids");
     s.players.forEach((p, side) => {
-      const cards = p.deck.length + p.hand.length + p.trash.length + p.banish.length + p.units.length + p.gear.length + (p.champ ? 1 : 0)
+      const cards = s.bfs.filter((b) => b.down[side]).length + p.deck.length + p.hand.length + p.trash.length + p.banish.length + p.units.length + p.gear.length + (p.champ ? 1 : 0)
         + s.chain.filter((i) => i.owner === side).length;
       assert.equal(cards, 40, `side ${side} holds 40 cards, game ${i}`);
       assert.equal(p.runes.length + p.runeDeck.length, 12, "12 runes");

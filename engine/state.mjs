@@ -93,7 +93,8 @@ export function viewFor(s, side) {
   return { side, turn: s.turn, active: s.active, phase: s.phase, victory: VICTORY,
     showdown: s.showdown ? { ...s.showdown } : null,
     chain: s.chain.map((i) => ({ id: i.id, name: i.card.n, text: i.card.x || "", controller: i.ctrl, targets: i.targets })),   // public (§328)
-    bfs: s.bfs.map((b, i) => ({ i, name: b.name, ctrl: b.ctrl, contested: b.contested, scoredThisTurn: s.scored[side][i] })),
+    bfs: s.bfs.map((b, i) => ({ i, name: b.name, ctrl: b.ctrl, contested: b.contested, scoredThisTurn: s.scored[side][i],
+      facedown: b.down.map((d, sd) => (d ? (sd === side ? { id: d.id, name: d.card.n, hiddenOnTurn: d.turn } : { hidden: true }) : null)) })),   // a facedown card is Private to its controller (§128.4, §107.3.f)
     me: { ...pub(me), hand: me.hand.map((c) => ({ id: c.id, name: c.card.n, text: c.card.x || "", cost: { e: c.card.e || 0, p: c.card.p || 0, d: c.card.d || [] }, type: c.card.t, might: c.card.m ?? null })) },
     opponent: pub(op), log: s.log.slice(-40).map((e) => `T${e.turn} ${e.text}`) };
 }
