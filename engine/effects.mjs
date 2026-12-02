@@ -8,7 +8,7 @@
 //        { op: "recall", target: "friendly-unit-bf" }      recall a friendly unit at a battlefield (§456: not a move)
 //        { op: "counter", target: "spell" }                counter a spell on the chain (§426)
 //        { op: "draw", n }                                 draw n
-import { readSpell } from "./read.mjs";
+import { readSpell, readPermanent } from "./read.mjs";
 import { draw, log, who } from "./state.mjs";
 import { ask } from "./ask.mjs";
 import { might, kill, bounce } from "./units.mjs";
@@ -19,7 +19,7 @@ const SYN = {
   spell: { who: "unit", kind: "spell", side: "any", where: "any", choose: true },
 };
 const plans = new WeakMap();
-// → { effects, slots, why }, or null while the engine can't run the card. Only spells so far (permanents: slice 2).
+// → { effects, slots, why, enters }, or null while the engine can't run the card. A permanent's effects are its play trigger's.
 export function planOf(card) {
   if (!plans.has(card)) plans.set(card, build(card));
   const p = plans.get(card);
@@ -30,15 +30,16 @@ export const unrunnable = (card) => { planOf(card); return plans.get(card).why; 
 
 function build(card) {
   const plan = { effects: [], slots: [], why: [] };
-  if (card.t !== "Spell") { plan.why.push(`type ${card.t}`); return plan; }
+  if (!/^(Spell|Unit|Gear)$/.test(card.t)) { plan.why.push(`type ${card.t}`); return plan; }
   if (card.fx) {                                                       // a synthetic test card
     const t = card.fx.target ? SYN[card.fx.target] : null;
     if (t) plan.slots.push(t);
     plan.effects.push({ ...card.fx, target: t, ...(t ? { slot: 0 } : {}) });
     return plan;
   }
-  const { effects, why } = readSpell(card);
+  const { effects, why, enters } = card.t === "Spell" ? readSpell(card) : readPermanent(card);
   plan.why.push(...why);
+  if (enters) plan.enters = enters;                                    // a permanent's "I enter ready"; its effects are its play trigger's
   for (const e of effects) {
     if (e.target?.who === "each") plan.effects.push({ ...e, each: true });
     else if (e.target) { plan.slots.push(e.target); plan.effects.push({ ...e, slot: plan.slots.length - 1 }); }
@@ -70,13 +71,13 @@ function fits(spec, ctrl, u) {
 
 // A unit that left the board is not the same object, even if it came back (§359.3.e.4: it gets a new id when it does).
 function legal(s, spec, ctrl, ref, selfId) {
-  if (spec.kind === "spell") return s.chain.find((i) => i.id === ref.id && i.id !== selfId) || null;   // §355.9.c: never itself
+  if (spec.kind === "spell") return s.chain.find((i) => i.id === ref.id && i.id !== selfId && !i.trigger) || null;     // a trigger isn't a spell   // §355.9.c: never itself
   const u = unitById(s, ref.id);
   return u && u.at !== undefined && fits(spec, ctrl, u) ? u : null;
 }
 
 function candidates(s, ctrl, spec, selfId) {
-  if (spec.kind === "spell") return s.chain.filter((i) => i.id !== selfId).map((i) => ({ key: `i${i.id}`, label: `${who(i.ctrl)}'s ${i.card.n}`, ref: { kind: "spell", id: i.id } }));
+  if (spec.kind === "spell") return s.chain.filter((i) => i.id !== selfId && !i.trigger).map((i) => ({ key: `i${i.id}`, label: `${who(i.ctrl)}'s ${i.card.n}`, ref: { kind: "spell", id: i.id } }));
   return units(s).filter((u) => fits(spec, ctrl, u)).map((u) => ({ key: `u${u.id}`, label: `${who(u.owner)}'s ${u.card.n} (${u.id})`, ref: { kind: "unit", id: u.id } }));
 }
 
@@ -97,7 +98,7 @@ export function targetsFor(s, side, plan, selfId) {
 // that use it Ignored (§359.3.e.5–7); the spell still counts as played (§359.3.e.10). Damage is only marked here: the cleanup
 // after the resolution kills (§321.1, §323.4).
 export async function resolve(s, players, item) {
-  const plan = planOf(item.card), n = item.card.n;
+  const plan = item.plan || planOf(item.card), n = item.card.n;
   const objs = plan.slots.map((spec, i) => (item.targets[i] ? legal(s, spec, item.ctrl, item.targets[i], item.id) : null));
   let ignored = false;
   for (const e of plan.effects) {
@@ -114,7 +115,7 @@ export async function resolve(s, players, item) {
     if (e.op === "score") { s.players[item.ctrl].score += e.n; log(s, `${n}: ${who(item.ctrl)} scores ${e.n}`); }   // §473.1.a.1: not bound by the Final Point rule
   }
   if (ignored) log(s, `${n} mistargets: ignored (§359.3.e.5)`);
-  s.players[item.owner].trash.push({ id: item.id, card: item.card, owner: item.owner });
+  if (!item.trigger) s.players[item.owner].trash.push({ id: item.id, card: item.card, owner: item.owner });   // a trigger has no card to bin
 }
 
 function run(s, item, e, t, n) {

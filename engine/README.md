@@ -82,8 +82,16 @@ slice so each op is pinned by a § number, and `unrunnable(card)` names every ca
    `node engine/coverage.mjs Spell -v` lists every spell it can't run, with the sentence that stops it. Next blockers, by count:
    [Repeat] 11, "Choose a unit." 8 (a choice that later sentences refer to), the fight sentence 7, modal "Choose one" 7,
    "Kill a gear." 5, Look at the top N cards 3+3, Move 3, "Give it [Temporary]" 3.
-2. **Permanents:** play triggers, activated abilities (incl. Add), the other triggers (they open a chain that keeps focus,
-   §346.1), the keywords (Deflect, Ganking, Accelerate, Hidden, Ambush, Deathknell, Equip, Temporary), tokens, gear, Legion.
+2. **Permanents (first cut done 2 Dec): 40 of 749 real units run.** `readPermanent` in `engine/read.mjs` is as strict as the
+   spell reader: a sentence is a keyword line of keywords the engine runs (Reaction, Action, Ambush, Tank, Backline, Assault,
+   Shield, Temporary), "I enter ready." (§369.3: replaces entering exhausted), or "When you play me, <a spell sentence>"; anything
+   else is the reason the card isn't played, and **a unit or gear the engine can't read in full is no longer offered**. A play
+   trigger is a chain item (`trigger: true`, no card to bin) put on after the unit is on the board (§383.3): `s.pending`, then
+   `flushTriggers` in `turn.mjs`, where the controller chooses its target (§355.5.b) and one with no legal target never goes
+   on (§355.8). A chain opened by a trigger doesn't pass focus when it closes (§346.1: `act` returns it). A trigger isn't a
+   spell, so "counter a spell" can't pick it. **Next in this slice, by count:** Accelerate 48, Deflect 45, Ganking 28, Hidden 25,
+   Weaponmaster 20, Hunt 15, Vision, Disarm; then attack/defend/conquer/hold triggers, activated abilities (incl. Add),
+   Deathknell, Equip and gear, tokens, Legion; "you may" as a trigger's first words (§383.3.a, decided at finalization).
 3. **Statics and the rest:** auras, cost reducers, legends, real cost symbols, conditions and modes, then the startup gate
    (a game refuses to start on a card with an op it can't run) over every list in the pool.
 

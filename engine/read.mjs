@@ -65,3 +65,35 @@ export function readSpell(card) {
   if (!effects.length && !why.length) why.push("no effect");
   return { effects, why };
 }
+
+// ── permanents (phase 3 slice 2) ────────────────────────────────────────────────────────
+// A unit or gear is read the same strict way: each sentence is one of
+//   keywords    a comma list of keywords the engine runs: Reaction, Action, Ambush, Tank, Backline, Assault [N], Shield [N], Temporary
+//   enters      "I enter ready." (§369.3: a replacement effect on how the unit enters; §805.6 is the same event for Accelerate)
+//   play trigger  "When you play me, <sentence>": the sentence is read as a spell's is (§383.3: it goes on the chain when it triggers)
+// Anything else (Deflect, Ganking, Equip, Deathknell, activated abilities, statics, "you may", conditions) makes the card unrunnable.
+// Gear runs only with no text of its own so far.
+const RUN_KW = /^(Reaction|Action|Ambush|Tank|Backline|Assault|Shield|Temporary)$/i;
+const KW_LINE = /^\[([A-Za-z'-]+)(?: \d+)?\](?:,\s*\[([A-Za-z'-]+)(?: \d+)?\])*$/;
+const kwNames = (text) => [...text.matchAll(/\[([A-Za-z'-]+)(?: \d+)?\]/g)].map((m) => m[1]);
+
+// → { effects, enters, why }: `effects` are the play trigger's (a trigger's targets are chosen when it goes on the chain, §355.5.b).
+export function readPermanent(card) {
+  const out = { effects: [], enters: null, why: [] };
+  for (const sn of sentencesOf(card)) {
+    if (sn.reminderOnly) continue;
+    const text = sn.text;
+    if (KW_LINE.test(text)) {
+      const bad = kwNames(text).filter((k) => !RUN_KW.test(k));
+      if (bad.length) out.why.push(`keyword [${bad[0]}]`);
+      continue;
+    }
+    if (card.t === "Gear") { out.why.push(`reads "${text}"`); continue; }
+    if (/^I enter ready\.$/i.test(text)) { out.enters = "ready"; continue; }
+    const tr = /^When you play me, (.+)$/i.exec(text);
+    const parts = tr && tr[1].replace(/\.$/, "").split(/,? then /i), got = parts && parts.map(clause);
+    if (!got || got.some((e) => !e)) { out.why.push(`reads "${text}"`); continue; }
+    out.effects.push(...got);
+  }
+  return out;
+}

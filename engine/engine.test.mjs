@@ -530,6 +530,61 @@ await t("coverage: the strict reader runs at least 30 real spells, and every one
   assert.ok(unrunnable(disintegrate).length && unrunnable(decree).length);
 });
 
+console.log("permanents, read from their text (phase 3 slice 2)");
+const U = (n, x, m = 2, e = 1) => ({ c: `T-${n}`, n, t: "Unit", d: ["Order"], e, m, x });
+const drawer = U("Scholar", "When you play me, draw 1.");
+const quickDrawer = U("Quick Scholar", "[Reaction]\nWhen you play me, draw 1.");
+const striker = U("Striker", "When you play me, deal 2 to an enemy unit at a battlefield.");
+const eager = U("Eager", "I enter ready.");
+const deflector = U("Shielded", "[Deflect]");
+const smith = U("Smith", "When you play me, you may draw 1.");
+const playId = (s, side, card, at = -1) => `play:${handId(s, side, card)}:${at}`;
+await t("a unit with only keywords the engine runs is offered; one with [Deflect], or a sentence it can't read, is not", () => {
+  const s = table(); runes(s, 0, 3); give(s, 0, deflector); give(s, 0, smith); give(s, 0, eager);
+  const ids = options(s, 0).filter((o) => o.id.startsWith("play:")).map((o) => o.label);
+  assert.ok(ids.some((l) => l.startsWith("Play Eager")), "Eager is offered");
+  assert.ok(!ids.some((l) => /Shielded|Smith/.test(l)), "Shielded ([Deflect]) and Smith (\"you may\") are not");
+  assert.deepEqual(unrunnable(deflector), ["keyword [Deflect]"]);
+});
+await t("\"I enter ready.\" replaces entering exhausted (§369.3, §178.1.a.1); other units enter exhausted", async () => {
+  const s = table(eager, C.grunt); await act(s, 0, playId(s, 0, eager)); await act(s, 0, playId(s, 0, C.grunt));
+  assert.equal(s.players[0].units.find((u) => u.card === eager).ready, true); assert.equal(s.players[0].units.find((u) => u.card === C.grunt).ready, false);
+});
+await t("\"When you play me, draw 1.\" goes on the chain as a trigger (§383.3), resolves, and the unit stays; its card is not binned", async () => {
+  const s = table(drawer); const seen = [], before = s.players[0].hand.length;
+  await act(s, 0, playId(s, 0, drawer), [scripted(0, [], seen), keep]);
+  assert.ok(s.log.some((e) => e.text === "A's Scholar triggers"), "the trigger went on the chain");
+  assert.equal(s.players[0].hand.length, before, "played one, drew one"); assert.equal(alive(s, 0), "Scholar");
+  assert.ok(!s.players[0].trash.some((c) => c.card === drawer), "the unit's card didn't go to the trash"); assert.ok(s.log.some((e) => e.text === "Scholar (trigger) resolves"));
+});
+await t("a play trigger chooses its target when it triggers, not as the unit is played (§355.5.b); with none, it never goes on the chain (§355.8)", async () => {
+  const s = table(striker), u = unit(s, 1, plain(3), 0), v = unit(s, 1, plain(4, "M4"), 0), w = unit(s, 1, plain(5, "M5"), -1);
+  let asked = null;
+  await act(s, 0, playId(s, 0, striker), [{ choose: ({ kind, options }) => { if (kind === "trigger-target") { asked = options.map((o) => o.id); return `tgt:u${v.id}`; } return options.find((o) => o.id === "pass")?.id ?? options[0].id; } }, keep]);
+  assert.deepEqual(asked, [`tgt:u${u.id}`, `tgt:u${v.id}`], "the unit in a base can't be chosen");
+  assert.equal(v.damage, 2); assert.equal(u.damage, 0);
+  const s2 = table(striker); await act(s2, 0, playId(s2, 0, striker));
+  assert.equal(alive(s2, 0), "Striker"); assert.ok(s2.log.some((e) => e.text.includes("trigger has no legal target")));
+});
+await t("a trigger is not a spell: Wind Wall can't counter it", async () => {
+  const s = table(drawer); give(s, 1, windWall); runes(s, 1, 6); allRunes(s, 1);
+  const seen = [];
+  await act(s, 0, playId(s, 0, drawer), [keep, scripted(1, [], seen)]);
+  assert.ok(!seen.some((q) => q.ids.some((id) => id.startsWith("cast:") && id.includes(":i"))), "nothing to counter: no cast offered against the trigger");
+});
+await t("a Reaction unit's trigger keeps focus: the chain it opened closes without passing it (§346.1)", async () => {
+  const s = game(); mainOf(s); const u = unit(s, 0, C.grunt); runes(s, 1, 2); give(s, 1, quickDrawer); give(s, 1, shen); runes(s, 0, 1); give(s, 0, shen);   // both hold a Reaction, so both are asked
+  const seen = [];
+  await act(s, 0, `move:${u.id}:0`, [scripted(0, [], seen), scripted(1, [playId(s, 1, quickDrawer)], seen)]);
+  assert.deepEqual(seen.filter((q) => q.kind === "showdown").map((q) => q.side), [0, 1, 1, 0], "B plays, then B still has focus");
+});
+
+await t("coverage: the strict reader runs at least 35 real units, and a unit with an unread keyword is not among them", () => {
+  const units = real.cards.filter((c) => c.t === "Unit" && !c.v), ok = units.filter((c) => !unrunnable(c).length);
+  assert.ok(ok.length >= 35, `only ${ok.length} run`);
+  assert.ok(units.filter((c) => /\[Deflect/.test(c.x || "")).every((c) => unrunnable(c).length));
+});
+
 console.log("what a player may see and do");
 await t("the view hides the opponent's hand and deck order, showing only counts (§108.7.e)", () => {
   const s = game(); give(s, 1, { ...C.grunt, n: "Secret Card" }, 1);
@@ -552,7 +607,8 @@ for (const c of [shen, ambusher, zap, bolt, nope, dodge, study, quick]) cat.BY.s
 // Eight real spells (read from their text), their cost moved to the fuzz's one domain so the runes can pay them.
 const fuzzSpells = [voidSeeker, fallingStar, discipline, smokeScreen, runePrison, gust, firestorm, windWall].map((c, i) => ({ ...c, c: `T-R${i}`, d: ["Order"], p: Math.min(c.p || 0, 1) }));
 for (const c of fuzzSpells) cat.BY.set(c.c, c);
-const FUZZ = { ...LIST, "T-G": 3, "T-B": 4, "T-S": 4, "T-M": 3, "T-ZP": 2, "T-BO": 2, "T-NO": 2, "T-DG": 2, "T-ST": 1, "T-QI": 1, ...Object.fromEntries(fuzzSpells.map((c) => [c.c, 1])) };
+for (const c of [drawer, quickDrawer, striker, eager]) cat.BY.set(c.c, c);   // units with play triggers: the fuzz asks for targets and chains triggers too
+const FUZZ = { ...LIST, "T-G": 1, "T-B": 2, "T-S": 2, "T-M": 2, "T-P": 3, "T-ZP": 2, "T-BO": 2, "T-NO": 2, "T-DG": 2, "T-ST": 1, "T-QI": 1, "T-Scholar": 2, "T-Quick Scholar": 2, "T-Striker": 2, "T-Eager": 2, ...Object.fromEntries(fuzzSpells.map((c) => [c.c, 1])) };
 await t("300 random games end without a crash, an illegal answer, or a card out of place", async () => {
   let ended = 0, reactions = 0, ambushes = 0, responses = 0, mistargets = 0, realCasts = 0; const combats = {}; const realNames = new Set(fuzzSpells.map((c) => c.n));
   for (let i = 0; i < 300; i++) {

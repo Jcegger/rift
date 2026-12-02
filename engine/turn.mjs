@@ -127,6 +127,7 @@ export function options(s, side) {
   for (const c of castable) {
     const t = c.card.t;
     if (!/^(Unit|Gear|Spell)$/.test(t) || !canPlay(p, c.card)) continue;
+    if (t !== "Spell" && !planOf(c.card)) continue;                     // a permanent the engine can't read in full isn't played (`unrunnable`)
     if (t === "Spell") {
       const plan = planOf(c.card);                                      // null while the engine can't run the card (`unrunnable`)
       if (!plan || !timed(timing(c.card))) continue;
@@ -185,7 +186,12 @@ export function apply(s, side, o) {
       s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: side, targets: a.targets || [] });
       log(s, `${who(side)} plays ${c.card.n}${o.label.slice(`Play ${c.card.n}`.length)}${on ? ` in response to ${on.card.n}` : ""}`);
     } else if (c.card.t === "Gear") { p.gear.push({ id: c.id, card: c.card, owner: side, ready: true }); log(s, `${who(side)} plays ${c.card.n}`); }
-    else { const u = { id: c.id, card: c.card, owner: side, at: -1, ready: false, damage: 0 }; p.units.push(u); arrive(s, u, a.at); log(s, `${who(side)} plays ${c.card.n} to ${a.at === -1 ? "base" : s.bfs[a.at].name}`); }   // §143.4: units enter exhausted
+    else {
+      const plan = planOf(c.card);
+      const u = { id: c.id, card: c.card, owner: side, at: -1, ready: plan.enters === "ready", damage: 0 };   // §178.1.a.1: units enter exhausted; "I enter ready" replaces that (§369.3)
+      p.units.push(u); arrive(s, u, a.at); log(s, `${who(side)} plays ${c.card.n} to ${a.at === -1 ? "base" : s.bfs[a.at].name}`);
+      if (plan.effects.length) s.pending.push({ card: c.card, owner: side, ctrl: side, plan });   // §383.3: "When you play me" goes on the chain once the unit is on the board
+    }
   } else if (a.type === "move") {
     const us = (a.units || [a.unit]).map((id) => p.units.find((x) => x.id === id));
     for (const u of us) u.ready = false;                              // §144.2, §144.3.c: exhausting is the cost, paid together
@@ -202,13 +208,15 @@ export function apply(s, side, o) {
 // newest item (§339.1, §340.1). A resolution's cleanup is an outstanding task, handled before the chain goes on (§321.1, §334).
 export async function runChain(s, players) {
   let pri = null, passes = 0;
-  for (let guard = 0; guard < 400 && s.chain.length && s.winner == null; guard++) {
+  for (let guard = 0; guard < 400 && s.winner == null; guard++) {
+    await flushTriggers(s, players);
+    if (!s.chain.length) break;
     if (pri == null) { pri = s.chain.at(-1).ctrl; passes = 0; }
     const o = await ask(s, players, pri, "chain", options(s, pri));
     if (o.id !== "pass") { apply(s, pri, o); pri = null; continue; }   // §338.1.a.7: back to Finalize
     if (++passes < 2) { pri = other(pri); continue; }                  // §339.2
     const item = s.chain.pop();
-    log(s, `${item.card.n} resolves`);
+    log(s, `${item.card.n}${item.trigger ? " (trigger)" : ""} resolves`);
     await resolve(s, players, item);
     cleanup(s);
     pri = null;
@@ -216,9 +224,25 @@ export async function runChain(s, players) {
 }
 
 // One discretionary action and everything it sets off on the chain (HOT FEPR, §334).
+// → true when the chain was opened by a triggered ability, so focus doesn't pass when it closes (§346.1).
 export async function act(s, players, side, o) {
   apply(s, side, o);
+  const byTrigger = !s.chain.length && s.pending.length > 0;
   await runChain(s, players);
+  return byTrigger;
+}
+
+// Triggers waiting to go on the chain (§383.3): the controller chooses their targets now (§355.5.b, §355.8), and a trigger with
+// a target slot and no legal target never goes on (§355.8: valid choices must be made for all targets).
+async function flushTriggers(s, players) {
+  while (s.pending.length && s.winner == null) {
+    const t = s.pending.shift(), id = s.nid++;
+    const gs = targetsFor(s, t.ctrl, t.plan, id);
+    if (!gs.length) { log(s, `${t.card.n}'s trigger has no legal target`); continue; }
+    const g = gs.length === 1 ? gs[0] : (await ask(s, players, t.ctrl, "trigger-target", gs.map((x) => ({ id: `tgt:${x.key}`, label: `${t.card.n}${x.label}`, g: x })))).g;
+    s.chain.push({ id, card: t.card, owner: t.owner, ctrl: t.ctrl, targets: g.refs, trigger: true, plan: t.plan });
+    log(s, `${who(t.ctrl)}'s ${t.card.n} triggers${g.label}`);
+  }
 }
 
 // ── showdowns (§342–348) and what cleanup stages (§323.11–323.12) ──────────────────────────
@@ -255,9 +279,9 @@ export async function showdown(s, players, bf) {
       s.showdown.focus = other(side);                                 // §347.2.b
       continue;
     }
-    await act(s, players, side, o);                                   // §347.1.a: it starts a chain as normal
+    const kept = await act(s, players, side, o);                      // §347.1.a: it starts a chain as normal
     passes = 0;
-    s.showdown.focus = other(side);                                   // §347.1.b, §346, §340.2.a: the chain closed, focus passes
+    if (!kept) s.showdown.focus = other(side);                        // §347.1.b, §346, §340.2.a: the chain closed, focus passes; not after a trigger's chain (§346.1)
   }
   const done = s.showdown; s.showdown = null;
   if (s.winner != null) return;

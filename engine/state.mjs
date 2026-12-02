@@ -39,6 +39,7 @@ export function newGame(listA, listB, cat, { seed = 1, first = 0 } = {}) {
     scored: [[false, false], [false, false]],   // scored[side][battlefield]: §472, once per battlefield per turn
     channelled: [false, false],                  // has this side had its first Channel Phase (§487.7)
     showdown: null,                              // { bf, combat, focus } while a showdown is open (§342–348)
+    pending: [],                                 // triggers waiting to go on the chain (turn.mjs flushTriggers)
     chain: [],                                   // §327–340: { id, card, owner, ctrl, targets }, newest last; the turn is Closed while it has items
     bfs: [], players: [] };
   const decks = [deckFor(listA, cat), deckFor(listB, cat)];
