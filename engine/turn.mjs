@@ -221,6 +221,9 @@ export function options(s, side) {
       if (t === "Unit" && /\[Accelerate\]/i.test(c.card.x || "")) {
         for (const w of payWays(s, side, { ...k, e: k.e + 1, q: k.q + 1 }, ctx)) out.push({ id: `play:${c.id}:${at}:acc${via(w)}`, label: `Play ${c.card.n} to ${to} with Accelerate${w.label}`, act: { type: "play", card: c.id, at, accelerate: true, pay: w } });
       }
+      // An optional additional cost (§363.2): offered as its own way to play; the "if you paid" trigger needs it (`a.extra`)
+      const xc = t === "Unit" && planOf(c.card).extra;
+      if (xc) for (const w of payWays(s, side, { ...k, e: k.e + xc.e, q: k.q + xc.q }, ctx)) out.push({ id: `play:${c.id}:${at}:extra${via(w)}`, label: `Play ${c.card.n} to ${to} paying the additional cost${w.label}`, act: { type: "play", card: c.id, at, extra: true, pay: w } });
     }
   }
   // Activated abilities (§377) of the permanents and legend this side controls; an Add is used only while paying (above).
@@ -299,7 +302,7 @@ export function apply(s, side, o) {
       const plan = planOf(c.card);
       const u = { id: c.id, card: c.card, owner: side, at: -1, ready: plan.enters === "ready" || !!a.accelerate, damage: 0 };   // §178.1.a.1: units enter exhausted; "I enter ready" replaces that (§369.3)
       p.units.push(u); arrive(s, u, a.at); log(s, `${who(side)} plays ${c.card.n} to ${a.at === -1 ? "base" : s.bfs[a.at].name}`);
-      if (plan.effects.length) s.pending.push({ card: c.card, owner: side, ctrl: side, plan, src: u.id, srcAt: u.at, ...(down ? { from: a.from } : {}) });   // §383.3: "When you play me" goes on the chain once the unit is on the board
+      if (plan.effects.length && (a.extra || !plan.effects[0].ifPaid)) s.pending.push({ card: c.card, owner: side, ctrl: side, plan, src: u.id, srcAt: u.at, ...(down ? { from: a.from } : {}) });   // §383.3: "When you play me" goes on the chain once the unit is on the board
     }
   } else if (a.type === "hide") {                                     // §811.1.b: [A] is one Power of any Domain; §811.1.c.2: no chain
     const c = [...p.hand, p.champ].find((x) => x && x.id === a.card);

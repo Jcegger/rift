@@ -543,8 +543,38 @@ await t("a unit with only keywords the engine runs is offered; one with a keywor
   const s = table(); runes(s, 0, 3); give(s, 0, deflector); give(s, 0, smith); give(s, 0, eager);
   const ids = options(s, 0).filter((o) => o.id.startsWith("play:")).map((o) => o.label);
   assert.ok(ids.some((l) => l.startsWith("Play Eager")), "Eager is offered");
-  assert.ok(!ids.some((l) => /Shielded|Smith/.test(l)), "Shielded ([Gleam]) and Smith (\"you may\") are not");
+  assert.ok(!ids.some((l) => /Shielded/.test(l)), "Shielded ([Gleam]) is not");
   assert.deepEqual(unrunnable(deflector), ["keyword [Gleam]"]);
+});
+const mayPay = U("Payer", "When you play me, you may pay [e2] to draw 1, then draw 1.");
+const mayChain = U("Chain", "When you play me, you may draw 1, then draw 1.");
+const optionalOf = (seen) => seen.filter((x) => x.kind === "optional");
+await t("\"you may X\" asks as it resolves (§383.3.a): yes does it, no skips it and the rest of its sentence", async () => {
+  for (const [say, drew] of [["yes", 2], ["no", 0]]) {
+    const s = table(mayChain), before = s.players[0].hand.length, seen = [];
+    await act(s, 0, playId(s, 0, mayChain), [scripted(0, [say], seen), keep]);
+    assert.equal(optionalOf(seen).length, 1, "asked once"); assert.equal(s.players[0].hand.length, before - 1 + drew, `${say}: drew ${drew}`);
+  }
+});
+await t("\"you may pay [e2] to X\" pays only on yes, and is not even asked when the Energy isn't there", async () => {
+  const s = table(mayPay), seen = []; await act(s, 0, playId(s, 0, mayPay), [scripted(0, ["yes"], seen), keep]);
+  assert.equal(optionalOf(seen).length, 1); assert.equal(s.players[0].hand.length, 1 - 1 + 2, "drew both");
+  assert.equal(s.players[0].runes.filter((r) => !r.ready).length, 1 + 2, "the unit's 1 and the 2 for the trigger are spent");
+  const n = table(mayPay), seen2 = []; await act(n, 0, playId(n, 0, mayPay), [scripted(0, ["no"], seen2), keep]);
+  assert.equal(n.players[0].runes.filter((r) => !r.ready).length, 1, "no: nothing paid"); assert.equal(n.players[0].hand.length, 1 - 1 + 0);
+  const poor = game(); mainOf(poor); poor.bfs[0].ctrl = 1; runes(poor, 0, 2); give(poor, 0, mayPay); const seen3 = [];
+  await act(poor, 0, playId(poor, 0, mayPay), [scripted(0, ["yes"], seen3), keep]);
+  assert.equal(optionalOf(seen3).length, 0, "one ready rune left for a 2-Energy payment: not asked"); assert.equal(alive(poor, 0), "Payer");
+});
+const keeper = U("Keeper", "You may pay {Order} as an additional cost to play me.\nWhen you play me, if you paid the additional cost, draw 1.");
+await t("an additional cost is its own way to play (§363.2); \"if you paid\" is an intervening if: unpaid, the trigger never goes on the chain (§383.3)", async () => {
+  const s = table(keeper), labels = options(s, 0).filter((o) => o.id.startsWith("play:")).map((o) => o.label);
+  assert.ok(labels.some((l) => /paying the additional cost/.test(l)) && labels.some((l) => !/paying the additional cost/.test(l)), labels.join(" | "));
+  assert.deepEqual(unrunnable(keeper), []);
+  await act(s, 0, playId(s, 0, keeper)); assert.equal(s.players[0].hand.length, 0, "unpaid: no draw"); assert.ok(!s.log.some((e) => /Keeper triggers/.test(e.text)), "no trigger");
+  const p = table(keeper), seen = []; await act(p, 0, `${playId(p, 0, keeper)}:extra`, [scripted(0, [], seen), keep]);
+  assert.equal(p.players[0].hand.length, 1, "paid: drew 1"); assert.equal(p.players[0].runes.length, 11, "one rune recycled for the {Order}");
+  assert.equal(p.players[0].runes.filter((r) => !r.ready).length, 1, "and one exhausted for the Energy");
 });
 await t("\"I enter ready.\" replaces entering exhausted (§369.3, §178.1.a.1); other units enter exhausted", async () => {
   const s = table(eager, C.grunt); await act(s, 0, playId(s, 0, eager)); await act(s, 0, playId(s, 0, C.grunt));

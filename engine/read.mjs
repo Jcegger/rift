@@ -73,6 +73,17 @@ function unitToken(kind, m, kw) {
 // §187.5: "a domainless gear token with '[Reaction][>] Kill this, [E]: [Add] [A].'"
 export const GOLD = { n: "Gold", t: "Gear", e: 0, d: [], g: [], x: "[Reaction][>] Kill this, {T}: [Add] {A}.", token: true };
 
+// "You may <clauses>" and "You may pay [eN] to <clauses>" (§383.3.a): the controller decides as the effect resolves, after any
+// targets were chosen (§355.5.b). The first effect carries `optional` (and `payE`, the Energy paid if they say yes); the rest of
+// the sentence ("..., then ...") carries `chained` and is skipped with it. "If you do" as its own sentence is not read yet.
+const MAY = /^you may (?:pay \[e(\d+)\] to )?(.+)$/i;
+function clauses(text) {
+  const m = MAY.exec(text.trim()), body = m ? m[2] : text, got = body.split(/,? then /i).map(clause);
+  if (got.some((e) => !e)) return null;
+  if (m) { got[0] = { ...got[0], optional: true, ...(m[1] ? { payE: Number(m[1]) } : {}) }; for (let i = 1; i < got.length; i++) got[i] = { ...got[i], chained: true }; }
+  return got;
+}
+
 // One clause → an effect, or null when it isn't exactly one of the shapes.
 function clause(text) {
   for (const [re, make] of CLAUSES) {
@@ -92,8 +103,8 @@ export function readSpell(card) {
   for (const sn of sentencesOf(card)) {
     if (sn.reminderOnly) continue;
     if (/^\[(Action|Reaction|Hidden)\]$/i.test(sn.text)) continue;   // timing is `timing()` in turn.mjs; hiding is not played yet
-    const parts = sn.text.replace(/\.$/, "").split(/,? then /i), got = parts.map(clause);
-    if (got.some((e) => !e)) { why.push(`reads "${sn.text}"`); continue; }
+    const got = clauses(sn.text.replace(/\.$/, ""));
+    if (!got) { why.push(`reads "${sn.text}"`); continue; }
     effects.push(...got);
   }
   if (!effects.length && !why.length) why.push("no effect");
@@ -107,6 +118,7 @@ export function readSpell(card) {
 //   enters      "I enter ready." (§369.3: a replacement effect on how the unit enters; §805.6 is the same event for Accelerate)
 //   play trigger  "When you play me, <sentence>": the sentence is read as a spell's is (§383.3: it goes on the chain when it triggers)
 //   ability     an activated ability, "COST: EFFECT" (`readAbility`, below), and the restriction sentence after an Add
+//   additional cost  "You may pay [eN]/{D} as an additional cost to play me." with "When you play me, if you paid the additional cost, …"
 //   play trigger on gear: "When you play this, <sentence>"
 // Anything else (Equip, Deathknell, statics, "you may", conditions) makes the card unrunnable.
 const RUN_KW = /^(Reaction|Action|Ambush|Tank|Backline|Assault|Shield|Temporary|Accelerate|Deflect|Ganking|Hidden)$/i;
@@ -116,7 +128,7 @@ const kwNames = (text) => [...text.matchAll(/\[([A-Za-z'-]+)(?: \d+)?\]/g)].map(
 // → { effects, enters, abilities, why }: `effects` are the play trigger's (a trigger's targets are chosen when it goes on the
 // chain, §355.5.b); `abilities` are its activated abilities (`readAbility`). A Legend is read the same way: abilities only.
 export function readPermanent(card) {
-  const out = { effects: [], enters: null, abilities: [], why: [] };
+  const out = { effects: [], enters: null, extra: null, abilities: [], why: [] };
   for (const sn of sentencesOf(card)) {
     if (sn.reminderOnly) continue;
     const text = sn.text;
@@ -125,16 +137,30 @@ export function readPermanent(card) {
       if (bad.length) out.why.push(`keyword [${bad[0]}]`);
       continue;
     }
+    // "You may pay [eN]/{D} as an additional cost to play me." (§363.2) and its linked "When you play me, if you paid the additional cost, …"
+    // (§383.3: an intervening if, so with the cost unpaid the trigger never goes on the chain). One symbol, in the card's own domain.
+    const ex = card.t === "Unit" && /^You may pay (?:\[e(\d+)\])?(?:\{([A-Za-z]+)\})? as an additional cost to play me\.$/i.exec(text);
+    if (ex && (ex[1] || ex[2])) {
+      if (ex[2] && (card.d || [])[0] !== ex[2]) out.why.push(`reads "${text}" (a domain other than the card's)`); else out.extra = { e: Number(ex[1] || 0), q: ex[2] ? 1 : 0 };
+      continue;
+    }
+    const paid = card.t === "Unit" && /^When you play me, if you paid the additional cost, (.+)$/i.exec(text);
+    if (paid) {
+      const got = clauses(paid[1].replace(/\.$/, ""));
+      if (!got || !card.x.includes("as an additional cost")) out.why.push(`reads "${text}"`); else out.effects.push(...got.map((e) => ({ ...e, ifPaid: true })));
+      continue;
+    }
     const ab = readAbility(text);
     if (ab) { if (ab.why) out.why.push(ab.why); else out.abilities.push(ab); continue; }
     const last = out.abilities.at(-1), only = ADD_ONLY.find(([re]) => re.test(text));
     if (only && last?.add && !last.add.only) { last.add.only = only[1]; continue; }   // the restriction sentence after an Add (rulings 9.3)
     if (card.t === "Unit" && /^I enter ready\.$/i.test(text)) { out.enters = "ready"; continue; }
     const tr = card.t === "Legend" ? null : (card.t === "Gear" ? /^When you play this, (.+)$/i : /^When you play me, (.+)$/i).exec(text);
-    const parts = tr && tr[1].replace(/\.$/, "").split(/,? then /i), got = parts && parts.map(clause);
-    if (!got || got.some((e) => !e)) { out.why.push(`reads "${text}"`); continue; }
+    const got = tr && clauses(tr[1].replace(/\.$/, ""));
+    if (!got) { out.why.push(`reads "${text}"`); continue; }
     out.effects.push(...got);
   }
+  if (out.effects.some((e) => e.ifPaid) && out.effects.some((e) => !e.ifPaid)) out.why.push("a play trigger that is partly conditional on the additional cost");
   return out;
 }
 
@@ -173,8 +199,8 @@ export function readAbility(text) {
     const e = Number(/\[e(\d+)\]/.exec(add[1])?.[1] || 0);
     return { timing, cost, add: { e, p: syms(add[1]) } };
   }
-  const parts = eff.replace(/\.$/, "").split(/,? then /i), got = parts.map(clause);
-  if (got.some((x) => !x)) return { why: `reads "${text}"` };
+  const got = clauses(eff.replace(/\.$/, ""));
+  if (!got) return { why: `reads "${text}"` };
   return { timing, cost, effects: got };
 }
 // What an Add's resources may pay for (docs/rules-rulings.md, turn solver premises 9.3).

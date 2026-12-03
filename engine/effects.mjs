@@ -11,6 +11,7 @@
 import { readSpell, readPermanent } from "./read.mjs";
 import { draw, log, who } from "./state.mjs";
 import { ask } from "./ask.mjs";
+import { payPlan, pay } from "./turn.mjs";
 import { might, kill, bounce, kwN, arrive } from "./units.mjs";
 
 const SYN = {
@@ -37,8 +38,9 @@ function build(card) {
     plan.effects.push({ ...card.fx, target: t, ...(t ? { slot: 0 } : {}) });
     return plan;
   }
-  const { effects, why, enters, abilities = [] } = card.t === "Spell" ? readSpell(card) : readPermanent(card);
+  const { effects, why, enters, extra, abilities = [] } = card.t === "Spell" ? readSpell(card) : readPermanent(card);
   plan.why.push(...why);
+  if (extra) plan.extra = extra;                                       // an optional additional cost to play (§363.2)
   if (enters) plan.enters = enters;                                    // a permanent's "I enter ready"; its effects are its play trigger's
   slot(plan, effects);
   // Each activated ability is its own little plan (§377: it goes on the chain like a card, with its own targets, §355).
@@ -137,12 +139,18 @@ export function targetsFor(s, side, plan, selfId, from) {
 export async function resolve(s, players, item) {
   const plan = item.plan || planOf(item.card), n = item.card.n;
   const objs = plan.slots.map((spec, i) => (item.targets[i] ? legal(s, spec, item.ctrl, item.targets[i], item.id, item.from) : null));
-  let ignored = false;
+  let ignored = false, declined = false;
   for (const e of plan.effects) {
     if (e.op === "choose") continue;
-    if (e.optional) {                                                   // "you may": the controller decides as it resolves
-      const o = await ask(s, players, item.ctrl, "optional", [{ id: "yes", label: `${n}: do it` }, { id: "no", label: `${n}: skip it` }]);
+    if (e.chained && declined) continue;                                // the rest of a "you may …, then …" sentence goes with its first part
+    if (e.optional) {                                                   // "you may": the controller decides as it resolves (§383.3.a)
+      declined = true;
+      const p = s.players[item.ctrl], plan = e.payE ? payPlan(p, e.payE, "rainbow", 0) : null;
+      if (e.payE && !plan) continue;                                    // can't pay (runes only: no Adds mid-resolution yet), so nothing to decide
+      const o = await ask(s, players, item.ctrl, "optional", [{ id: "yes", label: `${n}: ${e.payE ? `pay [e${e.payE}] and ` : ""}do it` }, { id: "no", label: `${n}: skip it` }]);
       if (o.id === "no") continue;
+      declined = false;
+      if (plan) { pay(p, plan); log(s, `${who(item.ctrl)} pays ${e.payE} Energy for ${n}`); }
     }
     let us = [];
     if (e.each) us = units(s).filter((u) => fits(e.target, item.ctrl, u));
