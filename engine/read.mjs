@@ -163,7 +163,7 @@ export function readPermanent(card) {
       continue;
     }
     // "When I <event>, reveal the top card of your Main Deck. If it's a <type>, draw it. Otherwise, recycle it." (Apprentice Smith)
-    const rv = card.t === "Unit" && /^When I (attack|conquer|hold|move), reveal the top card of your Main Deck\.?$/i.exec(text);
+    const rv = card.t === "Unit" && /^When I (attack|defend|conquer|hold|move), reveal the top card of your Main Deck\.?$/i.exec(text);
     if (rv) {
       const m = /^If it's an? (gear|spell|unit), (?:draw it|put it in your hand)\.?$/i.exec(sns[si + 1]?.text || "");
       if (!m || !/^Otherwise, recycle it\.?$/i.test(sns[si + 2]?.text || "")) { out.why.push(`reads "${text}"`); continue; }
@@ -197,7 +197,7 @@ export function readPermanent(card) {
       continue;
     }
     // "When I attack|conquer|hold, <effect>" (§383.1): a trigger of the unit's own event; "When you play me or I attack, <effect>" is both
-    const ev = card.t === "Unit" && /^When (?:(you play me or I) (attack)|I (attack|conquer|hold|move)), (.+)$/i.exec(text);
+    const ev = card.t === "Unit" && /^When (?:(you play me or I) (attack)|I (attack|defend|conquer|hold|move)), (.+)$/i.exec(text);
     if (ev) {
       const got = clauses(ev[4].replace(/\.$/, ""));
       if (!got) { out.why.push(`reads "${text}"`); continue; }
@@ -254,10 +254,15 @@ export function readDig(n, take, rest) {
 // A battlefield's text: "When you conquer here, <effect>" (§383.1); its controller is the side that conquered.
 export function readBattlefield(card) {
   const out = { effects: [], on: {}, why: [] };
-  for (const sn of sentencesOf(card)) {
+  const sns = sentencesOf(card);
+  for (let i = 0; i < sns.length; i++) {
+    const sn = sns[i];
     if (sn.reminderOnly) continue;
-    const m = /^When you conquer here, (.+)$/i.exec(sn.text), got = m && clauses(m[1].replace(/\.$/, ""));
-    if (got) (out.on.conquer ||= []).push(...got); else out.why.push(`reads "${sn.text}"`);
+    const rv = /^When you (conquer|defend) here, reveal the top card of your Main Deck\.?$/i.exec(sn.text);
+    const rt = rv && /^If it's an? (gear|spell|unit), (?:draw it|put it in your hand)\.?$/i.exec(sns[i + 1]?.text || "");
+    if (rt && /^Otherwise, recycle it\.?$/i.test(sns[i + 2]?.text || "")) { (out.on[rv[1].toLowerCase()] ||= []).push({ op: "reveal", type: rt[1][0].toUpperCase() + rt[1].slice(1).toLowerCase() }); i += 2; continue; }
+    const m = /^When you (conquer|defend) here, (.+)$/i.exec(sn.text), got = m && clauses(m[2].replace(/\.$/, ""));
+    if (got) (out.on[m[1].toLowerCase()] ||= []).push(...got); else out.why.push(`reads "${sn.text}"`);
   }
   return out;
 }

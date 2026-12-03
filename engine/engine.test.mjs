@@ -596,6 +596,15 @@ await t("reveal the top card: a gear goes to hand, anything else to the bottom (
   }
 });
 
+const defender = U("Guard", "When I defend, draw 1.");
+await t("\"When I defend\" triggers for the defending side only when a combat begins (§466.2.c)", async () => {
+  assert.deepEqual(unrunnable(defender), []);
+  const s = game(); mainOf(s); s.bfs[0].ctrl = 1; unit(s, 1, defender, 0); const a = unit(s, 0, C.big); const h1 = s.players[1].hand.length, h0 = s.players[0].hand.length;
+  await act(s, 0, `move:${a.id}:0`);
+  assert.ok(s.log.some((e) => /Guard triggers/.test(e.text)), s.log.slice(-8).map((e) => e.text).join(" | "));
+  assert.equal(s.players[1].hand.length, h1 + 1, "the defender drew"); assert.equal(s.players[0].hand.length, h0, "the attacker did not");
+});
+
 const mayPay = U("Payer", "When you play me, you may pay [e2] to draw 1, then draw 1.");
 const mayChain = U("Chain", "When you play me, you may draw 1, then draw 1.");
 const optionalOf = (seen) => seen.filter((x) => x.kind === "optional");

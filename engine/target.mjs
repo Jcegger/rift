@@ -38,7 +38,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
         const c = cat.BY.get(code);
         if (!c || /^(Rune)$/.test(c.t)) continue;
         names.add(c.n);
-        const why = c.t === "Battlefield" ? (c.x ? [`reads "${c.x.replace(/\n/g, " / ").slice(0, 90)}"`] : []) : unrunnable(c);
+        const why = unrunnable(c);
         if (why.length) bad.set(c.n, { c, why });
       }
       console.log(`${L} #${i + 1} (${d.event || "?"}, ${d.date}, place ${d.place ?? "-"}): ${names.size - bad.size} of ${names.size} cards run`);

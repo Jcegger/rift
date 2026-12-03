@@ -122,7 +122,7 @@ const KILL_THIS = { effects: [{ op: "killThis" }], slots: [] };
 function ownEvent(s, side, bf, ev) {
   for (const u of unitsAt(s, side, bf)) { const pl = planOf(u.card)?.on?.[ev]; if (pl) s.pending.push({ card: u.card, owner: u.owner, ctrl: side, plan: pl, src: u.id, srcAt: bf }); }
   for (const g of s.players[side].gear.filter((x) => x.at === bf)) { const pl = planOf(g.card)?.on?.[ev]; if (pl) s.pending.push({ card: g.card, owner: g.owner, ctrl: side, plan: pl, src: g.id, srcAt: bf }); }
-  if (ev === "conquer") { const pl = planOf(s.bfs[bf].card)?.on?.conquer; if (pl) s.pending.push({ card: s.bfs[bf].card, owner: bf, ctrl: side, plan: pl, srcAt: bf }); }
+  if (ev === "conquer" || ev === "defend") { const pl = planOf(s.bfs[bf].card)?.on?.[ev]; if (pl) s.pending.push({ card: s.bfs[bf].card, owner: bf, ctrl: side, plan: pl, srcAt: bf }); }
   if (ev === "hold") for (const g of s.players[other(side)].gear.filter((x) => x.at === bf && /\[Deploy\]/i.test(x.card.x || ""))) s.pending.push({ card: g.card, owner: g.owner, ctrl: g.owner, plan: KILL_THIS, src: g.id, srcAt: bf });
 }
 
@@ -191,6 +191,7 @@ function beginCombat(s, bf) {                                         // §466.2
   s.combat = { bf, attacker: att, defender: other(att) };
   s.bfs[bf].stagedCombat = false;
   ownEvent(s, att, bf, "attack");                                     // "When I attack": each attacker's trigger (§466.2.c)
+  ownEvent(s, other(att), bf, "defend");                              // "When I defend" / "When you defend here": the defenders' (§466.2.c)
 }
 
 // ── timing (§308.1.a): what a permanent may be played into a showdown ─────────────────────
