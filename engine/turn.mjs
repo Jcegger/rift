@@ -54,7 +54,7 @@ export const canPlay = (p, card) => { const k = costOf(card); return payPlan(p, 
 // "showdown" Energy only while a showdown is in progress, "gear" only to play gear or use a gear's ability, "spell" only to play a spell.
 // ctx: { gear: the cost is a gear's or a gear ability's, spell: a spell's, self: the object whose own {T} is part of this cost }.
 const permanents = (s, side) => { const p = s.players[side]; return [p.legend, ...p.gear, ...p.units].filter(Boolean); };
-export const abilitiesOf = (obj) => planOf(obj.card)?.abilities || [];
+export const abilitiesOf = (obj) => (obj.on != null ? [] : planOf(obj.card)?.abilities || []);   // attached: its printed Rules Text is inactive (§718.2)
 export function abTimed(s, side, ab) {
   if (s.chain.length) return ab.timing === "reaction";                // §309.1.a
   if (s.showdown) return !!ab.timing;                                 // §308.1.a
@@ -145,6 +145,9 @@ export function cleanup(s) {
     for (const p of s.players) for (const u of p.units.slice()) {     // §323.4: lethal damage kills (§142.4: non-zero, at least Might)
       if (u.damage > 0 && u.damage >= might(u)) { kill(s, u); again = true; }
     }
+    for (const p of s.players) for (const g of p.gear) {              // §459.1: unattached gear left at a battlefield goes home, unless it is Deploy
+      if (g.on == null && g.at >= 0 && !/\[Deploy\]/i.test(g.card.x || "")) { g.at = -1; again = true; log(s, `${g.card.n} is recalled`); }
+    }
     const open = !s.chain.length;
     s.bfs.forEach((b, i) => {
       // §323.5, §190.4.b–c: no units there, no control, if the turn is Open and no showdown or combat is ongoing there
@@ -192,6 +195,7 @@ export function timing(card, { ambushing = false } = {}) {
   const m = KEYWORD_TIMING.exec(card.x || "");
   if (m) return m[2].toLowerCase();
   if (ambushing && /\[Ambush\]/i.test(card.x || "")) return "reaction";
+  if (/\[Quick-Draw\]/i.test(card.x || "")) return "reaction";   // §819.1.b
   return null;
 }
 

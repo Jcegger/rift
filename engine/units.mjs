@@ -27,7 +27,33 @@ export function might(u) {
 export const strike = (u) => (u.stun ? 0 : might(u));
 
 // To its owner's trash, unless it is a token: a token put in any non-board zone but the chain ceases to exist (§186.1).
-export function toTrash(s, x) { if (!x.card.token) s.players[x.owner].trash.push({ id: x.id, card: x.card, owner: x.owner }); }
+export function toTrash(s, x) {
+  if (x.on != null) detachGear(s, x);                                // Equipment that dies lets go of its unit (§718.1)
+  if (x.card.t === "Unit") detachAll(s, x);                          // a unit that leaves drops its Equipment where it was (§435.4)
+  if (!x.card.token) s.players[x.owner].trash.push({ id: x.id, card: x.card, owner: x.owner });
+}
+
+// ── Equipment (§435, §718, §818) ───────────────────────────────────────────────────────
+// An attached gear has `g.on` (its unit's id). Its Might Bonus (`mb`, §718.4) and the keywords of its effect text (§718.3) are lasting
+// mods on the unit, tagged with the gear's id so they leave with it. Attaching is not a move and changes no state (§435.4.a, §435.5).
+// Detached, a gear is at the location its unit had (§435.4) and a cleanup recalls it from a battlefield (§459.1).
+const unitOf = (s, id) => s.players.flatMap((p) => p.units).find((u) => u.id === id);
+export function attach(s, g, u) {
+  if (g.on === u.id) return;                                          // §435.1.g
+  if (g.on != null) detachGear(s, g);                                 // §435.1.f
+  g.on = u.id;
+  const mb = g.card.mb || 0;
+  (u.mods ||= []);
+  if (mb) u.mods.push({ n: mb, until: "lasting", src: g.id });
+  for (const k of planOf(g.card)?.grants || []) u.mods.push({ kw: k.kw, kn: k.kn, until: "lasting", src: g.id });
+  log(s, `${g.card.n} is attached to ${u.card.n}`);
+}
+export function detachGear(s, g, from) {
+  const u = from || unitOf(s, g.on);
+  if (u) { u.mods = (u.mods || []).filter((m) => m.src !== g.id); g.at = u.at; }
+  g.on = null;
+}
+export function detachAll(s, u) { for (const p of s.players) for (const g of p.gear) if (g.on === u.id) detachGear(s, g, u); }
 
 export function kill(s, u) {
   const p = s.players[u.owner], dk = planOf(u.card)?.death;
@@ -46,6 +72,7 @@ export function kill(s, u) {
 // Back to its owner's hand: a new object, so a new id (§359.3.e.4); its buff and grants stay behind (§705). A token ceases to exist (§186.1).
 export function bounce(s, u) {
   const p = s.players[u.owner];
+  detachAll(s, u);
   p.units.splice(p.units.indexOf(u), 1);
   if (!u.card.token) p.hand.push({ id: s.nid++, card: u.card, owner: u.owner });
 }

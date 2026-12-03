@@ -106,7 +106,7 @@ export function viewFor(s, side) {
   const me = s.players[side], op = s.players[other(side)];
   const unit = (u) => ({ id: u.id, name: u.card.n, might: might(u), damage: u.damage || 0, ready: u.ready, at: u.at, stunned: !!u.stun, buffed: !!u.buff });
   const pub = (p) => ({ score: p.score, handCount: p.hand.length, deckCount: p.deck.length, runes: p.runes.map((r) => ({ id: r.id, d: r.d, ready: r.ready })),
-    runeDeckCount: p.runeDeck.length, units: p.units.map(unit), gear: p.gear.map((g) => ({ id: g.id, name: g.card.n, ready: g.ready, at: g.at ?? -1 })),
+    runeDeckCount: p.runeDeck.length, units: p.units.map(unit), gear: p.gear.map((g) => ({ id: g.id, name: g.card.n, ready: g.ready, at: g.at ?? -1, on: g.on ?? null })),
     trash: p.trash.map((c) => c.card.n), banish: p.banish.map((c) => c.card.n), legend: { name: p.legend.card.n, ready: p.legend.ready },
     champion: p.champ ? p.champ.card.n : null });
   return { side, turn: s.turn, active: s.active, phase: s.phase, victory: VICTORY,

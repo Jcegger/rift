@@ -12,7 +12,7 @@ import { readSpell, readPermanent, readBattlefield } from "./read.mjs";
 import { draw, log, who } from "./state.mjs";
 import { ask } from "./ask.mjs";
 import { payPlan, pay } from "./turn.mjs";
-import { might, kill, bounce, kwN, arrive, toTrash } from "./units.mjs";
+import { might, kill, bounce, kwN, arrive, toTrash, attach } from "./units.mjs";
 
 const SYN = {
   "unit-bf": { who: "unit", kind: "unit", side: "any", where: "bf", choose: true },
@@ -38,11 +38,12 @@ function build(card) {
     plan.effects.push({ ...card.fx, target: t, ...(t ? { slot: 0 } : {}) });
     return plan;
   }
-  const { effects, why, enters, extra, death = [], on = {}, watch = [], abilities = [] } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
+  const { effects, why, enters, extra, death = [], on = {}, watch = [], abilities = [], grants = [] } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
   plan.why.push(...why);
   if (death.length) { plan.death = { effects: [], slots: [] }; slot(plan.death, death); }   // a Deathknell is its own little plan (§808.2: each instance triggers separately)
   for (const [ev, es] of Object.entries(on)) { (plan.on ||= {})[ev] = { effects: [], slots: [] }; slot(plan.on[ev], es); }   // each own-event trigger is its own little plan
   if (watch.length) plan.watch = watch.map((w) => { const pl = { effects: [], slots: [] }; slot(pl, w.effects); return { ev: w.ev, nonRecruit: w.nonRecruit, plan: pl }; });
+  if (grants.length) plan.grants = grants;                             // an Equipment's effect text, given to its unit while attached (§718.3)
   if (extra) plan.extra = extra;                                       // an optional additional cost to play (§363.2)
   if (enters) plan.enters = enters;                                    // a permanent's "I enter ready"; its effects are its play trigger's
   slot(plan, effects);
@@ -207,7 +208,8 @@ function run(s, item, e, t, n, to) {
   const mod = (m) => { (t.mods ||= []).push(m); };
   switch (e.op) {
     case "damage": t.damage = (t.damage || 0) + e.n; log(s, `${n} deals ${e.n} to ${t.card.n}`); break;       // §418.1.b, §418.1.e
-    case "kill": kill(s, t); break;                                                                          // §429.1
+    case "kill": kill(s, t); break;
+    case "attach": { const g = s.players[item.owner].gear.find((x) => x.id === item.src); if (g) attach(s, g, t); break; }   // §435: needs the gear still on the board                                                                          // §429.1
     case "stun": if (!t.stun) { t.stun = true; log(s, `${n} stuns ${t.card.n}`); } break;                      // §424.1.a.1: not again
     case "buff": if (!t.buff) { t.buff = true; log(s, `${n} buffs ${t.card.n}`); } break;                      // §427.1.b.1: one at most
     case "might": {                                                                                          // §475 layers aside, a +/- Might grant

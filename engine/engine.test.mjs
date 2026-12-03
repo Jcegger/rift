@@ -977,6 +977,38 @@ await t("\"Each player kills one of their units|gear\": each side picks its own,
   const e = table(cull); await cast(e, 0, cull, "-"); assert.ok(e.log.some((x) => /Cull the Weak/.test(x.text)), "no units: nothing happens, no crash");
 });
 
+const [bfsword, cloth] = R("B.F. Sword", "Cloth Armor");
+await t("Equip (§818): Attach this to a unit you control; its Might Bonus applies (§718.4); attaching is not a move and doesn't ready or exhaust (§435.4.a, §435.5)", async () => {
+  assert.deepEqual(unrunnable(bfsword), [], "B.F. Sword reads");
+  const s = game(); mainOf(s); runes(s, 0, 3); const u = unit(s, 0, C.grunt, 0, false), v = unit(s, 1, C.grunt, 1), g = onBoard(s, 0, bfsword);
+  const opts = options(s, 0).filter((o) => o.id.startsWith(`use:${g.id}:0:`));
+  assert.equal(opts.length, 1, "only the friendly unit is a legal choice"); assert.ok(opts[0].id.includes(`u${u.id}`));
+  const m = might(u); await act(s, 0, opts[0].id);
+  assert.equal(g.on, u.id); assert.equal(might(u), m + 3, "+3 Might"); assert.equal(u.ready, false, "its state is unchanged"); assert.equal(u.at, 0);
+  assert.ok(!options(s, 0).some((o) => o.id.startsWith(`use:${g.id}:`)), "attached, its printed Equip is inactive (§718.2)");
+});
+await t("Equipment whose unit dies is recalled from the battlefield at the next cleanup (§459.1) and its bonus goes with it; a unit in base leaves it in base", async () => {
+  const s = game(); mainOf(s); const u = unit(s, 0, C.grunt, 0), g = onBoard(s, 0, bfsword); (await import("./units.mjs")).attach(s, g, u);
+  assert.equal(might(u), 4); (await import("./units.mjs")).kill(s, u); cleanup(s);
+  assert.equal(g.on, null); assert.equal(g.at, -1, "recalled to base"); assert.ok(s.players[0].gear.includes(g), "still on the board");
+  const r = game(); const w = unit(r, 0, C.grunt, -1), h = onBoard(r, 0, bfsword); (await import("./units.mjs")).attach(r, h, w); (await import("./units.mjs")).kill(r, w); cleanup(r);
+  assert.equal(h.at, -1);
+});
+await t("Quick-Draw (§819): Reaction timing, attaches on play to a unit you control; Cloth Armor's [Shield 2] is the unit's while attached (§718.3)", async () => {
+  assert.deepEqual(unrunnable(cloth), []);
+  const s = game(); mainOf(s); runes(s, 0, 3); const u = unit(s, 0, C.grunt, 0); give(s, 0, cloth);
+  await act(s, 0, `play:${handId(s, 0, cloth)}:-1`);
+  const g = s.players[0].gear.find((x) => x.card === cloth); assert.equal(g.on, u.id, "attached by its own trigger");
+  u.role = "defender"; assert.equal(might(u), 3, "1 M + Shield 2 as a defender");
+  const e = game(); e.active = 1; e.phase = "main"; runes(e, 0, 3); give(e, 0, cloth); unit(e, 0, C.grunt, 0);
+  e.chain.push({ id: e.nid++, card: C.grunt, owner: 1, ctrl: 1, targets: [] });   // a closed state: only Reactions
+  assert.ok(options(e, 0).some((o) => o.id.startsWith(`play:${handId(e, 0, cloth)}:`)), "playable in response (§819.1.b)");
+});
+await t("Equipment that is killed while attached takes its bonus off the unit", async () => {
+  const s = game(); const u = unit(s, 0, C.grunt, 0), g = onBoard(s, 0, bfsword); const U = await import("./units.mjs");
+  U.attach(s, g, u); s.players[0].gear.splice(0, 1); U.toTrash(s, g); assert.equal(might(u), 1);
+});
+
 console.log("the gate: a game refuses to start with a card it can't run");
 await t("a list with a card the engine can't read refuses to start, naming it; allowPartial lets a test through", () => {
   const odd = U("Oddity", "Whenever the moon is full, win."); cat.BY.set(odd.c, odd);

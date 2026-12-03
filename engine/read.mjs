@@ -127,20 +127,30 @@ export function readSpell(card) {
 //   additional cost  "You may pay [eN]/{D} as an additional cost to play me." with "When you play me, if you paid the additional cost, …"
 //   play trigger on gear: "When you play this, <sentence>"
 // Anything else (Equip, Deathknell, statics, "you may", conditions) makes the card unrunnable.
-const RUN_KW = /^(Reaction|Action|Ambush|Tank|Backline|Assault|Shield|Temporary|Accelerate|Deflect|Ganking|Hidden|Deploy)$/i;
+const RUN_KW = /^(Reaction|Action|Ambush|Tank|Backline|Assault|Shield|Temporary|Accelerate|Deflect|Ganking|Hidden|Deploy|Quick-Draw)$/i;
 const KW_LINE = /^\[([A-Za-z'-]+)(?: \d+)?\](?:,\s*\[([A-Za-z'-]+)(?: \d+)?\])*$/;
 const kwNames = (text) => [...text.matchAll(/\[([A-Za-z'-]+)(?: \d+)?\]/g)].map((m) => m[1]);
 
 // → { effects, enters, abilities, why }: `effects` are the play trigger's (a trigger's targets are chosen when it goes on the
 // chain, §355.5.b); `abilities` are its activated abilities (`readAbility`). A Legend is read the same way: abilities only.
+const ATTACH_TO = { who: "unit", kind: "unit", side: "friendly", where: "any" };
+// What an Equipment's effect text (`xb`, §718.3) gives the unit it is attached to: keyword lines the engine runs on a unit.
+const GRANTS = /^(Shield|Tank|Assault|Deflect|Ganking|Backline)$/i;
 export function readPermanent(card) {
-  const out = { effects: [], enters: null, extra: null, death: [], on: {}, watch: [], abilities: [], why: [] };
+  const out = { effects: [], enters: null, extra: null, death: [], on: {}, watch: [], abilities: [], grants: [], why: [] };
+  if (card.xb) for (const sn of sentencesOf({ x: card.xb })) {
+    if (sn.reminderOnly) continue;
+    const names = KW_LINE.test(sn.text) ? [...sn.text.matchAll(/\[([A-Za-z'-]+)(?: (\d+))?\]/g)] : [];
+    if (!names.length || names.some((m) => !GRANTS.test(m[1]))) out.why.push(`grants "${sn.text}" when attached`);
+    else for (const m of names) out.grants.push({ kw: m[1], kn: m[2] ? Number(m[2]) : 1 });
+  }
   for (const sn of sentencesOf(card)) {
     if (sn.reminderOnly) continue;
     const text = sn.text;
     if (KW_LINE.test(text)) {
-      const bad = kwNames(text).filter((k) => !RUN_KW.test(k) || (/^Deploy$/i.test(k) && card.t !== "Gear"));
+      const bad = kwNames(text).filter((k) => !RUN_KW.test(k) || (/^(Deploy|Quick-Draw)$/i.test(k) && card.t !== "Gear"));
       if (bad.length) out.why.push(`keyword [${bad[0]}]`);
+      if (kwNames(text).some((k) => /^Quick-Draw$/i.test(k))) out.effects.push({ op: "attach", target: ATTACH_TO });   // §819.1.d: "When you play this, attach it to a unit you control"
       continue;
     }
     // "You may pay [eN]/{D} as an additional cost to play me." (§363.2) and its linked "When you play me, if you paid the additional cost, …"
@@ -177,6 +187,14 @@ export function readPermanent(card) {
     if (wd) {
       const got = clauses(wd[2].replace(/\.$/, ""));
       if (got) out.watch.push({ ev: "die", nonRecruit: !!wd[1], effects: got }); else out.why.push(`reads "${text}"`);
+      continue;
+    }
+    // "[Equip] <cost>" (§818): "<cost>: Attach this to a unit you control", the unit a target (§818.1.b.1); untagged, so main phase only (§381.1)
+    const eq = card.t === "Gear" && /^\[Equip\]((?: (?:\[e\d+\]|\{[A-Za-z]+\}))+)$/.exec(text);
+    if (eq) {
+      const doms = [...eq[1].matchAll(/\{([A-Za-z]+)\}/g)].map((m) => (m[1] === "A" ? "rainbow" : m[1]));
+      if (new Set(doms).size > 1) out.why.push(`reads "${text}"`);
+      else out.abilities.push({ timing: null, cost: { e: Number(/\[e(\d+)\]/.exec(eq[1])?.[1] || 0), q: doms.length, dom: doms[0] || "rainbow", tap: false, killThis: false }, effects: [{ op: "attach", target: ATTACH_TO }] });
       continue;
     }
     const ab = readAbility(text);
