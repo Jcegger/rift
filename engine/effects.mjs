@@ -217,6 +217,16 @@ export async function resolve(s, players, item) {
       if (g) { s.players[item.owner].gear.splice(s.players[item.owner].gear.indexOf(g), 1); s.players[item.owner].hand.push({ id: g.id, card: g.card, owner: g.owner }); log(s, `${g.card.n} returns to hand`); }
       continue;
     }
+    if (e.op === "counter" && e.unlessE) {                              // "unless its controller pays": they may pay as it resolves; runes only, like "you may pay" above
+      const t = objs[e.slot];
+      if (!t) { ignored = true; continue; }
+      const p = s.players[t.ctrl], pp = payPlan(p, e.unlessE, "rainbow", 0);
+      if (pp) {
+        const o = await ask(s, players, t.ctrl, "optional", [{ id: "yes", label: `${n}: pay [e${e.unlessE}] so ${t.card.n} isn't countered` }, { id: "no", label: `${n}: let ${t.card.n} be countered` }]);
+        if (o.id === "yes") { pay(p, pp); log(s, `${who(t.ctrl)} pays ${e.unlessE} Energy: ${t.card.n} isn't countered`); continue; }
+      }
+      run(s, item, e, t, n); refreshStatics(s); continue;
+    }
     if (e.ifWas) {                                                      // "If it was an enemy|a friendly unit": the spell's chosen unit, by who controlled it
       const was = objs[plan.slots.length - 1];
       if (!was || Array.isArray(was) || (e.ifWas === "enemy") !== (was.owner !== item.ctrl)) continue;
@@ -241,7 +251,14 @@ export async function resolve(s, players, item) {
     if (e.op === "discard") await discard(s, players, item, e.n);
     if (e.op === "reveal") {                                            // reveal the top card: the type wanted goes to hand, else it is recycled (§417)
       const p = s.players[item.ctrl], c = p.deck.shift();
-      if (c) { const hit = c.card.t === e.type; if (hit) p.hand.push(c); else p.deck.push(c); log(s, `${n}: ${who(item.ctrl)} reveals ${c.card.n}${hit ? " and draws it" : " and recycles it"}`); }
+      if (c) { const hit = c.card.t === e.type; if (hit) p.hand.push(c); else if (e.keep) p.deck.unshift(c); else p.deck.push(c); log(s, `${n}: ${who(item.ctrl)} reveals ${c.card.n}${hit ? " and draws it" : e.keep ? " and leaves it on top" : " and recycles it"}`); }
+    }
+    if (e.op === "predict") {                                           // §437.1: look at the top card; it stays on top or is Recycled (to the bottom, §417)
+      const p = s.players[item.ctrl], top = p.deck[0];
+      if (top) {
+        const o = await ask(s, players, item.ctrl, "predict", [{ id: "keep", label: `${n}: keep ${top.card.n} on top` }, { id: "recycle", label: `${n}: recycle ${top.card.n}` }]);
+        if (o.id === "recycle") { p.deck.push(p.deck.shift()); log(s, `${who(item.ctrl)} predicts: recycles the top card`); } else log(s, `${who(item.ctrl)} predicts: keeps the top card`);
+      }
     }
     if (e.op === "dig") await dig(s, players, item, e);
     if (e.op === "token") await playTokens(s, players, item, e);

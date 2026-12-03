@@ -1504,5 +1504,52 @@ await t("Tideturner: with no unit elsewhere, it is played and stays", async () =
   assert.equal(s.players[0].units.find((u) => u.card === tideturner).at, -1);
 });
 
+console.log("counter unless its controller pays (Hard Bargain)");
+const [hardBargain] = R("Hard Bargain");
+await t("Hard Bargain reads in full", () => assert.deepEqual(unrunnable(hardBargain), []));
+const bargain = async (zapperRunes, answer) => {
+  const { s, target, zapId } = zapTable(zapperRunes, 6); give(s, 1, hardBargain);
+  await act(s, 0, `cast:${zapId}:u${target.id}`, [scripted(0, [answer]), scripted(1, [`cast:${handId(s, 1, hardBargain)}:i${zapId}`])]);
+  return { s, target };
+};
+await t("Hard Bargain: a controller who pays 2 Energy keeps the spell; one who declines, or can't pay, has it countered", async () => {
+  let r = await bargain(3, "yes"); assert.equal(alive(r.s, 1), "", "paid: the Zap resolved and killed its target");
+  assert.equal(r.s.players[0].runes.filter((x) => x.ready).length, 0, "the 2 Energy was paid");
+  r = await bargain(3, "no"); assert.equal(alive(r.s, 1), "M3", "declined: countered");
+  r = await bargain(1, "yes"); assert.equal(alive(r.s, 1), "M3", "can't pay 2 Energy: countered");
+});
+
+console.log("[Predict] (§437): Eclipse");
+const [eclipse] = R("Eclipse");
+await t("Eclipse reads in full", () => assert.deepEqual(unrunnable(eclipse), []));
+await t("Eclipse: -4 M to a unit, then the caster keeps the top card or recycles it to the bottom", async () => {
+  for (const [answer, onTop] of [["keep", true], ["recycle", false]]) {
+    const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[1].ctrl = 1; const foe = unit(s, 1, C.big, 1); give(s, 0, eclipse);
+    const top = s.players[0].deck[0], n = s.players[0].deck.length;
+    await act(s, 0, castOpts(s, 0, eclipse).find((o) => o.label.includes(`(${foe.id})`)).id, [scripted(0, [answer]), keep]);
+    assert.equal(might(foe), -1); assert.equal(s.players[0].deck.length, n);
+    assert.equal(s.players[0].deck[0] === top, onTop); if (!onTop) assert.equal(s.players[0].deck.at(-1), top);
+  }
+});
+
+console.log("\"When a showdown begins here\" (Diana, Lunari)");
+const [lunari] = R("Diana, Lunari");
+await t("Diana, Lunari reads in full", () => assert.deepEqual(unrunnable(lunari), []));
+await t("Diana, Lunari: a showdown at her battlefield lets her pay 1 Energy to Predict and reveal; a spell is drawn, a card that isn't stays on top; declining does nothing", async () => {
+  const { showdown } = await import("./turn.mjs");
+  const run = async (topCard, answers) => {
+    const s = game(); mainOf(s); runes(s, 0, 2); unit(s, 0, lunari, 0); unit(s, 1, C.big, 0); s.bfs[0].contested = 1;
+    s.players[0].deck.unshift({ id: s.nid++, card: topCard, owner: 0 });
+    const top = s.players[0].deck[0], hand = s.players[0].hand.length;
+    await showdown(s, [scripted(0, answers), keep], 0);
+    return { s, top, hand };
+  };
+  let r = await run(zap, ["yes", "keep"]);
+  assert.equal(r.s.players[0].hand.length, r.hand + 1); assert.ok(r.s.players[0].hand.includes(r.top), "the revealed spell was drawn");
+  assert.equal(r.s.players[0].runes.filter((x) => x.ready).length, 1, "1 Energy paid");
+  r = await run(C.grunt, ["yes", "keep"]); assert.equal(r.s.players[0].deck[0], r.top, "a unit stays on top"); assert.equal(r.s.players[0].hand.length, r.hand);
+  r = await run(zap, ["no"]); assert.equal(r.s.players[0].hand.length, r.hand); assert.equal(r.s.players[0].deck[0], r.top, "declined: nothing revealed");
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);

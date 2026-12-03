@@ -448,7 +448,8 @@ export async function showdown(s, players, bf) {
   b.stagedShowdown = false;
   log(s, `${combat ? "combat " : ""}showdown at ${b.name}; ${who(b.contested)} has focus`);
   let passes = 0;
-  if (combat && s.pending.length) await runChain(s, players);          // §466.2.c: "When I attack/defend" triggers go on the chain as the combat showdown opens, before anyone acts
+  for (const side of [0, 1]) ownEvent(s, side, bf, "showdown");        // "When a showdown begins here" (Diana, Lunari), either side's
+  if (s.pending.length) await runChain(s, players);                    // §466.2.c: "When I attack/defend" triggers go on the chain as the combat showdown opens, before anyone acts
   for (let guard = 0; guard < 200 && s.winner == null; guard++) {
     const side = s.showdown.focus;
     const o = await ask(s, players, side, "showdown", options(s, side));

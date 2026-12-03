@@ -93,7 +93,11 @@ const CLAUSES = [
   [/^empower this$/i, () => ({ op: "empowerThis" })],
   [/^if it's \[Empowered\], disempower it$/i, (m, t) => ({ op: "disempower", target: t("it") })],
   [/^(?:then )?kill it if it has (\d+) M or less$/i, (m, t) => ({ op: "kill", ifMax: Number(m[1]), target: t("it") })],
+  // [Predict] (§437): look at the top card of the Main Deck and choose whether to Recycle it. Only "Predict 1": more cards also need an order (§437.1.a).
+  [/^\[Predict\]$/i, () => ({ op: "predict" })],
   [/^draw (\d+|a card)$/i, (m) => ({ op: "draw", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1 })],
+  // "Counter a spell unless its controller pays [eN]" (Hard Bargain): the spell's controller decides as this resolves
+  [/^counter a spell unless its controller pays \[e(\d+)\]$/i, (m) => ({ op: "counter", unlessE: Number(m[1]), target: { who: "unit", kind: "spell", side: "any", where: "any" } })],
   [/^counter a spell$/i, () => ({ op: "counter", target: { who: "unit", kind: "spell", side: "any", where: "any" } })],
   // Tokens (§185–187): played as a card is (§185.2.a), so with no place named the player picks base or a battlefield they
   // control (§355.2.a), each token on its own; "here" is where the source is; units enter exhausted unless "ready" (§185.2.d).
@@ -233,6 +237,15 @@ export function readPermanent(card) {
     if (tt) {
       if (!/^Move me to its location and it to my original location\.?$/i.test(sns[si + 1]?.text || "")) { out.why.push(`reads "${text}"`); continue; }
       skip = si + 2; out.effects.push({ op: "swapPlaces", target: { who: "unit", kind: "unit", side: "friendly", where: "any", other: true, optionalTarget: true } });
+      continue;
+    }
+    // "When a showdown begins here, you may pay [eN] to [Predict], then reveal the top card of your Main Deck. If it's a spell, draw it." (Diana, Lunari):
+    // any showdown at the unit's battlefield; the card revealed stays on top unless it is drawn.
+    const sb = card.t === "Unit" && /^When a showdown begins here, you may pay \[e(\d+)\] to \[Predict\], then reveal the top card of your Main Deck\.?$/i.exec(text);
+    if (sb) {
+      const m = /^If it's an? (spell|gear|unit), draw it\.?$/i.exec(sns[si + 1]?.text || "");
+      if (!m) { out.why.push(`reads "${text}"`); continue; }
+      skip = si + 2; (out.on.showdown ||= []).push({ op: "predict", optional: true, payE: Number(sb[1]) }, { op: "reveal", type: m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(), keep: true, chained: true });
       continue;
     }
     // "When I <event>, reveal the top card of your Main Deck. If it's a <type>, draw it. Otherwise, recycle it." (Apprentice Smith)
