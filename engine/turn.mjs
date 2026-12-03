@@ -402,7 +402,7 @@ export async function act(s, players, side, o) {
 async function flushTriggers(s, players) {
   while (s.pending.length && s.winner == null) {
     const t = s.pending.shift(), id = s.nid++;
-    const gs = targetsFor(s, t.ctrl, t.plan, id, t.from).filter((g) => payPlan(s.players[t.ctrl], 0, ANY, 0, g.tax));   // Deflect applies to abilities too (§809.1.c)
+    const gs = targetsFor(s, t.ctrl, t.plan, id, t.from, t.srcAt).filter((g) => payPlan(s.players[t.ctrl], 0, ANY, 0, g.tax));   // Deflect applies to abilities too (§809.1.c)
     if (!gs.length) { log(s, `${t.card.n}'s trigger has no legal target`); continue; }
     const g = gs.length === 1 ? gs[0] : (await ask(s, players, t.ctrl, "trigger-target", gs.map((x) => ({ id: `tgt:${x.key}`, label: `${t.card.n}${x.label}`, g: x })))).g;
     if (g.tax) pay(s.players[t.ctrl], payPlan(s.players[t.ctrl], 0, ANY, 0, g.tax));
@@ -437,6 +437,7 @@ export async function showdown(s, players, bf) {
   b.stagedShowdown = false;
   log(s, `${combat ? "combat " : ""}showdown at ${b.name}; ${who(b.contested)} has focus`);
   let passes = 0;
+  if (combat && s.pending.length) await runChain(s, players);          // §466.2.c: "When I attack/defend" triggers go on the chain as the combat showdown opens, before anyone acts
   for (let guard = 0; guard < 200 && s.winner == null; guard++) {
     const side = s.showdown.focus;
     const o = await ask(s, players, side, "showdown", options(s, side));

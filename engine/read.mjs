@@ -13,7 +13,7 @@
 //   sentence one clause, or clauses joined by ", then "; a card is its sentences in order, plus its [Action]/[Reaction]/[Hidden] lines
 import { sentencesOf } from "../lib/cardtext.mjs";
 
-const T = /^(?:(?:a|an) (?:(enemy|friendly) )?unit|(?:all|each) (?:(enemy|friendly) )?units|(your|friendly) units)(?: (at a battlefield|at battlefields|in a base|in bases))?(?: with (\d+) M or (less|more))?(?: without \[([A-Za-z-]+)\])?$/i;
+const T = /^(?:(?:a|an) (?:(enemy|friendly) )?unit|(?:all|each) (?:(enemy|friendly) )?units|(your|friendly) units)(?: (at a battlefield|at battlefields|in a base|in bases|here))?(?: with (\d+) M or (less|more))?(?: without \[([A-Za-z-]+)\])?$/i;
 
 // A target phrase → { who: "unit" (chosen as the spell is played, §355) | "each" (all of them as it resolves), side, where, max, min }.
 // "up to N friendly units" / "any number of friendly units", then the place words: a group, chosen as the spell is played (§355.5).
@@ -28,7 +28,7 @@ export function target(text) {
   if (!m) return null;
   const each = !/^(?:a|an) /i.test(text.trim());
   const side = (m[1] || m[2] || (m[3] ? "friendly" : "any")).toLowerCase();
-  const where = !m[4] ? "any" : /battlefield/i.test(m[4]) ? "bf" : "base";
+  const where = !m[4] ? "any" : /here/i.test(m[4]) ? "here" : /battlefield/i.test(m[4]) ? "bf" : "base";
   return { who: each ? "each" : "unit", kind: "unit", side, where, ...(m[5] ? { [m[6].toLowerCase() === "less" ? "max" : "min"]: Number(m[5]) } : {}), ...(m[7] ? { without: m[7] } : {}) };
 }
 
@@ -42,7 +42,7 @@ const CLAUSES = [
   // An edict (§429): each player chooses one of their own as it resolves (not a target, so no Deflect); the controller first, then the other.
   [/^each player kills one of their (units|gear)$/i, (m) => ({ op: "edict", kind: m[1].toLowerCase() })],
   [/^kill (.+)$/i, (m, t) => ({ op: "kill", target: t(m[1]) })],
-  [/^stun (.+)$/i, (m, t) => ({ op: "stun", target: t(m[1]) })],
+  [/^\[?stun\]? (.+)$/i, (m, t) => ({ op: "stun", target: t(m[1]) })],
   [/^buff (.+)$/i, (m, t) => ({ op: "buff", target: t(m[1]) })],
   [/^ready (.+)$/i, (m, t) => ({ op: "ready", target: t(m[1]) })],
   [/^exhaust (.+)$/i, (m, t) => ({ op: "exhaust", target: t(m[1]) })],

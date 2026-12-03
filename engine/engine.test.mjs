@@ -680,6 +680,14 @@ await t("\"When I conquer\" and \"When I attack\" trigger for the unit itself (ย
   assert.equal(a.players[0].hand.length, h2 + 1, "the attack drew a card"); assert.ok(a.log.some((e) => /Raider triggers/.test(e.text)));
   const w = game(); mainOf(w); const z = unit(w, 0, C.grunt); await act(w, 0, `move:${z.id}:0`); assert.ok(!w.log.some((e) => /triggers/.test(e.text)), "no trigger on a unit without one");
 });
+const stunner = U("Stunner", "When I attack, [Stun] an enemy unit here.");
+await t("\"an enemy unit here\": the attack trigger stuns only an enemy at that battlefield, not one elsewhere or its own", async () => {
+  assert.deepEqual(unrunnable(stunner), []);
+  const s = game(); mainOf(s); const r = unit(s, 0, stunner), there = unit(s, 1, C.grunt, 0), away = unit(s, 1, C.grunt, 1), mine = unit(s, 0, C.grunt, 0);
+  s.bfs[0].ctrl = 1;
+  await act(s, 0, `move:${r.id}:0`);
+  assert.equal(there.stun, true, "the enemy there is stunned: " + s.log.slice(-8).map((e) => e.text).join(" | ")); assert.ok(!away.stun && !mine.stun, "no other unit is");
+});
 const holder = U("Holder", "When I hold, draw 1.");
 await t("\"When I hold\" triggers at the Beginning Phase's Scoring Step (ยง315.2) and resolves before the main phase's first choice", async () => {
   assert.deepEqual(unrunnable(holder), []);

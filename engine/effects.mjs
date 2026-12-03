@@ -75,7 +75,8 @@ const unitById = (s, id) => units(s).find((u) => u.id === id) || null;
 // Does this unit fit what the spec asks, for a spell controlled by `ctrl` (§358.1 when played, §359.3.e.2 when it resolves)?
 // `from`: the battlefield a card played from facedown came from; a chosen target must be there (§811.1.d.2–3), unless the spec
 // is "in a base", which can never be (§811.1.d.2: "unless it explicitly restricts targeting in such a way that makes this impossible").
-function fits(spec, ctrl, u, from) {
+function fits(spec, ctrl, u, from, here) {
+  if (spec.where === "here" && u.at !== here) return false;      // "an enemy unit here": at the source's battlefield (a unit in base is "here" only if the source is)
   if (from != null && spec.where !== "base" && u.at !== from) return false;
   if (spec.side === "friendly" && u.owner !== ctrl) return false;
   if (spec.side === "enemy" && u.owner === ctrl) return false;
@@ -92,14 +93,14 @@ function fits(spec, ctrl, u, from) {
 }
 
 // A unit that left the board is not the same object, even if it came back (§359.3.e.4: it gets a new id when it does).
-function legal(s, spec, ctrl, ref, selfId, from) {
+function legal(s, spec, ctrl, ref, selfId, from, here) {
   if (spec.kind === "spell") return s.chain.find((i) => i.id === ref.id && i.id !== selfId && !i.trigger && !i.ability) || null;     // a trigger or an ability isn't a spell   // §355.9.c: never itself
   if (ref.kind === "group") {                                                    // the units still there and still fitting; none left is a mistarget
-    const us = ref.ids.map((id) => unitById(s, id)).filter((u) => u && u.at !== undefined && fits(spec, ctrl, u, from));
+    const us = ref.ids.map((id) => unitById(s, id)).filter((u) => u && u.at !== undefined && fits(spec, ctrl, u, from, here));
     return us.length ? us : null;
   }
   const u = unitById(s, ref.id);
-  return u && u.at !== undefined && fits(spec, ctrl, u, from) ? u : null;
+  return u && u.at !== undefined && fits(spec, ctrl, u, from, here) ? u : null;
 }
 
 // Every non-empty set of 1 to `max` of the items (in their order).
@@ -110,28 +111,28 @@ function subsets(items, max) {
   return out;
 }
 
-function candidates(s, ctrl, spec, selfId, from) {
+function candidates(s, ctrl, spec, selfId, from, here) {
   if (spec.kind === "spell") return s.chain.filter((i) => i.id !== selfId && !i.trigger && !i.ability).map((i) => ({ key: `i${i.id}`, label: `${who(i.ctrl)}'s ${i.card.n}`, ref: { kind: "spell", id: i.id } }));
-  const name = (u) => `${who(u.owner)}'s ${u.card.n} (${u.id})`, here = (j) => (j < 0 ? "base" : s.bfs[j].name);
+  const name = (u) => `${who(u.owner)}'s ${u.card.n} (${u.id})`, place = (j) => (j < 0 ? "base" : s.bfs[j].name);
   // A move must change the unit's location (a unit already there isn't moved), so a unit that can't go anywhere isn't offered.
   const mover = (u) => !spec.dest || (spec.dest === "any" ? true : u.at >= 0);
   const hidden = (u) => u.owner !== ctrl && (u.mods || []).some((m) => m.protect);       // "can't be chosen by enemy spells and abilities"
-  const fit = units(s).filter((u) => fits(spec, ctrl, u, from) && mover(u) && !hidden(u));
+  const fit = units(s).filter((u) => fits(spec, ctrl, u, from, here) && mover(u) && !hidden(u));
   if (spec.who === "group") return subsets(fit, spec.upTo).map((us) => ({ key: `g${us.map((u) => u.id).join("+")}`, label: us.map(name).join(", "), ref: { kind: "group", ids: us.map((u) => u.id) } }));
   if (spec.dest === "any") {                                                      // the unit and where it goes: chosen together as the spell is played
     return fit.flatMap((u) => [-1, ...s.bfs.map((_, j) => j)].filter((j) => j !== u.at)
-      .map((j) => ({ key: `u${u.id}>${j}`, label: `${name(u)} to ${here(j)}`, ref: { kind: "unit", id: u.id, dest: j } })));
+      .map((j) => ({ key: `u${u.id}>${j}`, label: `${name(u)} to ${place(j)}`, ref: { kind: "unit", id: u.id, dest: j } })));
   }
   return fit.map((u) => ({ key: `u${u.id}`, label: name(u), ref: { kind: "unit", id: u.id } }));
 }
 
 // Every legal choice of targets as the spell is played (§355): one entry with none when it has no target; none at all when a
 // slot has no legal choice, so it can't be played (§358.1). Two instructions may choose one unit (Falling Star: docs/fundamentals.md).
-export function targetsFor(s, side, plan, selfId, from) {
+export function targetsFor(s, side, plan, selfId, from, here) {
   if (!plan.slots.length) return [{ key: "-", label: "", refs: [] }];
   let acc = [{ keys: [], labels: [], refs: [] }];
   for (const spec of plan.slots) {
-    const cs = candidates(s, side, spec, selfId, from);
+    const cs = candidates(s, side, spec, selfId, from, here);
     acc = acc.flatMap((x) => cs.map((c) => ({ keys: [...x.keys, c.key], labels: [...x.labels, c.label], refs: [...x.refs, c.ref] })));
   }
   // Deflect (§809.1.c): each time an opponent's spell or ability chooses a unit with Deflect N, it costs N more Power, of any Domain
@@ -146,7 +147,7 @@ export function targetsFor(s, side, plan, selfId, from) {
 // after the resolution kills (§321.1, §323.4).
 export async function resolve(s, players, item) {
   const plan = item.plan || planOf(item.card), n = item.card.n;
-  const objs = plan.slots.map((spec, i) => (item.targets[i] ? legal(s, spec, item.ctrl, item.targets[i], item.id, item.from) : null));
+  const objs = plan.slots.map((spec, i) => (item.targets[i] ? legal(s, spec, item.ctrl, item.targets[i], item.id, item.from, item.srcAt) : null));
   let ignored = false, declined = false;
   for (const e of plan.effects) {
     if (e.op === "choose") continue;
@@ -180,7 +181,7 @@ export async function resolve(s, players, item) {
       if (plan) { pay(p, plan); log(s, `${who(item.ctrl)} pays ${e.payE} Energy for ${n}`); }
     }
     let us = [];
-    if (e.each) us = units(s).filter((u) => fits(e.target, item.ctrl, u));
+    if (e.each) us = units(s).filter((u) => fits(e.target, item.ctrl, u, undefined, item.srcAt));
     else if (e.slot != null) { const t = objs[e.slot]; if (!t) { ignored = true; continue; } us = Array.isArray(t) ? t : [t]; }
     const to = e.op === "move" ? (e.target.dest === "base" ? -1 : item.targets[e.slot]?.dest) : undefined;     // chosen as it was played, not a target
     for (const u of us) run(s, item, e, u, n, to);
