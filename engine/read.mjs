@@ -19,7 +19,11 @@ const T = /^(?:(?:a|an) (?:(enemy|friendly) )?unit|(?:all|each) (?:(enemy|friend
 // "up to N friendly units" / "any number of friendly units", then the place words: a group, chosen as the spell is played (§355.5).
 // A group is one slot and one choice of which units (1 to N of them; choosing none does nothing, so it is not offered).
 const G = /^(?:each of )?(?:up to (\d+|two|three|four)|any number of) (enemy |friendly )?units(?: (at a battlefield|in a base))?$/i;
+// A gear: "a gear" / "up to one gear" (Salvage), optionally of one side. Chosen as the spell is played; "up to one" may be none.
+const GEAR = /^(?:(?:a|an) |(up to one) )(?:(enemy|friendly) )?gear$/i;
 export function target(text) {
+  const gm = GEAR.exec(text.trim());
+  if (gm) return { who: "unit", kind: "gear", side: (gm[2] || "any").toLowerCase(), where: "any", ...(gm[1] ? { optionalTarget: true } : {}) };
   const g = G.exec(text.trim());
   if (g) return { who: "group", kind: "unit", side: (g[2] || "any ").trim().toLowerCase(), where: !g[3] ? "any" : /battlefield/i.test(g[3]) ? "bf" : "base",
     upTo: g[1] ? (/^\d+$/.test(g[1]) ? Number(g[1]) : COUNT[g[1].toLowerCase()]) : Infinity };
@@ -42,6 +46,10 @@ const CLAUSES = [
   // An edict (§429): each player chooses one of their own as it resolves (not a target, so no Deflect); the controller first, then the other.
   [/^each player kills one of their (units|gear)$/i, (m) => ({ op: "edict", kind: m[1].toLowerCase() })],
   [/^kill (.+)$/i, (m, t) => ({ op: "kill", target: t(m[1]) })],
+  // Two linked targets (Facebreaker): the second is chosen at the first one's battlefield (§355: both are chosen as the spell is played)
+  [/^\[?stun\]? a friendly unit and an enemy unit at the same battlefield$/i, () => [
+    { op: "stun", target: { who: "unit", kind: "unit", side: "friendly", where: "bf" } },
+    { op: "stun", target: { who: "unit", kind: "unit", side: "enemy", where: "bf", sameBf: true } }]],
   [/^\[?stun\]? (.+)$/i, (m, t) => ({ op: "stun", target: t(m[1]) })],
   [/^buff (.+)$/i, (m, t) => ({ op: "buff", target: t(m[1]) })],
   // "Ready your units and give them +N M this turn" (Raucous Anthem): two instructions on the same units, in order
@@ -105,7 +113,7 @@ function clauses(text) {
   const m = MAY.exec(text.trim()), body = m ? m[2] : text; let got = body.split(/,? then /i).map(clause);
   if (got.some((e) => !e)) return null;
   got = got.flat();
-  if (m) { got[0] = { ...got[0], optional: true, ...(m[1] ? { payE: Number(m[1]) } : {}) }; for (let i = 1; i < got.length; i++) got[i] = { ...got[i], chained: true }; }
+  if (m && !/ up to one gear$/i.test(body)) { got[0] = { ...got[0], optional: true, ...(m[1] ? { payE: Number(m[1]) } : {}) }; for (let i = 1; i < got.length; i++) got[i] = { ...got[i], chained: true }; }
   return got;
 }
 

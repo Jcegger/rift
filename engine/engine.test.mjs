@@ -1318,5 +1318,30 @@ await t("Imperial Decree: any unit that takes damage this turn is killed (here f
   expire(s, "turn"); assert.equal(s.delayed.length, 0);
 });
 
+console.log("linked targets (Facebreaker) and a gear as a target (Salvage)");
+const [facebreaker, salvage] = R("Facebreaker", "Salvage");
+await t("Facebreaker and Salvage read in full", () => { for (const c of [facebreaker, salvage]) assert.deepEqual(unrunnable(c), [], c.n); });
+await t("Facebreaker: stuns a friendly and an enemy unit, the second at the first's battlefield only", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[0].ctrl = 0; s.bfs[1].ctrl = 1;
+  const m0 = unit(s, 0, C.big, 0), m1 = unit(s, 0, C.big, 1), e0 = unit(s, 1, C.big, 0), e1 = unit(s, 1, C.big, 1); give(s, 0, facebreaker);
+  const os = castOpts(s, 0, facebreaker); assert.equal(os.length, 2, "two same-battlefield pairs");
+  assert.ok(!os.some((o) => o.label.includes(`(${m0.id})`) && o.label.includes(`(${e1.id})`)), "no cross-battlefield pair");
+  await act(s, 0, os.find((o) => o.label.includes(`(${m0.id})`) && o.label.includes(`(${e0.id})`)).id);
+  assert.ok(m0.stun && e0.stun && !m1.stun && !e1.stun);
+});
+await t("Facebreaker can't be played with no friendly and enemy unit together at one battlefield", () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); unit(s, 0, C.big, 0); unit(s, 1, C.big, 1); give(s, 0, facebreaker);
+  assert.equal(castOpts(s, 0, facebreaker).length, 0);
+});
+await t("Salvage: kills a chosen gear (either side's) and draws 1; with no gear it is still played, drawing 1", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); const mine = onBoard(s, 0, C.gear), theirs = onBoard(s, 1, C.gear); give(s, 0, salvage, 2);
+  const os = castOpts(s, 0, salvage); assert.equal(os.length, 3, "either gear, or none");
+  const hand = s.players[0].hand.length;
+  await act(s, 0, os.find((o) => o.label.includes(`(${theirs.id})`)).id);
+  assert.ok(!s.players[1].gear.includes(theirs)); assert.ok(s.players[1].trash.some((c) => c.card === C.gear)); assert.equal(s.players[0].hand.length, hand - 1 + 1, "cast one, drew one");
+  await act(s, 0, castOpts(s, 0, salvage).find((o) => o.label.includes("no gear") || o.label.includes(`(${mine.id})`) === false).id);
+  assert.ok(s.players[0].gear.includes(mine), "chose no gear: kept");
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);

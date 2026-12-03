@@ -96,6 +96,8 @@ function fits(spec, ctrl, u, from, here) {
 
 // A unit that left the board is not the same object, even if it came back (§359.3.e.4: it gets a new id when it does).
 function legal(s, spec, ctrl, ref, selfId, from, here) {
+  if (ref.kind === "none") return NONE;
+  if (spec.kind === "gear") return s.players.flatMap((p) => p.gear).find((g) => g.id === ref.id && (spec.side === "any" || (spec.side === "friendly") === (g.owner === ctrl))) || null;
   if (spec.kind === "spell") return s.chain.find((i) => i.id === ref.id && i.id !== selfId && !i.trigger && !i.ability) || null;     // a trigger or an ability isn't a spell   // §355.9.c: never itself
   if (ref.kind === "group") {                                                    // the units still there and still fitting; none left is a mistarget
     const us = ref.ids.map((id) => unitById(s, id)).filter((u) => u && u.at !== undefined && fits(spec, ctrl, u, from, here));
@@ -113,7 +115,13 @@ function subsets(items, max) {
   return out;
 }
 
+const NONE = { none: true };     // "up to one gear" chosen as none: nothing to do, and not a mistarget
 function candidates(s, ctrl, spec, selfId, from, here) {
+  if (spec.kind === "gear") {
+    const gs = s.players.flatMap((p) => p.gear.map((g) => ({ g }))).filter(({ g }) => (spec.side === "any" || (spec.side === "friendly") === (g.owner === ctrl)));
+    const out = gs.map(({ g }) => ({ key: `r${g.id}`, label: `${who(g.owner)}'s ${g.card.n} (${g.id})`, ref: { kind: "gear", id: g.id } }));
+    return spec.optionalTarget ? [...out, { key: "none", label: "no gear", ref: { kind: "none" } }] : out;
+  }
   if (spec.kind === "spell") return s.chain.filter((i) => i.id !== selfId && !i.trigger && !i.ability).map((i) => ({ key: `i${i.id}`, label: `${who(i.ctrl)}'s ${i.card.n}`, ref: { kind: "spell", id: i.id } }));
   const name = (u) => `${who(u.owner)}'s ${u.card.n} (${u.id})`, place = (j) => (j < 0 ? "base" : s.bfs[j].name);
   // A move must change the unit's location (a unit already there isn't moved), so a unit that can't go anywhere isn't offered.
@@ -135,7 +143,8 @@ export function targetsFor(s, side, plan, selfId, from, here) {
   let acc = [{ keys: [], labels: [], refs: [] }];
   for (const spec of plan.slots) {
     const cs = candidates(s, side, spec, selfId, from, here);
-    acc = acc.flatMap((x) => cs.map((c) => ({ keys: [...x.keys, c.key], labels: [...x.labels, c.label], refs: [...x.refs, c.ref] })));
+    const at = (r) => unitById(s, r.id)?.at;
+    acc = acc.flatMap((x) => cs.filter((c) => !spec.sameBf || at(c.ref) === at(x.refs.at(-1))).map((c) => ({ keys: [...x.keys, c.key], labels: [...x.labels, c.label], refs: [...x.refs, c.ref] })));
   }
   // Deflect (§809.1.c): each time an opponent's spell or ability chooses a unit with Deflect N, it costs N more Power, of any Domain
   // (§356.2.a.2). Two instructions choosing one unit pay twice. A choice the side can't afford isn't offered.
@@ -195,7 +204,7 @@ export async function resolve(s, players, item) {
     }
     let us = [];
     if (e.each) us = units(s).filter((u) => fits(e.target, item.ctrl, u, undefined, item.srcAt));
-    else if (e.slot != null) { const t = objs[e.slot]; if (!t) { ignored = true; continue; } us = Array.isArray(t) ? t : [t]; }
+    else if (e.slot != null) { const t = objs[e.slot]; if (t === NONE) continue; if (!t) { ignored = true; continue; } us = Array.isArray(t) ? t : [t]; }
     const to = e.op === "move" ? (e.target.dest === "base" ? -1 : item.targets[e.slot]?.dest) : undefined;     // chosen as it was played, not a target
     for (const u of us) { run(s, item, e, u, n, to); refreshStatics(s); }
     if (e.op === "draw") { draw(s, item.ctrl, e.n); log(s, `${who(item.ctrl)} draws ${e.n}`); }       // §414
@@ -265,7 +274,10 @@ function run(s, item, e, t, n, to) {
     case "onDie": (s.delayed ||= []).push({ ev: "die", unit: t.id, plan: { effects: e.then, slots: [] }, card: item.card, owner: item.owner, ctrl: item.ctrl }); break;
     case "disempower": if (t.emp) { t.emp = false; log(s, `${n} disempowers ${t.card.n}`); } break;           // §443
     case "damage": t.damage = (t.damage || 0) + e.n; log(s, `${n} deals ${e.n} to ${t.card.n}`); if (e.n > 0) trigger(s, "damage", t); break;       // §418.1.b, §418.1.e
-    case "kill": kill(s, t); break;
+    case "kill":
+      if (t.card.t === "Gear") { const g = s.players[t.owner].gear; g.splice(g.indexOf(t), 1); toTrash(s, t); log(s, `${n} kills ${t.card.n}`); }   // §429: a gear dies like a unit does (§718.1: an Equipment lets go)
+      else kill(s, t);
+      break;
     case "drawCtrl": draw(s, t.owner, e.n); log(s, `${n}: ${who(t.owner)} draws ${e.n}`); break;     // "Its controller draws N": the unit's controller, even if it just died
     case "attach": { const g = s.players[item.owner].gear.find((x) => x.id === item.src); if (g) attach(s, g, t); break; }   // §435: needs the gear still on the board                                                                          // §429.1
     case "stun": if (!t.stun) { t.stun = true; log(s, `${n} stuns ${t.card.n}`); } break;                      // §424.1.a.1: not again
