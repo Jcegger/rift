@@ -39,13 +39,14 @@ function build(card) {
     plan.effects.push({ ...card.fx, target: t, ...(t ? { slot: 0 } : {}) });
     return plan;
   }
-  const { effects, why, enters, extra, flow, death = [], on = {}, watch = [], abilities = [], grants = [], empMight = 0, stunMight = 0, bfMight, noPlay, repeat } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
+  const { effects, why, enters, extra, flow, death = [], on = {}, watch = [], abilities = [], grants = [], empMight = 0, stunMight = 0, bfMight, noPlay, repeat, spellCost } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
   plan.why.push(...why);
   if (death.length) { plan.death = { effects: [], slots: [] }; slot(plan.death, death); }   // a Deathknell is its own little plan (§808.2: each instance triggers separately)
   for (const [ev, es] of Object.entries(on)) { (plan.on ||= {})[ev] = { effects: [], slots: [] }; slot(plan.on[ev], es); }   // each own-event trigger is its own little plan
-  if (watch.length) plan.watch = watch.map((w) => { const pl = { effects: [], slots: [] }; slot(pl, w.effects); return { ev: w.ev, nonRecruit: w.nonRecruit, plan: pl }; });
+  if (watch.length) plan.watch = watch.map((w) => { const pl = { effects: [], slots: [] }; slot(pl, w.effects); return { ev: w.ev, nonRecruit: w.nonRecruit, anyPlayer: w.anyPlayer, atBf: w.atBf, plan: pl }; });
   if (grants.length) plan.grants = grants;                             // an Equipment's effect text, given to its unit while attached (§718.3)
   if (repeat) plan.repeat = repeat;                                    // a spell's Repeat cost (§820)
+  if (spellCost) plan.spellCost = spellCost;                           // a combat static on spell costs (Vex, Cheerless)
   if (stunMight) plan.stunMight = stunMight;
   if (bfMight) plan.bfMight = bfMight;                                // a battlefield's Might statics on the units here
   if (noPlay) plan.noPlay = true;                                     // "Units can't be played here"
@@ -134,7 +135,7 @@ function subsets(items, max) {
 }
 
 // A chosen battlefield: "where you have units" or "you control" (re-read as the spell resolves, like a unit's conditions).
-const bfFits = (s, spec, ctrl, j) => (spec.cond === "control" ? s.bfs[j].ctrl === ctrl : s.players[ctrl].units.some((u) => u.at === j));
+const bfFits = (s, spec, ctrl, j) => (spec.cond === "any" ? true : spec.cond === "control" ? s.bfs[j].ctrl === ctrl : s.players[ctrl].units.some((u) => u.at === j));
 const NONE = { none: true };     // "up to one gear" chosen as none: nothing to do, and not a mistarget
 function candidates(s, ctrl, spec, selfId, from, here) {
   if (spec.kind === "gear") {
@@ -168,7 +169,7 @@ export function targetsFor(s, side, plan, selfId, from, here) {
   for (const spec of plan.slots) {
     const cs = candidates(s, side, spec, selfId, from, here);
     const at = (r) => unitById(s, r.id)?.at;
-    acc = acc.flatMap((x) => cs.filter((c) => (!spec.sameBf || at(c.ref) === at(x.refs.at(-1))) && (!spec.distinct || c.ref.id > x.refs.at(-1).id) && (!spec.linkBf || c.ref.kind === "none" || at(c.ref) !== x.refs.findLast((r) => r.kind === "bf")?.at)).map((c) => ({ keys: [...x.keys, c.key], labels: [...x.labels, c.label], refs: [...x.refs, c.ref] })));
+    acc = acc.flatMap((x) => cs.filter((c) => (!spec.sameBf || at(c.ref) === at(x.refs.at(-1))) && (!spec.distinct || c.ref.id > x.refs.at(-1).id) && (!spec.linkBf || c.ref.kind === "none" || (at(c.ref) === x.refs.findLast((r) => r.kind === "bf")?.at) === (spec.linkBf === "at"))).map((c) => ({ keys: [...x.keys, c.key], labels: [...x.labels, c.label], refs: [...x.refs, c.ref] })));
   }
   // Deflect (§809.1.c): each time an opponent's spell or ability chooses a unit with Deflect N, it costs N more Power, of any Domain
   // (§356.2.a.2). Two instructions choosing one unit pay twice. A choice the side can't afford isn't offered.
@@ -266,6 +267,8 @@ export async function resolve(s, players, item) {
       const was = objs[plan.slots.length - 1];
       if (!was || Array.isArray(was) || (e.ifWas === "enemy") !== (was.owner !== item.ctrl)) continue;
     }
+    if (e.ifGear != null && s.players[item.ctrl].gear.length < e.ifGear) continue;           // "if you control N or more other gear" (the unit itself isn't gear)
+    if (e.ifUnitsAt != null && units(s).filter((u) => u.at === objs.findLast((o) => o && o.bf != null)?.bf).length < e.ifUnitsAt) continue;
     if (e.ifDisc && item.discType !== e.ifDisc) continue;               // "based on the discarded card's type" (Hwei)
     if (e.chained && declined) continue;                                // the rest of a "you may …, then …" sentence goes with its first part
     if (e.optional) {                                                   // "you may": the controller decides as it resolves (§383.3.a)

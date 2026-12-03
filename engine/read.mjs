@@ -209,7 +209,7 @@ export function readSpell(card) {
 //   additional cost  "You may pay [eN]/{D} as an additional cost to play me." with "When you play me, if you paid the additional cost, …"
 //   play trigger on gear: "When you play this, <sentence>"
 // Anything else (Equip, Deathknell, statics, "you may", conditions) makes the card unrunnable.
-const RUN_KW = /^(Reaction|Action|Ambush|Tank|Backline|Assault|Shield|Temporary|Accelerate|Deflect|Ganking|Hidden|Deploy|Quick-Draw)$/i;
+const RUN_KW = /^(Vision|Reaction|Action|Ambush|Tank|Backline|Assault|Shield|Temporary|Accelerate|Deflect|Ganking|Hidden|Deploy|Quick-Draw)$/i;
 const KW_LINE = /^\[([A-Za-z'-]+)(?: \d+)?\](?:,\s*\[([A-Za-z'-]+)(?: \d+)?\])*$/;
 const kwNames = (text) => [...text.matchAll(/\[([A-Za-z'-]+)(?: \d+)?\]/g)].map((m) => m[1]);
 
@@ -283,6 +283,7 @@ export function readPermanent(card) {
     if (KW_LINE.test(text)) {
       const bad = kwNames(text).filter((k) => !RUN_KW.test(k) || (/^(Deploy|Quick-Draw)$/i.test(k) && card.t !== "Gear"));
       if (bad.length) out.why.push(`keyword [${bad[0]}]`);
+      for (const k of kwNames(text)) if (/^Vision$/i.test(k) && card.t !== "Spell") out.effects.push({ op: "predict" });   // §817.1.b: "When you play this, [Predict]"; each instance triggers on its own
       if (kwNames(text).some((k) => /^Quick-Draw$/i.test(k))) out.effects.push({ op: "attach", target: ATTACH_TO });   // §819.1.d: "When you play this, attach it to a unit you control"
       continue;
     }
@@ -291,6 +292,22 @@ export function readPermanent(card) {
     const ex = card.t === "Unit" && /^You may pay (?:\[e(\d+)\])?(?:\{([A-Za-z]+)\})? as an additional cost to play me\.$/i.exec(text);
     if (ex && (ex[1] || ex[2])) {
       if (ex[2] && (card.d || [])[0] !== ex[2]) out.why.push(`reads "${text}" (a domain other than the card's)`); else out.extra = { e: Number(ex[1] || 0), q: ex[2] ? 1 : 0 };
+      continue;
+    }
+    // "When you play me, if you control N or more other gear, <effect>" (Patched Porobot): an intervening if (§383.3), read as it resolves
+    const ig = card.t === "Unit" && /^When you play me, if you control (\d+|two|three|four) or more other gear, (.+)$/i.exec(text);
+    if (ig) {
+      const got = clauses(ig[2].replace(/\.$/, ""));
+      if (got) out.effects.push(...got.map((e) => ({ ...e, ifGear: /^\d+$/.test(ig[1]) ? Number(ig[1]) : COUNT[ig[1].toLowerCase()] }))); else out.why.push(`reads "${text}"`);
+      continue;
+    }
+    // "When you play me, choose a battlefield. If there are N or more units there, you may return an enemy unit there to its owner's hand." (Bedeviling Stranger)
+    if (card.t === "Unit" && /^When you play me, choose a battlefield\.?$/i.test(text)) {
+      const m = /^If there are (\d+|four|three) or more units there, you may return an enemy unit there to its owner's hand\.?$/i.exec(sns[si + 1]?.text || "");
+      if (!m) { out.why.push(`reads "${text}"`); continue; }
+      skip = si + 2;
+      out.effects.push({ op: "choose", target: { who: "unit", kind: "bf", cond: "any" } },
+        { op: "bounce", ifUnitsAt: /^\d+$/.test(m[1]) ? Number(m[1]) : COUNT[m[1].toLowerCase()], target: { who: "unit", kind: "unit", side: "enemy", where: "any", linkBf: "at", optionalTarget: true } });
       continue;
     }
     const paid = card.t === "Unit" && /^When you play me, if you paid the additional cost, (.+)$/i.exec(text);
@@ -347,6 +364,9 @@ export function readPermanent(card) {
       skip = si + 2; out.effects.push({ op: "playFromTrash", maxE: Number(fz[1]) });
       continue;
     }
+    // "While I'm in combat, friendly spells cost [eN]{A} less to a minimum of [eN], and enemy spells cost [eN]{A} more." (Vex, Cheerless): a cost layer (§479.4.f), `costFor` in turn.mjs
+    const vc = card.t === "Unit" && /^While I'm in combat, friendly spells cost \[e1\]\{A\} less to a minimum of \[e1\], and enemy spells cost \[e1\]\{A\} more\.?$/i.test(text);
+    if (vc) { out.spellCost = { less: 1, min: 1, more: 1 }; continue; }
     // "When you play a spell|gear, <effect>" (§383.2.c): a watcher on the board; "me" is the watcher
     const wp = card.t === "Unit" && /^When you play (a spell|a gear), (.+)$/i.exec(text);
     if (wp) {
@@ -405,7 +425,7 @@ export function readDig(n, take, rest) {
 
 // A battlefield's text: "When you conquer here, <effect>" (§383.1); its controller is the side that conquered.
 export function readBattlefield(card) {
-  const out = { effects: [], on: {}, why: [] };
+  const out = { effects: [], on: {}, watch: [], why: [] };
   const sns = sentencesOf(card);
   for (let i = 0; i < sns.length; i++) {
     const sn = sns[i];
@@ -418,6 +438,9 @@ export function readBattlefield(card) {
     if (wm) { (out.bfMight ||= []).push({ n: -Number(wm[1]), when: "defendingAlone" }); continue; }
     if (um) { (out.bfMight ||= []).push({ n: Number(um[1]), when: "all" }); continue; }
     if (/^Units can't be played here\.?$/i.test(sn.text)) { out.noPlay = true; continue; }
+    // "When a player plays a spell, they may give a unit they control here +1 M this turn." (Abandoned Hall): either player's spell; "they" is that player
+    const wh = /^When a player plays a spell, they may give a unit they control here \+(\d+) M this turn\.?$/i.exec(sn.text);
+    if (wh) { (out.watch ||= []).push({ ev: "playSpell", anyPlayer: true, effects: [{ op: "might", n: Number(wh[1]), until: "turn", target: { who: "unit", kind: "unit", side: "friendly", where: "here", optionalTarget: true } }] }); continue; }
     const m = /^When you (conquer|defend) here, (.+)$/i.exec(sn.text), got = m && clauses(m[2].replace(/\.$/, ""));
     if (got) (out.on[m[1].toLowerCase()] ||= []).push(...got); else out.why.push(`reads "${sn.text}"`);
   }

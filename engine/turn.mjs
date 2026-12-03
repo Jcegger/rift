@@ -44,6 +44,18 @@ export function pay(p, plan) {
   }
 }
 export const costOf = (c) => ({ e: c.e || 0, q: c.p || 0, dom: (c.d || [])[0] || "rainbow" });
+// What a card costs this side right now: the printed cost, then each unit's cost layer (§356.4, §479.4.f). Vex, Cheerless, while she is in combat:
+// her side's spells lose [e1]{A} (Energy to a minimum of [e1], that minimum only for this discount §356.4.e; Power not below 0 §356.4.c.2), the other side's gain it.
+export function costFor(s, side, card) {
+  const k = { ...costOf(card), x: 0 };
+  if (card.t !== "Spell") return k;
+  for (const pl of s.players) for (const u of pl.units) {
+    const sc = u.role && planOf(u.card)?.spellCost; if (!sc) continue;
+    if (u.owner === side) { if (k.e >= 1) k.e = Math.max(sc.min, k.e - sc.less); k.q = Math.max(0, k.q - 1); }
+    else { k.e += sc.more; k.x += 1; }
+  }
+  return k;
+}
 export const canPlay = (p, card) => { const k = costOf(card); return payPlan(p, k.e, k.dom, k.q); };
 
 // ── Add abilities as payment (§357.1.a, §430.3, §445.2.c) ──────────────────────────────────
@@ -129,6 +141,7 @@ function ownEvent(s, side, bf, ev) {
 // "When you play a spell|gear" (§383.2.c): each of the side's units on the board with such a watcher puts it on the pending list.
 function onPlayed(s, side, ev) {
   for (const w of s.players[side].units) for (const x of planOf(w.card)?.watch || []) if (x.ev === ev) s.pending.push({ card: w.card, owner: w.owner, ctrl: w.owner, plan: x.plan, src: w.id, srcAt: w.at });
+  if (ev === "playSpell") s.bfs.forEach((b, j) => { for (const x of planOf(b.card)?.watch || []) if (x.anyPlayer) s.pending.push({ card: b.card, owner: j, ctrl: side, plan: x.plan, srcAt: j }); });   // Abandoned Hall: whoever plays the spell
 }
 // "When an opponent plays a unit while I'm at a battlefield" (Vex, Apathetic): the opponent's watchers at a battlefield, the played unit as `subject`
 function onOppPlayed(s, side, u) {
@@ -228,19 +241,19 @@ export function options(s, side) {
   const bfLabel = (i) => `battlefield ${i} (${s.bfs[i].name})`;
   const castable = [...p.hand, ...(p.champ ? [p.champ] : [])];
   for (const c of castable) {
-    const t = c.card.t, k = costOf(c.card), ctx = { gear: t === "Gear", spell: t === "Spell" };
+    const t = c.card.t, k = costFor(s, side, c.card), ctx = { gear: t === "Gear", spell: t === "Spell" };
     if (!/^(Unit|Gear|Spell)$/.test(t) || !planOf(c.card)) continue;   // a card the engine can't read in full isn't played (`unrunnable`)
     if (t === "Spell") {
       const plan = planOf(c.card);
       if (!timed(timing(c.card))) continue;
       for (const g of targetsFor(s, side, plan, c.id)) {
-        for (const w of payWays(s, side, { ...k, x: g.tax }, ctx)) {     // Deflect's Power is part of the cost (§356.2.a.2)
+        for (const w of payWays(s, side, { ...k, x: (k.x || 0) + (g.tax || 0) }, ctx)) {     // Deflect's Power is part of the cost (§356.2.a.2)
           out.push({ id: `cast:${c.id}:${g.key}${via(w)}`, label: `Play ${c.card.n}${g.label}${g.tax ? ` (+${g.tax} Power for Deflect)` : ""}${w.label}`, act: { type: "play", card: c.id, targets: g.refs, tax: g.tax, pay: w } });
         }
       }
       // Repeat (§820): the optional additional cost paid once (§820.1.c.3); the instructions run twice, both sets of targets chosen now
       if (plan.repeat) for (const g of targetsFor(s, side, repeated(plan), c.id)) {
-        for (const w of payWays(s, side, { e: k.e + plan.repeat.e, q: k.q + plan.repeat.q, dom: k.dom, x: g.tax }, ctx)) {
+        for (const w of payWays(s, side, { e: k.e + plan.repeat.e, q: k.q + plan.repeat.q, dom: k.dom, x: (k.x || 0) + (g.tax || 0) }, ctx)) {
           out.push({ id: `rep:${c.id}:${g.key}${via(w)}`, label: `Play ${c.card.n} with Repeat${g.label}${g.tax ? ` (+${g.tax} Power for Deflect)` : ""}${w.label}`, act: { type: "play", card: c.id, targets: g.refs, tax: g.tax, pay: w, repeat: true } });
         }
       }
@@ -337,7 +350,7 @@ export function apply(s, side, o) {
   if (a.type === "play") {
     const down = a.from != null;
     const c = down ? s.bfs[a.from].down[side] : a.flow ? p.trash.find((x) => x.id === a.card) : [...p.hand, p.champ].find((x) => x && x.id === a.card);
-    const k = down ? { e: 0, q: 0, dom: ANY } : a.flow ? planOf(c.card).flow : costOf(c.card), acc = a.accelerate ? 1 : 0;
+    const k = down ? { e: 0, q: 0, dom: ANY } : a.flow ? planOf(c.card).flow : costFor(s, side, c.card), acc = a.accelerate ? 1 : 0;
     pay(p, a.pay || payPlan(p, k.e + acc, k.dom, k.q + acc, a.tax || 0));
     if (down) s.bfs[a.from].down[side] = null; else if (a.flow) p.trash.splice(p.trash.indexOf(c), 1); else if (p.champ === c) p.champ = null; else p.hand.splice(p.hand.indexOf(c), 1);
     // §354, §359.3: a spell is finalized onto the chain and lingers there; a permanent resolves at once (§337.2, §359.2)

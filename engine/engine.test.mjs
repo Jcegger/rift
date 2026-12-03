@@ -1678,5 +1678,51 @@ await t("Fizz, Trickster: plays a cheap spell from the trash for no Energy, with
   assert.equal(before - ready(), (fizz.e || 0) + (fizz.p || 0), "only Fizz's own cost: the Zap's Energy was ignored");
 });
 
+console.log("stragglers: Divining Shells, Patched Porobot, Bedeviling Stranger, Abandoned Hall");
+const [shells, porobot, stranger, hall] = R("Divining Shells", "Patched Porobot", "Bedeviling Stranger", "Abandoned Hall");
+await t("the four read in full", () => { for (const c of [shells, porobot, stranger, hall]) assert.deepEqual(unrunnable(c), [], c.n); });
+await t("Divining Shells: [Vision] is a Predict when it is played (§817.1.b)", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); give(s, 0, shells); const top = s.players[0].deck[0];
+  await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`play:${handId(s, 0, shells)}`)).id, [scripted(0, ["recycle"]), keep]);
+  assert.equal(s.players[0].deck.at(-1), top, "the top card was recycled");
+});
+await t("Patched Porobot: draws 1 only with 3 or more other gear", async () => {
+  const play = async (gear) => {
+    const s = game(); mainOf(s); allRunes(s, 0, 6); for (let i = 0; i < gear; i++) onBoard(s, 0, C.gear); give(s, 0, porobot);
+    const h = s.players[0].hand.length; await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`play:${handId(s, 0, porobot)}:-1`)).id); return s.players[0].hand.length - h;
+  };
+  assert.equal(await play(3), 0, "played one, drew one"); assert.equal(await play(2), -1, "played one, drew none");
+});
+await t("Bedeviling Stranger: with 4 or more units at the chosen battlefield an enemy unit there may be returned; with fewer, nothing", async () => {
+  const play = async (n) => {
+    const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[0].ctrl = 0; const foe = unit(s, 1, { ...C.big, m: 99 }, 0); for (let i = 1; i < n; i++) unit(s, 0, C.grunt, 0); give(s, 0, stranger);
+    await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`play:${handId(s, 0, stranger)}:-1`)).id, [scripted(0, [`u${foe.id}`]), keep]);
+    return s.players[1].units.includes(foe);
+  };
+  assert.equal(await play(4), false, "4 units there: returned"); assert.equal(await play(2), true, "2 units there: stays");
+});
+await t("Abandoned Hall: whoever plays a spell may give a unit they control there +1 M", async () => {
+  for (const side of [0, 1]) {
+    const s = game(); s.active = side; s.phase = "main"; allRunes(s, side, 6); s.bfs[0].card = hall; s.bfs[0].ctrl = side;
+    const mine = unit(s, side, { ...C.big, m: 9 }, 0), other = unit(s, 1 - side, { ...C.big, m: 9 }, 0); give(s, side, zap);
+    await act(s, side, castOpts(s, side, zap).find((o) => o.label.includes(`(${other.id})`)).id, [scripted(side, [`u${mine.id}`]), keep]);
+    assert.equal(might(mine), 10, `side ${side}: +1 M`); assert.equal(might(other), 9);
+  }
+});
+
+console.log("a cost layer (Vex, Cheerless)");
+const [vexC] = R("Vex, Cheerless");
+await t("Vex, Cheerless reads in full", () => assert.deepEqual(unrunnable(vexC), []));
+await t("Vex, Cheerless: while she is in combat her side's spells cost 1 Energy and 1 Power less (Energy not below 1), the other side's cost 1 Energy and 1 Power more", async () => {
+  const { costFor } = await import("./turn.mjs");
+  const sp = { ...zap, e: 3, p: 1 }, cheap = { ...zap, e: 1, p: 0 };
+  const s = game(); const v = unit(s, 0, vexC, 0);
+  assert.deepEqual([costFor(s, 0, sp).e, costFor(s, 0, sp).q, costFor(s, 1, sp).e], [3, 1, 3], "not in combat: printed");
+  v.role = "attacker";
+  const mine = costFor(s, 0, sp), theirs = costFor(s, 1, sp);
+  assert.deepEqual([mine.e, mine.q, mine.x], [2, 0, 0]); assert.deepEqual([theirs.e, theirs.q, theirs.x], [4, 1, 1]);
+  assert.equal(costFor(s, 0, cheap).e, 1, "minimum of 1 Energy"); assert.equal(costFor(s, 0, C.big).e, C.big.e, "units are not spells");
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);
