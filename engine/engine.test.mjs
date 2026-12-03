@@ -1760,5 +1760,66 @@ await t("Grim Resolve: +3 M, and when that unit wins a combat this turn its cont
   assert.equal((await run(2)).players[0].xp, 2, "4 Might beats 2: won"); assert.equal((await run(9)).players[0].xp, 0, "lost");
 });
 
+console.log("Ornn #1: Aspiring Engineer, Defy, Not So Fast, Mask of Foresight, Brutalizer, Guardian Angel, Ornn's Forge, Veiled Temple");
+const [engineer, defy, nsf, mask, brut, angel, forge, temple] = R("Aspiring Engineer", "Defy", "Not So Fast", "Mask of Foresight", "Brutalizer", "Guardian Angel", "Ornn's Forge", "Veiled Temple");
+await t("the Ornn #1 cards read in full", () => { for (const c of [engineer, defy, nsf, mask, brut, angel, forge, temple]) assert.deepEqual(unrunnable(c), [], c.n); });
+await t("Aspiring Engineer: returns a gear from its controller's trash to hand", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); give(s, 0, engineer); s.players[0].trash.push({ id: s.nid++, card: C.gear, owner: 0 });
+  await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`play:${handId(s, 0, engineer)}:-1`)).id);
+  assert.equal(s.players[0].trash.length, 0); assert.ok(s.players[0].hand.some((c) => c.card === C.gear));
+});
+await t("Defy: counters a spell costing up to 4 Energy and 1 Power, but isn't offered against a bigger one", async () => {
+  for (const [big, countered] of [[false, true], [true, false]]) {
+    const { s, target, zapId } = zapTable(2, 0); allRunes(s, 1, 4); give(s, 1, defy);
+    if (big) s.chain = [], s.players[0].hand.find((c) => c.id === zapId).card = { ...zap, p: 2 };
+    await act(s, 0, `cast:${zapId}:u${target.id}`, [keep, scripted(1, [`cast:${handId(s, 1, defy)}:i${zapId}`])]);
+    assert.equal(alive(s, 1) === "M3", countered, big ? "a 2-Power spell can't be Defied" : "countered");
+  }
+});
+await t("Not So Fast: counters an enemy spell that chose a friendly unit; it isn't offered against a spell aimed at the caster's enemy", async () => {
+  const offered = [];
+  const watch = (side, id) => ({ choose: ({ options: os }) => { offered.push(...os.map((x) => x.id)); return id && os.find((x) => x.id === id) ? id : (os.find((x) => x.id === "pass") || os[0]).id; } });
+  const { s, target, zapId } = zapTable(2, 0); allRunes(s, 1, 4); give(s, 1, nsf);        // the Zap hits side 1's unit: friendly to Not So Fast's caster
+  await act(s, 0, `cast:${zapId}:u${target.id}`, [keep, watch(1, `cast:${handId(s, 1, nsf)}:i${zapId}`)]);
+  assert.equal(alive(s, 1), "M3", "countered");
+  const y = zapTable(2, 0); allRunes(y.s, 0, 4); const mine = unit(y.s, 0, C.big, 0); give(y.s, 1, nsf); allRunes(y.s, 1, 4); offered.length = 0;
+  await act(y.s, 0, `cast:${y.zapId}:u${mine.id}`, [keep, watch(1)]);        // the Zap hits side 0's own unit: an enemy unit to side 1
+  assert.ok(!offered.some((id) => id.startsWith(`cast:${handId(y.s, 1, nsf)}`)), "not offered");
+});
+await t("Mask of Foresight: a lone attacker gets +1 M; two attackers get nothing", async () => {
+  const go = async (n) => {
+    const s = game(); mainOf(s); s.bfs[1].ctrl = 1; onBoard(s, 0, mask); const big = { ...C.big, m: 9 }; const us = Array.from({ length: n }, () => unit(s, 0, big, -1)); unit(s, 1, big, 1);
+    await act(s, 0, `move:${us[0].id}:1`, [scripted(0, n === 2 ? [`with:${us[1].id}`] : []), keep]);
+    return us.map((u) => might(u));
+  };
+  assert.deepEqual(await go(1), [10]); assert.deepEqual(await go(2), [9, 9]);
+});
+await t("Brutalizer: attached, it gives +2 M more that turn only (and its own Might Bonus stays)", async () => {
+  const { attach } = await import("./units.mjs");
+  const s = game(); mainOf(s); const u = unit(s, 0, C.grunt, -1), g = onBoard(s, 0, brut); const base = might(u);
+  attach(s, g, u); assert.equal(might(u), base + (brut.mb || 0) + 2); expire(s, "turn"); assert.equal(might(u), base + (brut.mb || 0));
+});
+await t("Guardian Angel: when its unit would die, the Angel dies instead and the unit is healed, exhausted and recalled", async () => {
+  const { attach, kill } = await import("./units.mjs");
+  const s = game(); mainOf(s); s.bfs[0].ctrl = 0; const u = unit(s, 0, C.big, 0), g = onBoard(s, 0, angel); attach(s, g, u); u.damage = 2;
+  kill(s, u);
+  assert.ok(s.players[0].units.includes(u)); assert.equal(u.damage, 0); assert.equal(u.ready, false); assert.equal(u.at, -1);
+  assert.ok(!s.players[0].gear.includes(g) && s.players[0].trash.some((c) => c.card === angel));
+  kill(s, u); assert.ok(!s.players[0].units.includes(u), "without the Angel it dies");
+});
+await t("Ornn's Forge: the first friendly gear each turn costs 1 less, the second does not; the other side gets nothing", async () => {
+  const { costFor } = await import("./turn.mjs");
+  const s = game(); mainOf(s); s.bfs[0].card = forge; s.bfs[0].ctrl = 0; unit(s, 0, C.grunt, 0);
+  assert.equal(costFor(s, 0, C.gear).e, 0); assert.equal(costFor(s, 1, C.gear).e, 1, "the other side pays full");
+  allRunes(s, 0, 6); give(s, 0, C.gear, 2); await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`play:${handId(s, 0, C.gear)}`)).id);
+  assert.equal(costFor(s, 0, C.gear).e, 1, "the second one: full price"); expire(s, "turn"); assert.equal(costFor(s, 0, C.gear).e, 0, "next turn: again");
+});
+await t("Veiled Temple: conquering it may ready a friendly gear and detach it if it's an Equipment", async () => {
+  const { attach } = await import("./units.mjs");
+  const s = game(); mainOf(s); s.bfs[0].card = temple; const holder = unit(s, 0, C.grunt, -1), mover = unit(s, 0, C.grunt, -1), g = onBoard(s, 0, brut, false); attach(s, g, holder); g.ready = false;
+  await act(s, 0, `move:${mover.id}:0`, [scripted(0, [`r${g.id}`, "yes", "yes"]), keep]);
+  assert.equal(g.ready, true); assert.equal(g.on, null, "detached");
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);

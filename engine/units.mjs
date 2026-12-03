@@ -62,7 +62,11 @@ export function attach(s, g, u) {
   const mb = g.card.mb || 0;
   (u.mods ||= []);
   if (mb) u.mods.push({ n: mb, until: "lasting", src: g.id });
-  for (const k of planOf(g.card)?.grants || []) u.mods.push({ kw: k.kw, kn: k.kn, until: "lasting", src: g.id });
+  for (const k of planOf(g.card)?.grants || []) {
+    if (k.shield) u.mods.push({ shield: true, until: "lasting", src: g.id });                 // Guardian Angel: see `kill`
+    else if (k.freshMight) u.mods.push({ n: k.freshMight, until: "turn", src: g.id });        // Brutalizer: only the turn it was attached
+    else u.mods.push({ kw: k.kw, kn: k.kn, until: "lasting", src: g.id });
+  }
   log(s, `${g.card.n} is attached to ${u.card.n}`);
 }
 export function detachGear(s, g, from) {
@@ -73,6 +77,11 @@ export function detachGear(s, g, from) {
 export function detachAll(s, u) { for (const p of s.players) for (const g of p.gear) if (g.on === u.id) detachGear(s, g, u); }
 
 export function kill(s, u) {
+  const sh = (u.mods || []).find((m) => m.shield), ga = sh && s.players.flatMap((q) => q.gear).find((g) => g.id === sh.src);
+  if (ga) {                                                           // "If I would die, kill Guardian Angel instead. Heal me, exhaust me, and recall me."
+    killGear(s, ga); u.damage = 0; u.ready = false; u.at = -1; log(s, `${u.card.n} would die: ${ga.card.n} dies instead; it is healed, exhausted and recalled`);
+    return;
+  }
   const p = s.players[u.owner], dk = planOf(u.card)?.death;
   if (dk) s.pending.push({ card: u.card, owner: u.owner, ctrl: u.owner, plan: dk, src: u.id, srcAt: u.at });   // §808.1.d.2: on the chain before the card reaches the trash, from where it died (§808.1.d.3)
   // "When another unit you control dies" (§383.2.c.2): a watcher still on the board right after triggers; one that dies in the same
@@ -125,6 +134,6 @@ export function expire(s, until) {
     if (u.mods) u.mods = u.mods.filter((m) => m.until === "lasting" || (until === "combat" && m.until === "turn"));
     if (until === "turn") { u.stun = false; u.movedT = false; }
   }
-  if (until === "turn") { s.delayed = []; s.drawn = [0, 0]; s.lookDown = null; }                              // "this turn" watchers end with the turn (§317.2)
+  if (until === "turn") { s.delayed = []; s.drawn = [0, 0]; s.lookDown = null; s.gearPlayed = [false, false]; }                              // "this turn" watchers end with the turn (§317.2)
   refreshStatics(s);
 }

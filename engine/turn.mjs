@@ -48,6 +48,7 @@ export const costOf = (c) => ({ e: c.e || 0, q: c.p || 0, dom: (c.d || [])[0] ||
 // her side's spells lose [e1]{A} (Energy to a minimum of [e1], that minimum only for this discount §356.4.e; Power not below 0 §356.4.c.2), the other side's gain it.
 export function costFor(s, side, card) {
   const k = { ...costOf(card), x: 0 };
+  if (card.t === "Gear" && !s.gearPlayed?.[side] && s.bfs.some((b) => b.ctrl === side && planOf(b.card)?.gearDiscount)) k.e = Math.max(0, k.e - 1);   // Ornn's Forge: the first friendly non-token gear each turn
   if (card.t !== "Spell") return k;
   for (const pl of s.players) for (const u of pl.units) {
     const sc = u.role && planOf(u.card)?.spellCost; if (!sc) continue;
@@ -214,7 +215,8 @@ function beginCombat(s, bf) {                                         // §466.2
   s.combat = { bf, attacker: att, defender: other(att) };
   s.bfs[bf].stagedCombat = false;
   ownEvent(s, att, bf, "attack");                                     // "When I attack": each attacker's trigger (§466.2.c)
-  ownEvent(s, other(att), bf, "defend");                              // "When I defend" / "When you defend here": the defenders' (§466.2.c)
+  ownEvent(s, other(att), bf, "defend");
+  for (const side of [att, other(att)]) { const us = unitsAt(s, side, bf); if (us.length === 1) for (const g of s.players[side].gear) for (const x of planOf(g.card)?.watch || []) if (x.ev === "alone") s.pending.push({ card: g.card, owner: g.owner, ctrl: side, plan: x.plan, src: g.id, srcAt: bf, subject: us[0].id }); }   // Mask of Foresight                              // "When I defend" / "When you defend here": the defenders' (§466.2.c)
 }
 
 // ── timing (§308.1.a): what a permanent may be played into a showdown ─────────────────────
@@ -362,6 +364,7 @@ export function apply(s, side, o) {
       onPlayed(s, side, "playSpell");
     } else if (c.card.t === "Gear") {
       const at = a.at ?? -1;
+      (s.gearPlayed ||= [false, false])[side] = true;
       p.gear.push({ id: c.id, card: c.card, owner: side, ready: true, at }); log(s, `${who(side)} plays ${c.card.n}${at >= 0 ? ` to ${s.bfs[at].name}` : ""}`);
       const plan = planOf(c.card);
       if (plan.effects.length) s.pending.push({ card: c.card, owner: side, ctrl: side, plan, src: c.id, srcAt: at });   // "When you play this" (§383.3)

@@ -13,7 +13,7 @@ import { draw, log, who } from "./state.mjs";
 import { ask } from "./ask.mjs";
 import { shuffle } from "./rng.mjs";
 import { payPlan, pay, onMoved, costOf } from "./turn.mjs";
-import { might, kill, bounce, kwN, arrive, toTrash, attach, refreshStatics, trigger, killGear } from "./units.mjs";
+import { might, kill, bounce, kwN, arrive, toTrash, attach, refreshStatics, trigger, killGear, detachGear } from "./units.mjs";
 
 const SYN = {
   "unit-bf": { who: "unit", kind: "unit", side: "any", where: "bf", choose: true },
@@ -39,13 +39,14 @@ function build(card) {
     plan.effects.push({ ...card.fx, target: t, ...(t ? { slot: 0 } : {}) });
     return plan;
   }
-  const { effects, why, enters, extra, flow, death = [], on = {}, watch = [], abilities = [], grants = [], empMight = 0, stunMight = 0, bfMight, noPlay, repeat, spellCost } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
+  const { effects, why, enters, extra, flow, death = [], on = {}, watch = [], abilities = [], grants = [], empMight = 0, stunMight = 0, bfMight, noPlay, repeat, spellCost, gearDiscount } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
   plan.why.push(...why);
   if (death.length) { plan.death = { effects: [], slots: [] }; slot(plan.death, death); }   // a Deathknell is its own little plan (§808.2: each instance triggers separately)
   for (const [ev, es] of Object.entries(on)) { (plan.on ||= {})[ev] = { effects: [], slots: [] }; slot(plan.on[ev], es); }   // each own-event trigger is its own little plan
   if (watch.length) plan.watch = watch.map((w) => { const pl = { effects: [], slots: [] }; slot(pl, w.effects); return { ev: w.ev, nonRecruit: w.nonRecruit, anyPlayer: w.anyPlayer, atBf: w.atBf, plan: pl }; });
   if (grants.length) plan.grants = grants;                             // an Equipment's effect text, given to its unit while attached (§718.3)
   if (repeat) plan.repeat = repeat;                                    // a spell's Repeat cost (§820)
+  if (gearDiscount) plan.gearDiscount = gearDiscount;                  // Ornn's Forge
   if (spellCost) plan.spellCost = spellCost;                           // a combat static on spell costs (Vex, Cheerless)
   if (stunMight) plan.stunMight = stunMight;
   if (bfMight) plan.bfMight = bfMight;                                // a battlefield's Might statics on the units here
@@ -117,7 +118,7 @@ function legal(s, spec, ctrl, ref, selfId, from, here) {
   if (ref.kind === "none") return NONE;
   if (spec.kind === "bf") return ref.kind === "bf" && bfFits(s, spec, ctrl, ref.at) ? { bf: ref.at } : null;
   if (spec.kind === "gear") return s.players.flatMap((p) => p.gear).find((g) => g.id === ref.id && (spec.side === "any" || (spec.side === "friendly") === (g.owner === ctrl))) || null;
-  if (spec.kind === "spell") return s.chain.find((i) => i.id === ref.id && i.id !== selfId && !i.trigger && !i.ability) || null;     // a trigger or an ability isn't a spell   // §355.9.c: never itself
+  if (spec.kind === "spell") return s.chain.find((i) => i.id === ref.id && spellFits(s, spec, ctrl, i, selfId)) || null;     // a trigger or an ability isn't a spell   // §355.9.c: never itself
   if (ref.kind === "group") {                                                    // the units still there and still fitting; none left is a mistarget
     const us = ref.ids.map((id) => unitById(s, id)).filter((u) => u && u.at !== undefined && fits(spec, ctrl, u, from, here));
     return us.length ? us : null;
@@ -136,6 +137,18 @@ function subsets(items, max) {
 
 // A chosen battlefield: "where you have units" or "you control" (re-read as the spell resolves, like a unit's conditions).
 const bfFits = (s, spec, ctrl, j) => (spec.cond === "any" ? true : spec.cond === "control" ? s.bfs[j].ctrl === ctrl : s.players[ctrl].units.some((u) => u.at === j));
+// A chain item a counter may choose: a spell (§355.9.c: never itself), within Defy's cost limits; Not So Fast also takes abilities and triggers,
+// but only an enemy's, and only one that chose one of the caster's units or gear.
+const refsMine = (s, ctrl, i) => (i.targets || []).some((r) => (r.kind === "unit" ? [r.id] : r.kind === "group" ? r.ids : []).some((id) => unitById(s, id)?.owner === ctrl) || (r.kind === "gear" && s.players.some((p) => p.gear.some((g) => g.id === r.id && g.owner === ctrl))));
+function spellFits(s, spec, ctrl, i, selfId) {
+  if (i.id === selfId) return false;
+  if (!spec.abilities && (i.trigger || i.ability)) return false;
+  if (spec.enemySrc && i.ctrl === ctrl) return false;
+  if (spec.choosesMine && !refsMine(s, ctrl, i)) return false;
+  if (spec.maxE != null && (i.card.e || 0) > spec.maxE) return false;
+  if (spec.maxP != null && (i.card.p || 0) > spec.maxP) return false;
+  return true;
+}
 const NONE = { none: true };     // "up to one gear" chosen as none: nothing to do, and not a mistarget
 function candidates(s, ctrl, spec, selfId, from, here) {
   if (spec.kind === "gear") {
@@ -144,7 +157,7 @@ function candidates(s, ctrl, spec, selfId, from, here) {
     return spec.optionalTarget ? [...out, { key: "none", label: "no gear", ref: { kind: "none" } }] : out;
   }
   if (spec.kind === "bf") return s.bfs.map((_, j) => j).filter((j) => bfFits(s, spec, ctrl, j)).map((j) => ({ key: `f${j}`, label: s.bfs[j].name, ref: { kind: "bf", at: j } }));
-  if (spec.kind === "spell") return s.chain.filter((i) => i.id !== selfId && !i.trigger && !i.ability).map((i) => ({ key: `i${i.id}`, label: `${who(i.ctrl)}'s ${i.card.n}`, ref: { kind: "spell", id: i.id } }));
+  if (spec.kind === "spell") return s.chain.filter((i) => spellFits(s, spec, ctrl, i, selfId)).map((i) => ({ key: `i${i.id}`, label: `${who(i.ctrl)}'s ${i.card.n}`, ref: { kind: "spell", id: i.id } }));
   const name = (u) => `${who(u.owner)}'s ${u.card.n} (${u.id})`, place = (j) => (j < 0 ? "base" : s.bfs[j].name);
   // A move must change the unit's location (a unit already there isn't moved), so a unit that can't go anywhere isn't offered.
   const mover = (u) => !spec.dest || (spec.dest === "any" || spec.dest === "chosen" ? true : u.at >= 0);
@@ -225,6 +238,14 @@ export async function resolve(s, players, item) {
       const { c, g, pp } = o.x; pay(p, pp); p.trash.splice(p.trash.indexOf(c), 1);
       s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: item.ctrl, targets: g.refs, recycle: true });
       log(s, `${who(item.ctrl)} plays ${c.card.n} from the trash (${n})`);
+      continue;
+    }
+    if (e.op === "recurGear") {                                         // Aspiring Engineer: a gear from its controller's trash to their hand, chosen as it resolves
+      const p = s.players[item.ctrl], gs = p.trash.filter((c) => c.card.t === "Gear");
+      if (gs.length) {
+        const o = gs.length === 1 ? { c: gs[0] } : await ask(s, players, item.ctrl, "recur", gs.map((c) => ({ id: `rg:${c.id}`, label: `${n}: return ${c.card.n} to hand`, c })));
+        p.trash.splice(p.trash.indexOf(o.c), 1); p.hand.push({ id: s.nid++, card: o.c.card, owner: item.ctrl }); log(s, `${n}: ${who(item.ctrl)} returns ${o.c.card.n} to hand`);
+      }
       continue;
     }
     if (e.op === "gainXp") { s.players[item.ctrl].xp = (s.players[item.ctrl].xp || 0) + e.n; log(s, `${n}: ${who(item.ctrl)} gains ${e.n} XP`); continue; }
@@ -415,12 +436,13 @@ function run(s, item, e, t, n, to) {
       break;
     }
     case "noMove": mod({ noMove: true, until: "turn" }); log(s, `${n}: ${t.card.n} can't be moved this turn`); break;
+    case "detach": if (t.on != null && /\[Equip\]/.test(t.card.x || "")) { detachGear(s, t); log(s, `${n} detaches ${t.card.n}`); } break;      // an Equipment lets go of its unit (§435.1)
     case "ready": t.ready = true; break;                                                                     // §416.1.b: already ready, nothing happens
     case "exhaust": t.ready = false; break;                                                                  // §415.1.b
     case "heal": t.damage = 0; break;                                                                        // §419.1
     case "counter":                                                                                          // §426.1.a: cleared from the chain, to the trash; no refund (§426.1.c)
       s.chain.splice(s.chain.indexOf(t), 1);
-      s.players[t.owner][t.flow ? "banish" : "trash"].push({ id: t.id, card: t.card, owner: t.owner });
+      if (!t.trigger && !t.ability) s.players[t.owner][t.flow ? "banish" : "trash"].push({ id: t.id, card: t.card, owner: t.owner });      // an ability has no card to bin
       log(s, `${n} counters ${t.card.n}`); break;
   }
 }

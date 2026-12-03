@@ -112,6 +112,11 @@ const CLAUSES = [
   [/^draw (\d+|a card)$/i, (m) => ({ op: "draw", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1 })],
   // "Counter a spell unless its controller pays [eN]" (Hard Bargain): the spell's controller decides as this resolves
   [/^counter a spell unless its controller pays \[e(\d+)\]$/i, (m) => ({ op: "counter", unlessE: Number(m[1]), target: { who: "unit", kind: "spell", side: "any", where: "any" } })],
+  [/^return a gear from your trash to your hand$/i, () => ({ op: "recurGear" })],
+  // Defy: a spell on the chain whose printed cost is within the limits ({A} = one Power)
+  [/^counter a spell that costs no more than \[e(\d+)\] and no more than \{A\}$/i, (m) => ({ op: "counter", target: { who: "unit", kind: "spell", side: "any", where: "any", maxE: Number(m[1]), maxP: 1 } })],
+  // Not So Fast: an enemy spell or ability (a trigger is an ability too) that chose one of the caster's units or gear
+  [/^counter an enemy spell or ability that chooses a friendly unit or gear$/i, () => ({ op: "counter", target: { who: "unit", kind: "spell", side: "any", where: "any", enemySrc: true, choosesMine: true, abilities: true } })],
   [/^counter a spell$/i, () => ({ op: "counter", target: { who: "unit", kind: "spell", side: "any", where: "any" } })],
   // Tokens (§185–187): played as a card is (§185.2.a), so with no place named the player picks base or a battlefield they
   // control (§355.2.a), each token on its own; "here" is where the source is; units enter exhausted unless "ready" (§185.2.d).
@@ -224,8 +229,18 @@ const GRANTS = /^(Shield|Tank|Assault|Deflect|Ganking|Backline)$/i;
 export function readPermanent(card) {
   const out = { effects: [], enters: null, extra: null, death: [], on: {}, watch: [], abilities: [], grants: [], why: [] };
   let skip = 0;
-  if (card.xb) for (const sn of sentencesOf({ x: card.xb })) {
-    if (sn.reminderOnly) continue;
+  const xbs = card.xb ? sentencesOf({ x: card.xb }).filter((x) => !x.reminderOnly) : [];
+  for (let xi = 0; xi < xbs.length; xi++) {
+    const sn = xbs[xi];
+    // "If I would die, kill <this gear> instead. Heal me, exhaust me, and recall me." (Guardian Angel): a replacement effect given to its unit
+    const gs = new RegExp(`^If I would die, kill ${card.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} instead\\.?$`, "i").test(sn.text);
+    if (gs) {
+      if (/^Heal me, exhaust me, and recall me\.?$/i.test(xbs[xi + 1]?.text || "")) { out.grants.push({ shield: true }); xi++; } else out.why.push(`grants "${sn.text}" when attached`);
+      continue;
+    }
+    // "If this was attached to me this turn, I have an additional +N M." (Brutalizer): +N M until the end of the turn it is attached
+    const fm = /^If this was attached to me this turn, I have an additional \+(\d+) M\.?$/i.exec(sn.text);
+    if (fm) { out.grants.push({ freshMight: Number(fm[1]) }); continue; }
     const names = KW_LINE.test(sn.text) ? [...sn.text.matchAll(/\[([A-Za-z'-]+)(?: (\d+))?\]/g)] : [];
     if (!names.length || names.some((m) => !GRANTS.test(m[1]))) out.why.push(`grants "${sn.text}" when attached`);
     else for (const m of names) out.grants.push({ kw: m[1], kn: m[2] ? Number(m[2]) : 1 });
@@ -363,6 +378,9 @@ export function readPermanent(card) {
       br.forEach((m, k) => out.on[last].push(...got[k].map((e) => ({ ...e, ifDisc: m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() }))));
       continue;
     }
+    // "When a friendly unit attacks or defends alone, give it +N M this turn." (Mask of Foresight): fired as a combat opens, once for a side's lone unit
+    const al = card.t === "Gear" && /^When a friendly unit attacks or defends alone, give it \+(\d+) M this turn\.?$/i.exec(text);
+    if (al) { out.watch.push({ ev: "alone", effects: [{ op: "might", n: Number(al[1]), until: "turn", target: { who: "subject", kind: "unit" } }] }); continue; }
     // "When you draw your second card each turn, <effect>" (Frigid Jewel): a gear's watcher, fired by `draw` (state.mjs)
     const wd2 = card.t === "Gear" && /^When you draw your second card each turn, (.+)$/i.exec(text);
     if (wd2) {
@@ -459,6 +477,9 @@ export function readBattlefield(card) {
     if (wm) { (out.bfMight ||= []).push({ n: -Number(wm[1]), when: "defendingAlone" }); continue; }
     if (um) { (out.bfMight ||= []).push({ n: Number(um[1]), when: "all" }); continue; }
     if (/^Units can't be played here\.?$/i.test(sn.text)) { out.noPlay = true; continue; }
+    if (/^While you control this battlefield, the first friendly non-token gear played each turn costs \[e1\] less\.?$/i.test(sn.text)) { out.gearDiscount = 1; continue; }   // Ornn's Forge: a cost layer (§479.4.f), `costFor`
+    // "If it's an Equipment, you may detach it." (Veiled Temple): the gear its conquer trigger chose, whichever way the "you may ready" went
+    if (/^If it's an Equipment, you may detach it\.?$/i.test(sn.text) && out.on.conquer?.some((e) => e.target?.kind === "gear")) { out.on.conquer.push({ op: "detach", optional: true, target: { who: "unit", kind: "gear", ref: true } }); continue; }
     // "When a player plays a spell, they may give a unit they control here +1 M this turn." (Abandoned Hall): either player's spell; "they" is that player
     const wh = /^When a player plays a spell, they may give a unit they control here \+(\d+) M this turn\.?$/i.exec(sn.text);
     if (wh) { (out.watch ||= []).push({ ev: "playSpell", anyPlayer: true, effects: [{ op: "might", n: Number(wh[1]), until: "turn", target: { who: "unit", kind: "unit", side: "friendly", where: "here", optionalTarget: true } }] }); continue; }
