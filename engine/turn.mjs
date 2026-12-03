@@ -558,6 +558,13 @@ export function startTurn(s) {
   s.phase = "main";
 }
 
+// The Ending Step (§317.1.a): "at the end of this turn" delayed triggers go on the chain before anything heals or expires.
+export async function endStep(s, players) {
+  s.phase = "ending";
+  for (const d of s.atEnd || []) s.pending.push({ card: d.card, owner: d.owner, ctrl: d.ctrl, plan: d.plan, srcAt: -1 });
+  s.atEnd = [];
+  if (s.pending.length) await runChain(s, players);
+}
 export function endTurn(s) {
   s.phase = "ending";                                                 // §317.2: heal all units, expire "this turn" effects
   for (const pl of s.players) for (const u of pl.units) u.damage = 0;
@@ -619,6 +626,7 @@ export async function playGame(s, players, { maxTurns = 60 } = {}) {
     if (s.pending.length) await runChain(s, players);                  // Deathknells from the Beginning Phase (§808)
     await mainPhase(s, players);
     if (s.winner != null) break;
+    await endStep(s, players);
     endTurn(s);
   }
   if (s.winner == null) { s.winner = -1; log(s, "no winner by the turn limit"); }

@@ -192,6 +192,22 @@ export async function resolve(s, players, item) {
       log(s, `${n} swaps the Might of ${a.card.n} and ${b.card.n}`); refreshStatics(s);
       continue;
     }
+    if (e.op === "atEnd") { if (s.phase !== "ending") (s.atEnd ||= []).push({ card: item.card, owner: item.owner, ctrl: item.ctrl, plan: { effects: e.then, slots: [] } }); continue; }
+    if (e.op === "readyRunes") {                                        // "ready up to N runes": exhausted ones, the controller picking among domains when it matters
+      const p = s.players[item.ctrl];
+      for (let i = 0; i < e.n; i++) {
+        const ex = p.runes.filter((r) => !r.ready); if (!ex.length) break;
+        const doms = [...new Set(ex.map((r) => r.d))];
+        const d = doms.length === 1 ? doms[0] : (await ask(s, players, item.ctrl, "ready-rune", doms.map((x) => ({ id: `rd:${x}`, label: `${n}: ready a ${x} rune`, d: x })))).d;
+        ex.find((r) => r.d === d).ready = true;
+      }
+      log(s, `${n}: ${who(item.ctrl)} readies runes`); continue;
+    }
+    if (e.op === "drawPerBf") {                                         // Seat of Power: the battlefields its controller controls, other than this one
+      const k = s.bfs.filter((b, j) => j !== item.srcAt && b.ctrl === item.ctrl).length;
+      if (k) { draw(s, item.ctrl, k); log(s, `${n}: ${who(item.ctrl)} draws ${k}`); }
+      continue;
+    }
     if (e.op === "edict") {                                             // "Each player kills one of their units|gear": chosen as it resolves
       for (const side of [item.ctrl, 1 - item.ctrl]) {
         const p = s.players[side], pool = e.kind === "units" ? p.units : p.gear;

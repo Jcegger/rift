@@ -1572,5 +1572,22 @@ await t("Pit Crew: readies itself when its controller plays a gear", async () =>
   assert.ok(crew.ready);
 });
 
+console.log("battlefield triggers: Seat of Power, Targon's Peak");
+const [seat, peak] = R("Seat of Power", "Targon's Peak");
+await t("Seat of Power and Targon's Peak read in full", () => { for (const c of [seat, peak]) assert.deepEqual(unrunnable(c), [], c.n); });
+await t("Seat of Power: conquering it draws 1 for each other battlefield its controller controls", async () => {
+  const s = game(); mainOf(s); s.bfs[0].card = seat; s.bfs[1].ctrl = 0; unit(s, 0, C.grunt, 1); const u = unit(s, 0, C.grunt, -1); const hand = s.players[0].hand.length;
+  await act(s, 0, `move:${u.id}:0`);
+  assert.equal(s.players[0].hand.length, hand + 1, "one other battlefield held: one card");
+});
+await t("Targon's Peak: conquering it readies up to 2 runes at the end of the turn, not before", async () => {
+  const { endStep } = await import("./turn.mjs");
+  const s = game(); mainOf(s); s.bfs[0].card = peak; runes(s, 0, 3, false); const u = unit(s, 0, C.grunt, -1);
+  await act(s, 0, `move:${u.id}:0`);
+  const ready = () => s.players[0].runes.filter((r) => r.ready).length;
+  assert.equal(ready(), 0, "not yet"); await endStep(s, [keep, keep]); assert.equal(ready(), 2, "two readied at the end step");
+  assert.equal(s.atEnd.length, 0);
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);

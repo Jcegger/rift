@@ -58,6 +58,8 @@ const CLAUSES = [
     { op: "stun", target: { who: "unit", kind: "unit", side: "enemy", where: "bf", sameBf: true } }]],
   [/^\[?stun\]? (.+)$/i, (m, t) => ({ op: "stun", target: t(m[1]) })],
   [/^buff (.+)$/i, (m, t) => ({ op: "buff", target: t(m[1]) })],
+  // "ready up to N runes at the end of this turn" (Targon's Peak): a delayed trigger of the Ending Step (§317.1.a), not generated once that step has begun (§359.3.e.16)
+  [/^ready up to (\d+|two|three) runes at the end of this turn$/i, (m) => ({ op: "atEnd", then: [{ op: "readyRunes", n: /^\d+$/.test(m[1]) ? Number(m[1]) : COUNT[m[1].toLowerCase()] }] })],
   // "Ready your units and give them +N M this turn" (Raucous Anthem): two instructions on the same units, in order
   [/^ready (.+?) and give them ([+-]\d+) M this turn$/i, (m, t) => { const x = t(m[1]); return x && [{ op: "ready", target: x }, { op: "might", n: Number(m[2]), until: "turn", target: x }]; }],
   [/^ready (.+)$/i, (m, t) => ({ op: "ready", target: t(m[1]) })],
@@ -96,6 +98,8 @@ const CLAUSES = [
   [/^(?:then )?kill it if it has (\d+) M or less$/i, (m, t) => ({ op: "kill", ifMax: Number(m[1]), target: t("it") })],
   // [Predict] (§437): look at the top card of the Main Deck and choose whether to Recycle it. Only "Predict 1": more cards also need an order (§437.1.a).
   [/^\[Predict\]$/i, () => ({ op: "predict" })],
+  // Seat of Power: one card for each other battlefield its controller controls (read as it resolves)
+  [/^draw 1 for each other battlefield you or allies control$/i, () => ({ op: "drawPerBf" })],
   [/^draw (\d+|a card)$/i, (m) => ({ op: "draw", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1 })],
   // "Counter a spell unless its controller pays [eN]" (Hard Bargain): the spell's controller decides as this resolves
   [/^counter a spell unless its controller pays \[e(\d+)\]$/i, (m) => ({ op: "counter", unlessE: Number(m[1]), target: { who: "unit", kind: "spell", side: "any", where: "any" } })],
