@@ -69,7 +69,7 @@ export function render(view, kind, options) {
   return L.join("\n");
 }
 
-export function agentPlayer({ cat, legend, maxCalls = 120, maxUsd = 2, model = "haiku", timeoutMs = 60000, perCallUsd = 0.1, bin = process.env.RIFT_CLAUDE || "claude", fallback } = {}) {
+export function agentPlayer({ cat, legend, onPick, maxCalls = 120, maxUsd = 2, model = "haiku", timeoutMs = 60000, perCallUsd = 0.1, bin = process.env.RIFT_CLAUDE || "claude", fallback } = {}) {
   const set = API_ENV.filter((k) => process.env[k]);
   if (set.length) throw new Error(`agent player: ${set.join(", ")} is set, so claude -p would bill the API, not the subscription. Unset it to run agents.`);
   const book = legend && existsSync(new URL(`../playbooks/${legend.toLowerCase()}.md`, import.meta.url)) ? readFileSync(new URL(`../playbooks/${legend.toLowerCase()}.md`, import.meta.url), "utf8") : "";
@@ -122,6 +122,7 @@ export function agentPlayer({ cat, legend, maxCalls = 120, maxUsd = 2, model = "
       const p = pickFrom(j, options.length);
       if (!p) { fell("bad answer"); return h.choose(q); }
       meter.why.push(`T${view.turn} ${kind}: ${options[p.k - 1].label} (${p.why})`);
+      onPick?.({ view, kind, label: options[p.k - 1].label, why: p.why });
       return options[p.k - 1].id;
     },
   };

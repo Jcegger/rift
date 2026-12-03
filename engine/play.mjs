@@ -3,6 +3,8 @@
 //   node engine/play.mjs --a heuristic --b random --games 40
 //   node engine/play.mjs --pair Viktor-Diana --games 10 --log   one pairing; --log prints the first game's log
 //   node engine/play.mjs --pair Viktor-Diana --a agent [--max-calls 120]   a Claude agent (subscription only; 1 game unless --games)
+//   --watch prints every event as it happens, with each agent pick and its reason (tail -f the output to follow a game);
+//   --start N begins at game N (same seeds), to resume a batch
 // Sides alternate who goes first. Not a verdict on the decks: it checks the players and the engine (crashes, bad answers,
 // game length, how often each side reacts on the other's turn). The verdict is phase 5, with agent players.
 import { loadCatalog } from "../scripts/state.mjs";
@@ -15,7 +17,9 @@ import { agentPlayer } from "./players/agent.mjs";
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const cat = await loadCatalog(), { lists } = await targetLists(cat);
-const make = (kind, seed, legend) => (kind === "random" ? randomPlayer(seed) : kind === "agent" ? agentPlayer({ cat, legend, maxCalls: +arg("max-calls", 120) }) : heuristicPlayer({ cat }));
+const WATCH = process.argv.includes("--watch");
+const pickLine = (side, legend) => ({ view, kind, label, why }) => console.log(`T${view.turn}     ${"AB"[side]} ${legend} agent (${kind}) -> ${label}${why ? `  "${why}"` : ""}`);
+const make = (kind, seed, legend, side) => (kind === "random" ? randomPlayer(seed) : kind === "agent" ? agentPlayer({ cat, legend, maxCalls: +arg("max-calls", 120), onPick: WATCH ? pickLine(side, legend) : null }) : heuristicPlayer({ cat }));
 const A = arg("a", "heuristic"), B = arg("b", "heuristic"), N = +arg("games", A === "agent" || B === "agent" ? 1 : 20);
 const pairs = arg("pair") ? [arg("pair").split("-")] : TARGET_LEGENDS.flatMap((x, i) => TARGET_LEGENDS.slice(i + 1).map((y) => [x, y]));
 
@@ -29,9 +33,14 @@ export function reactions(s) {
 for (const [L1, L2] of pairs) {
   const t0 = Date.now(), wins = [0, 0, 0], turns = [], react = [0, 0];
   let bad = 0, crashes = 0;
-  for (let g = 0; g < N; g++) {
+  for (let g = +arg("start", 0); g < N; g++) {
     const s = newGame(lists[L1][0].cards, lists[L2][0].cards, cat, { seed: 500 + g, first: g % 2 });
-    const players = [make(A, 2 * g + 1, L1), make(B, 2 * g + 2, L2)];
+    const players = [make(A, 2 * g + 1, L1, 0), make(B, 2 * g + 2, L2, 1)];
+    if (WATCH) {                                                         // every event as it is logged
+      console.log(`\n=== game ${g}: A ${L1} (${A}) vs B ${L2} (${B}), ${"AB"[g % 2]} goes first ===`);
+      const push = s.log.push.bind(s.log);
+      s.log.push = (...es) => { for (const e of es) console.log(`T${e.turn} ${"AB"[e.side]}| ${e.text}`); return push(...es); };
+    }
     try {
       await playGame(s, players);
     } catch (e) {
