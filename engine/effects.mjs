@@ -183,6 +183,10 @@ export async function resolve(s, players, item) {
     for (const u of us) run(s, item, e, u, n, to);
     if (e.op === "draw") { draw(s, item.ctrl, e.n); log(s, `${who(item.ctrl)} draws ${e.n}`); }       // §414
     if (e.op === "discard") await discard(s, players, item, e.n);
+    if (e.op === "reveal") {                                            // reveal the top card: the type wanted goes to hand, else it is recycled (§417)
+      const p = s.players[item.ctrl], c = p.deck.shift();
+      if (c) { const hit = c.card.t === e.type; if (hit) p.hand.push(c); else p.deck.push(c); log(s, `${n}: ${who(item.ctrl)} reveals ${c.card.n}${hit ? " and draws it" : " and recycles it"}`); }
+    }
     if (e.op === "dig") await dig(s, players, item, e);
     if (e.op === "token") await playTokens(s, players, item, e);
     if (e.op === "score") { s.players[item.ctrl].score += e.n; log(s, `${n}: ${who(item.ctrl)} scores ${e.n}`); }   // §473.1.a.1: not bound by the Final Point rule

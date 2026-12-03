@@ -162,6 +162,14 @@ export function readPermanent(card) {
       if (/hold/i.test(lk[1])) (out.on.hold ||= []).push(d);
       continue;
     }
+    // "When I <event>, reveal the top card of your Main Deck. If it's a <type>, draw it. Otherwise, recycle it." (Apprentice Smith)
+    const rv = card.t === "Unit" && /^When I (attack|conquer|hold|move), reveal the top card of your Main Deck\.?$/i.exec(text);
+    if (rv) {
+      const m = /^If it's an? (gear|spell|unit), (?:draw it|put it in your hand)\.?$/i.exec(sns[si + 1]?.text || "");
+      if (!m || !/^Otherwise, recycle it\.?$/i.test(sns[si + 2]?.text || "")) { out.why.push(`reads "${text}"`); continue; }
+      skip = si + 3; (out.on[rv[1].toLowerCase()] ||= []).push({ op: "reveal", type: m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() });
+      continue;
+    }
     if (KW_LINE.test(text)) {
       const bad = kwNames(text).filter((k) => !RUN_KW.test(k) || (/^(Deploy|Quick-Draw)$/i.test(k) && card.t !== "Gear"));
       if (bad.length) out.why.push(`keyword [${bad[0]}]`);

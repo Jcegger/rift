@@ -585,6 +585,17 @@ await t("The Good Stuff reads; its hold returns it to hand (§383.1)", async () 
   assert.ok(!s.players[0].gear.includes(g), "left the board"); assert.ok(s.players[0].hand.some((c) => c.card === stuff), "in hand");
 });
 
+const smithR = U("Apprentice", "When I move, reveal the top card of your Main Deck.\nIf it's a gear, draw it.\nOtherwise, recycle it.");
+await t("reveal the top card: a gear goes to hand, anything else to the bottom (§417)", async () => {
+  assert.deepEqual(unrunnable(smithR), []);
+  for (const [top, hand] of [[C.gear, 1], [C.grunt, 0]]) {
+    const s = game(); mainOf(s); const u = unit(s, 0, smithR); s.players[0].deck.unshift({ id: s.nid++, card: top, owner: 0 }); const id = s.players[0].deck[0].id, n = s.players[0].deck.length;
+    await act(s, 0, `move:${u.id}:0`);
+    assert.equal(s.players[0].hand.filter((c) => c.id === id).length, hand, top.n); assert.equal(s.players[0].deck.length, n - hand);
+    if (!hand) assert.equal(s.players[0].deck.at(-1).id, id, "recycled to the bottom");
+  }
+});
+
 const mayPay = U("Payer", "When you play me, you may pay [e2] to draw 1, then draw 1.");
 const mayChain = U("Chain", "When you play me, you may draw 1, then draw 1.");
 const optionalOf = (seen) => seen.filter((x) => x.kind === "optional");
