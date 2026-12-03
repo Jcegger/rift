@@ -70,18 +70,18 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 1. **Rebuild the model in `engine/`** (`engine/README.md`; **the plan for the rest is `engine/plan-tail.md`**). Until it passes its bar the notes
    below describe the old engine, which stays the baseline. State: phases 1–2 and phase 3 slices 1–2 done; a game refuses a list with a card it
-   can't run (`node engine/target.mjs`, `-v` for reasons; lists frozen in `engine/target-lists.json`). **Viktor #1 (22 of 22) and Diana #1 (24 of 24) both run in full** (stage 2 done 3 Dec); 30 random-player games of Viktor #1 against Diana #1
-   finish with no crash (about 21 turns; the split means nothing with random players). Other lists: Viktor #2 26/27 (Divining Shells' [Vision]), Viktor #3 18/23,
-   Diana #2 20/23 (Bedeviling Stranger, Abandoned Hall, Patched Porobot), Diana #3 23/25 (Vex Cheerless, Abandoned Hall), Ornn 12/10/12 of ~21–24.
+   can't run (`node engine/target.mjs`, `-v` for reasons; lists frozen in `engine/target-lists.json`). **Viktor #1 (22/22), Viktor #2 (27/27) and all three Diana lists (24/24, 23/23, 25/25) run in full** (stage 2 and its stragglers done 3 Dec); 30 random-player games of
+   Viktor #1 against Diana #1 finish with no crash (about 21 turns; the split means nothing with random players). Left: Viktor #3 18/23 (Forge of the Future, Dockside
+   Lock-Up, Card Sharp, Jayce, Safety Inspector: the last needs XP), Ornn 13/11/13 of ~21–24.
    Done 3 Dec, on top of earlier work (activated abilities, Add, tokens, moves, "you may", Deathknell, triggers, dig, Flow, Hidden, Empower, conditional
    Might statics, delayed "this turn" triggers, linked targets, [Repeat], Temporary gear…): Star-Crossed (two linked bounces), Switcheroo (swap Might,
    +d/-d), Siren's Song (`u.movedT`, set in `onMoved`), a chosen-battlefield target (`kind: "bf"`; Moonfall, Resonating Strike), Tideturner (`swapPlaces`),
    Hard Bargain (counter unless its controller pays), [Predict] 1 (Eclipse; Predict N>1 still unread: it needs an order), "When a showdown begins here"
    (Diana, Lunari, hooked in `showdown()`), play-a-spell|gear watchers and "me" as a target (Ravenbloom Student, Pit Crew), Seat of Power, Targon's Peak
    (`s.atEnd`, run by `endStep` before `endTurn`), Retreat / Offer (owner of the chosen object gets something), Frigid Jewel (`s.drawn`), Gust Monk
-   (banish a card from any trash), Hwei (`ifDisc`), Vex Apathetic (`subject`, `noMove`), Fizz (`playFromTrash`; the spell is Recycled, a countered one isn't yet).
-   **Next: stage 3, Ornn #1 (9 blocked)**, or first the stragglers above (Divining Shells, Abandoned Hall, Patched Porobot, Bedeviling Stranger: each small);
-   then phase 4 (players) on Viktor #1 against Diana #1. **Decision for Jay:**
+   (banish a card from any trash), Hwei (`ifDisc`), Vex Apathetic (`subject`, `noMove`), Fizz (`playFromTrash`; the spell is Recycled, a countered one isn't yet), then [Vision] (a play-trigger Predict), Patched Porobot (`ifGear`), Bedeviling Stranger (`ifUnitsAt`,
+   `linkBf: "at"`), Abandoned Hall (a battlefield's `anyPlayer` watcher), Vex Cheerless (`costFor` in turn.mjs: a spell cost layer, §356.4).
+   **Next: stage 3, Ornn #1 (8 blocked)**, then phase 4 (players) on Viktor #1 against Diana #1. **Decision for Jay:**
    XP isn't in the engine (Scuttle Crab, Safety Inspector, Grim Resolve need it; Scuttle Crab is in all three Ornn lists): build XP, or swap those
    lists for the next-best ones (leaning swap). Known gaps: Facebreaker's second target isn't re-checked at resolution; Rockfall Path's token and
    facedown guards are untested; a Temporary unit's Deathknell doesn't fire at the Beginning Phase (units use splice, not `kill`); a repeat cost in
