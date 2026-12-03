@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-02",
+ "generatedAt": "2026-12-03",
  "source": "api.dotgg.gg/cgfw/getposts, filtered to riftbound.gg",
  "note": "Titles only; the endpoint carries no body text. Champion matching is done in the app so the name fold is not duplicated.",
  "pagesRead": 8,
  "postsSeen": 1600,
  "cutShort": null,
- "carriedFromPrevious": 77,
+ "carriedFromPrevious": 78,
  "tags": {
   "Metagame": 27,
   "Events": 23,
