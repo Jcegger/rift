@@ -1551,5 +1551,26 @@ await t("Diana, Lunari: a showdown at her battlefield lets her pay 1 Energy to P
   r = await run(zap, ["no"]); assert.equal(r.s.players[0].hand.length, r.hand); assert.equal(r.s.players[0].deck[0], r.top, "declined: nothing revealed");
 });
 
+console.log("\"When you play a spell|gear\" watchers (Ravenbloom Student, Pit Crew)");
+const [ravenbloom, pitCrew] = R("Ravenbloom Student", "Pit Crew");
+await t("Ravenbloom Student and Pit Crew read in full", () => { for (const c of [ravenbloom, pitCrew]) assert.deepEqual(unrunnable(c), [], c.n); });
+await t("Ravenbloom Student: +1 M this turn for each spell its controller plays, not the opponent's, and it ends with the turn", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); allRunes(s, 1, 6); s.bfs[1].ctrl = 1;
+  const st = unit(s, 0, ravenbloom, -1), foe = unit(s, 1, { ...C.big, m: 9 }, 1); give(s, 0, zap, 2); give(s, 1, zap);
+  const base = might(st);
+  await act(s, 0, `cast:${handId(s, 0, zap)}:u${foe.id}`);
+  assert.equal(might(st), base + 1);
+  await act(s, 0, `cast:${handId(s, 0, zap)}:u${foe.id}`);
+  assert.equal(might(st), base + 2, "once per spell played");
+  expire(s, "turn"); assert.equal(might(st), base);
+  const s2 = game(); s2.active = 1; s2.phase = "main"; allRunes(s2, 1, 6); const st2 = unit(s2, 0, ravenbloom, -1), foe2 = unit(s2, 0, { ...C.big, m: 9 }, 1); give(s2, 1, zap);
+  await act(s2, 1, `cast:${handId(s2, 1, zap)}:u${foe2.id}`); assert.equal(might(st2), base, "an opponent's spell does nothing");
+});
+await t("Pit Crew: readies itself when its controller plays a gear", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); const crew = unit(s, 0, pitCrew, -1, false); give(s, 0, C.gear);
+  await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`play:${handId(s, 0, C.gear)}`)).id);
+  assert.ok(crew.ready);
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);

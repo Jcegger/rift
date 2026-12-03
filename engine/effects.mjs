@@ -75,7 +75,8 @@ export function repeated(plan) {
 // Effects into a plan: one slot per chosen target, "each" effects pick their units as they resolve.
 function slot(plan, effects) {
   for (const e of effects) {
-    if (e.target?.who === "each") plan.effects.push({ ...e, each: true });
+    if (e.target?.who === "self") plan.effects.push({ ...e, self: true });                // "me": the source, no slot
+    else if (e.target?.who === "each") plan.effects.push({ ...e, each: true });
     else if (e.target?.ref) plan.effects.push({ ...e, slot: plan.slots.length - 1 });      // "it": the last unit chosen
     else if (e.target) { plan.slots.push(e.target); plan.effects.push({ ...e, slot: plan.slots.length - 1 }); }
     else plan.effects.push(e);
@@ -242,7 +243,8 @@ export async function resolve(s, players, item) {
       if (plan) { pay(p, plan); log(s, `${who(item.ctrl)} pays ${e.payE} Energy for ${n}`); }
     }
     let us = [];
-    if (e.each) us = units(s).filter((u) => fits(e.target, item.ctrl, u, undefined, e.target.bfRef ? objs.findLast((o) => o && o.bf != null)?.bf ?? -2 : item.srcAt));
+    if (e.self) { const x = units(s).find((y) => y.id === item.src); us = x ? [x] : []; }
+    else if (e.each) us = units(s).filter((u) => fits(e.target, item.ctrl, u, undefined, e.target.bfRef ? objs.findLast((o) => o && o.bf != null)?.bf ?? -2 : item.srcAt));
     else if (e.slot != null) { const t = objs[e.slot]; if (t === NONE) continue; if (!t) { ignored = true; continue; } us = Array.isArray(t) ? t : [t]; }
     const chosenBf = objs.slice(0, e.slot ?? objs.length).findLast((o) => o && o.bf != null)?.bf;        // the battlefield an earlier "Choose a battlefield" picked
     const to = e.op === "move" ? (e.toBf ? chosenBf : e.target.dest === "base" ? -1 : item.targets[e.slot]?.dest) : undefined;     // chosen as it was played, not a target

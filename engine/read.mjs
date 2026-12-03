@@ -22,6 +22,7 @@ const G = /^(?:each of )?(?:up to (\d+|two|three|four)|any number of) (enemy |fr
 // A gear: "a gear" / "up to one gear" (Salvage), optionally of one side. Chosen as the spell is played; "up to one" may be none.
 const GEAR = /^(?:(?:a|an) |(up to one) )(?:(enemy|friendly) )?gear$/i;
 export function target(text) {
+  if (/^me$/i.test(text.trim())) return { who: "self", kind: "unit", side: "friendly", where: "any" };       // "give me +1 M", "ready me": the source itself
   const up1 = /^up to one (?!gear)/i.test(text.trim());                        // "up to one enemy unit": a unit, or none
   if (up1) { const t = target(text.trim().replace(/^up to one /i, "a ")); return t && { ...t, optionalTarget: true }; }
   const gm = GEAR.exec(text.trim());
@@ -303,6 +304,13 @@ export function readPermanent(card) {
       if (!got) { out.why.push(`reads "${text}"`); continue; }
       (out.on[(ev[2] || ev[3]).toLowerCase()] ||= []).push(...got);
       if (ev[1]) out.effects.push(...got);
+      continue;
+    }
+    // "When you play a spell|gear, <effect>" (§383.2.c): a watcher on the board; "me" is the watcher
+    const wp = card.t === "Unit" && /^When you play (a spell|a gear), (.+)$/i.exec(text);
+    if (wp) {
+      const got = clauses(wp[2].replace(/\.$/, ""));
+      if (got) out.watch.push({ ev: /spell/i.test(wp[1]) ? "playSpell" : "playGear", effects: got }); else out.why.push(`reads "${text}"`);
       continue;
     }
     // "When another [non-Recruit] unit you control dies, <effect>" (§383.2.c.2): a watcher on the board, not the dying unit's own trigger

@@ -126,6 +126,10 @@ function ownEvent(s, side, bf, ev) {
   if (ev === "hold") for (const g of s.players[other(side)].gear.filter((x) => x.at === bf && /\[Deploy\]/i.test(x.card.x || ""))) s.pending.push({ card: g.card, owner: g.owner, ctrl: g.owner, plan: KILL_THIS, src: g.id, srcAt: bf });
 }
 
+// "When you play a spell|gear" (§383.2.c): each of the side's units on the board with such a watcher puts it on the pending list.
+function onPlayed(s, side, ev) {
+  for (const w of s.players[side].units) for (const x of planOf(w.card)?.watch || []) if (x.ev === ev) s.pending.push({ card: w.card, owner: w.owner, ctrl: w.owner, plan: x.plan, src: w.id, srcAt: w.at });
+}
 // "When I move" (§451): any move of the unit, by the Standard Move (§144) or by an effect, puts its trigger on the pending list.
 export function onMoved(s, u) {
   u.movedT = true;                                                    // kept for "that moved this turn" (Siren's Song); `expire` clears it
@@ -337,11 +341,13 @@ export function apply(s, side, o) {
       const on = s.chain.at(-1);
       s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: side, targets: a.targets || [], ...(a.repeat ? { plan: repeated(planOf(c.card)) } : {}), ...(a.flow ? { flow: true } : {}), ...(down ? { from: a.from } : {}) });
       log(s, `${who(side)} plays ${c.card.n}${o.label.slice(`Play ${c.card.n}`.length)}${on ? ` in response to ${on.card.n}` : ""}`);
+      onPlayed(s, side, "playSpell");
     } else if (c.card.t === "Gear") {
       const at = a.at ?? -1;
       p.gear.push({ id: c.id, card: c.card, owner: side, ready: true, at }); log(s, `${who(side)} plays ${c.card.n}${at >= 0 ? ` to ${s.bfs[at].name}` : ""}`);
       const plan = planOf(c.card);
       if (plan.effects.length) s.pending.push({ card: c.card, owner: side, ctrl: side, plan, src: c.id, srcAt: at });   // "When you play this" (§383.3)
+      onPlayed(s, side, "playGear");
     }
     else {
       const plan = planOf(c.card);
