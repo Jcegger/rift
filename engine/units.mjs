@@ -19,11 +19,20 @@ export function might(u) {
   const base = (u.mods || []).findLast((x) => x.base != null);
   let m = base ? base.base : u.card.m ?? 0;
   if (u.buff) m += 1;
+  m += u.cm || 0;                                                     // conditional statics, as of the last `refreshStatics`
   if (u.emp) m += planOf(u.card)?.empMight || 0;                      // "[Empowered][>] I have +N M." (§828)
   for (const x of u.mods || []) if (x.n) m += x.n;
   if (u.role === "attacker") m += kwN(u, "Assault");
   if (u.role === "defender") m += kwN(u, "Shield");
   return m;
+}
+// Conditional Might statics (§475, continuous): "While there's a stunned enemy unit here, I have +N M" (Kennen). Kept on the unit as `cm`
+// and refreshed wherever the board changes (cleanup, after each effect), so `might(u)` needs no game state.
+export function refreshStatics(s) {
+  for (const p of s.players) for (const u of p.units) {
+    const n = planOf(u.card)?.stunMight || 0;
+    u.cm = n && u.at >= 0 && s.players.some((q) => q !== p && q.units.some((x) => x.at === u.at && x.stun)) ? n : 0;
+  }
 }
 // What it adds to the combat damage step: its Might, unless Stunned (§424.1.b). Killing it still takes its full Might (§424.1.c).
 export const strike = (u) => (u.stun ? 0 : might(u));
@@ -94,4 +103,5 @@ export function expire(s, until) {
     if (u.mods) u.mods = u.mods.filter((m) => m.until === "lasting" || (until === "combat" && m.until === "turn"));
     if (until === "turn") u.stun = false;
   }
+  refreshStatics(s);
 }

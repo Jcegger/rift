@@ -744,7 +744,7 @@ await t("coverage: the strict reader runs at least 35 real units, and a unit wit
   assert.ok(ok.length >= 35, `only ${ok.length} run`);
   const hid = units.filter((c) => /\[Hidden/.test(c.x || ""));
   assert.ok(hid.some((c) => !unrunnable(c).length) && hid.some((c) => unrunnable(c).length), "Hidden units run when their other lines read, and not otherwise");
-  assert.ok(hid.filter((c) => !unrunnable(c).length).every((c) => c.x.split("\n").every((l) => /^\[Hidden\]|^When you play me, /.test(l.replace(/^\s+/, "")))), "…and only then");
+  assert.ok(hid.filter((c) => !unrunnable(c).length).every((c) => c.x.split("\n").every((l) => /^\[Hidden\]|^When you play me|^While there.s a stunned enemy unit here, /.test(l.replace(/^\s+/, "")))), "…and only then");
 });
 
 const rusher = U("Rusher", "[Accelerate]"), ganker = U("Ganker", "[Ganking]"), deflected = U("Warded", "[Deflect 2]"), prick = S("Prick", "Deal 1 to an enemy unit at a battlefield.");
@@ -1249,6 +1249,17 @@ await t("Lacerate: an Empowered unit that is still above 3 M after disempowering
   assert.ok(s.players[1].units.includes(u)); assert.equal(u.emp, false);
   await act(s, 0, castOpts(s, 0, lacerate).find((o) => o.label.includes(`(${v.id})`)).id);
   assert.ok(!s.players[1].units.includes(v), "3 M: killed");
+});
+
+console.log("a conditional Might static (Kennen)");
+const [kennen] = R("Kennen, Keeper of Balance");
+await t("Kennen reads in full", () => assert.deepEqual(unrunnable(kennen), []));
+await t("Kennen: +2 M while a stunned enemy unit is at his battlefield, only there, and only while it stays stunned", async () => {
+  const s = game(); mainOf(s); const k = unit(s, 0, kennen, 0), e = unit(s, 1, C.grunt, 0), far = unit(s, 1, C.grunt, 1);
+  cleanup(s); assert.equal(might(k), 2, "no stunned enemy");
+  far.stun = true; cleanup(s); assert.equal(might(k), 2, "a stunned enemy elsewhere doesn't count");
+  e.stun = true; cleanup(s); assert.equal(might(k), 4, "stunned enemy here");
+  expire(s, "turn"); assert.equal(might(k), 2, "Stun ends with the turn");
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");

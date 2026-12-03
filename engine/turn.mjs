@@ -7,7 +7,7 @@ import { VICTORY, other, unitsAt, log, draw, who } from "./state.mjs";
 import { next, shuffle } from "./rng.mjs";
 import { planOf, targetsFor, resolve } from "./effects.mjs";
 import { ask } from "./ask.mjs";
-import { might, strike, kill, hasKw, expire, arrive, toTrash } from "./units.mjs";
+import { might, strike, kill, hasKw, expire, arrive, toTrash, refreshStatics } from "./units.mjs";
 const ANY = "rainbow";
 const HIDDEN = /(^|\n)\s*\[Hidden\]/i;
 export { ask, might, kill };
@@ -139,6 +139,7 @@ const ongoingAt = (s, i) => (s.showdown && s.showdown.bf === i) || (s.combat && 
 export function cleanup(s) {
   for (let again = true; again;) {
     again = false;
+    refreshStatics(s);
     if (s.winner == null) {                                           // §323.1, §194.2: at the Victory Score and strictly ahead
       const [a, b] = [s.players[0].score, s.players[1].score];
       if (a >= VICTORY && a > b) s.winner = 0; else if (b >= VICTORY && b > a) s.winner = 1;
@@ -491,6 +492,7 @@ async function combatSteps(s, players, bf) {
   const role = (r) => s.players.flatMap((p) => p.units).filter((u) => u.at === bf && u.role === r);
   const att = role("attacker"), def = role("defender");
   if (att.length && def.length) {                                    // §467.1: both still there
+    refreshStatics(s);
     const sum = (us) => us.reduce((n, u) => n + strike(u), 0);   // §467.2.a; a Stunned unit adds none (§424.1.b)
     const [aSum, dSum] = [sum(att), sum(def)];                        // §467.2.a–b: current Might, summed before anything is dealt
     const byA = await assign(s, players, c.attacker, aSum, def);      // §467.2.c: the attacker assigns first

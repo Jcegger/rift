@@ -202,6 +202,9 @@ export function readPermanent(card) {
       if (!ab || ab.why) out.why.push(`reads "${text}"`); else out.abilities.push({ ...ab, empower: true });
       continue;
     }
+    // "While there's a stunned enemy unit here, I have +N M." (Kennen): a conditional Might, kept in `u.cm` by `refreshStatics` (units.mjs)
+    const sm = /^While there's a stunned enemy unit here, I have \+(\d+) M\.?$/i.exec(text);
+    if (sm && card.t === "Unit") { out.stunMight = (out.stunMight || 0) + Number(sm[1]); continue; }
     const empM = /^\[Empowered\]\[>\] I have \+(\d+) M\.?$/i.exec(text);
     if (empM) { out.empMight = (out.empMight || 0) + Number(empM[1]); continue; }
     if (KW_LINE.test(text)) {

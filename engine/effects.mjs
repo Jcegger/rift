@@ -13,7 +13,7 @@ import { draw, log, who } from "./state.mjs";
 import { ask } from "./ask.mjs";
 import { shuffle } from "./rng.mjs";
 import { payPlan, pay, onMoved } from "./turn.mjs";
-import { might, kill, bounce, kwN, arrive, toTrash, attach } from "./units.mjs";
+import { might, kill, bounce, kwN, arrive, toTrash, attach, refreshStatics } from "./units.mjs";
 
 const SYN = {
   "unit-bf": { who: "unit", kind: "unit", side: "any", where: "bf", choose: true },
@@ -39,12 +39,13 @@ function build(card) {
     plan.effects.push({ ...card.fx, target: t, ...(t ? { slot: 0 } : {}) });
     return plan;
   }
-  const { effects, why, enters, extra, flow, death = [], on = {}, watch = [], abilities = [], grants = [], empMight = 0 } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
+  const { effects, why, enters, extra, flow, death = [], on = {}, watch = [], abilities = [], grants = [], empMight = 0, stunMight = 0 } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
   plan.why.push(...why);
   if (death.length) { plan.death = { effects: [], slots: [] }; slot(plan.death, death); }   // a Deathknell is its own little plan (§808.2: each instance triggers separately)
   for (const [ev, es] of Object.entries(on)) { (plan.on ||= {})[ev] = { effects: [], slots: [] }; slot(plan.on[ev], es); }   // each own-event trigger is its own little plan
   if (watch.length) plan.watch = watch.map((w) => { const pl = { effects: [], slots: [] }; slot(pl, w.effects); return { ev: w.ev, nonRecruit: w.nonRecruit, plan: pl }; });
   if (grants.length) plan.grants = grants;                             // an Equipment's effect text, given to its unit while attached (§718.3)
+  if (stunMight) plan.stunMight = stunMight;
   if (empMight) plan.empMight = empMight;                              // "[Empowered][>] I have +N M." (§828)
   if (flow) plan.flow = flow;                                          // a spell's Flow cost (§829)
   if (extra) plan.extra = extra;                                       // an optional additional cost to play (§363.2)
@@ -190,7 +191,7 @@ export async function resolve(s, players, item) {
     if (e.each) us = units(s).filter((u) => fits(e.target, item.ctrl, u, undefined, item.srcAt));
     else if (e.slot != null) { const t = objs[e.slot]; if (!t) { ignored = true; continue; } us = Array.isArray(t) ? t : [t]; }
     const to = e.op === "move" ? (e.target.dest === "base" ? -1 : item.targets[e.slot]?.dest) : undefined;     // chosen as it was played, not a target
-    for (const u of us) run(s, item, e, u, n, to);
+    for (const u of us) { run(s, item, e, u, n, to); refreshStatics(s); }
     if (e.op === "draw") { draw(s, item.ctrl, e.n); log(s, `${who(item.ctrl)} draws ${e.n}`); }       // §414
     if (e.op === "discard") await discard(s, players, item, e.n);
     if (e.op === "reveal") {                                            // reveal the top card: the type wanted goes to hand, else it is recycled (§417)
