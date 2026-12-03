@@ -1589,5 +1589,22 @@ await t("Targon's Peak: conquering it readies up to 2 runes at the end of the tu
   assert.equal(s.atEnd.length, 0);
 });
 
+console.log("what the chosen object's owner gets (Retreat, An Offer You Can't Refuse)");
+const [retreat, offer] = R("Retreat", "An Offer You Can't Refuse");
+await t("Retreat and An Offer You Can't Refuse read in full", () => { for (const c of [retreat, offer]) assert.deepEqual(unrunnable(c), [], c.n); });
+await t("Retreat: a friendly unit returns to hand and its owner channels 1 rune exhausted", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); const u = unit(s, 0, C.big, -1); give(s, 0, retreat);
+  const n = s.players[0].runes.length, deck = s.players[0].runeDeck.length;
+  await act(s, 0, castOpts(s, 0, retreat)[0].id);
+  assert.ok(!s.players[0].units.includes(u)); assert.equal(s.players[0].runeDeck.length, deck - 1);
+  assert.equal(s.players[0].runes.length, n + 1); assert.equal(s.players[0].runes.at(-1).ready, false);
+});
+await t("An Offer You Can't Refuse: kills a gear and its controller plays an exhausted Gold, whichever side's it was", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); const theirs = onBoard(s, 1, C.gear); give(s, 0, offer);
+  await act(s, 0, castOpts(s, 0, offer).find((o) => o.label.includes(`(${theirs.id})`)).id);
+  assert.ok(!s.players[1].gear.includes(theirs)); const gold = s.players[1].gear.find((g) => g.card.n === "Gold");
+  assert.ok(gold && !gold.ready, "their exhausted Gold"); assert.ok(!s.players[0].gear.some((g) => g.card.n === "Gold"));
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);

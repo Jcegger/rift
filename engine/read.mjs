@@ -100,6 +100,9 @@ const CLAUSES = [
   [/^\[Predict\]$/i, () => ({ op: "predict" })],
   // Seat of Power: one card for each other battlefield its controller controls (read as it resolves)
   [/^draw 1 for each other battlefield you or allies control$/i, () => ({ op: "drawPerBf" })],
+  // The owner of the unit (or gear) an earlier instruction chose gains something (Retreat, An Offer You Can't Refuse): read as it resolves, even if the object just left
+  [/^its owner channels (\d+|a|one) runes? exhausted$/i, (m, t) => { const x = t("it"); return x && { op: "channel", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1, target: x }; }],
+  [/^its (?:owner|controller) plays (a|one) Gold gear token exhausted$/i, (m, t) => { const x = t("it"); return x && { op: "token", n: 1, ready: false, token: GOLD, place: "base", forIt: true, target: x }; }],
   [/^draw (\d+|a card)$/i, (m) => ({ op: "draw", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1 })],
   // "Counter a spell unless its controller pays [eN]" (Hard Bargain): the spell's controller decides as this resolves
   [/^counter a spell unless its controller pays \[e(\d+)\]$/i, (m) => ({ op: "counter", unlessE: Number(m[1]), target: { who: "unit", kind: "spell", side: "any", where: "any" } })],

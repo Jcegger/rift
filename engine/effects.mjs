@@ -279,7 +279,12 @@ export async function resolve(s, players, item) {
       }
     }
     if (e.op === "dig") await dig(s, players, item, e);
-    if (e.op === "token") await playTokens(s, players, item, e);
+    if (e.op === "token") await playTokens(s, players, item, e, e.forIt ? objs[e.slot]?.owner : item.ctrl);
+    if (e.op === "channel") {                                           // §487-style Channel: the top rune of the Rune Deck enters exhausted
+      const side = objs[e.slot]?.owner, p = s.players[side];
+      for (let i = 0; i < e.n && p.runeDeck.length; i++) p.runes.push({ id: s.nid++, d: p.runeDeck.shift(), ready: false });
+      log(s, `${n}: ${who(side)} channels ${e.n} exhausted`);
+    }
     if (e.op === "score") { s.players[item.ctrl].score += e.n; log(s, `${n}: ${who(item.ctrl)} scores ${e.n}`); }   // §473.1.a.1: not bound by the Final Point rule
   }
   if (ignored) log(s, `${n} mistargets: ignored (§359.3.e.5)`);
@@ -315,8 +320,8 @@ async function dig(s, players, item, e) {
 // goes where its controller picks among base and the battlefields they control (§355.2.a; Vanguard Armory: "You may play them to
 // different locations"); a hidden card's tokens must enter at its battlefield (FAQ, Hidden: "you must choose to have that unit
 // enter the board at that battlefield"). "here" is where the source is now, or was when it left the board.
-async function playTokens(s, players, item, e) {
-  const side = item.ctrl, p = s.players[side];
+async function playTokens(s, players, item, e, side = item.ctrl) {
+  const p = s.players[side];
   for (let i = 0; i < e.n; i++) {
     const tk = { id: s.nid++, card: e.token, owner: side, ready: e.ready };
     if (e.token.t === "Gear") { p.gear.push(tk); log(s, `${who(side)} plays a ${e.token.n} token${e.ready ? "" : " exhausted"}`); continue; }
