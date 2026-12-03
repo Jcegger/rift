@@ -19,6 +19,7 @@ export function might(u) {
   const base = (u.mods || []).findLast((x) => x.base != null);
   let m = base ? base.base : u.card.m ?? 0;
   if (u.buff) m += 1;
+  if (u.emp) m += planOf(u.card)?.empMight || 0;                      // "[Empowered][>] I have +N M." (§828)
   for (const x of u.mods || []) if (x.n) m += x.n;
   if (u.role === "attacker") m += kwN(u, "Assault");
   if (u.role === "defender") m += kwN(u, "Shield");

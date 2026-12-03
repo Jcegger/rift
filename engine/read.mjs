@@ -58,6 +58,11 @@ const CLAUSES = [
   [/^its base M becomes (\d+) this turn$/i, (m, t) => ({ op: "baseMight", n: Number(m[1]), target: t("it") })],
   // "It can't be chosen by enemy spells and abilities this turn": checked when an opponent chooses targets, not when it resolves.
   [/^it can't be chosen by enemy spells and abilities this turn$/i, (m, t) => ({ op: "protect", target: t("it") })],
+  // Empower (§827, §442, §443): a binary status. "Empower this" is an Empower ability's effect; "disempower it" removes it (§443);
+  // the "if" is checked as it resolves, and "kill it if it has N M or less" reads its Might after the disempower before it (§475).
+  [/^empower this$/i, () => ({ op: "empowerThis" })],
+  [/^if it's \[Empowered\], disempower it$/i, (m, t) => ({ op: "disempower", target: t("it") })],
+  [/^(?:then )?kill it if it has (\d+) M or less$/i, (m, t) => ({ op: "kill", ifMax: Number(m[1]), target: t("it") })],
   [/^draw (\d+|a card)$/i, (m) => ({ op: "draw", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1 })],
   [/^counter a spell$/i, () => ({ op: "counter", target: { who: "unit", kind: "spell", side: "any", where: "any" } })],
   // Tokens (§185–187): played as a card is (§185.2.a), so with no place named the player picks base or a battlefield they
@@ -189,6 +194,16 @@ export function readPermanent(card) {
       skip = si + 3; (out.on[rv[1].toLowerCase()] ||= []).push({ op: "reveal", type: m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() });
       continue;
     }
+    // "[Empower] — <cost>" (§827): "<cost>: Empower this", an activated ability usable only while not Empowered (§827.1.c.1);
+    // "[Empowered][>] I have +N M." (§828, §475): +N Might while Empowered. Other Empowered abilities aren't read.
+    const em = /^\[Empower\]\s*(?:—\s*)?(.+)$/i.exec(text);
+    if (em) {
+      const ab = readAbility(`${em[1].replace(/\.$/, "")}: Empower this`);
+      if (!ab || ab.why) out.why.push(`reads "${text}"`); else out.abilities.push({ ...ab, empower: true });
+      continue;
+    }
+    const empM = /^\[Empowered\]\[>\] I have \+(\d+) M\.?$/i.exec(text);
+    if (empM) { out.empMight = (out.empMight || 0) + Number(empM[1]); continue; }
     if (KW_LINE.test(text)) {
       const bad = kwNames(text).filter((k) => !RUN_KW.test(k) || (/^(Deploy|Quick-Draw)$/i.test(k) && card.t !== "Gear"));
       if (bad.length) out.why.push(`keyword [${bad[0]}]`);
@@ -299,12 +314,13 @@ export function readAbility(text) {
   let rest = text, timing = null;
   const pre = /^\[(Reaction|Action)\]\[>\]\s*(.+)$/i.exec(rest);
   if (pre) { timing = pre[1].toLowerCase(); rest = pre[2]; }
-  const m = /^((?:\[e\d+\]|\{[A-Za-z]+\}|Kill this|,|\s)+):\s+(.+)$/i.exec(rest);
+  const m = /^((?:\[e\d+\]|\{[A-Za-z]+\}|Kill this|Kill a friendly unit|,|\s)+):\s+(.+)$/i.exec(rest);
   if (!m) return null;
   const cost = { e: 0, q: 0, dom: "rainbow", tap: false, killThis: false };
   for (const part of m[1].split(/,\s*/).map((x) => x.trim()).filter(Boolean)) {
     if (part === "{T}") cost.tap = true;
     else if (/^Kill this$/i.test(part)) cost.killThis = true;
+    else if (/^Kill a friendly unit$/i.test(part)) cost.killFriend = true;      // a cost choice (§355.2 etc.): one of the controller's other units, paid as the ability is used
     else {
       const r = RES.exec(part), doms = r ? syms(r[2]) : [];
       if (!r || !part || new Set(doms).size > 1) return { why: `reads "${text}"` };

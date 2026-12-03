@@ -1219,5 +1219,37 @@ await t("Twilight Shroud: the unit can't be chosen by enemy spells this turn, bu
   assert.ok(castOpts(s, 1, charm).some((o) => o.label.includes(`(${u.id})`)), "chosen again next turn");
 });
 
+console.log("Empower (§827), Empowered (§828) and Disempower (§443)");
+const [grayback, lacerate] = R("Escaped Grayback", "Lacerate");
+const useOpts = (s, side, u) => options(s, side).filter((o) => o.id.startsWith(`use:${u.id}:`));
+await t("Escaped Grayback and Lacerate read in full", () => { for (const c of [grayback, lacerate]) assert.deepEqual(unrunnable(c), [], c.n); });
+await t("Empower: killing another friendly unit is the cost, one option per unit; then the unit is Empowered and +2 M (§827, §828)", async () => {
+  const s = game(); mainOf(s); const g = unit(s, 0, grayback, 0), a = unit(s, 0, C.grunt, 0), b = unit(s, 0, C.grunt, -1); unit(s, 1, C.grunt, 0);
+  assert.equal(useOpts(s, 0, g).length, 2, "one option per other friendly unit");
+  assert.equal(might(g), 3);
+  await act(s, 0, useOpts(s, 0, g).find((o) => o.id.includes(`:k${a.id}`)).id);
+  assert.ok(!s.players[0].units.includes(a), "the cost killed the unit");
+  assert.equal(g.emp, true); assert.equal(might(g), 5, "+2 M while Empowered");
+});
+await t("Empower is not offered while already Empowered (§827.1.c.1), and not with no other friendly unit to kill", async () => {
+  const s = game(); mainOf(s); const g = unit(s, 0, grayback, 0);
+  assert.equal(useOpts(s, 0, g).length, 0, "nothing to kill");
+  unit(s, 0, C.grunt, -1); assert.equal(useOpts(s, 0, g).length, 1);
+  g.emp = true; assert.equal(useOpts(s, 0, g).length, 0, "already Empowered");
+});
+await t("Lacerate: an Empowered unit is disempowered first, so its Might is read without the bonus, and it dies at 3 M or less", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0); const g = unit(s, 1, grayback, 0); g.emp = true; give(s, 0, lacerate);
+  assert.equal(might(g), 5);
+  await act(s, 0, castOpts(s, 0, lacerate).find((o) => o.label.includes(`(${g.id})`)).id);
+  assert.equal(g.emp, false); assert.ok(!s.players[1].units.includes(g), "3 M after disempowering: killed");
+});
+await t("Lacerate: an Empowered unit that is still above 3 M after disempowering survives, no longer Empowered; a plain 3 M unit dies", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0); const big4 = { ...C.big, n: "Big Four", m: 4, x: "" }; const u = unit(s, 1, big4, 0); u.emp = true; const v = unit(s, 1, C.big, 0); give(s, 0, lacerate, 2);
+  await act(s, 0, castOpts(s, 0, lacerate).find((o) => o.label.includes(`(${u.id})`)).id);
+  assert.ok(s.players[1].units.includes(u)); assert.equal(u.emp, false);
+  await act(s, 0, castOpts(s, 0, lacerate).find((o) => o.label.includes(`(${v.id})`)).id);
+  assert.ok(!s.players[1].units.includes(v), "3 M: killed");
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);

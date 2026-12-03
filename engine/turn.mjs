@@ -263,11 +263,13 @@ export function options(s, side) {
   // Activated abilities (§377) of the permanents and legend this side controls; an Add is used only while paying (above).
   for (const obj of permanents(s, side)) {
     abilitiesOf(obj).forEach((ab) => {
-      if (ab.add || !abTimed(s, side, ab) || (ab.cost.tap && !obj.ready)) return;
+      if (ab.add || !abTimed(s, side, ab) || (ab.cost.tap && !obj.ready) || (ab.empower && obj.emp)) return;     // §827.1.c.1: only while not Empowered
       const ctx = { gear: obj.card.t === "Gear", self: ab.cost.tap ? obj : null };
+      // "Kill a friendly unit" as a cost: one of the side's other units, chosen as the ability is used (killing the source would waste it)
+      const kills = ab.cost.killFriend ? p.units.filter((x) => x !== obj) : [null];
       for (const g of targetsFor(s, side, ab, -1)) {
-        for (const w of payWays(s, side, { e: ab.cost.e, dom: ab.cost.dom, q: ab.cost.q, x: g.tax }, ctx)) {
-          out.push({ id: `use:${obj.id}:${ab.i}:${g.key}${via(w)}`, label: `Use ${obj.card.n}${g.label}${w.label}`, act: { type: "use", obj: obj.id, ab: ab.i, targets: g.refs, pay: w } });
+        for (const k of kills) for (const w of payWays(s, side, { e: ab.cost.e, dom: ab.cost.dom, q: ab.cost.q, x: g.tax }, ctx)) {
+          out.push({ id: `use:${obj.id}:${ab.i}:${g.key}${k ? `:k${k.id}` : ""}${via(w)}`, label: `Use ${obj.card.n}${g.label}${k ? `, killing ${k.card.n} (${k.id})` : ""}${w.label}`, act: { type: "use", obj: obj.id, ab: ab.i, targets: g.refs, pay: w, ...(k ? { kill: k.id } : {}) } });
         }
       }
     });
@@ -349,6 +351,7 @@ export function apply(s, side, o) {
     const obj = permanents(s, side).find((x) => x.id === a.obj), ab = abilitiesOf(obj)[a.ab];
     pay(p, a.pay);
     if (ab.cost.tap) obj.ready = false;                               // §135.2.e.2
+    if (a.kill != null) kill(s, p.units.find((x) => x.id === a.kill));   // "Kill a friendly unit" is part of the cost
     if (ab.cost.killThis) {                                           // "Kill this" (§429): the source goes to its owner's trash
       const zone = obj.card.t === "Gear" ? p.gear : p.units;
       zone.splice(zone.indexOf(obj), 1); toTrash(s, obj); log(s, `${obj.card.n} dies`);
