@@ -36,6 +36,8 @@ export function refreshStatics(s) {
   for (const p of s.players) for (const u of p.units) {
     const n = planOf(u.card)?.stunMight || 0;
     u.cm = n && u.at >= 0 && s.players.some((q) => q !== p && q.units.some((x) => x.at === u.at && x.stun)) ? n : 0;
+    const bm = u.at >= 0 ? planOf(s.bfs[u.at].card)?.bfMight : null;        // the battlefield's statics on the units here
+    for (const x of bm || []) if (x.when === "all" || (u.role === "defender" && p.units.filter((y) => y.at === u.at).length === 1)) u.cm += x.n;
   }
 }
 // What it adds to the combat damage step: its Might, unless Stunned (§424.1.b). Killing it still takes its full Might (§424.1.c).

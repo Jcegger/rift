@@ -39,13 +39,15 @@ function build(card) {
     plan.effects.push({ ...card.fx, target: t, ...(t ? { slot: 0 } : {}) });
     return plan;
   }
-  const { effects, why, enters, extra, flow, death = [], on = {}, watch = [], abilities = [], grants = [], empMight = 0, stunMight = 0 } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
+  const { effects, why, enters, extra, flow, death = [], on = {}, watch = [], abilities = [], grants = [], empMight = 0, stunMight = 0, bfMight, noPlay } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
   plan.why.push(...why);
   if (death.length) { plan.death = { effects: [], slots: [] }; slot(plan.death, death); }   // a Deathknell is its own little plan (§808.2: each instance triggers separately)
   for (const [ev, es] of Object.entries(on)) { (plan.on ||= {})[ev] = { effects: [], slots: [] }; slot(plan.on[ev], es); }   // each own-event trigger is its own little plan
   if (watch.length) plan.watch = watch.map((w) => { const pl = { effects: [], slots: [] }; slot(pl, w.effects); return { ev: w.ev, nonRecruit: w.nonRecruit, plan: pl }; });
   if (grants.length) plan.grants = grants;                             // an Equipment's effect text, given to its unit while attached (§718.3)
   if (stunMight) plan.stunMight = stunMight;
+  if (bfMight) plan.bfMight = bfMight;                                // a battlefield's Might statics on the units here
+  if (noPlay) plan.noPlay = true;                                     // "Units can't be played here"
   if (empMight) plan.empMight = empMight;                              // "[Empowered][>] I have +N M." (§828)
   if (flow) plan.flow = flow;                                          // a spell's Flow cost (§829)
   if (extra) plan.extra = extra;                                       // an optional additional cost to play (§363.2)
@@ -257,8 +259,9 @@ async function playTokens(s, players, item, e) {
     if (e.token.t === "Gear") { p.gear.push(tk); log(s, `${who(side)} plays a ${e.token.n} token${e.ready ? "" : " exhausted"}`); continue; }
     let at = -1;
     if (e.place === "here") { const src = units(s).find((u) => u.id === item.src); at = src ? src.at : item.srcAt ?? -1; }
-    else if (e.place === "choose") {
-      const places = item.from != null ? [item.from] : [-1, ...s.bfs.map((_, j) => j).filter((j) => s.bfs[j].ctrl === side)];
+    if (at >= 0 && planOf(s.bfs[at].card)?.noPlay) { log(s, `${item.card.n}: units can't be played here`); continue; }   // "Units can't be played here" (a token is played)
+    if (e.place === "choose") {
+      const places = item.from != null ? [item.from] : [-1, ...s.bfs.map((_, j) => j).filter((j) => s.bfs[j].ctrl === side && !planOf(s.bfs[j].card)?.noPlay)];
       const o = await ask(s, players, side, "token-at", places.map((j) => ({ id: `at:${j}`, label: `Play the ${e.token.n} to ${j < 0 ? "your base" : `battlefield ${j} (${s.bfs[j].name})`}`, at: j })));
       at = o.at;
     }

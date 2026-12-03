@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { newGame, viewFor, VICTORY } from "./state.mjs";
 import { mainPhase, startTurn, endTurn, setup, options, apply, payPlan, score, cleanup, playGame, ask, settle, groupMove, movable, might, runChain, act as engineAct } from "./turn.mjs";
 import { unrunnable } from "./effects.mjs";
-import { expire } from "./units.mjs";
+import { expire, refreshStatics } from "./units.mjs";
 import { randomPlayer } from "./players/random.mjs";
 import { loadCatalog } from "../scripts/state.mjs";
 
@@ -1356,6 +1356,27 @@ await t("Sprite Fountain: it dies in its controller's Beginning Phase; its Death
 await t("Sprite Fountain: not the other side's Beginning Phase", () => {
   const s = game(); const f = onBoard(s, 1, spriteFountain); startTurn(s);
   assert.ok(s.players[1].gear.includes(f), "side 1 hasn't started its turn");
+});
+
+console.log("a battlefield's statics: Forbidding Waste, Trifarian War Camp, Rockfall Path");
+const [waste, warcamp, rockfall] = R("Forbidding Waste", "Trifarian War Camp", "Rockfall Path");
+await t("the three battlefields read in full", () => { for (const c of [waste, warcamp, rockfall]) assert.deepEqual(unrunnable(c), [], c.n); });
+await t("Forbidding Waste: a unit defending alone has -2 M; two defenders, or a unit not defending, don't", () => {
+  const s = game(); s.bfs[0].card = waste; const d = unit(s, 1, C.big, 0), x = unit(s, 0, C.grunt, 0);
+  cleanup(s); assert.equal(might(d), 3, "not defending");
+  d.role = "defender"; refreshStatics(s); assert.equal(might(d), 1, "defending alone: -2");
+  const d2 = unit(s, 1, C.grunt, 0); d2.role = "defender"; refreshStatics(s); assert.equal(might(d), 3, "two defenders"); assert.equal(might(d2), 1);
+});
+await t("Trifarian War Camp: every unit here has +1 M, units elsewhere don't", () => {
+  const s = game(); s.bfs[0].card = warcamp; const a = unit(s, 0, C.big, 0), b = unit(s, 1, C.big, 0), c = unit(s, 0, C.big, 1), d = unit(s, 0, C.big, -1);
+  cleanup(s); assert.equal(might(a), 4); assert.equal(might(b), 4); assert.equal(might(c), 3); assert.equal(might(d), 3);
+  a.at = 1; cleanup(s); assert.equal(might(a), 3, "leaves the battlefield, loses it");
+});
+await t("Rockfall Path: no unit is offered to play there from hand, but the other battlefield stays open (tokens and facedown plays are guarded too, untested)", async () => {
+  const s = game(); mainOf(s); runes(s, 0, 6); s.bfs[0].card = rockfall; s.bfs[0].ctrl = 0; s.bfs[1].ctrl = 0; give(s, 0, C.grunt);
+  const os = options(s, 0).filter((o) => o.id.startsWith(`play:${handId(s, 0, C.grunt)}:`));
+  assert.ok(os.some((o) => o.id.startsWith(`play:${handId(s, 0, C.grunt)}:1`)), "the other battlefield is open");
+  assert.ok(!os.some((o) => o.id.startsWith(`play:${handId(s, 0, C.grunt)}:0`)), "not Rockfall Path");
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");

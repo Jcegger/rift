@@ -234,7 +234,7 @@ export function options(s, side) {
     // Units go to base or a battlefield their side controls (§355.2.a); [Ambush] adds a battlefield where it has units.
     const places = t === "Gear" && /\[Deploy\]/i.test(c.card.x || "") ? s.bfs.map((_, i) => i) : [-1];   // §830.1.b.1: Deploy gear goes to any battlefield, and only to one
     if (t === "Unit") s.bfs.forEach((b, i) => {
-      if (b.ctrl === side || (/\[Ambush\]/i.test(c.card.x || "") && unitsAt(s, side, i).length)) places.push(i);
+      if (!planOf(b.card)?.noPlay && (b.ctrl === side || (/\[Ambush\]/i.test(c.card.x || "") && unitsAt(s, side, i).length))) places.push(i);   // "Units can't be played here"
     });
     for (const at of places) {
       const ambushing = t === "Unit" && at >= 0 && s.bfs[at].ctrl !== side;
@@ -297,7 +297,7 @@ export function options(s, side) {
         if (!payPlan(p, 0, ANY, 0, g.tax)) continue;
         out.push({ id: `fd:${d.id}:${g.key}`, label: `Play ${d.card.n} from facedown at ${bfLabel(i)}${g.label}`, act: { type: "play", card: d.id, from: i, targets: g.refs, tax: g.tax } });
       }
-    } else if (d.card.t === "Unit") out.push({ id: `fd:${d.id}`, label: `Play ${d.card.n} from facedown at ${bfLabel(i)}`, act: { type: "play", card: d.id, from: i, at: i } });
+    } else if (d.card.t === "Unit" && !planOf(b.card)?.noPlay) out.push({ id: `fd:${d.id}`, label: `Play ${d.card.n} from facedown at ${bfLabel(i)}`, act: { type: "play", card: d.id, from: i, at: i } });
   });
   if (sd || closed) return out;
   for (const u of p.units) {

@@ -317,6 +317,11 @@ export function readBattlefield(card) {
     const rv = /^When you (conquer|defend) here, reveal the top card of your Main Deck\.?$/i.exec(sn.text);
     const rt = rv && /^If it's an? (gear|spell|unit), (?:draw it|put it in your hand)\.?$/i.exec(sns[i + 1]?.text || "");
     if (rt && /^Otherwise, recycle it\.?$/i.test(sns[i + 2]?.text || "")) { (out.on[rv[1].toLowerCase()] ||= []).push({ op: "reveal", type: rt[1][0].toUpperCase() + rt[1].slice(1).toLowerCase() }); i += 2; continue; }
+    // Statics of the battlefield on the units here (§475, continuous): kept on each unit's `cm` by `refreshStatics`; and a play restriction
+    const wm = /^While a unit here is defending alone, it has -(\d+) M\.?$/i.exec(sn.text), um = /^Units here have \+(\d+) M\.?$/i.exec(sn.text);
+    if (wm) { (out.bfMight ||= []).push({ n: -Number(wm[1]), when: "defendingAlone" }); continue; }
+    if (um) { (out.bfMight ||= []).push({ n: Number(um[1]), when: "all" }); continue; }
+    if (/^Units can't be played here\.?$/i.test(sn.text)) { out.noPlay = true; continue; }
     const m = /^When you (conquer|defend) here, (.+)$/i.exec(sn.text), got = m && clauses(m[2].replace(/\.$/, ""));
     if (got) (out.on[m[1].toLowerCase()] ||= []).push(...got); else out.why.push(`reads "${sn.text}"`);
   }
