@@ -964,6 +964,19 @@ await t("Treasure Hoard: the side that conquers it may pay [e1] for an exhausted
   const gold = s.players[0].gear.find((x) => x.card.n === "Gold"); assert.ok(gold, "a Gold"); assert.equal(gold.ready, false);
 });
 
+const [cull, losses] = R("Cull the Weak", "Acceptable Losses");
+await t("\"Each player kills one of their units|gear\": each side picks its own, controller first; a side with none skips; a Gold token just vanishes", async () => {
+  assert.deepEqual(unrunnable(cull), []); assert.deepEqual(unrunnable(losses), []);
+  const s = table(cull); const a1 = unit(s, 0, C.grunt, 0), a2 = unit(s, 0, C.big, 0), b1 = unit(s, 1, C.grunt, 1);
+  await cast(s, 0, cull, "-", [scripted(0, [`k:${a2.id}`]), keep]);
+  assert.deepEqual(s.players[0].units.map((u) => u.id), [a1.id], "A chose Big Unit"); assert.equal(s.players[1].units.length, 0, "B's only unit dies without a question");
+  const g = table(losses); const t1 = { id: g.nid++, card: (await import("./read.mjs")).GOLD, owner: 0, ready: true };
+  g.players[0].gear.push(t1); g.players[1].gear.push({ id: g.nid++, card: C.gear, owner: 1, ready: true }); const trash = g.players[1].trash.length;
+  await cast(g, 0, losses, "-");
+  assert.equal(g.players[0].gear.length, 0); assert.equal(g.players[1].gear.length, 0); assert.equal(g.players[1].trash.length, trash + 1, "B's Trinket is in its trash");
+  const e = table(cull); await cast(e, 0, cull, "-"); assert.ok(e.log.some((x) => /Cull the Weak/.test(x.text)), "no units: nothing happens, no crash");
+});
+
 console.log("the gate: a game refuses to start with a card it can't run");
 await t("a list with a card the engine can't read refuses to start, naming it; allowPartial lets a test through", () => {
   const odd = U("Oddity", "Whenever the moon is full, win."); cat.BY.set(odd.c, odd);

@@ -39,6 +39,8 @@ const CLAUSES = [
   [/^move (.+?) to (?:its |their )?base$/i, (m, t) => mv(t(m[1]), "base")],
   [/^move (.+?)( and ready it)?$/i, (m, t) => mv(t(m[1]), "any", !!m[2])],
   [/^deal (\d+) to (.+)$/i, (m, t) => ({ op: "damage", n: Number(m[1]), target: t(m[2]) })],
+  // An edict (§429): each player chooses one of their own as it resolves (not a target, so no Deflect); the controller first, then the other.
+  [/^each player kills one of their (units|gear)$/i, (m) => ({ op: "edict", kind: m[1].toLowerCase() })],
   [/^kill (.+)$/i, (m, t) => ({ op: "kill", target: t(m[1]) })],
   [/^stun (.+)$/i, (m, t) => ({ op: "stun", target: t(m[1]) })],
   [/^buff (.+)$/i, (m, t) => ({ op: "buff", target: t(m[1]) })],

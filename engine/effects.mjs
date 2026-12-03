@@ -145,6 +145,15 @@ export async function resolve(s, players, item) {
   let ignored = false, declined = false;
   for (const e of plan.effects) {
     if (e.op === "choose") continue;
+    if (e.op === "edict") {                                             // "Each player kills one of their units|gear": chosen as it resolves
+      for (const side of [item.ctrl, 1 - item.ctrl]) {
+        const p = s.players[side], pool = e.kind === "units" ? p.units : p.gear;
+        if (!pool.length) continue;
+        const pick = pool.length === 1 ? pool[0] : (await ask(s, players, side, "edict", pool.map((x) => ({ id: `k:${x.id}`, label: `${n}: kill ${who(x.owner)}'s ${x.card.n} (${x.id})`, obj: x })))).obj;
+        if (e.kind === "units") kill(s, pick); else { pool.splice(pool.indexOf(pick), 1); toTrash(s, pick); log(s, `${pick.card.n} dies`); }
+      }
+      continue;
+    }
     if (e.op === "killThis") {                                          // Deploy (§830.1.b): "When an opponent holds here, kill this"
       const g = s.players[item.owner].gear, x = g.find((y) => y.id === item.src);
       if (x) { g.splice(g.indexOf(x), 1); toTrash(s, x); log(s, `${x.card.n} dies`); }
