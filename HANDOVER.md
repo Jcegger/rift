@@ -70,9 +70,10 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 1. **Rebuild the model in `engine/`** (`engine/README.md`; **the plan for the rest is `engine/plan-tail.md`**). Until it passes its bar the notes
    below describe the old engine, which stays the baseline. State: phases 1–2 and phase 3 slices 1–2 done; a game refuses a list with a card it
-   can't run (`node engine/target.mjs`, `-v` for reasons; lists frozen in `engine/target-lists.json`). **Viktor #1 (22/22), Viktor #2 (27/27) and all three Diana lists (24/24, 23/23, 25/25) run in full** (stage 2 and its stragglers done 3 Dec); 30 random-player games of
-   Viktor #1 against Diana #1 finish with no crash (about 21 turns; the split means nothing with random players). Left: Viktor #3 19/23 (Forge of the Future, Dockside
-   Lock-Up, Card Sharp, Jayce), Ornn 14/12/14 of ~21–24.
+   can't run (`node engine/target.mjs`, `-v` for reasons; lists frozen in `engine/target-lists.json`). **Viktor #1 (22/22), Viktor #2 (27/27), all three Diana lists and Ornn #1 (21/21) run in full** (stages 2 and 3 for the first lists done 3 Dec). 72 random-player games
+   across Viktor #1, Diana #1 and Ornn #1 (24 per pairing) finish with no crash (about 17–21 turns; the win splits mean nothing with random players). Left: Viktor #3 19/23
+   (Forge of the Future, Dockside Lock-Up, Card Sharp, Jayce), Ornn #2 17/24 (Svellsongur, Ornn Forge God, World Atlas, Shurelya's Requiem, Forgotten Signpost, Altar of Blood),
+   Ornn #3 20/24 (Time Warp, Invigorating Bloom, Lonely Poro, Shurelya's Requiem).
    Done 3 Dec, on top of earlier work (activated abilities, Add, tokens, moves, "you may", Deathknell, triggers, dig, Flow, Hidden, Empower, conditional
    Might statics, delayed "this turn" triggers, linked targets, [Repeat], Temporary gear…): Star-Crossed (two linked bounces), Switcheroo (swap Might,
    +d/-d), Siren's Song (`u.movedT`, set in `onMoved`), a chosen-battlefield target (`kind: "bf"`; Moonfall, Resonating Strike), Tideturner (`swapPlaces`),
@@ -81,7 +82,8 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
    (`s.atEnd`, run by `endStep` before `endTurn`), Retreat / Offer (owner of the chosen object gets something), Frigid Jewel (`s.drawn`), Gust Monk
    (banish a card from any trash), Hwei (`ifDisc`), Vex Apathetic (`subject`, `noMove`), Fizz (`playFromTrash`; the spell is Recycled, a countered one isn't yet), then [Vision] (a play-trigger Predict), Patched Porobot (`ifGear`), Bedeviling Stranger (`ifUnitsAt`,
    `linkBf: "at"`), Abandoned Hall (a battlefield's `anyPlayer` watcher), Vex Cheerless (`costFor` in turn.mjs: a spell cost layer, §356.4).
-   **Next: stage 3, Ornn #1 (8 blocked)**, then phase 4 (players) on Viktor #1 against Diana #1. **XP is built** (Jay, 3 Dec: "let's get xp built"; cards with an XP option can still be played without it): `p.xp`, "Gain N XP", [Hunt N], "spend N XP as an additional cost", "When it wins a combat", Scuttle Crab's hand and facedown
+   Ornn #1 added: Aspiring Engineer, Defy and Not So Fast (counters with cost/choice limits), Mask of Foresight (`alone` watcher), Brutalizer and Guardian Angel (gear grants: `freshMight`, `shield`), Ornn's Forge (gear discount in `costFor`, `s.gearPlayed`), Veiled Temple (`detach`).
+   **Next: phase 4, players** (a heuristic, then the capped `claude -p` agent) on Viktor #1, Diana #1 and Ornn #1: the lists to run the phase 5 test on are all complete. The other lists above can wait. **XP is built** (Jay, 3 Dec: "let's get xp built"; cards with an XP option can still be played without it): `p.xp`, "Gain N XP", [Hunt N], "spend N XP as an additional cost", "When it wins a combat", Scuttle Crab's hand and facedown
    reveal (`s.known`, `s.lookDown`, in `viewFor`). **Not built: [Level N]** ("while you have N XP" abilities; Mosstomper, Honeyfruit, 40 or so cards, none in the frozen lists yet). Known gaps: Facebreaker's second target isn't re-checked at resolution; Rockfall Path's token and
    facedown guards are untested; a Temporary unit's Deathknell doesn't fire at the Beginning Phase (units use splice, not `kill`); a repeat cost in
    another domain than the card's is paid wrong. Run on `opusplan`; the steps are repetitive and well tested.
