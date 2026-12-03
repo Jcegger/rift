@@ -29,8 +29,8 @@ forth. This engine has one state and gives both players priority wherever the ru
 | 1 | state, setup, mulligan, the six phases, paying, move and play of units and gear, scoring (Hold, Conquer, the eighth-point gate), burn out, cleanup, the hidden view, a random player | done 2 Dec |
 | 2 | chain, priority, showdowns, combat (§330–348, §461–468): reactions on the opponent's turn and holding runes become real choices | done 2 Dec |
 | 3 | card effects: an executor over `compile()`; a game refuses to start when a card in either list has an op it can't run | in three slices, below |
-| 4 | players: heuristic and a `claude -p` agent (capped), with a shared playbook per legend | heuristic and agent done 3 Dec; phase 5 waits on Jay's go |
-| 5 | the deciding test: agent Viktor against Diana and Ornn, 10 games each | |
+| 4 | players: heuristic and a `claude -p` agent (capped), with a shared playbook per legend | heuristic and agent done 3 Dec |
+| 5 | the deciding test: agent Viktor against Diana and Ornn, 10 games each | Viktor–Diana 10–0 (3 Dec); Ornn not run |
 
 Phase 5's bar: agent Viktor wins 6 of 10 or fewer in each pairing (real play: about 50% and 36%; the old model: 96%).
 If the agents also give him 9 or more, missing reactive play isn't the cause.
@@ -172,7 +172,7 @@ Tests: `engine/players/agent.test.mjs` with a stand-in `claude` (no real calls).
   $0.036 (the API-equivalent figure the CLI reports; a subscription isn't billed per call). The reasons read as sensible play
   (hiding removal at a held battlefield, Stupefy then Bellows Breath to clear a defender), with two odd picks: Hidden Blade on
   its own Bird, and Kennen's stun on its own Recruit.
-- **Phase 5 waits on Jay:** 10 games each of agent Viktor against agent Diana and agent Ornn, so about 40 agents' games' worth of
+- **Phase 5, first pairing (3 Dec): agent Viktor 10, agent Diana 0**; details and full logs in `notes/phase5-2026-12-03/`. Planned: 10 games each of agent Viktor against agent Diana and agent Ornn, so about 40 agents' games' worth of
   calls (both sides are agents).
 
 ## Limits so far (so the next slice knows where to start)
