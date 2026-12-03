@@ -11,6 +11,7 @@
 import { readSpell, readPermanent, readBattlefield } from "./read.mjs";
 import { draw, log, who } from "./state.mjs";
 import { ask } from "./ask.mjs";
+import { shuffle } from "./rng.mjs";
 import { payPlan, pay } from "./turn.mjs";
 import { might, kill, bounce, kwN, arrive, toTrash, attach } from "./units.mjs";
 
@@ -176,11 +177,27 @@ export async function resolve(s, players, item) {
     const to = e.op === "move" ? (e.target.dest === "base" ? -1 : item.targets[e.slot]?.dest) : undefined;     // chosen as it was played, not a target
     for (const u of us) run(s, item, e, u, n, to);
     if (e.op === "draw") { draw(s, item.ctrl, e.n); log(s, `${who(item.ctrl)} draws ${e.n}`); }       // §414
+    if (e.op === "dig") await dig(s, players, item, e);
     if (e.op === "token") await playTokens(s, players, item, e);
     if (e.op === "score") { s.players[item.ctrl].score += e.n; log(s, `${n}: ${who(item.ctrl)} scores ${e.n}`); }   // §473.1.a.1: not bound by the Final Point rule
   }
   if (ignored) log(s, `${n} mistargets: ignored (§359.3.e.5)`);
   if (!item.trigger && !item.ability) s.players[item.owner].trash.push({ id: item.id, card: item.card, owner: item.owner });   // a trigger or an ability has no card to bin (§377.3.a.1)
+}
+
+// "Look at the top N cards of your Main Deck. You may reveal <a card that fits> from among them and draw it. Recycle the rest."
+// The controller picks one fitting card or none (§383.3.a.3: decided on resolution); the rest go to the bottom of the deck in a random order (§417.5).
+async function dig(s, players, item, e) {
+  const side = item.ctrl, p = s.players[side], n = item.card.n, top = p.deck.splice(0, e.n);
+  if (!top.length) return;
+  log(s, `${n}: ${who(side)} looks at the top ${top.length}`);
+  const fit = top.filter((c) => e.types.includes(c.card.t) && (e.maxE == null || (c.card.e || 0) <= e.maxE) && (e.maxP == null || (c.card.p || 0) <= e.maxP));
+  if (fit.length) {
+    const o = await ask(s, players, side, "dig", [...fit.map((c) => ({ id: `d:${c.id}`, label: `${n}: reveal ${c.card.n} and draw it`, c })), { id: "none", label: `${n}: take none` }]);
+    if (o.c) { top.splice(top.indexOf(o.c), 1); p.hand.push(o.c); log(s, `${who(side)} reveals ${o.c.card.n} and draws it`); }
+  }
+  p.deck.push(...shuffle(s, top));
+  if (top.length) log(s, `${who(side)} recycles ${top.length}`);
 }
 
 // Tokens are created as they are played (§440.2.c) and, being permanents, resolve at once (§337.2). With no place named, each

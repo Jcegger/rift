@@ -546,6 +546,28 @@ await t("a unit with only keywords the engine runs is offered; one with a keywor
   assert.ok(!ids.some((l) => /Shielded/.test(l)), "Shielded ([Gleam]) is not");
   assert.deepEqual(unrunnable(deflector), ["keyword [Gleam]"]);
 });
+const digger = U("Digger", "When you play me, look at the top 4 cards of your Main Deck.\nYou may reveal a gear from among them and draw it.\nThen recycle the rest.");
+const digCap = U("DigCap", "When you play me, look at the top 4 cards of your Main Deck.\nYou may reveal from among them a unit or gear with Energy cost no more than [e2] and with Power cost no more than {A} and draw it.\nRecycle the rest.");
+const deckOf = (s, ...cs) => { s.players[0].deck.unshift(...cs.map((card) => ({ id: s.nid++, card, owner: 0 }))); };
+await t("\"look at the top N … reveal a gear and draw it, recycle the rest\": the pick goes to hand, the rest to the bottom (§417.1, §417.5); none is allowed", async () => {
+  for (const [say, hand] of [["d:", 1], ["none", 0]]) {
+    const s = table(digger); deckOf(s, C.grunt, C.gear, C.big, C.grunt); const n0 = s.players[0].deck.length, seen = [];
+    const top = s.players[0].deck.slice(0, 4).map((c) => c.id), gearId = s.players[0].deck[1].id;
+    await act(s, 0, playId(s, 0, digger), [{ choose: ({ kind, options }) => { seen.push({ kind, options }); return kind === "dig" ? (say === "none" ? "none" : `d:${gearId}`) : (options.find((o) => o.id === "done") || options[0]).id; } }, keep]);
+    const dg = seen.find((x) => x.kind === "dig");
+    assert.deepEqual(dg.options.map((o) => o.id), [`d:${gearId}`, "none"], "only the gear (not the units) is offered, plus none");
+    assert.equal(s.players[0].hand.filter((c) => c.card === C.gear).length, hand, `${say}: gear in hand`);
+    assert.equal(s.players[0].deck.length, n0 - hand, "the rest are back in the deck");
+    assert.deepEqual(new Set(s.players[0].deck.slice(-(4 - hand)).map((c) => c.id)), new Set(top.filter((id) => say === "none" || id !== gearId)), "recycled to the bottom");
+  }
+});
+await t("the unit-or-gear dig honours Energy ≤ 2 and Power ≤ 1", async () => {
+  const s = table(digCap); deckOf(s, C.pricey, C.big, C.champ, C.gear); const seen = [];
+  await act(s, 0, playId(s, 0, digCap), [{ choose: ({ kind, options }) => { seen.push({ kind, options }); return options[0].id; } }, keep]);
+  const dg = seen.find((x) => x.kind === "dig");
+  assert.ok(dg, "asked"); assert.deepEqual(dg.options.map((o) => o.label.replace(/^DigCap: reveal | and draw it$/g, "")), ["Big Unit", "Trinket", "DigCap: take none"].map((x) => x.replace("DigCap: take none", "DigCap: take none")), "Pricey (Power 2) and Test, Champion (Energy 3) are not");
+});
+
 const mayPay = U("Payer", "When you play me, you may pay [e2] to draw 1, then draw 1.");
 const mayChain = U("Chain", "When you play me, you may draw 1, then draw 1.");
 const optionalOf = (seen) => seen.filter((x) => x.kind === "optional");

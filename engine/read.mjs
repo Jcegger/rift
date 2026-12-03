@@ -138,15 +138,28 @@ const ATTACH_TO = { who: "unit", kind: "unit", side: "friendly", where: "any" };
 const GRANTS = /^(Shield|Tank|Assault|Deflect|Ganking|Backline)$/i;
 export function readPermanent(card) {
   const out = { effects: [], enters: null, extra: null, death: [], on: {}, watch: [], abilities: [], grants: [], why: [] };
+  let skip = 0;
   if (card.xb) for (const sn of sentencesOf({ x: card.xb })) {
     if (sn.reminderOnly) continue;
     const names = KW_LINE.test(sn.text) ? [...sn.text.matchAll(/\[([A-Za-z'-]+)(?: (\d+))?\]/g)] : [];
     if (!names.length || names.some((m) => !GRANTS.test(m[1]))) out.why.push(`grants "${sn.text}" when attached`);
     else for (const m of names) out.grants.push({ kw: m[1], kn: m[2] ? Number(m[2]) : 1 });
   }
-  for (const sn of sentencesOf(card)) {
+  const sns = sentencesOf(card);
+  for (const [si, sn] of sns.entries()) {
     if (sn.reminderOnly) continue;
+    if (si < skip) continue;
     const text = sn.text;
+    // "look at the top N cards of your Main Deck. You may reveal <a gear | a unit or gear with …> from among them and draw it. [Then] recycle the rest."
+    // (Ornn, Blacksmith; Trifarian Captain): three sentences read as one effect (§417: the rest go to the bottom in a random order, §417.5)
+    const lk = card.t === "Unit" && /^When (you play me|you play me or when I hold), look at the top (\d+) cards of your Main Deck\.?$/i.exec(text);
+    if (lk) {
+      const d = readDig(Number(lk[2]), sns[si + 1]?.text, sns[si + 2]?.text);
+      if (!d) { out.why.push(`reads "${text}"`); continue; }
+      skip = si + 3; out.effects.push(d);
+      if (/hold/i.test(lk[1])) (out.on.hold ||= []).push(d);
+      continue;
+    }
     if (KW_LINE.test(text)) {
       const bad = kwNames(text).filter((k) => !RUN_KW.test(k) || (/^(Deploy|Quick-Draw)$/i.test(k) && card.t !== "Gear"));
       if (bad.length) out.why.push(`keyword [${bad[0]}]`);
@@ -218,6 +231,14 @@ export function readPermanent(card) {
   }
   if (out.effects.some((e) => e.ifPaid) && out.effects.some((e) => !e.ifPaid)) out.why.push("a play trigger that is partly conditional on the additional cost");
   return out;
+}
+
+// The two sentences after "look at the top N cards of your Main Deck" → one dig effect, or null.
+const DIG = /^You may reveal (?:a (gear)|from among them a (unit or gear) with Energy cost no more than \[?(?::rb_energy_|\[e)(\d+)(?::|\]) and with Power cost no more than (?::rb_rune_rainbow:|\{A\}|\[?:?rb_rune_rainbow:?\]?)) ?(from among them )?and draw it\.?$/i;
+export function readDig(n, take, rest) {
+  const m = DIG.exec((take || "").trim());
+  if (!m || !/^(?:Then )?recycle the rest\.?$/i.test((rest || "").trim())) return null;
+  return m[1] ? { op: "dig", n, types: ["Gear"] } : { op: "dig", n, types: ["Unit", "Gear"], maxE: Number(m[3]), maxP: 1 };
 }
 
 // A battlefield's text: "When you conquer here, <effect>" (§383.1); its controller is the side that conquered.
