@@ -12,7 +12,7 @@ import { readSpell, readPermanent, readBattlefield } from "./read.mjs";
 import { draw, log, who } from "./state.mjs";
 import { ask } from "./ask.mjs";
 import { shuffle } from "./rng.mjs";
-import { payPlan, pay } from "./turn.mjs";
+import { payPlan, pay, onMoved } from "./turn.mjs";
 import { might, kill, bounce, kwN, arrive, toTrash, attach } from "./units.mjs";
 
 const SYN = {
@@ -161,6 +161,11 @@ export async function resolve(s, players, item) {
       if (x) { g.splice(g.indexOf(x), 1); toTrash(s, x); log(s, `${x.card.n} dies`); }
       continue;
     }
+    if (e.op === "returnThis") {                                        // "return this to its owner's hand" (The Good Stuff): needs the gear still on the board
+      const g = s.players[item.owner].gear.find((y) => y.id === item.src);
+      if (g) { s.players[item.owner].gear.splice(s.players[item.owner].gear.indexOf(g), 1); s.players[item.owner].hand.push({ id: g.id, card: g.card, owner: g.owner }); log(s, `${g.card.n} returns to hand`); }
+      continue;
+    }
     if (e.chained && declined) continue;                                // the rest of a "you may …, then …" sentence goes with its first part
     if (e.optional) {                                                   // "you may": the controller decides as it resolves (§383.3.a)
       declined = true;
@@ -177,12 +182,23 @@ export async function resolve(s, players, item) {
     const to = e.op === "move" ? (e.target.dest === "base" ? -1 : item.targets[e.slot]?.dest) : undefined;     // chosen as it was played, not a target
     for (const u of us) run(s, item, e, u, n, to);
     if (e.op === "draw") { draw(s, item.ctrl, e.n); log(s, `${who(item.ctrl)} draws ${e.n}`); }       // §414
+    if (e.op === "discard") await discard(s, players, item, e.n);
     if (e.op === "dig") await dig(s, players, item, e);
     if (e.op === "token") await playTokens(s, players, item, e);
     if (e.op === "score") { s.players[item.ctrl].score += e.n; log(s, `${n}: ${who(item.ctrl)} scores ${e.n}`); }   // §473.1.a.1: not bound by the Final Point rule
   }
   if (ignored) log(s, `${n} mistargets: ignored (§359.3.e.5)`);
   if (!item.trigger && !item.ability) s.players[item.owner].trash.push({ id: item.id, card: item.card, owner: item.owner });   // a trigger or an ability has no card to bin (§377.3.a.1)
+}
+
+// "Discard N" (the controller picks the cards from their hand as it resolves; with fewer in hand, as many as they can).
+async function discard(s, players, item, n) {
+  const side = item.ctrl, p = s.players[side];
+  for (let i = 0; i < n && p.hand.length; i++) {
+    const o = await ask(s, players, side, "discard", p.hand.map((c) => ({ id: `x:${c.id}`, label: `${item.card.n}: discard ${c.card.n}`, c })));
+    p.hand.splice(p.hand.indexOf(o.c), 1); p.trash.push({ id: o.c.id, card: o.c.card, owner: side });
+    log(s, `${who(side)} discards ${o.c.card.n}`);
+  }
 }
 
 // "Look at the top N cards of your Main Deck. You may reveal <a card that fits> from among them and draw it. Recycle the rest."
@@ -242,7 +258,7 @@ function run(s, item, e, t, n, to) {
       if (e.ready) t.ready = true;                                                                           // "and ready it" is its own instruction: done even when the move is negated (FAQ, Ride the Wind)
       if (to != null && t.at !== to) {
         log(s, `${n} moves ${t.card.n} to ${to < 0 ? "base" : s.bfs[to].name}`);
-        arrive(s, t, to);                                                                                   // §190.3.a.1: arriving at a battlefield its side doesn't control applies Contested
+        arrive(s, t, to); onMoved(s, t);                                                                                   // §190.3.a.1: arriving at a battlefield its side doesn't control applies Contested
       }
       break;
     case "ready": t.ready = true; break;                                                                     // §416.1.b: already ready, nothing happens

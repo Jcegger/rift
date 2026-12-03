@@ -568,6 +568,23 @@ await t("the unit-or-gear dig honours Energy ≤ 2 and Power ≤ 1", async () =>
   assert.ok(dg, "asked"); assert.deepEqual(dg.options.map((o) => o.label.replace(/^DigCap: reveal | and draw it$/g, "")), ["Big Unit", "Trinket", "DigCap: take none"].map((x) => x.replace("DigCap: take none", "DigCap: take none")), "Pricey (Power 2) and Test, Champion (Energy 3) are not");
 });
 
+const merchant = U("Merchant", "When I move, discard 1, then draw 1.");
+const stuff = { c: "T-Stuff", n: "Good Stuff", t: "Gear", d: ["Order"], e: 1, x: "When you play this, discard 1, then draw 3.\nWhen you hold here, return this to its owner's hand." };
+await t("\"discard 1, then draw 1\" and \"When I move\": a Standard Move triggers it; the owner picks the discard (hand, trash, hand size)", async () => {
+  assert.deepEqual(unrunnable(merchant), []);
+  const s = game(); mainOf(s); const u = unit(s, 0, merchant); give(s, 0, C.grunt); give(s, 0, C.gear); const h = s.players[0].hand.length, tr = s.players[0].trash.length, seen = [];
+  const pick = { choose: ({ kind, options }) => { seen.push(kind); return kind === "discard" ? options.at(-1).id : (options.find((o) => o.id === "done") || options[0]).id; } };
+  await act(s, 0, `move:${u.id}:0`, [pick, keep]);
+  assert.ok(seen.includes("discard"), "asked which to discard");
+  assert.equal(s.players[0].trash.length, tr + 1, "one discarded"); assert.equal(s.players[0].hand.length, h, "discard 1, draw 1");
+});
+await t("The Good Stuff reads; its hold returns it to hand (§383.1)", async () => {
+  assert.deepEqual(unrunnable(stuff), []);
+  const s = game(); mainOf(s); s.players[0].hand.length = 0; const g = { id: s.nid++, card: stuff, owner: 0, ready: true, at: 0 }; s.bfs[0].ctrl = 0; s.players[0].gear.push(g);
+  score(s, 0, 0, "hold"); const { runChain } = await import("./turn.mjs"); await runChain(s, [keep, keep]);
+  assert.ok(!s.players[0].gear.includes(g), "left the board"); assert.ok(s.players[0].hand.some((c) => c.card === stuff), "in hand");
+});
+
 const mayPay = U("Payer", "When you play me, you may pay [e2] to draw 1, then draw 1.");
 const mayChain = U("Chain", "When you play me, you may draw 1, then draw 1.");
 const optionalOf = (seen) => seen.filter((x) => x.kind === "optional");

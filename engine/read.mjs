@@ -48,8 +48,10 @@ const CLAUSES = [
   [/^exhaust (.+)$/i, (m, t) => ({ op: "exhaust", target: t(m[1]) })],
   [/^heal (.+)$/i, (m, t) => ({ op: "heal", target: t(m[1]) })],
   [/^recall (.+)$/i, (m, t) => ({ op: "recall", target: t(m[1]) })],
+  [/^return this to its owner's hand$/i, () => ({ op: "returnThis" })],
   [/^return (.+) to (?:its owner's|their owners') hands?$/i, (m, t) => ({ op: "bounce", target: t(m[1]) })],
   [/^give (.+?) ([+-]\d+) M this turn(, to a minimum of 1 M)?$/i, (m, t) => ({ op: "might", n: Number(m[2]), until: "turn", ...(m[3] ? { floor: 1 } : {}), target: t(m[1]) })],
+  [/^discard (\d+|a card)$/i, (m) => ({ op: "discard", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1 })],
   [/^draw (\d+|a card)$/i, (m) => ({ op: "draw", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1 })],
   [/^counter a spell$/i, () => ({ op: "counter", target: { who: "unit", kind: "spell", side: "any", where: "any" } })],
   // Tokens (§185–187): played as a card is (§185.2.a), so with no place named the player picks base or a battlefield they
@@ -187,7 +189,7 @@ export function readPermanent(card) {
       continue;
     }
     // "When I attack|conquer|hold, <effect>" (§383.1): a trigger of the unit's own event; "When you play me or I attack, <effect>" is both
-    const ev = card.t === "Unit" && /^When (?:(you play me or I) (attack)|I (attack|conquer|hold)), (.+)$/i.exec(text);
+    const ev = card.t === "Unit" && /^When (?:(you play me or I) (attack)|I (attack|conquer|hold|move)), (.+)$/i.exec(text);
     if (ev) {
       const got = clauses(ev[4].replace(/\.$/, ""));
       if (!got) { out.why.push(`reads "${text}"`); continue; }
@@ -216,11 +218,11 @@ export function readPermanent(card) {
     if (only && last?.add && !last.add.only) { last.add.only = only[1]; continue; }   // the restriction sentence after an Add (rulings 9.3)
     if (card.t === "Unit" && /^I enter ready\.$/i.test(text)) { out.enters = "ready"; continue; }
     // Gear: "When you play this[ or when you conquer here], <effect>" (§383.3, §383.1); "When you conquer here, <effect>" alone is `on.conquer`
-    const gc = card.t === "Gear" && /^When you (play this or when you conquer|conquer) here, (.+)$/i.exec(text);
+    const gc = card.t === "Gear" && /^When you (play this or when you conquer|conquer|hold) here, (.+)$/i.exec(text);
     if (gc) {
       const got = clauses(gc[2].replace(/\.$/, ""));
       if (!got) { out.why.push(`reads "${text}"`); continue; }
-      (out.on.conquer ||= []).push(...got);
+      (out.on[/hold/i.test(gc[1]) ? "hold" : "conquer"] ||= []).push(...got);
       if (/play/i.test(gc[1])) out.effects.push(...got);
       continue;
     }

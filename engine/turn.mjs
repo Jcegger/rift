@@ -126,6 +126,12 @@ function ownEvent(s, side, bf, ev) {
   if (ev === "hold") for (const g of s.players[other(side)].gear.filter((x) => x.at === bf && /\[Deploy\]/i.test(x.card.x || ""))) s.pending.push({ card: g.card, owner: g.owner, ctrl: g.owner, plan: KILL_THIS, src: g.id, srcAt: bf });
 }
 
+// "When I move" (§451): any move of the unit, by the Standard Move (§144) or by an effect, puts its trigger on the pending list.
+export function onMoved(s, u) {
+  const pl = planOf(u.card)?.on?.move;
+  if (pl && u.at !== undefined) s.pending.push({ card: u.card, owner: u.owner, ctrl: u.owner, plan: pl, src: u.id, srcAt: u.at });
+}
+
 // ── cleanup (§323): repeats until nothing changes ───────────────────────────────────────
 // The steps that need a player's choice (§323.11–323.12: which staged showdown or combat begins) are `settle`'s, below.
 // While a chain exists the turn is Closed (§309.1): control doesn't lapse (§323.5) and nothing begins (§323.11–323.13).
@@ -344,6 +350,7 @@ export function apply(s, side, o) {
     for (const u of us) u.ready = false;                              // §144.2, §144.3.c: exhausting is the cost, paid together
     log(s, `${who(side)} moves ${us.map((u) => u.card.n).join(", ")} to ${a.to === -1 ? "base" : s.bfs[a.to].name}`);
     for (const u of us) arrive(s, u, a.to);                           // §144.3: one game action on all of them
+    for (const u of us) onMoved(s, u);
   }
   cleanup(s);
 }
