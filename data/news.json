@@ -1378,8 +1378,17 @@
  ],
  "riotSource": "playriftbound.com/en-us/news/ and its three category pages",
  "riotFailed": null,
- "riotCarried": 13,
+ "riotCarried": 14,
  "riot": [
+  {
+   "title": "Convergence Fest: Everything You Need to Know",
+   "dt": "2026-12-03",
+   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/convergence-fest-everything-you-need-to-know",
+   "tags": [
+    "Organized Play"
+   ],
+   "desc": "Event Programming, How to Watch, Artist Alley, Drops, and More!"
+  },
   {
    "title": "Regional Championship NA Rules Update",
    "dt": "2026-11-23",
