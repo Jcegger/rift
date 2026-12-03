@@ -1379,5 +1379,42 @@ await t("Rockfall Path: no unit is offered to play there from hand, but the othe
   assert.ok(!os.some((o) => o.id.startsWith(`play:${handId(s, 0, C.grunt)}:0`)), "not Rockfall Path");
 });
 
+console.log("[Repeat] (§820) and \"units at the same location\" (Bellows Breath)");
+const [bellows] = R("Bellows Breath");
+await t("Bellows Breath reads in full, with its Repeat cost", () => { assert.deepEqual(unrunnable(bellows), []); });
+await t("Bellows Breath: a group of up to three units at one location, never across locations", () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); const a = unit(s, 0, C.big, 0), b = unit(s, 1, C.big, 0), c = unit(s, 0, C.big, 1), d = unit(s, 0, C.big, -1), e = unit(s, 1, C.big, -1); give(s, 0, bellows);
+  const os = castOpts(s, 0, bellows);
+  const has = (o, ...us) => us.every((u) => o.label.includes(`(${u.id})`));
+  assert.ok(os.some((o) => has(o, a, b)), "two units at battlefield 0");
+  assert.ok(!os.some((o) => has(o, a, c)) && !os.some((o) => has(o, a, d)), "not across battlefields or into a base");
+  assert.ok(!os.some((o) => has(o, d, e)), "two bases are two locations");
+});
+await t("Bellows Breath with Repeat: costs one more [e1]{Mind}; the instructions run twice, the second with its own targets; without it, once", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[0].ctrl = 0; const a = unit(s, 0, C.big, 0), b = unit(s, 0, C.big, 0); give(s, 0, bellows);
+  assert.ok(options(s, 0).some((o) => o.id.startsWith(`cast:${handId(s, 0, bellows)}:`)), "a plain play"); 
+  const rep = options(s, 0).filter((o) => o.id.startsWith(`rep:${handId(s, 0, bellows)}:`));
+  const both = rep.find((o) => o.label.includes("targeting") && o.label.split(" and ")[0].includes(`(${a.id})`) && o.label.split(" and ")[0].includes(`(${b.id})`) && o.label.split(" and ")[1].includes(`(${a.id})`) && !o.label.split(" and ")[1].includes(`(${b.id})`));
+  assert.ok(both, "Repeat offered, with a pair then a single");
+  await act(s, 0, both.id);
+  assert.equal(a.damage, 2, "a: hit by both executions"); assert.equal(b.damage, 1, "b: only the first");
+});
+await t("Repeat isn't offered without the Energy and Power for it", () => {
+  const s = game(); mainOf(s); const k = { ...bellows }; runes(s, 0, 1); unit(s, 1, C.big, 0); give(s, 0, bellows);
+  assert.equal(options(s, 0).filter((o) => o.id.startsWith("rep:")).length, 0);
+});
+
+console.log("\"I enter ready if you have two or more other units in your base\" (Xin Zhao, Vigilant)");
+const [xin] = R("Xin Zhao, Vigilant");
+await t("Xin Zhao reads in full", () => assert.deepEqual(unrunnable(xin), []));
+await t("Xin Zhao enters ready with two other units in base, exhausted with one, and units elsewhere don't count", async () => {
+  const play = async (inBase, elsewhere) => {
+    const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[0].ctrl = 0; for (let i = 0; i < inBase; i++) unit(s, 0, C.grunt, -1); for (let i = 0; i < elsewhere; i++) unit(s, 0, C.grunt, 0); give(s, 0, xin);
+    await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`play:${handId(s, 0, xin)}:-1`)).id);
+    return s.players[0].units.find((u) => u.card === xin).ready;
+  };
+  assert.equal(await play(2, 0), true); assert.equal(await play(1, 3), false); assert.equal(await play(0, 0), false);
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);

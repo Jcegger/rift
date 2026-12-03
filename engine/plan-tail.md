@@ -5,7 +5,7 @@ list counts only when it is **complete**. The tail is wide (55 distinct blocked 
 **one list per legend** first (enough to start phase 5's Viktor / Diana / Ornn games), then the rest. Per list, blocked now:
 Viktor #1 6, #2 7, #3 10 · Diana #1 16, #2 18, #3 16 · Ornn #1 12, #2 16, #3 15.
 
-## Stage 1: Viktor #1 (6 cards) → first complete list
+## Stage 1: Viktor #1 (6 cards) → first complete list  (DONE 3 Dec: 22 of 22 run)
 - **Sprite Fountain** ("[Deathknell][>] Repeat this gear's play effect"): in 6 of 9 lists, 8 copies, the most valuable card left.
 - **Forbidding Waste** ("While a unit here is defending alone, it has -2 M"): battlefield static; 4 lists. Also opens Trifarian War Camp
   ("Units here have +1 M"). One mechanism: a battlefield's might modifier, read in `refreshStatics`.

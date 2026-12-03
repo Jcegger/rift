@@ -18,14 +18,14 @@ const T = /^(?:(?:a|an) (?:(enemy|friendly) )?unit|(?:all|each) (?:(enemy|friend
 // A target phrase → { who: "unit" (chosen as the spell is played, §355) | "each" (all of them as it resolves), side, where, max, min }.
 // "up to N friendly units" / "any number of friendly units", then the place words: a group, chosen as the spell is played (§355.5).
 // A group is one slot and one choice of which units (1 to N of them; choosing none does nothing, so it is not offered).
-const G = /^(?:each of )?(?:up to (\d+|two|three|four)|any number of) (enemy |friendly )?units(?: (at a battlefield|in a base))?$/i;
+const G = /^(?:each of )?(?:up to (\d+|two|three|four)|any number of) (enemy |friendly )?units(?: (at a battlefield|in a base|at the same location))?$/i;
 // A gear: "a gear" / "up to one gear" (Salvage), optionally of one side. Chosen as the spell is played; "up to one" may be none.
 const GEAR = /^(?:(?:a|an) |(up to one) )(?:(enemy|friendly) )?gear$/i;
 export function target(text) {
   const gm = GEAR.exec(text.trim());
   if (gm) return { who: "unit", kind: "gear", side: (gm[2] || "any").toLowerCase(), where: "any", ...(gm[1] ? { optionalTarget: true } : {}) };
   const g = G.exec(text.trim());
-  if (g) return { who: "group", kind: "unit", side: (g[2] || "any ").trim().toLowerCase(), where: !g[3] ? "any" : /battlefield/i.test(g[3]) ? "bf" : "base",
+  if (g) return { who: "group", kind: "unit", side: (g[2] || "any ").trim().toLowerCase(), where: !g[3] || /same/i.test(g[3]) ? "any" : /battlefield/i.test(g[3]) ? "bf" : "base", ...(/same/i.test(g[3] || "") ? { sameLoc: true } : {}),
     upTo: g[1] ? (/^\d+$/.test(g[1]) ? Number(g[1]) : COUNT[g[1].toLowerCase()]) : Infinity };
   text = text.trim().replace(/^(enemy|friendly) units\b/i, "all $1 units");   // "give enemy units -3 M" is all of them
   const m = T.exec(text.trim());
@@ -138,12 +138,14 @@ function clause(text) {
 // Each effect's `target` is a spec, or absent (draw). "who: unit" targets are chosen as the spell is played, one slot each.
 export function readSpell(card) {
   const effects = [], why = [];
-  let flow = null;
+  let flow = null, repeat = null;
   ctx.has = false;
   for (const sn of sentencesOf(card)) {
     if (sn.reminderOnly) continue;
     const fl = /^\[Flow\] \[e(\d+)\]((?:\{\w+\})*)$/i.exec(sn.text);       // §829: an alternate cost to play it from the trash; it is banished after
     if (fl) { flow = { e: Number(fl[1]), q: (fl[2].match(/\{/g) || []).length, dom: (card.d || [])[0] || "rainbow" }; continue; }
+    const rp = /^\[Repeat\] \[e(\d+)\]((?:\{\w+\})*)$/i.exec(sn.text);       // §820: an optional additional cost; each instance paid runs the instructions once more
+    if (rp) { const sy = (rp[2].match(/\{(\w+)\}/g) || []).map((x) => x.slice(1, -1)); repeat = { e: Number(rp[1]), q: sy.length, dom: sy.length ? (sy[0] === "A" ? "rainbow" : sy[0]) : "rainbow" }; continue; }
     if (/^\[(Action|Reaction|Hidden)\]$/i.test(sn.text)) continue;   // timing is `timing()` in turn.mjs; hiding is not played yet
     const ch = /^Choose (an? .+?)\.?$/i.exec(sn.text), ct = ch && target(ch[1]);     // "Choose a unit." is a target chosen as the spell is played, used by "it" later
     if (ct && ct.who === "unit") { effects.push({ op: "choose", target: ct }); ctx.has = true; continue; }
@@ -154,7 +156,7 @@ export function readSpell(card) {
   }
   ctx.has = false;
   if (!effects.length && !why.length) why.push("no effect");
-  return { effects, why, ...(flow ? { flow } : {}) };
+  return { effects, why, ...(flow ? { flow } : {}), ...(repeat ? { repeat } : {}) };
 }
 
 // ── permanents (phase 3 slice 2) ────────────────────────────────────────────────────────
@@ -280,6 +282,8 @@ export function readPermanent(card) {
     const last = out.abilities.at(-1), only = ADD_ONLY.find(([re]) => re.test(text));
     if (only && last?.add && !last.add.only) { last.add.only = only[1]; continue; }   // the restriction sentence after an Add (rulings 9.3)
     if (card.t === "Unit" && /^I enter ready\.$/i.test(text)) { out.enters = "ready"; continue; }
+    const eb = card.t === "Unit" && /^I enter ready if you have (two|three|four|\d+) or more other units in your base\.?$/i.exec(text);   // a replacement effect, checked as it enters (§369.3)
+    if (eb) { out.enters = { ifOtherInBase: /^\d+$/.test(eb[1]) ? Number(eb[1]) : COUNT[eb[1].toLowerCase()] }; continue; }
     // Gear: "When you play this[ or when you conquer here], <effect>" (§383.3, §383.1); "When you conquer here, <effect>" alone is `on.conquer`
     const gc = card.t === "Gear" && /^When you (play this or when you conquer|conquer|hold) here, (.+)$/i.exec(text);
     if (gc) {

@@ -39,12 +39,13 @@ function build(card) {
     plan.effects.push({ ...card.fx, target: t, ...(t ? { slot: 0 } : {}) });
     return plan;
   }
-  const { effects, why, enters, extra, flow, death = [], on = {}, watch = [], abilities = [], grants = [], empMight = 0, stunMight = 0, bfMight, noPlay } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
+  const { effects, why, enters, extra, flow, death = [], on = {}, watch = [], abilities = [], grants = [], empMight = 0, stunMight = 0, bfMight, noPlay, repeat } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
   plan.why.push(...why);
   if (death.length) { plan.death = { effects: [], slots: [] }; slot(plan.death, death); }   // a Deathknell is its own little plan (§808.2: each instance triggers separately)
   for (const [ev, es] of Object.entries(on)) { (plan.on ||= {})[ev] = { effects: [], slots: [] }; slot(plan.on[ev], es); }   // each own-event trigger is its own little plan
   if (watch.length) plan.watch = watch.map((w) => { const pl = { effects: [], slots: [] }; slot(pl, w.effects); return { ev: w.ev, nonRecruit: w.nonRecruit, plan: pl }; });
   if (grants.length) plan.grants = grants;                             // an Equipment's effect text, given to its unit while attached (§718.3)
+  if (repeat) plan.repeat = repeat;                                    // a spell's Repeat cost (§820)
   if (stunMight) plan.stunMight = stunMight;
   if (bfMight) plan.bfMight = bfMight;                                // a battlefield's Might statics on the units here
   if (noPlay) plan.noPlay = true;                                     // "Units can't be played here"
@@ -60,6 +61,16 @@ function build(card) {
     plan.why.push(...sub.why); plan.abilities.push(sub);
   }
   return plan;
+}
+// A spell played with its Repeat cost paid runs its instructions twice (§820.3), with the second set of targets chosen up front (§820.2.a):
+// the plan with its slots and effects doubled, the second copy's effects reading the second copy's slots.
+const doubled = new WeakMap();
+export function repeated(plan) {
+  if (!doubled.has(plan)) {
+    const n = plan.slots.length;
+    doubled.set(plan, { ...plan, slots: [...plan.slots, ...plan.slots], effects: [...plan.effects, ...plan.effects.map((e) => (e.slot != null ? { ...e, slot: e.slot + n } : { ...e }))] });
+  }
+  return doubled.get(plan);
 }
 // Effects into a plan: one slot per chosen target, "each" effects pick their units as they resolve.
 function slot(plan, effects) {
@@ -130,7 +141,8 @@ function candidates(s, ctrl, spec, selfId, from, here) {
   const mover = (u) => !spec.dest || (spec.dest === "any" ? true : u.at >= 0);
   const hidden = (u) => u.owner !== ctrl && (u.mods || []).some((m) => m.protect);       // "can't be chosen by enemy spells and abilities"
   const fit = units(s).filter((u) => fits(spec, ctrl, u, from, here) && mover(u) && !hidden(u));
-  if (spec.who === "group") return subsets(fit, spec.upTo).map((us) => ({ key: `g${us.map((u) => u.id).join("+")}`, label: us.map(name).join(", "), ref: { kind: "group", ids: us.map((u) => u.id) } }));
+  const loc = (u) => (u.at >= 0 ? `b${u.at}` : `base${u.owner}`);         // "at the same location": a base is its owner's own
+  if (spec.who === "group") return subsets(fit, spec.upTo).filter((us) => !spec.sameLoc || us.every((u) => loc(u) === loc(us[0]))).map((us) => ({ key: `g${us.map((u) => u.id).join("+")}`, label: us.map(name).join(", "), ref: { kind: "group", ids: us.map((u) => u.id) } }));
   if (spec.dest === "any") {                                                      // the unit and where it goes: chosen together as the spell is played
     return fit.flatMap((u) => [-1, ...s.bfs.map((_, j) => j)].filter((j) => j !== u.at)
       .map((j) => ({ key: `u${u.id}>${j}`, label: `${name(u)} to ${place(j)}`, ref: { kind: "unit", id: u.id, dest: j } })));

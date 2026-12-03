@@ -5,7 +5,7 @@
 // accepts only an offered id, so a player (random, heuristic or an agent) can only ever make a legal move.
 import { VICTORY, other, unitsAt, log, draw, who } from "./state.mjs";
 import { next, shuffle } from "./rng.mjs";
-import { planOf, targetsFor, resolve } from "./effects.mjs";
+import { planOf, targetsFor, resolve, repeated } from "./effects.mjs";
 import { ask } from "./ask.mjs";
 import { might, strike, kill, hasKw, expire, arrive, toTrash, refreshStatics, trigger, killGear } from "./units.mjs";
 const ANY = "rainbow";
@@ -229,6 +229,12 @@ export function options(s, side) {
           out.push({ id: `cast:${c.id}:${g.key}${via(w)}`, label: `Play ${c.card.n}${g.label}${g.tax ? ` (+${g.tax} Power for Deflect)` : ""}${w.label}`, act: { type: "play", card: c.id, targets: g.refs, tax: g.tax, pay: w } });
         }
       }
+      // Repeat (§820): the optional additional cost paid once (§820.1.c.3); the instructions run twice, both sets of targets chosen now
+      if (plan.repeat) for (const g of targetsFor(s, side, repeated(plan), c.id)) {
+        for (const w of payWays(s, side, { e: k.e + plan.repeat.e, q: k.q + plan.repeat.q, dom: k.dom, x: g.tax }, ctx)) {
+          out.push({ id: `rep:${c.id}:${g.key}${via(w)}`, label: `Play ${c.card.n} with Repeat${g.label}${g.tax ? ` (+${g.tax} Power for Deflect)` : ""}${w.label}`, act: { type: "play", card: c.id, targets: g.refs, tax: g.tax, pay: w, repeat: true } });
+        }
+      }
       continue;
     }
     // Units go to base or a battlefield their side controls (§355.2.a); [Ambush] adds a battlefield where it has units.
@@ -328,7 +334,7 @@ export function apply(s, side, o) {
     // §354, §359.3: a spell is finalized onto the chain and lingers there; a permanent resolves at once (§337.2, §359.2)
     if (c.card.t === "Spell") {
       const on = s.chain.at(-1);
-      s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: side, targets: a.targets || [], ...(a.flow ? { flow: true } : {}), ...(down ? { from: a.from } : {}) });
+      s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: side, targets: a.targets || [], ...(a.repeat ? { plan: repeated(planOf(c.card)) } : {}), ...(a.flow ? { flow: true } : {}), ...(down ? { from: a.from } : {}) });
       log(s, `${who(side)} plays ${c.card.n}${o.label.slice(`Play ${c.card.n}`.length)}${on ? ` in response to ${on.card.n}` : ""}`);
     } else if (c.card.t === "Gear") {
       const at = a.at ?? -1;
@@ -338,7 +344,7 @@ export function apply(s, side, o) {
     }
     else {
       const plan = planOf(c.card);
-      const u = { id: c.id, card: c.card, owner: side, at: -1, ready: plan.enters === "ready" || !!a.accelerate, damage: 0 };   // §178.1.a.1: units enter exhausted; "I enter ready" replaces that (§369.3)
+      const u = { id: c.id, card: c.card, owner: side, at: -1, ready: plan.enters === "ready" || (plan.enters?.ifOtherInBase != null && p.units.filter((x) => x.at === -1).length >= plan.enters.ifOtherInBase) || !!a.accelerate, damage: 0 };   // §178.1.a.1: units enter exhausted; "I enter ready" replaces that (§369.3)
       p.units.push(u); arrive(s, u, a.at); log(s, `${who(side)} plays ${c.card.n} to ${a.at === -1 ? "base" : s.bfs[a.at].name}`);
       if (plan.effects.length && (a.extra || !plan.effects[0].ifPaid)) s.pending.push({ card: c.card, owner: side, ctrl: side, plan, src: u.id, srcAt: u.at, ...(down ? { from: a.from } : {}) });   // §383.3: "When you play me" goes on the chain once the unit is on the board
     }
