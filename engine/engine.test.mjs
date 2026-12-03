@@ -1275,5 +1275,21 @@ await t("Blood Money: killing an enemy unit gives one exhausted Gold, a friendly
   assert.ok(!s.players[0].units.includes(mine)); assert.equal(golds().length, 3, "two more for a friendly unit");
 });
 
+console.log("\"each of up to two units\" (Singularity) and \"ready … and give them +N M\" (Raucous Anthem)");
+const [singularity, anthem] = R("Singularity", "Raucous Anthem");
+await t("Singularity and Raucous Anthem read in full", () => { for (const c of [singularity, anthem]) assert.deepEqual(unrunnable(c), [], c.n); });
+await t("Singularity: 6 damage to each of up to two chosen units, one or two", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[0].ctrl = 0; s.bfs[1].ctrl = 1; const a = unit(s, 1, C.big, 1), b = unit(s, 1, C.big, 1), c = unit(s, 0, C.big, 0); give(s, 0, singularity);
+  const os = castOpts(s, 0, singularity); assert.ok(os.length >= 3, "groups of one and two are offered");
+  const both = os.find((o) => o.label.includes(`(${a.id})`) && o.label.includes(`(${b.id})`)); assert.ok(both, "a pair is offered");
+  await act(s, 0, both.id);
+  assert.ok(!s.players[1].units.includes(a) && !s.players[1].units.includes(b) && s.players[0].units.includes(c), "both chosen units took 6 and died; the third is untouched");
+});
+await t("Raucous Anthem: readies every friendly unit and gives each +3 M this turn", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[0].ctrl = 0; const a = unit(s, 0, C.grunt, 0, false), b = unit(s, 0, C.grunt, -1, false), e = unit(s, 1, C.grunt, 1, false); give(s, 0, anthem);
+  await act(s, 0, castOpts(s, 0, anthem)[0].id);
+  assert.ok(a.ready && b.ready && !e.ready, "mine ready, theirs not"); assert.equal(might(a), 4); assert.equal(might(b), 4); assert.equal(might(e), 1);
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);

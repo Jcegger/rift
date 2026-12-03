@@ -18,7 +18,7 @@ const T = /^(?:(?:a|an) (?:(enemy|friendly) )?unit|(?:all|each) (?:(enemy|friend
 // A target phrase → { who: "unit" (chosen as the spell is played, §355) | "each" (all of them as it resolves), side, where, max, min }.
 // "up to N friendly units" / "any number of friendly units", then the place words: a group, chosen as the spell is played (§355.5).
 // A group is one slot and one choice of which units (1 to N of them; choosing none does nothing, so it is not offered).
-const G = /^(?:up to (\d+|two|three|four)|any number of) (enemy |friendly )?units(?: (at a battlefield|in a base))?$/i;
+const G = /^(?:each of )?(?:up to (\d+|two|three|four)|any number of) (enemy |friendly )?units(?: (at a battlefield|in a base))?$/i;
 export function target(text) {
   const g = G.exec(text.trim());
   if (g) return { who: "group", kind: "unit", side: (g[2] || "any ").trim().toLowerCase(), where: !g[3] ? "any" : /battlefield/i.test(g[3]) ? "bf" : "base",
@@ -44,6 +44,8 @@ const CLAUSES = [
   [/^kill (.+)$/i, (m, t) => ({ op: "kill", target: t(m[1]) })],
   [/^\[?stun\]? (.+)$/i, (m, t) => ({ op: "stun", target: t(m[1]) })],
   [/^buff (.+)$/i, (m, t) => ({ op: "buff", target: t(m[1]) })],
+  // "Ready your units and give them +N M this turn" (Raucous Anthem): two instructions on the same units, in order
+  [/^ready (.+?) and give them ([+-]\d+) M this turn$/i, (m, t) => { const x = t(m[1]); return x && [{ op: "ready", target: x }, { op: "might", n: Number(m[2]), until: "turn", target: x }]; }],
   [/^ready (.+)$/i, (m, t) => ({ op: "ready", target: t(m[1]) })],
   [/^exhaust (.+)$/i, (m, t) => ({ op: "exhaust", target: t(m[1]) })],
   [/^heal (.+)$/i, (m, t) => ({ op: "heal", target: t(m[1]) })],
@@ -59,7 +61,7 @@ const CLAUSES = [
   // "It can't be chosen by enemy spells and abilities this turn": checked when an opponent chooses targets, not when it resolves.
   [/^it can't be chosen by enemy spells and abilities this turn$/i, (m, t) => ({ op: "protect", target: t("it") })],
   // "If it was an enemy|a friendly unit, <clause>" (Blood Money): the unit the spell chose, judged by its controller as it was; the inner clause is one of these shapes
-  [/^if it was (an enemy|a friendly) unit, (.+)$/i, (m) => { if (!ctx.has) return null; const e = clause(m[2]); return e && !e.ifWas ? { ...e, ifWas: /enemy/i.test(m[1]) ? "enemy" : "friendly" } : null; }],
+  [/^if it was (an enemy|a friendly) unit, (.+)$/i, (m) => { if (!ctx.has) return null; const e = clause(m[2]); return e && !Array.isArray(e) && !e.ifWas ? { ...e, ifWas: /enemy/i.test(m[1]) ? "enemy" : "friendly" } : null; }],
   // Empower (§827, §442, §443): a binary status. "Empower this" is an Empower ability's effect; "disempower it" removes it (§443);
   // the "if" is checked as it resolves, and "kill it if it has N M or less" reads its Might after the disempower before it (§475).
   [/^empower this$/i, () => ({ op: "empowerThis" })],
@@ -96,8 +98,9 @@ export const GOLD = { n: "Gold", t: "Gear", e: 0, d: [], g: [], x: "[Reaction][>
 // the sentence ("..., then ...") carries `chained` and is skipped with it. "If you do" as its own sentence is not read yet.
 const MAY = /^you may (?:pay \[e(\d+)\] to )?(.+)$/i;
 function clauses(text) {
-  const m = MAY.exec(text.trim()), body = m ? m[2] : text, got = body.split(/,? then /i).map(clause);
+  const m = MAY.exec(text.trim()), body = m ? m[2] : text; let got = body.split(/,? then /i).map(clause);
   if (got.some((e) => !e)) return null;
+  got = got.flat();
   if (m) { got[0] = { ...got[0], optional: true, ...(m[1] ? { payE: Number(m[1]) } : {}) }; for (let i = 1; i < got.length; i++) got[i] = { ...got[i], chained: true }; }
   return got;
 }
