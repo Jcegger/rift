@@ -690,9 +690,9 @@ const calmSpell = { ...S("Calm Thought", "Draw 1."), d: ["Calm"], p: 1 };
 // A showdown at battlefield 0 on A's turn, B with focus and no runes; A's Grunt is there.
 const sdTable = () => { const s = game(); mainOf(s); const g = unit(s, 0, C.grunt, 0); s.bfs[0].contested = 0; s.showdown = { bf: 0, combat: false, focus: 1 }; s.players[1].runes.length = 0; return { s, g }; };
 console.log("activated abilities and [Add] (§377, §430)");
-await t("the real Add cards, Poro Snax and Herald read in full; The Syren waits on moves, and says so", () => {
+await t("the real Add cards, Poro Snax, Herald and The Syren read in full", () => {
   for (const c of [scorn, fireBelow, seal, poroSnax]) assert.deepEqual(unrunnable(c), [], c.n);
-  assert.deepEqual(unrunnable(herald), [], "tokens are read"); assert.match(unrunnable(syren).join(), /Move a friendly unit/);
+  assert.deepEqual(unrunnable(herald), [], "tokens are read"); assert.deepEqual(unrunnable(syren), [], "moves are read");
   assert.deepEqual(unrunnable(looper), [], "two abilities on one card");
 });
 await t("Seal of Focus pays a Calm Power the runes can't; it exhausts and the runes it spared stay (§357.1.a, §430.3)", async () => {
@@ -803,6 +803,63 @@ await t("Gold (§187.5): played exhausted; once ready it pays Rainbow Power by k
   const o = options(s2, 0).find((x) => x.id.startsWith(`cast:${handId(s2, 0, spell)}:-@`)); assert.ok(o, "paid with the Gold alone"); assert.match(o.label, /using Gold/);
   const trash = s2.players[0].trash.length; await act(s2, 0, o.id);
   assert.ok(!s2.players[0].gear.some((g) => g.card.n === "Gold")); assert.equal(s2.players[0].trash.length, trash + 1, "only the spell");
+});
+
+console.log("moves (§451, §144.2, §190.3.a.1; FAQ: a move's destination is chosen as the spell is played)");
+const [charm, flash, ride, divide] = R("Charm", "Flash", "Ride the Wind", "Emperor's Divide");
+const castOpts = (s, side, card) => options(s, side).filter((o) => o.id.startsWith(`cast:${handId(s, side, card)}:`));
+const dests = (os) => os.map((o) => o.label.replace(/^.* to /, "").replace(/ \(.*$/, ""));
+await t("all four spells read in full; moves of all units, or with no chosen unit, are not read", () => {
+  for (const c of [charm, flash, ride, divide]) assert.deepEqual(unrunnable(c), [], c.n);
+  assert.match(unrunnable(S("Sweep", "Move all enemy units to base."))[0], /Move all enemy units/);
+});
+await t("Charm: the caster picks the unit and where it goes, anywhere but where it is; the move doesn't exhaust it (§144.2 is the Standard Move's)", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0); give(s, 0, charm); const e = unit(s, 1, C.big, 0);
+  const os = castOpts(s, 0, charm);
+  assert.deepEqual(dests(os).sort(), ["Field B", "base"], "not Field A, where it already is");
+  await act(s, 0, os.find((o) => /to Field B/.test(o.label)).id);
+  assert.equal(e.at, 1); assert.equal(e.ready, true);
+});
+await t("Charm into a battlefield its owner doesn't control applies Contested to the mover: they attack (§190.3.a.1, §466.2.c.1)", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0); give(s, 0, charm); s.bfs[1].ctrl = 0; unit(s, 0, C.grunt, 1); unit(s, 1, C.big, -1);
+  await act(s, 0, castOpts(s, 0, charm).find((o) => /to Field B/.test(o.label)).id);
+  assert.ok(s.log.some((x) => /combat showdown at Field B; B has focus/.test(x.text)), "B's unit is the attacker");
+});
+await t("Ride the Wind moves a friendly unit and readies it, even an exhausted one; it can't move an enemy's", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0); give(s, 0, ride); const f = unit(s, 0, C.big, 0, false); unit(s, 1, C.grunt, 1);
+  const os = castOpts(s, 0, ride); assert.deepEqual(dests(os).sort(), ["Field B", "base"]);
+  await act(s, 0, os.find((o) => /to base/.test(o.label)).id);
+  assert.equal(f.at, -1); assert.equal(f.ready, true);
+});
+await t("Flash: up to 2 friendly units at battlefields go to base as one choice; a unit already in base isn't offered, and three are never chosen", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0); give(s, 0, flash);
+  const a = unit(s, 0, C.big, 0), b = unit(s, 0, C.grunt, 1), c = unit(s, 0, C.pricey, 1), home = unit(s, 0, C.champ, -1);
+  const os = castOpts(s, 0, flash); assert.equal(os.length, 6, "3 singles + 3 pairs of the three at battlefields");
+  assert.ok(!os.some((o) => o.label.includes(`(${home.id})`)));
+  await act(s, 0, os.find((o) => o.label.includes(`(${a.id}) and`) || o.label.includes(`(${a.id}), `)).id);
+  assert.ok([a, b, c].filter((u) => u.at === -1).length === 2);
+});
+await t("Emperor's Divide: any number of friendly units at battlefields, so every non-empty set", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0); give(s, 0, divide);
+  const us = [unit(s, 0, C.big, 0), unit(s, 0, C.grunt, 1), unit(s, 0, C.pricey, 1)];
+  const os = castOpts(s, 0, divide); assert.equal(os.length, 7);
+  await act(s, 0, os.find((o) => us.every((u) => o.label.includes(`(${u.id})`))).id);
+  assert.ok(us.every((u) => u.at === -1));
+});
+await t("a group still on the board moves even if one of its units is gone by resolution (the rest still fit)", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0); give(s, 0, flash);
+  const a = unit(s, 0, C.big, 0), b = unit(s, 0, C.grunt, 1);
+  const o = castOpts(s, 0, flash).find((x) => x.label.includes(`(${a.id})`) && x.label.includes(`(${b.id})`));
+  apply(s, 0, o); (await import("./units.mjs")).kill(s, b);
+  const { runChain } = await import("./turn.mjs"); await runChain(s, [keep, keep]);
+  assert.equal(a.at, -1, "Big Unit still went to base");
+});
+await t("The Syren: [e1], {T}: a friendly unit at a battlefield goes to its base; nothing offered with none there", async () => {
+  const s = game(); mainOf(s); runes(s, 0, 2); const g = onBoard(s, 0, syren);
+  assert.ok(!options(s, 0).some((o) => o.id.startsWith(`use:${g.id}:`)), "no unit at a battlefield");
+  const u = unit(s, 0, C.big, 1);
+  await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`use:${g.id}:`)).id);
+  assert.equal(u.at, -1); assert.equal(g.ready, false);
 });
 
 console.log("the gate: a game refuses to start with a card it can't run");

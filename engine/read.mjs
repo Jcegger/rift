@@ -16,7 +16,13 @@ import { sentencesOf } from "../lib/cardtext.mjs";
 const T = /^(?:(?:a|an) (?:(enemy|friendly) )?unit|(?:all|each) (?:(enemy|friendly) )?units|(your|friendly) units)(?: (at a battlefield|at battlefields|in a base|in bases))?(?: with (\d+) M or (less|more))?$/i;
 
 // A target phrase → { who: "unit" (chosen as the spell is played, §355) | "each" (all of them as it resolves), side, where, max, min }.
+// "up to N friendly units" / "any number of friendly units", then the place words: a group, chosen as the spell is played (§355.5).
+// A group is one slot and one choice of which units (1 to N of them; choosing none does nothing, so it is not offered).
+const G = /^(?:up to (\d+|two|three|four)|any number of) (enemy |friendly )?units(?: (at a battlefield|in a base))?$/i;
 export function target(text) {
+  const g = G.exec(text.trim());
+  if (g) return { who: "group", kind: "unit", side: (g[2] || "any ").trim().toLowerCase(), where: !g[3] ? "any" : /battlefield/i.test(g[3]) ? "bf" : "base",
+    upTo: g[1] ? (/^\d+$/.test(g[1]) ? Number(g[1]) : COUNT[g[1].toLowerCase()]) : Infinity };
   const m = T.exec(text.trim());
   if (!m) return null;
   const each = !/^(?:a|an) /i.test(text.trim());
@@ -26,6 +32,11 @@ export function target(text) {
 }
 
 const CLAUSES = [
+  // Move (§451): the destination is chosen as the spell is played, not a target (FAQ, "Spells with Multiple Targets": the destination of a
+  // move effect is a choice made while putting it on the chain). "to its/their base" fixes it (a unit's own base); otherwise any location
+  // but where it is. An effect move doesn't exhaust (§144.2 is the Standard Move's cost). "and ready it" is its own instruction (FAQ, Ride the Wind).
+  [/^move (.+?) to (?:its |their )?base$/i, (m, t) => mv(t(m[1]), "base")],
+  [/^move (.+?)( and ready it)?$/i, (m, t) => mv(t(m[1]), "any", !!m[2])],
   [/^deal (\d+) to (.+)$/i, (m, t) => ({ op: "damage", n: Number(m[1]), target: t(m[2]) })],
   [/^kill (.+)$/i, (m, t) => ({ op: "kill", target: t(m[1]) })],
   [/^stun (.+)$/i, (m, t) => ({ op: "stun", target: t(m[1]) })],
@@ -44,6 +55,8 @@ const CLAUSES = [
     (m) => ({ op: "token", n: COUNT[m[1].toLowerCase()], ready: !!m[2], token: unitToken(m[4], Number(m[3]), m[5]), place: m[6] ? "base" : m[7] ? "here" : "choose" })],
   [/^play (a|one|two|three) Gold gear tokens? exhausted$/i, (m) => ({ op: "token", n: COUNT[m[1].toLowerCase()], ready: false, token: GOLD, place: "base" })],
 ];
+// "Move all enemy units" has no one destination to choose, so only a chosen unit or group is read.
+const mv = (t, d, ready) => (!t || t.who === "each" ? null : { op: "move", ...(ready ? { ready: true } : {}), target: { ...t, dest: d } });
 const COUNT = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4 };
 // §187: what each token is. One object per kind, so the engine's plan cache (a WeakMap on the card) reads each once.
 const TAGS = { Recruit: "Recruit", Mech: "Mech", Bird: "Bird", Sprite: "Fae", "Sand Soldier": "Shurima", Tentacle: "Bilgewater" };
