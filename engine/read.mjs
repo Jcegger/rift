@@ -61,6 +61,7 @@ const CLAUSES = [
   // "ready up to N runes at the end of this turn" (Targon's Peak): a delayed trigger of the Ending Step (§317.1.a), not generated once that step has begun (§359.3.e.16)
   [/^ready up to (\d+|two|three) runes at the end of this turn$/i, (m) => ({ op: "atEnd", then: [{ op: "readyRunes", n: /^\d+$/.test(m[1]) ? Number(m[1]) : COUNT[m[1].toLowerCase()] }] })],
   // "Ready your units and give them +N M this turn" (Raucous Anthem): two instructions on the same units, in order
+  [/^ready up to (\d+|two|three) runes$/i, (m) => ({ op: "readyRunes", n: /^\d+$/.test(m[1]) ? Number(m[1]) : COUNT[m[1].toLowerCase()] })],
   [/^ready (.+?) and give them ([+-]\d+) M this turn$/i, (m, t) => { const x = t(m[1]); return x && [{ op: "ready", target: x }, { op: "might", n: Number(m[2]), until: "turn", target: x }]; }],
   [/^ready (.+)$/i, (m, t) => ({ op: "ready", target: t(m[1]) })],
   [/^exhaust (.+)$/i, (m, t) => ({ op: "exhaust", target: t(m[1]) })],
@@ -315,11 +316,35 @@ export function readPermanent(card) {
       if (ev[1]) out.effects.push(...got);
       continue;
     }
+    // "Then, do the following based on the discarded card's type: Spell — …  Gear — …  Unit — …" (Hwei): the last own-event trigger's effects, each kept to its type
+    if (card.t === "Unit" && /^Then, do the following based on the discarded card's type:$/i.test(text)) {
+      const evs = Object.keys(out.on), last = evs.at(-1), br = [1, 2, 3].map((k) => /^(Spell|Gear|Unit) — (.+)$/i.exec(sns[si + k]?.text || ""));
+      const got = br.map((m) => m && clauses(m[2].replace(/\.$/, "")));
+      if (!last || got.some((g) => !g)) { out.why.push(`reads "${text}"`); continue; }
+      skip = si + 4;
+      br.forEach((m, k) => out.on[last].push(...got[k].map((e) => ({ ...e, ifDisc: m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() }))));
+      continue;
+    }
     // "When you draw your second card each turn, <effect>" (Frigid Jewel): a gear's watcher, fired by `draw` (state.mjs)
     const wd2 = card.t === "Gear" && /^When you draw your second card each turn, (.+)$/i.exec(text);
     if (wd2) {
       const got = clauses(wd2[1].replace(/\.$/, ""));
       if (got) out.watch.push({ ev: "draw2", effects: got }); else out.why.push(`reads "${text}"`);
+      continue;
+    }
+    // "When an opponent plays a unit while I'm at a battlefield, [Stun] it. They can't move it this turn." (Vex, Apathetic): "it" is the unit played
+    const vx = card.t === "Unit" && /^When an opponent plays a unit while I'm at a battlefield, \[Stun\] it\.?$/i.test(text);
+    if (vx) {
+      if (!/^They can't move it this turn\.?$/i.test(sns[si + 1]?.text || "")) { out.why.push(`reads "${text}"`); continue; }
+      skip = si + 2; out.watch.push({ ev: "oppPlayUnit", atBf: true, effects: [{ op: "stun", target: { who: "subject", kind: "unit" } }, { op: "noMove", target: { who: "subject", kind: "unit" } }] });
+      continue;
+    }
+    // "When you play me, you may play a spell from your trash with Energy cost no more than [eN], ignoring its Energy cost. Then recycle it." (Fizz, Trickster):
+    // the Power cost is still paid; the spell is Recycled instead of trashed after it resolves
+    const fz = card.t === "Unit" && /^When you play me, you may play a spell from your trash with Energy cost no more than \[e(\d+)\], ignoring its Energy cost\.?$/i.exec(text);
+    if (fz) {
+      if (!/^Then recycle it\.?$/i.test(sns[si + 1]?.text || "")) { out.why.push(`reads "${text}"`); continue; }
+      skip = si + 2; out.effects.push({ op: "playFromTrash", maxE: Number(fz[1]) });
       continue;
     }
     // "When you play a spell|gear, <effect>" (§383.2.c): a watcher on the board; "me" is the watcher

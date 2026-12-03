@@ -43,7 +43,7 @@ export function pay(p, plan) {
     if (a.ab.cost.killThis) { const zone = a.obj.card.t === "Gear" ? p.gear : p.units; zone.splice(zone.indexOf(a.obj), 1); if (!a.obj.card.token) p.trash.push({ id: a.obj.id, card: a.obj.card, owner: a.obj.owner }); }   // §186.1
   }
 }
-const costOf = (c) => ({ e: c.e || 0, q: c.p || 0, dom: (c.d || [])[0] || "rainbow" });
+export const costOf = (c) => ({ e: c.e || 0, q: c.p || 0, dom: (c.d || [])[0] || "rainbow" });
 export const canPlay = (p, card) => { const k = costOf(card); return payPlan(p, k.e, k.dom, k.q); };
 
 // ── Add abilities as payment (§357.1.a, §430.3, §445.2.c) ──────────────────────────────────
@@ -129,6 +129,10 @@ function ownEvent(s, side, bf, ev) {
 // "When you play a spell|gear" (§383.2.c): each of the side's units on the board with such a watcher puts it on the pending list.
 function onPlayed(s, side, ev) {
   for (const w of s.players[side].units) for (const x of planOf(w.card)?.watch || []) if (x.ev === ev) s.pending.push({ card: w.card, owner: w.owner, ctrl: w.owner, plan: x.plan, src: w.id, srcAt: w.at });
+}
+// "When an opponent plays a unit while I'm at a battlefield" (Vex, Apathetic): the opponent's watchers at a battlefield, the played unit as `subject`
+function onOppPlayed(s, side, u) {
+  for (const w of s.players[other(side)].units) if (w.at >= 0) for (const x of planOf(w.card)?.watch || []) if (x.ev === "oppPlayUnit") s.pending.push({ card: w.card, owner: w.owner, ctrl: w.owner, plan: x.plan, src: w.id, srcAt: w.at, subject: u.id });
 }
 // "When I move" (§451): any move of the unit, by the Standard Move (§144) or by an effect, puts its trigger on the pending list.
 export function onMoved(s, u) {
@@ -323,7 +327,7 @@ export function options(s, side) {
 }
 
 // Ready units of `side` that may join a standard move to `to` (§144.3: one destination, origins may differ; §144.4).
-export const movable = (s, side, to) => s.players[side].units.filter((u) => u.ready && (to >= 0 ? u.at === -1 || (hasKw(u, "Ganking") && u.at !== to) : u.at >= 0));
+export const movable = (s, side, to) => s.players[side].units.filter((u) => u.ready && !(u.mods || []).some((m) => m.noMove) && (to >= 0 ? u.at === -1 || (hasKw(u, "Ganking") && u.at !== to) : u.at >= 0));
 
 
 // Does the action and the cleanup after it. Showdowns it stages begin in `settle` (they ask players to choose).
@@ -352,7 +356,7 @@ export function apply(s, side, o) {
     else {
       const plan = planOf(c.card);
       const u = { id: c.id, card: c.card, owner: side, at: -1, ready: plan.enters === "ready" || (plan.enters?.ifOtherInBase != null && p.units.filter((x) => x.at === -1).length >= plan.enters.ifOtherInBase) || !!a.accelerate, damage: 0 };   // §178.1.a.1: units enter exhausted; "I enter ready" replaces that (§369.3)
-      p.units.push(u); arrive(s, u, a.at); log(s, `${who(side)} plays ${c.card.n} to ${a.at === -1 ? "base" : s.bfs[a.at].name}`);
+      p.units.push(u); arrive(s, u, a.at); onOppPlayed(s, side, u); log(s, `${who(side)} plays ${c.card.n} to ${a.at === -1 ? "base" : s.bfs[a.at].name}`);
       if (plan.effects.length && (a.extra || !plan.effects[0].ifPaid)) s.pending.push({ card: c.card, owner: side, ctrl: side, plan, src: u.id, srcAt: u.at, ...(down ? { from: a.from } : {}) });   // §383.3: "When you play me" goes on the chain once the unit is on the board
     }
   } else if (a.type === "hide") {                                     // §811.1.b: [A] is one Power of any Domain; §811.1.c.2: no chain
@@ -423,7 +427,7 @@ async function flushTriggers(s, players) {
     if (!gs.length) { log(s, `${t.card.n}'s trigger has no legal target`); continue; }
     const g = gs.length === 1 ? gs[0] : (await ask(s, players, t.ctrl, "trigger-target", gs.map((x) => ({ id: `tgt:${x.key}`, label: `${t.card.n}${x.label}`, g: x })))).g;
     if (g.tax) pay(s.players[t.ctrl], payPlan(s.players[t.ctrl], 0, ANY, 0, g.tax));
-    s.chain.push({ id, card: t.card, owner: t.owner, ctrl: t.ctrl, targets: g.refs, trigger: true, plan: t.plan, src: t.src, srcAt: t.srcAt ?? -1, ...(t.from != null ? { from: t.from } : {}) });
+    s.chain.push({ id, card: t.card, owner: t.owner, ctrl: t.ctrl, targets: g.refs, trigger: true, plan: t.plan, src: t.src, srcAt: t.srcAt ?? -1, ...(t.subject != null ? { subject: t.subject } : {}), ...(t.from != null ? { from: t.from } : {}) });
     log(s, `${who(t.ctrl)}'s ${t.card.n} triggers${g.label}`);
   }
 }

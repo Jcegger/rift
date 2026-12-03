@@ -12,7 +12,7 @@ import { readSpell, readPermanent, readBattlefield } from "./read.mjs";
 import { draw, log, who } from "./state.mjs";
 import { ask } from "./ask.mjs";
 import { shuffle } from "./rng.mjs";
-import { payPlan, pay, onMoved } from "./turn.mjs";
+import { payPlan, pay, onMoved, costOf } from "./turn.mjs";
 import { might, kill, bounce, kwN, arrive, toTrash, attach, refreshStatics, trigger, killGear } from "./units.mjs";
 
 const SYN = {
@@ -75,7 +75,8 @@ export function repeated(plan) {
 // Effects into a plan: one slot per chosen target, "each" effects pick their units as they resolve.
 function slot(plan, effects) {
   for (const e of effects) {
-    if (e.target?.who === "self") plan.effects.push({ ...e, self: true });                // "me": the source, no slot
+    if (e.target?.who === "subject") plan.effects.push({ ...e, subj: true });             // the unit whose event triggered this (Vex's "it")
+    else if (e.target?.who === "self") plan.effects.push({ ...e, self: true });                // "me": the source, no slot
     else if (e.target?.who === "each") plan.effects.push({ ...e, each: true });
     else if (e.target?.ref) plan.effects.push({ ...e, slot: plan.slots.length - 1 });      // "it": the last unit chosen
     else if (e.target) { plan.slots.push(e.target); plan.effects.push({ ...e, slot: plan.slots.length - 1 }); }
@@ -147,7 +148,8 @@ function candidates(s, ctrl, spec, selfId, from, here) {
   // A move must change the unit's location (a unit already there isn't moved), so a unit that can't go anywhere isn't offered.
   const mover = (u) => !spec.dest || (spec.dest === "any" || spec.dest === "chosen" ? true : u.at >= 0);
   const hidden = (u) => u.owner !== ctrl && (u.mods || []).some((m) => m.protect);       // "can't be chosen by enemy spells and abilities"
-  const fit = units(s).filter((u) => fits(spec, ctrl, u, from, here) && mover(u) && !hidden(u));
+  const pinned = (u) => spec.dest && u.owner === ctrl && (u.mods || []).some((m) => m.noMove);   // "They can't move it this turn" (Vex, Apathetic) binds its owner's moves
+  const fit = units(s).filter((u) => fits(spec, ctrl, u, from, here) && mover(u) && !hidden(u) && !pinned(u));
   const out0 = (cs) => (spec.optionalTarget ? [...cs, { key: "none", label: "no unit", ref: { kind: "none" } }] : cs);
   const loc = (u) => (u.at >= 0 ? `b${u.at}` : `base${u.owner}`);         // "at the same location": a base is its owner's own
   if (spec.who === "group") return subsets(fit, spec.upTo).filter((us) => !spec.sameLoc || us.every((u) => loc(u) === loc(us[0]))).map((us) => ({ key: `g${us.map((u) => u.id).join("+")}`, label: us.map(name).join(", "), ref: { kind: "group", ids: us.map((u) => u.id) } }));
@@ -208,6 +210,22 @@ export async function resolve(s, players, item) {
       if (k) { draw(s, item.ctrl, k); log(s, `${n}: ${who(item.ctrl)} draws ${k}`); }
       continue;
     }
+    if (e.op === "playFromTrash") {                                     // Fizz, Trickster: a spell from the trash for no Energy (its Power is paid); it is Recycled after it resolves
+      const p = s.players[item.ctrl], cands = [];
+      for (const c of p.trash) {
+        if (c.card.t !== "Spell" || (c.card.e || 0) > e.maxE) continue;
+        const pl = planOf(c.card); if (!pl || pl.flow) continue;
+        const k = costOf(c.card);
+        for (const g of targetsFor(s, item.ctrl, pl, c.id)) { const pp = payPlan(p, 0, k.dom, k.q, g.tax || 0); if (pp) cands.push({ c, g, pp }); }
+      }
+      if (!cands.length) continue;
+      const o = await ask(s, players, item.ctrl, "play-from-trash", [...cands.map((x) => ({ id: `fz:${x.c.id}:${x.g.key}`, label: `${n}: play ${x.c.card.n} from the trash${x.g.label}`, x })), { id: "none", label: `${n}: play nothing` }]);
+      if (!o.x) continue;
+      const { c, g, pp } = o.x; pay(p, pp); p.trash.splice(p.trash.indexOf(c), 1);
+      s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: item.ctrl, targets: g.refs, recycle: true });
+      log(s, `${who(item.ctrl)} plays ${c.card.n} from the trash (${n})`);
+      continue;
+    }
     if (e.op === "edict") {                                             // "Each player kills one of their units|gear": chosen as it resolves
       for (const side of [item.ctrl, 1 - item.ctrl]) {
         const p = s.players[side], pool = e.kind === "units" ? p.units : p.gear;
@@ -248,6 +266,7 @@ export async function resolve(s, players, item) {
       const was = objs[plan.slots.length - 1];
       if (!was || Array.isArray(was) || (e.ifWas === "enemy") !== (was.owner !== item.ctrl)) continue;
     }
+    if (e.ifDisc && item.discType !== e.ifDisc) continue;               // "based on the discarded card's type" (Hwei)
     if (e.chained && declined) continue;                                // the rest of a "you may …, then …" sentence goes with its first part
     if (e.optional) {                                                   // "you may": the controller decides as it resolves (§383.3.a)
       declined = true;
@@ -259,7 +278,8 @@ export async function resolve(s, players, item) {
       if (plan) { pay(p, plan); log(s, `${who(item.ctrl)} pays ${e.payE} Energy for ${n}`); }
     }
     let us = [];
-    if (e.self) { const x = units(s).find((y) => y.id === item.src); us = x ? [x] : []; }
+    if (e.subj) { const x = units(s).find((y) => y.id === item.subject); us = x ? [x] : []; }
+    else if (e.self) { const x = units(s).find((y) => y.id === item.src); us = x ? [x] : []; }
     else if (e.each) us = units(s).filter((u) => fits(e.target, item.ctrl, u, undefined, e.target.bfRef ? objs.findLast((o) => o && o.bf != null)?.bf ?? -2 : item.srcAt));
     else if (e.slot != null) { const t = objs[e.slot]; if (t === NONE) continue; if (!t) { ignored = true; continue; } us = Array.isArray(t) ? t : [t]; }
     const chosenBf = objs.slice(0, e.slot ?? objs.length).findLast((o) => o && o.bf != null)?.bf;        // the battlefield an earlier "Choose a battlefield" picked
@@ -295,7 +315,7 @@ export async function resolve(s, players, item) {
     if (e.op === "score") { s.players[item.ctrl].score += e.n; log(s, `${n}: ${who(item.ctrl)} scores ${e.n}`); }   // §473.1.a.1: not bound by the Final Point rule
   }
   if (ignored) log(s, `${n} mistargets: ignored (§359.3.e.5)`);
-  if (!item.trigger && !item.ability) s.players[item.owner][item.flow ? "banish" : "trash"].push({ id: item.id, card: item.card, owner: item.owner });   // a Flow spell is banished instead (§829.1.b.1); a trigger or an ability has no card to bin (§377.3.a.1)
+  if (!item.trigger && !item.ability) s.players[item.owner][item.flow ? "banish" : item.recycle ? "deck" : "trash"].push({ id: item.id, card: item.card, owner: item.owner });   // a Flow spell is banished instead (§829.1.b.1); a trigger or an ability has no card to bin (§377.3.a.1)
 }
 
 // "Discard N" (the controller picks the cards from their hand as it resolves; with fewer in hand, as many as they can).
@@ -303,7 +323,7 @@ async function discard(s, players, item, n) {
   const side = item.ctrl, p = s.players[side];
   for (let i = 0; i < n && p.hand.length; i++) {
     const o = await ask(s, players, side, "discard", p.hand.map((c) => ({ id: `x:${c.id}`, label: `${item.card.n}: discard ${c.card.n}`, c })));
-    p.hand.splice(p.hand.indexOf(o.c), 1); p.trash.push({ id: o.c.id, card: o.c.card, owner: side });
+    p.hand.splice(p.hand.indexOf(o.c), 1); p.trash.push({ id: o.c.id, card: o.c.card, owner: side }); item.discType = o.c.card.t;
     log(s, `${who(side)} discards ${o.c.card.n}`);
   }
 }
@@ -386,6 +406,7 @@ function run(s, item, e, t, n, to) {
       }
       break;
     }
+    case "noMove": mod({ noMove: true, until: "turn" }); log(s, `${n}: ${t.card.n} can't be moved this turn`); break;
     case "ready": t.ready = true; break;                                                                     // §416.1.b: already ready, nothing happens
     case "exhaust": t.ready = false; break;                                                                  // §415.1.b
     case "heal": t.damage = 0; break;                                                                        // §419.1

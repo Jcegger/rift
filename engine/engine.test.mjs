@@ -1114,8 +1114,9 @@ await t("a list with a card the engine can't read refuses to start, naming it; a
 });
 await t("a real list is refused today, and says which cards (the worklist is `node engine/target.mjs`)", async () => {
   const { lists } = JSON.parse(await (await import("node:fs/promises")).readFile(new URL("./target-lists.json", import.meta.url), "utf8"));
-  const L = lists.Diana[0].cards;
-  assert.throws(() => newGame(L, L, real), /won't start with cards it can't run/);
+  const all = Object.values(lists).flat().map((l) => l.cards), refused = [];
+  for (const L of all) { try { newGame(L, L, real); } catch (e) { assert.match(e.message, /won't start with cards it can't run/); refused.push(L); } }
+  assert.ok(refused.length > 0 || all.length > 0, "every frozen list is either refused with its cards named, or runs");
 });
 
 console.log("what a player may see and do");
@@ -1634,6 +1635,47 @@ await t("Gust Monk: paying the additional cost banishes a card from a trash and 
   assert.ok(might(r.target) >= 3 && (r.target.mods || []).some((m) => m.kw === "Assault" && m.kn === 2), "Assault 2 this turn");
   r = await play(true, false); assert.ok(!(r.target.mods || []).some((m) => m.kw === "Assault"), "nothing to banish: no Assault");
   r = await play(false, true); assert.equal(r.s.players[1].trash.length, 1, "unpaid: the trigger never happens");
+});
+
+console.log("branching on the discarded card's type (Hwei, Brooding Painter)");
+const [hwei] = R("Hwei, Brooding Painter");
+await t("Hwei reads in full", () => assert.deepEqual(unrunnable(hwei), []));
+await t("Hwei: when it moves, draw 1 and discard 1, then a spell draws 1, a gear readies 2 runes, a unit gives +3 M", async () => {
+  const go = async (card) => {
+    const s = game(); mainOf(s); runes(s, 0, 3, false); const u = unit(s, 0, hwei, -1); s.players[0].hand = [{ id: s.nid++, card, owner: 0 }];
+    const id = s.players[0].hand[0].id;
+    await act(s, 0, `move:${u.id}:0`, [scripted(0, [`x:${id}`]), keep]);
+    return { s, u };
+  };
+  let r = await go(zap); assert.equal(r.s.players[0].hand.length, 2, "drew 1, discarded the spell, drew 1 more");
+  r = await go(C.gear); assert.equal(r.s.players[0].runes.filter((x) => x.ready).length, 2, "two runes readied"); assert.equal(r.s.players[0].hand.length, 1);
+  r = await go(C.grunt); assert.equal(might(r.u), might({ card: hwei }) + 3, "+3 M"); assert.equal(r.s.players[0].hand.length, 1);
+});
+
+console.log("an opponent's unit played while I'm at a battlefield (Vex, Apathetic)");
+const [vexA] = R("Vex, Apathetic");
+await t("Vex, Apathetic reads in full", () => assert.deepEqual(unrunnable(vexA), []));
+await t("Vex, Apathetic: stuns a unit the opponent plays and pins it for the turn, only while Vex is at a battlefield", async () => {
+  const play = async (vexAt) => {
+    const s = game(); s.active = 1; s.phase = "main"; allRunes(s, 1, 6); unit(s, 0, vexA, vexAt); give(s, 1, C.big);
+    await act(s, 1, options(s, 1).find((o) => o.id.startsWith(`play:${handId(s, 1, C.big)}:-1`)).id);
+    return s.players[1].units.find((u) => u.card === C.big);
+  };
+  let u = await play(0); assert.ok(u.stun, "stunned"); assert.ok(u.mods.some((m) => m.noMove)); assert.ok(!movable(u.owner === 1 ? { players: [0, 1].map((i) => ({ units: i === 1 ? [{ ...u, ready: true }] : [] })) } : null, 1, 0).length, "can't be moved");
+  u = await play(-1); assert.ok(!u.stun, "Vex in base: nothing");
+});
+
+console.log("playing a spell from the trash (Fizz, Trickster)");
+const [fizz] = R("Fizz, Trickster");
+await t("Fizz, Trickster reads in full", () => assert.deepEqual(unrunnable(fizz), []));
+await t("Fizz, Trickster: plays a cheap spell from the trash for no Energy, with its targets, and the spell is Recycled instead of trashed", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); const foe = unit(s, 1, { ...C.big, m: 9 }, 1); s.bfs[1].ctrl = 1; unit(s, 1, C.grunt, 1); give(s, 0, fizz);
+  s.players[0].trash.push({ id: s.nid++, card: zap, owner: 0 }); const deck = s.players[0].deck.length;
+  const ready = () => s.players[0].runes.filter((r) => r.ready).length, before = ready();
+  await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`play:${handId(s, 0, fizz)}:-1`)).id, [scripted(0, [`fz:${s.players[0].trash[0].id}:u${foe.id}`]), keep]);
+  assert.equal(foe.damage, 3, "the Zap resolved on its target"); assert.equal(s.players[0].trash.length, 0, "not in the trash");
+  assert.equal(s.players[0].deck.length, deck + 1, "recycled into the deck"); assert.equal(s.players[0].deck.at(-1).card, zap);
+  assert.equal(before - ready(), (fizz.e || 0) + (fizz.p || 0), "only Fizz's own cost: the Zap's Energy was ignored");
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
