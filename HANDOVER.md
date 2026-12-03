@@ -135,6 +135,9 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 ## Decided
 
+- 2026-12-03: agent games run on the personal Pro subscription, never the API (`agent.mjs` refuses to start with an API key in the environment); phase 5 runs one pairing at a time, checking `/usage` between. Why: Jay's call; a Pro window is small and a game is 20-50 calls.
+- 2026-12-03: card coverage stays on Viktor #1, Diana #1 and Ornn #1 until phase 5 is settled; no all-legend card work. Why: phase 5 decides whether reactive play was the cause.
+
 - 2026-12-02: the engine's agent players run `claude -p` on the personal login, Haiku for players and Sonnet for the
   referee-side checks, with a hard `--max-budget-usd` per game, and the first agent game stops to show Jay its real cost,
   time and call count before any batch. Why: rift is personal, and cost is conversation length times calls.
