@@ -116,8 +116,14 @@ export function score(s, side, bf, how) {
 }
 // "When I attack|conquer|hold" (§383.1): each of the side's units at the battlefield with such a trigger puts it on the pending list.
 // A conquer whose point the Final Point rule turned into a draw still is a Conquer (§471.1), so it triggers too.
+// Gear at the battlefield has "When you conquer here" the same way (Concert Poster), and so has the battlefield's own text (Treasure
+// Hoard; its controller is the side that conquered). Deploy gear (§830.1.b): "When an opponent holds here, kill this."
+const KILL_THIS = { effects: [{ op: "killThis" }], slots: [] };
 function ownEvent(s, side, bf, ev) {
   for (const u of unitsAt(s, side, bf)) { const pl = planOf(u.card)?.on?.[ev]; if (pl) s.pending.push({ card: u.card, owner: u.owner, ctrl: side, plan: pl, src: u.id, srcAt: bf }); }
+  for (const g of s.players[side].gear.filter((x) => x.at === bf)) { const pl = planOf(g.card)?.on?.[ev]; if (pl) s.pending.push({ card: g.card, owner: g.owner, ctrl: side, plan: pl, src: g.id, srcAt: bf }); }
+  if (ev === "conquer") { const pl = planOf(s.bfs[bf].card)?.on?.conquer; if (pl) s.pending.push({ card: s.bfs[bf].card, owner: bf, ctrl: side, plan: pl, srcAt: bf }); }
+  if (ev === "hold") for (const g of s.players[other(side)].gear.filter((x) => x.at === bf && /\[Deploy\]/i.test(x.card.x || ""))) s.pending.push({ card: g.card, owner: g.owner, ctrl: g.owner, plan: KILL_THIS, src: g.id, srcAt: bf });
 }
 
 // ── cleanup (§323): repeats until nothing changes ───────────────────────────────────────
@@ -214,12 +220,12 @@ export function options(s, side) {
       continue;
     }
     // Units go to base or a battlefield their side controls (§355.2.a); [Ambush] adds a battlefield where it has units.
-    const places = [-1];
+    const places = t === "Gear" && /\[Deploy\]/i.test(c.card.x || "") ? s.bfs.map((_, i) => i) : [-1];   // §830.1.b.1: Deploy gear goes to any battlefield, and only to one
     if (t === "Unit") s.bfs.forEach((b, i) => {
       if (b.ctrl === side || (/\[Ambush\]/i.test(c.card.x || "") && unitsAt(s, side, i).length)) places.push(i);
     });
     for (const at of places) {
-      const ambushing = at >= 0 && s.bfs[at].ctrl !== side;
+      const ambushing = t === "Unit" && at >= 0 && s.bfs[at].ctrl !== side;
       const tm = timing(c.card, { ambushing });
       if (!timed(tm) || (ambushing && !tm)) continue;
       const to = at === -1 ? "your base" : bfLabel(at);
@@ -301,9 +307,10 @@ export function apply(s, side, o) {
       s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: side, targets: a.targets || [], ...(down ? { from: a.from } : {}) });
       log(s, `${who(side)} plays ${c.card.n}${o.label.slice(`Play ${c.card.n}`.length)}${on ? ` in response to ${on.card.n}` : ""}`);
     } else if (c.card.t === "Gear") {
-      p.gear.push({ id: c.id, card: c.card, owner: side, ready: true }); log(s, `${who(side)} plays ${c.card.n}`);
+      const at = a.at ?? -1;
+      p.gear.push({ id: c.id, card: c.card, owner: side, ready: true, at }); log(s, `${who(side)} plays ${c.card.n}${at >= 0 ? ` to ${s.bfs[at].name}` : ""}`);
       const plan = planOf(c.card);
-      if (plan.effects.length) s.pending.push({ card: c.card, owner: side, ctrl: side, plan });   // "When you play this" (§383.3)
+      if (plan.effects.length) s.pending.push({ card: c.card, owner: side, ctrl: side, plan, src: c.id, srcAt: at });   // "When you play this" (§383.3)
     }
     else {
       const plan = planOf(c.card);

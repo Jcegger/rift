@@ -41,7 +41,7 @@ export function unrunnableIn(list, cat) {
   for (const code of Object.keys(list)) {
     const c = cardOf(cat, code);
     if (!c || c.t === "Rune") continue;
-    const why = c.t === "Battlefield" ? (c.x ? [`reads "${c.x}"`] : []) : unrunnable(c);
+    const why = unrunnable(c);
     if (why.length) out.set(c.n, { name: c.n, why });
   }
   return [...out.values()];
@@ -106,7 +106,7 @@ export function viewFor(s, side) {
   const me = s.players[side], op = s.players[other(side)];
   const unit = (u) => ({ id: u.id, name: u.card.n, might: might(u), damage: u.damage || 0, ready: u.ready, at: u.at, stunned: !!u.stun, buffed: !!u.buff });
   const pub = (p) => ({ score: p.score, handCount: p.hand.length, deckCount: p.deck.length, runes: p.runes.map((r) => ({ id: r.id, d: r.d, ready: r.ready })),
-    runeDeckCount: p.runeDeck.length, units: p.units.map(unit), gear: p.gear.map((g) => ({ id: g.id, name: g.card.n, ready: g.ready })),
+    runeDeckCount: p.runeDeck.length, units: p.units.map(unit), gear: p.gear.map((g) => ({ id: g.id, name: g.card.n, ready: g.ready, at: g.at ?? -1 })),
     trash: p.trash.map((c) => c.card.n), banish: p.banish.map((c) => c.card.n), legend: { name: p.legend.card.n, ready: p.legend.ready },
     champion: p.champ ? p.champ.card.n : null });
   return { side, turn: s.turn, active: s.active, phase: s.phase, victory: VICTORY,

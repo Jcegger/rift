@@ -8,11 +8,11 @@
 //        { op: "recall", target: "friendly-unit-bf" }      recall a friendly unit at a battlefield (§456: not a move)
 //        { op: "counter", target: "spell" }                counter a spell on the chain (§426)
 //        { op: "draw", n }                                 draw n
-import { readSpell, readPermanent } from "./read.mjs";
+import { readSpell, readPermanent, readBattlefield } from "./read.mjs";
 import { draw, log, who } from "./state.mjs";
 import { ask } from "./ask.mjs";
 import { payPlan, pay } from "./turn.mjs";
-import { might, kill, bounce, kwN, arrive } from "./units.mjs";
+import { might, kill, bounce, kwN, arrive, toTrash } from "./units.mjs";
 
 const SYN = {
   "unit-bf": { who: "unit", kind: "unit", side: "any", where: "bf", choose: true },
@@ -31,14 +31,14 @@ export const unrunnable = (card) => { planOf(card); return plans.get(card).why; 
 
 function build(card) {
   const plan = { effects: [], slots: [], abilities: [], why: [] };
-  if (!/^(Spell|Unit|Gear|Legend)$/.test(card.t)) { plan.why.push(`type ${card.t}`); return plan; }
+  if (!/^(Spell|Unit|Gear|Legend|Battlefield)$/.test(card.t)) { plan.why.push(`type ${card.t}`); return plan; }
   if (card.fx) {                                                       // a synthetic test card
     const t = card.fx.target ? SYN[card.fx.target] : null;
     if (t) plan.slots.push(t);
     plan.effects.push({ ...card.fx, target: t, ...(t ? { slot: 0 } : {}) });
     return plan;
   }
-  const { effects, why, enters, extra, death = [], on = {}, watch = [], abilities = [] } = card.t === "Spell" ? readSpell(card) : readPermanent(card);
+  const { effects, why, enters, extra, death = [], on = {}, watch = [], abilities = [] } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
   plan.why.push(...why);
   if (death.length) { plan.death = { effects: [], slots: [] }; slot(plan.death, death); }   // a Deathknell is its own little plan (§808.2: each instance triggers separately)
   for (const [ev, es] of Object.entries(on)) { (plan.on ||= {})[ev] = { effects: [], slots: [] }; slot(plan.on[ev], es); }   // each own-event trigger is its own little plan
@@ -145,6 +145,11 @@ export async function resolve(s, players, item) {
   let ignored = false, declined = false;
   for (const e of plan.effects) {
     if (e.op === "choose") continue;
+    if (e.op === "killThis") {                                          // Deploy (§830.1.b): "When an opponent holds here, kill this"
+      const g = s.players[item.owner].gear, x = g.find((y) => y.id === item.src);
+      if (x) { g.splice(g.indexOf(x), 1); toTrash(s, x); log(s, `${x.card.n} dies`); }
+      continue;
+    }
     if (e.chained && declined) continue;                                // the rest of a "you may …, then …" sentence goes with its first part
     if (e.optional) {                                                   // "you may": the controller decides as it resolves (§383.3.a)
       declined = true;

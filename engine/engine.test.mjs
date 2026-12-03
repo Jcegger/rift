@@ -933,6 +933,37 @@ await t("The Syren: [e1], {T}: a friendly unit at a battlefield goes to its base
   assert.equal(u.at, -1); assert.equal(g.ready, false);
 });
 
+console.log("Deploy gear and \"When you conquer here\" (§830, §383.1)");
+const [poster, hoard] = R("Concert Poster", "Treasure Hoard");
+await t("Deploy (§830.1.b.1): gear goes to any battlefield (enemy-held and open too), and only to one; Concert Poster reads", async () => {
+  assert.deepEqual(unrunnable(poster), [], "Concert Poster reads"); assert.deepEqual(unrunnable(hoard), [], "Treasure Hoard reads");
+  const s = game(); mainOf(s); runes(s, 0, 3); give(s, 0, poster); s.bfs[1].ctrl = 1;
+  const ids = options(s, 0).map((o) => o.id).filter((x) => x.startsWith(`play:${handId(s, 0, poster)}:`));
+  assert.deepEqual(ids.map((x) => x.split(":")[2]).sort(), ["0", "1"], "both battlefields, not base");
+});
+await t("Concert Poster: played to a battlefield, then a conquer there lets its controller pay [e1] for a Recruit in base (§383.1)", async () => {
+  const s = game(); mainOf(s); runes(s, 0, 3); give(s, 0, poster);
+  await act(s, 0, `play:${handId(s, 0, poster)}:0`, [scripted(0, ["no"]), keep]);
+  const g = s.players[0].gear.find((x) => x.card === poster); assert.equal(g.at, 0, "at the battlefield, not recalled (§830.1.b.3)");
+  assert.equal(viewFor(s, 0).me.gear[0].at, 0);
+  const u = unit(s, 0, C.grunt, -1); const before = s.players[0].units.length;
+  await act(s, 0, `move:${u.id}:0`, [scripted(0, ["yes"]), keep]);
+  assert.ok(s.log.some((e) => /Concert Poster triggers/.test(e.text)), "triggered on the conquer");
+  assert.equal(s.players[0].units.length, before + 1, "a Recruit entered"); assert.equal(s.players[0].units.at(-1).at, -1, "in base");
+});
+await t("Deploy: when an opponent holds here, kill this (§830.1.b); a hold by its own side doesn't", async () => {
+  const s = game(); s.bfs[0].ctrl = 1; const g = { id: s.nid++, card: poster, owner: 0, ready: true, at: 0 }; s.players[0].gear.push(g);
+  score(s, 1, 0, "hold"); const { runChain, settle: st } = await import("./turn.mjs"); await runChain(s, [keep, keep]);
+  assert.ok(!s.players[0].gear.includes(g), "killed"); assert.ok(s.players[0].trash.some((c) => c.card === poster), "to its owner's trash");
+  const r = game(); r.bfs[0].ctrl = 0; r.players[0].gear.push({ id: r.nid++, card: poster, owner: 0, ready: true, at: 0 });
+  score(r, 0, 0, "hold"); await runChain(r, [keep, keep]); assert.equal(r.players[0].gear.length, 1, "its own hold leaves it");
+});
+await t("Treasure Hoard: the side that conquers it may pay [e1] for an exhausted Gold (§383.1)", async () => {
+  const s = game(); mainOf(s); runes(s, 0, 1); s.bfs[0].card = hoard; const u = unit(s, 0, C.grunt, -1);
+  await act(s, 0, `move:${u.id}:0`, [scripted(0, ["yes"]), keep]);
+  const gold = s.players[0].gear.find((x) => x.card.n === "Gold"); assert.ok(gold, "a Gold"); assert.equal(gold.ready, false);
+});
+
 console.log("the gate: a game refuses to start with a card it can't run");
 await t("a list with a card the engine can't read refuses to start, naming it; allowPartial lets a test through", () => {
   const odd = U("Oddity", "Whenever the moon is full, win."); cat.BY.set(odd.c, odd);

@@ -125,7 +125,7 @@ export function readSpell(card) {
 //   additional cost  "You may pay [eN]/{D} as an additional cost to play me." with "When you play me, if you paid the additional cost, …"
 //   play trigger on gear: "When you play this, <sentence>"
 // Anything else (Equip, Deathknell, statics, "you may", conditions) makes the card unrunnable.
-const RUN_KW = /^(Reaction|Action|Ambush|Tank|Backline|Assault|Shield|Temporary|Accelerate|Deflect|Ganking|Hidden)$/i;
+const RUN_KW = /^(Reaction|Action|Ambush|Tank|Backline|Assault|Shield|Temporary|Accelerate|Deflect|Ganking|Hidden|Deploy)$/i;
 const KW_LINE = /^\[([A-Za-z'-]+)(?: \d+)?\](?:,\s*\[([A-Za-z'-]+)(?: \d+)?\])*$/;
 const kwNames = (text) => [...text.matchAll(/\[([A-Za-z'-]+)(?: \d+)?\]/g)].map((m) => m[1]);
 
@@ -137,7 +137,7 @@ export function readPermanent(card) {
     if (sn.reminderOnly) continue;
     const text = sn.text;
     if (KW_LINE.test(text)) {
-      const bad = kwNames(text).filter((k) => !RUN_KW.test(k));
+      const bad = kwNames(text).filter((k) => !RUN_KW.test(k) || (/^Deploy$/i.test(k) && card.t !== "Gear"));
       if (bad.length) out.why.push(`keyword [${bad[0]}]`);
       continue;
     }
@@ -182,12 +182,32 @@ export function readPermanent(card) {
     const last = out.abilities.at(-1), only = ADD_ONLY.find(([re]) => re.test(text));
     if (only && last?.add && !last.add.only) { last.add.only = only[1]; continue; }   // the restriction sentence after an Add (rulings 9.3)
     if (card.t === "Unit" && /^I enter ready\.$/i.test(text)) { out.enters = "ready"; continue; }
+    // Gear: "When you play this[ or when you conquer here], <effect>" (§383.3, §383.1); "When you conquer here, <effect>" alone is `on.conquer`
+    const gc = card.t === "Gear" && /^When you (play this or when you conquer|conquer) here, (.+)$/i.exec(text);
+    if (gc) {
+      const got = clauses(gc[2].replace(/\.$/, ""));
+      if (!got) { out.why.push(`reads "${text}"`); continue; }
+      (out.on.conquer ||= []).push(...got);
+      if (/play/i.test(gc[1])) out.effects.push(...got);
+      continue;
+    }
     const tr = card.t === "Legend" ? null : (card.t === "Gear" ? /^When you play this, (.+)$/i : /^When you play me, (.+)$/i).exec(text);
     const got = tr && clauses(tr[1].replace(/\.$/, ""));
     if (!got) { out.why.push(`reads "${text}"`); continue; }
     out.effects.push(...got);
   }
   if (out.effects.some((e) => e.ifPaid) && out.effects.some((e) => !e.ifPaid)) out.why.push("a play trigger that is partly conditional on the additional cost");
+  return out;
+}
+
+// A battlefield's text: "When you conquer here, <effect>" (§383.1); its controller is the side that conquered.
+export function readBattlefield(card) {
+  const out = { effects: [], on: {}, why: [] };
+  for (const sn of sentencesOf(card)) {
+    if (sn.reminderOnly) continue;
+    const m = /^When you conquer here, (.+)$/i.exec(sn.text), got = m && clauses(m[1].replace(/\.$/, ""));
+    if (got) (out.on.conquer ||= []).push(...got); else out.why.push(`reads "${sn.text}"`);
+  }
   return out;
 }
 
