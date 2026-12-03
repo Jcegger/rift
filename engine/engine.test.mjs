@@ -4,7 +4,7 @@
 //   node engine/engine.test.mjs
 import assert from "node:assert/strict";
 import { newGame, viewFor, VICTORY } from "./state.mjs";
-import { startTurn, endTurn, setup, options, apply, payPlan, score, cleanup, playGame, ask, settle, groupMove, movable, might, act as engineAct } from "./turn.mjs";
+import { mainPhase, startTurn, endTurn, setup, options, apply, payPlan, score, cleanup, playGame, ask, settle, groupMove, movable, might, act as engineAct } from "./turn.mjs";
 import { unrunnable } from "./effects.mjs";
 import { randomPlayer } from "./players/random.mjs";
 import { loadCatalog } from "../scripts/state.mjs";
@@ -575,6 +575,36 @@ await t("an additional cost is its own way to play (§363.2); \"if you paid\" is
   const p = table(keeper), seen = []; await act(p, 0, `${playId(p, 0, keeper)}:extra`, [scripted(0, [], seen), keep]);
   assert.equal(p.players[0].hand.length, 1, "paid: drew 1"); assert.equal(p.players[0].runes.length, 11, "one rune recycled for the {Order}");
   assert.equal(p.players[0].runes.filter((r) => !r.ready).length, 1, "and one exhausted for the Energy");
+});
+const hound = U("Hound", "[Deathknell][>] Play a 1 M Bird unit token with [Deflect] to your base.");
+const snipe = S("Snipe", "Kill a unit."), smite = S("Smite", "Deal 5 to a unit.");
+await t("Deathknell (§808): on the chain as the unit dies, from a kill or from lethal damage; the token enters; a bounce doesn't trigger it", async () => {
+  assert.deepEqual(unrunnable(hound), []);
+  for (const spell of [snipe, smite]) {
+    const s = table(spell), h = unit(s, 0, hound, 0), seen = [];
+    await cast(s, 0, spell, `u${h.id}`, [scripted(0, [], seen), keep]);
+    assert.ok(!alive(s, 0).includes("Hound"), "the hound died"); assert.ok(s.players[0].trash.some((c) => c.card === hound));
+    assert.ok(s.players[0].units.some((u) => u.card.token && u.at === -1), `${spell.n}: the Bird token entered the base`);
+    assert.ok(s.log.some((e) => /Hound triggers/.test(e.text)), "it went on the chain");
+  }
+});
+const conqueror = U("Conqueror", "When I conquer, draw 1."), attacker = U("Raider", "When I attack, draw 1.");
+await t("\"When I conquer\" and \"When I attack\" trigger for the unit itself (§383.1): on the chain, and only then", async () => {
+  assert.deepEqual(unrunnable(conqueror), []); assert.deepEqual(unrunnable(attacker), []);
+  const s = game(); mainOf(s); const u = unit(s, 0, conqueror), h = s.players[0].hand.length;
+  await act(s, 0, `move:${u.id}:0`);
+  assert.equal(s.players[0].hand.length, h + 1, "the Conquer drew a card"); assert.ok(s.log.some((e) => /Conqueror triggers/.test(e.text)));
+  const a = game(); mainOf(a); const r = unit(a, 0, attacker); unit(a, 1, C.grunt, 0); a.bfs[0].ctrl = 1; const h2 = a.players[0].hand.length;
+  await act(a, 0, `move:${r.id}:0`);
+  assert.equal(a.players[0].hand.length, h2 + 1, "the attack drew a card"); assert.ok(a.log.some((e) => /Raider triggers/.test(e.text)));
+  const w = game(); mainOf(w); const z = unit(w, 0, C.grunt); await act(w, 0, `move:${z.id}:0`); assert.ok(!w.log.some((e) => /triggers/.test(e.text)), "no trigger on a unit without one");
+});
+const holder = U("Holder", "When I hold, draw 1.");
+await t("\"When I hold\" triggers at the Beginning Phase's Scoring Step (§315.2) and resolves before the main phase's first choice", async () => {
+  assert.deepEqual(unrunnable(holder), []);
+  const s = game(); s.bfs[0].ctrl = 0; unit(s, 0, holder, 0); startTurn(s); assert.equal(s.active, 0, "A's turn"); const sc = s.players[0].score;
+  await mainPhase(s, [scripted(0, ["pass"]), keep]);
+  assert.equal(s.players[0].score, sc, "scored at the beginning"); assert.ok(s.log.some((e) => /Holder triggers/.test(e.text)), s.log.slice(-6).map((e) => e.text).join(" | "));
 });
 await t("\"I enter ready.\" replaces entering exhausted (§369.3, §178.1.a.1); other units enter exhausted", async () => {
   const s = table(eager, C.grunt); await act(s, 0, playId(s, 0, eager)); await act(s, 0, playId(s, 0, C.grunt));

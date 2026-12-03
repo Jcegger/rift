@@ -23,6 +23,7 @@ export function target(text) {
   const g = G.exec(text.trim());
   if (g) return { who: "group", kind: "unit", side: (g[2] || "any ").trim().toLowerCase(), where: !g[3] ? "any" : /battlefield/i.test(g[3]) ? "bf" : "base",
     upTo: g[1] ? (/^\d+$/.test(g[1]) ? Number(g[1]) : COUNT[g[1].toLowerCase()]) : Infinity };
+  text = text.trim().replace(/^(enemy|friendly) units\b/i, "all $1 units");   // "give enemy units -3 M" is all of them
   const m = T.exec(text.trim());
   if (!m) return null;
   const each = !/^(?:a|an) /i.test(text.trim());
@@ -118,6 +119,8 @@ export function readSpell(card) {
 //   enters      "I enter ready." (§369.3: a replacement effect on how the unit enters; §805.6 is the same event for Accelerate)
 //   play trigger  "When you play me, <sentence>": the sentence is read as a spell's is (§383.3: it goes on the chain when it triggers)
 //   ability     an activated ability, "COST: EFFECT" (`readAbility`, below), and the restriction sentence after an Add
+//   own-event triggers  "When I attack|conquer|hold, <effect>" (and "When you play me or I attack, <effect>"): `on`
+//   deathknell  "[Deathknell][>] <spell sentence>" on a unit (§808)
 //   additional cost  "You may pay [eN]/{D} as an additional cost to play me." with "When you play me, if you paid the additional cost, …"
 //   play trigger on gear: "When you play this, <sentence>"
 // Anything else (Equip, Deathknell, statics, "you may", conditions) makes the card unrunnable.
@@ -128,7 +131,7 @@ const kwNames = (text) => [...text.matchAll(/\[([A-Za-z'-]+)(?: \d+)?\]/g)].map(
 // → { effects, enters, abilities, why }: `effects` are the play trigger's (a trigger's targets are chosen when it goes on the
 // chain, §355.5.b); `abilities` are its activated abilities (`readAbility`). A Legend is read the same way: abilities only.
 export function readPermanent(card) {
-  const out = { effects: [], enters: null, extra: null, abilities: [], why: [] };
+  const out = { effects: [], enters: null, extra: null, death: [], on: {}, abilities: [], why: [] };
   for (const sn of sentencesOf(card)) {
     if (sn.reminderOnly) continue;
     const text = sn.text;
@@ -148,6 +151,22 @@ export function readPermanent(card) {
     if (paid) {
       const got = clauses(paid[1].replace(/\.$/, ""));
       if (!got || !card.x.includes("as an additional cost")) out.why.push(`reads "${text}"`); else out.effects.push(...got.map((e) => ({ ...e, ifPaid: true })));
+      continue;
+    }
+    // "[Deathknell][>] <effect>" (§808): "when I die, <effect>", on the chain before the unit reaches the trash (§808.1.d.2)
+    const dk = /^\[Deathknell\]\[>\] (.+)$/i.exec(text);
+    if (dk) {
+      const got = card.t === "Unit" && clauses(dk[1].replace(/\.$/, ""));
+      if (got) out.death.push(...got); else out.why.push(`reads "${text}"`);
+      continue;
+    }
+    // "When I attack|conquer|hold, <effect>" (§383.1): a trigger of the unit's own event; "When you play me or I attack, <effect>" is both
+    const ev = card.t === "Unit" && /^When (?:(you play me or I) (attack)|I (attack|conquer|hold)), (.+)$/i.exec(text);
+    if (ev) {
+      const got = clauses(ev[4].replace(/\.$/, ""));
+      if (!got) { out.why.push(`reads "${text}"`); continue; }
+      (out.on[(ev[2] || ev[3]).toLowerCase()] ||= []).push(...got);
+      if (ev[1]) out.effects.push(...got);
       continue;
     }
     const ab = readAbility(text);

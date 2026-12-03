@@ -107,11 +107,17 @@ export function score(s, side, bf, how) {
   const p = s.players[side];
   if (how === "conquer" && p.score >= VICTORY - 1) {                 // §473.1.b: the Final Point by Conquer is gated
     const rest = s.bfs.map((_, i) => i).filter((i) => i !== bf);
-    if (!rest.every((i) => s.scored[side][i])) { draw(s, side, 1); log(s, `${who(side)} conquers ${s.bfs[bf].name} at ${p.score}: the gate is shut, draws a card`); return "draw"; }
+    if (!rest.every((i) => s.scored[side][i])) { draw(s, side, 1); log(s, `${who(side)} conquers ${s.bfs[bf].name} at ${p.score}: the gate is shut, draws a card`); ownEvent(s, side, bf, how); return "draw"; }
   }
   p.score += 1;
   log(s, `${who(side)} ${how === "hold" ? "holds" : "conquers"} ${s.bfs[bf].name}: ${p.score}`);
+  ownEvent(s, side, bf, how);
   return "point";
+}
+// "When I attack|conquer|hold" (§383.1): each of the side's units at the battlefield with such a trigger puts it on the pending list.
+// A conquer whose point the Final Point rule turned into a draw still is a Conquer (§471.1), so it triggers too.
+function ownEvent(s, side, bf, ev) {
+  for (const u of unitsAt(s, side, bf)) { const pl = planOf(u.card)?.on?.[ev]; if (pl) s.pending.push({ card: u.card, owner: u.owner, ctrl: side, plan: pl, src: u.id, srcAt: bf }); }
 }
 
 // ── cleanup (§323): repeats until nothing changes ───────────────────────────────────────
@@ -169,6 +175,7 @@ function beginCombat(s, bf) {                                         // §466.2
   const att = s.bfs[bf].contested;
   s.combat = { bf, attacker: att, defender: other(att) };
   s.bfs[bf].stagedCombat = false;
+  ownEvent(s, att, bf, "attack");                                     // "When I attack": each attacker's trigger (§466.2.c)
 }
 
 // ── timing (§308.1.a): what a permanent may be played into a showdown ─────────────────────
@@ -425,6 +432,7 @@ export async function showdown(s, players, bf) {
   }
   log(s, `the showdown at ${b.name} closes`);
   cleanup(s);
+  await runChain(s, players);                                         // a Conquer's triggers (§383.1) go on the chain now
 }
 
 // ── combat after its showdown (§467–468) ────────────────────────────────────────────────
@@ -475,6 +483,7 @@ async function combatSteps(s, players, bf) {
   expire(s, "combat");                                                 // "this combat" effects end with it
   log(s, `combat at ${b.name} ends: ${result}`);
   cleanup(s);
+  await runChain(s, players);                                         // the Conquer or deaths of the combat trigger now
 }
 
 // ── phases ──────────────────────────────────────────────────────────────────────────────
@@ -507,6 +516,7 @@ export function endTurn(s) {
 
 export async function mainPhase(s, players) {
   const side = s.active;
+  await runChain(s, players);                                         // triggers of the Beginning Phase's Holds (§383.1)
   for (let guard = 0; guard < 200 && s.winner == null; guard++) {
     let o = await ask(s, players, side, "main", options(s, side));
     if (o.id === "pass") return;

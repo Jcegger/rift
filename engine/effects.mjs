@@ -38,8 +38,10 @@ function build(card) {
     plan.effects.push({ ...card.fx, target: t, ...(t ? { slot: 0 } : {}) });
     return plan;
   }
-  const { effects, why, enters, extra, abilities = [] } = card.t === "Spell" ? readSpell(card) : readPermanent(card);
+  const { effects, why, enters, extra, death = [], on = {}, abilities = [] } = card.t === "Spell" ? readSpell(card) : readPermanent(card);
   plan.why.push(...why);
+  if (death.length) { plan.death = { effects: [], slots: [] }; slot(plan.death, death); }   // a Deathknell is its own little plan (§808.2: each instance triggers separately)
+  for (const [ev, es] of Object.entries(on)) { (plan.on ||= {})[ev] = { effects: [], slots: [] }; slot(plan.on[ev], es); }   // each own-event trigger is its own little plan
   if (extra) plan.extra = extra;                                       // an optional additional cost to play (§363.2)
   if (enters) plan.enters = enters;                                    // a permanent's "I enter ready"; its effects are its play trigger's
   slot(plan, effects);

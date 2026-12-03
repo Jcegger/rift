@@ -1,6 +1,7 @@
 // What a unit is right now: its Might and keywords, and how it leaves the board. Shared by turn.mjs (combat, cleanup) and
 // effects.mjs (what spells do to units), so neither imports the other for these.
 import { log } from "./state.mjs";
+import { planOf } from "./effects.mjs";
 
 // A unit carries three kinds of state beyond the card (phase 3 slice 1):
 //   u.stun   §424: a binary state; a Stunned unit adds no Might to combat damage (§424.1.b) and loses it at end of turn (§424.1.a.2)
@@ -29,7 +30,8 @@ export const strike = (u) => (u.stun ? 0 : might(u));
 export function toTrash(s, x) { if (!x.card.token) s.players[x.owner].trash.push({ id: x.id, card: x.card, owner: x.owner }); }
 
 export function kill(s, u) {
-  const p = s.players[u.owner];
+  const p = s.players[u.owner], dk = planOf(u.card)?.death;
+  if (dk) s.pending.push({ card: u.card, owner: u.owner, ctrl: u.owner, plan: dk, src: u.id, srcAt: u.at });   // §808.1.d.2: on the chain before the card reaches the trash, from where it died (§808.1.d.3)
   p.units.splice(p.units.indexOf(u), 1);
   toTrash(s, u);
   log(s, `${u.card.n} dies`);
