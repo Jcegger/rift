@@ -32,6 +32,12 @@ export function toTrash(s, x) { if (!x.card.token) s.players[x.owner].trash.push
 export function kill(s, u) {
   const p = s.players[u.owner], dk = planOf(u.card)?.death;
   if (dk) s.pending.push({ card: u.card, owner: u.owner, ctrl: u.owner, plan: dk, src: u.id, srcAt: u.at });   // §808.1.d.2: on the chain before the card reaches the trash, from where it died (§808.1.d.3)
+  // "When another unit you control dies" (§383.2.c.2): a watcher still on the board right after triggers; one that dies in the same
+  // cleanup (lethal damage marked on it too) does not.
+  for (const w of p.units) {
+    if (w === u || (w.damage > 0 && w.damage >= might(w))) continue;
+    for (const x of planOf(w.card)?.watch || []) if (x.ev === "die" && !(x.nonRecruit && (u.card.g || []).includes("Recruit"))) s.pending.push({ card: w.card, owner: w.owner, ctrl: w.owner, plan: x.plan, src: w.id, srcAt: w.at });
+  }
   p.units.splice(p.units.indexOf(u), 1);
   toTrash(s, u);
   log(s, `${u.card.n} dies`);

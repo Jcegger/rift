@@ -606,6 +606,17 @@ await t("\"When I hold\" triggers at the Beginning Phase's Scoring Step (§315.2
   await mainPhase(s, [scripted(0, ["pass"]), keep]);
   assert.equal(s.players[0].score, sc, "scored at the beginning"); assert.ok(s.log.some((e) => /Holder triggers/.test(e.text)), s.log.slice(-6).map((e) => e.text).join(" | "));
 });
+const leader = U("Leader", "When another non-Recruit unit you control dies, play a 1 M Recruit unit token into your base.");
+await t("\"When another non-Recruit unit you control dies\" (§383.2.c.2): triggers for a watcher left on the board; not for a Recruit, not when the watcher dies too", async () => {
+  assert.deepEqual(unrunnable(leader), []);
+  const toks = (s) => s.players[0].units.filter((u) => u.card.token).length;
+  const s = table(snipe); unit(s, 0, leader, 0); const v = unit(s, 0, C.grunt, 0);
+  await cast(s, 0, snipe, `u${v.id}`); assert.equal(toks(s), 1, "a Recruit entered");
+  const r = table(snipe); unit(r, 0, leader, 0); const k = unit(r, 0, C.grunt, 0); k.card = { ...k.card, g: ["Recruit"] };
+  await cast(r, 0, snipe, `u${k.id}`); assert.equal(toks(r), 0, "a Recruit dying doesn't trigger it");
+  const b = table(smite); const l2 = unit(b, 0, leader, 0), w = unit(b, 0, C.grunt, 0); l2.damage = 9;
+  await cast(b, 0, smite, `u${w.id}`); assert.equal(toks(b), 0, "the watcher died in the same cleanup");
+});
 await t("\"I enter ready.\" replaces entering exhausted (§369.3, §178.1.a.1); other units enter exhausted", async () => {
   const s = table(eager, C.grunt); await act(s, 0, playId(s, 0, eager)); await act(s, 0, playId(s, 0, C.grunt));
   assert.equal(s.players[0].units.find((u) => u.card === eager).ready, true); assert.equal(s.players[0].units.find((u) => u.card === C.grunt).ready, false);

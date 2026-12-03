@@ -120,6 +120,7 @@ export function readSpell(card) {
 //   play trigger  "When you play me, <sentence>": the sentence is read as a spell's is (§383.3: it goes on the chain when it triggers)
 //   ability     an activated ability, "COST: EFFECT" (`readAbility`, below), and the restriction sentence after an Add
 //   own-event triggers  "When I attack|conquer|hold, <effect>" (and "When you play me or I attack, <effect>"): `on`
+//   watchers    "When another [non-Recruit] unit you control dies, <effect>": `watch`
 //   deathknell  "[Deathknell][>] <spell sentence>" on a unit (§808)
 //   additional cost  "You may pay [eN]/{D} as an additional cost to play me." with "When you play me, if you paid the additional cost, …"
 //   play trigger on gear: "When you play this, <sentence>"
@@ -131,7 +132,7 @@ const kwNames = (text) => [...text.matchAll(/\[([A-Za-z'-]+)(?: \d+)?\]/g)].map(
 // → { effects, enters, abilities, why }: `effects` are the play trigger's (a trigger's targets are chosen when it goes on the
 // chain, §355.5.b); `abilities` are its activated abilities (`readAbility`). A Legend is read the same way: abilities only.
 export function readPermanent(card) {
-  const out = { effects: [], enters: null, extra: null, death: [], on: {}, abilities: [], why: [] };
+  const out = { effects: [], enters: null, extra: null, death: [], on: {}, watch: [], abilities: [], why: [] };
   for (const sn of sentencesOf(card)) {
     if (sn.reminderOnly) continue;
     const text = sn.text;
@@ -167,6 +168,13 @@ export function readPermanent(card) {
       if (!got) { out.why.push(`reads "${text}"`); continue; }
       (out.on[(ev[2] || ev[3]).toLowerCase()] ||= []).push(...got);
       if (ev[1]) out.effects.push(...got);
+      continue;
+    }
+    // "When another [non-Recruit] unit you control dies, <effect>" (§383.2.c.2): a watcher on the board, not the dying unit's own trigger
+    const wd = card.t === "Unit" && /^When another (non-Recruit )?unit you control dies, (.+)$/i.exec(text);
+    if (wd) {
+      const got = clauses(wd[2].replace(/\.$/, ""));
+      if (got) out.watch.push({ ev: "die", nonRecruit: !!wd[1], effects: got }); else out.why.push(`reads "${text}"`);
       continue;
     }
     const ab = readAbility(text);
