@@ -245,8 +245,9 @@ export function readPermanent(card) {
     }
     // "[Deathknell][>] <effect>" (§808): "when I die, <effect>", on the chain before the unit reaches the trash (§808.1.d.2)
     const dk = /^\[Deathknell\]\[>\] (.+)$/i.exec(text);
+    if (dk && card.t === "Gear" && /^Repeat this gear's play effect\.?$/i.test(dk[1])) { out.repeatPlay = true; continue; }   // its play effect again, as a Deathknell (Sprite Fountain)
     if (dk) {
-      const got = card.t === "Unit" && clauses(dk[1].replace(/\.$/, ""));
+      const got = (card.t === "Unit" || card.t === "Gear") && clauses(dk[1].replace(/\.$/, ""));
       if (got) out.death.push(...got); else out.why.push(`reads "${text}"`);
       continue;
     }
@@ -293,6 +294,7 @@ export function readPermanent(card) {
     if (!got) { out.why.push(`reads "${text}"`); continue; }
     out.effects.push(...got);
   }
+  if (out.repeatPlay) { if (out.effects.length) out.death.push(...out.effects); else out.why.push("repeats a play effect it hasn't got"); }
   if (out.effects.some((e) => e.ifPaid) && out.effects.some((e) => !e.ifPaid)) out.why.push("a play trigger that is partly conditional on the additional cost");
   return out;
 }

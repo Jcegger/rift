@@ -7,7 +7,7 @@ import { VICTORY, other, unitsAt, log, draw, who } from "./state.mjs";
 import { next, shuffle } from "./rng.mjs";
 import { planOf, targetsFor, resolve } from "./effects.mjs";
 import { ask } from "./ask.mjs";
-import { might, strike, kill, hasKw, expire, arrive, toTrash, refreshStatics, trigger } from "./units.mjs";
+import { might, strike, kill, hasKw, expire, arrive, toTrash, refreshStatics, trigger, killGear } from "./units.mjs";
 const ANY = "rainbow";
 const HIDDEN = /(^|\n)\s*\[Hidden\]/i;
 export { ask, might, kill };
@@ -530,6 +530,7 @@ export function startTurn(s) {
   s.phase = "awaken";                                                 // §315.1.b: ready everything
   for (const x of [...p.units, ...p.gear, ...p.runes, p.legend]) x.ready = true;
   s.phase = "beginning";                                              // §315.2: Temporary dies first, then the Scoring Step (Holds)
+  for (const g of p.gear.filter((x) => hasKw(x, "Temporary"))) killGear(s, g);   // printed [Temporary] gear (Sprite Fountain) too; its Deathknell goes on the pending list
   for (const u of p.units.filter((x) => hasKw(x, "Temporary"))) { p.units.splice(p.units.indexOf(u), 1); toTrash(s, u); log(s, `${u.card.n} (Temporary) dies`); }
   cleanup(s);
   s.bfs.forEach((b, i) => { if (b.ctrl === side) score(s, side, i, "hold"); });
@@ -601,6 +602,7 @@ export async function playGame(s, players, { maxTurns = 60 } = {}) {
   while (s.winner == null && s.turn < maxTurns) {
     startTurn(s);
     if (s.winner != null) break;
+    if (s.pending.length) await runChain(s, players);                  // Deathknells from the Beginning Phase (§808)
     await mainPhase(s, players);
     if (s.winner != null) break;
     endTurn(s);

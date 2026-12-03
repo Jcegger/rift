@@ -13,7 +13,7 @@ import { draw, log, who } from "./state.mjs";
 import { ask } from "./ask.mjs";
 import { shuffle } from "./rng.mjs";
 import { payPlan, pay, onMoved } from "./turn.mjs";
-import { might, kill, bounce, kwN, arrive, toTrash, attach, refreshStatics, trigger } from "./units.mjs";
+import { might, kill, bounce, kwN, arrive, toTrash, attach, refreshStatics, trigger, killGear } from "./units.mjs";
 
 const SYN = {
   "unit-bf": { who: "unit", kind: "unit", side: "any", where: "bf", choose: true },
@@ -167,7 +167,7 @@ export async function resolve(s, players, item) {
         const p = s.players[side], pool = e.kind === "units" ? p.units : p.gear;
         if (!pool.length) continue;
         const pick = pool.length === 1 ? pool[0] : (await ask(s, players, side, "edict", pool.map((x) => ({ id: `k:${x.id}`, label: `${n}: kill ${who(x.owner)}'s ${x.card.n} (${x.id})`, obj: x })))).obj;
-        if (e.kind === "units") kill(s, pick); else { pool.splice(pool.indexOf(pick), 1); toTrash(s, pick); log(s, `${pick.card.n} dies`); }
+        if (e.kind === "units") kill(s, pick); else killGear(s, pick);
       }
       continue;
     }
@@ -275,7 +275,7 @@ function run(s, item, e, t, n, to) {
     case "disempower": if (t.emp) { t.emp = false; log(s, `${n} disempowers ${t.card.n}`); } break;           // §443
     case "damage": t.damage = (t.damage || 0) + e.n; log(s, `${n} deals ${e.n} to ${t.card.n}`); if (e.n > 0) trigger(s, "damage", t); break;       // §418.1.b, §418.1.e
     case "kill":
-      if (t.card.t === "Gear") { const g = s.players[t.owner].gear; g.splice(g.indexOf(t), 1); toTrash(s, t); log(s, `${n} kills ${t.card.n}`); }   // §429: a gear dies like a unit does (§718.1: an Equipment lets go)
+      if (t.card.t === "Gear") killGear(s, t);                                                         // §429: a gear dies like a unit does
       else kill(s, t);
       break;
     case "drawCtrl": draw(s, t.owner, e.n); log(s, `${n}: ${who(t.owner)} draws ${e.n}`); break;     // "Its controller draws N": the unit's controller, even if it just died

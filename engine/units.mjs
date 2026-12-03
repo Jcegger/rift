@@ -7,10 +7,14 @@ import { planOf } from "./effects.mjs";
 //   u.stun   §424: a binary state; a Stunned unit adds no Might to combat damage (§424.1.b) and loses it at end of turn (§424.1.a.2)
 //   u.buff   §427, §702: one counter at most (§427.1.b.1, §702.3), worth +1 Might (§703); gone when the unit leaves play (§705)
 //   u.mods   [{ n?, kw?, kn?, until: "turn" | "combat" | "lasting" }]: Might and keyword grants, each with its own expiry
-export const kwValue = (text, kw) => { let n = 0; for (const m of (text || "").matchAll(new RegExp(`\\[${kw}(?:\\s+(\\d+))?\\]`, "gi"))) n += m[1] ? +m[1] : 1; return n; };
+// Only a keyword line counts: a line of nothing but bracketed keywords, with or without reminder text. A keyword named inside another
+// sentence ("play a Sprite token with [Temporary]", "give it [Assault 2]") is something that sentence gives, not a printed keyword.
+const KW_LINE = /^\s*(?:\[[A-Za-z'-]+(?: \d+)?\](?:,\s*)?)+(?:\s*\(.*\))?\s*$/;
+const kwLines = (text) => (text || "").split("\n").filter((l) => KW_LINE.test(l)).join("\n");
+export const kwValue = (text, kw) => { let n = 0; for (const m of kwLines(text).matchAll(new RegExp(`\\[${kw}(?:\\s+(\\d+))?\\]`, "gi"))) n += m[1] ? +m[1] : 1; return n; };
 
 // A keyword the unit has: printed on the card, or granted by an effect still running.
-export const hasKw = (u, kw) => new RegExp(`\\[${kw}(?:\\s+\\d+)?\\]`, "i").test(u.card.x || "") || (u.mods || []).some((m) => m.kw && m.kw.toLowerCase() === kw.toLowerCase());
+export const hasKw = (u, kw) => new RegExp(`\\[${kw}(?:\\s+\\d+)?\\]`, "i").test(kwLines(u.card.x)) || (u.mods || []).some((m) => m.kw && m.kw.toLowerCase() === kw.toLowerCase());
 export const kwN = (u, kw) => kwValue(u.card.x, kw) + (u.mods || []).filter((m) => m.kw && m.kw.toLowerCase() === kw.toLowerCase()).reduce((n, m) => n + (m.kn ?? 1), 0);
 
 // Might now: printed, plus Buff (§703) and every Might grant, plus [Assault X] while an attacker (§807.1.c) and [Shield X]
@@ -79,6 +83,16 @@ export function kill(s, u) {
   p.units.splice(p.units.indexOf(u), 1);
   toTrash(s, u);
   log(s, `${u.card.n} dies`);
+}
+
+// A gear dies: a Deathknell on it triggers from where it was (§808), and it goes to its owner's trash (a token ceases to exist, §186.1;
+// an Equipment lets go of its unit, §718.1). Printed [Temporary] gear and "kill a gear" end here.
+export function killGear(s, g) {
+  const dk = planOf(g.card)?.death, gs = s.players[g.owner].gear;
+  if (dk) s.pending.push({ card: g.card, owner: g.owner, ctrl: g.owner, plan: dk, src: g.id, srcAt: g.at ?? -1 });
+  gs.splice(gs.indexOf(g), 1);
+  toTrash(s, g);
+  log(s, `${g.card.n} dies`);
 }
 
 // Back to its owner's hand: a new object, so a new id (§359.3.e.4); its buff and grants stay behind (§705). A token ceases to exist (§186.1).

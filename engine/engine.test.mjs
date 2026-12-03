@@ -4,7 +4,7 @@
 //   node engine/engine.test.mjs
 import assert from "node:assert/strict";
 import { newGame, viewFor, VICTORY } from "./state.mjs";
-import { mainPhase, startTurn, endTurn, setup, options, apply, payPlan, score, cleanup, playGame, ask, settle, groupMove, movable, might, act as engineAct } from "./turn.mjs";
+import { mainPhase, startTurn, endTurn, setup, options, apply, payPlan, score, cleanup, playGame, ask, settle, groupMove, movable, might, runChain, act as engineAct } from "./turn.mjs";
 import { unrunnable } from "./effects.mjs";
 import { expire } from "./units.mjs";
 import { randomPlayer } from "./players/random.mjs";
@@ -1341,6 +1341,21 @@ await t("Salvage: kills a chosen gear (either side's) and draws 1; with no gear 
   assert.ok(!s.players[1].gear.includes(theirs)); assert.ok(s.players[1].trash.some((c) => c.card === C.gear)); assert.equal(s.players[0].hand.length, hand - 1 + 1, "cast one, drew one");
   await act(s, 0, castOpts(s, 0, salvage).find((o) => o.label.includes("no gear") || o.label.includes(`(${mine.id})`) === false).id);
   assert.ok(s.players[0].gear.includes(mine), "chose no gear: kept");
+});
+
+console.log("printed [Temporary] gear dies at the Beginning Phase, and a gear's Deathknell triggers (Sprite Fountain)");
+const [spriteFountain] = R("Sprite Fountain");
+await t("Sprite Fountain reads in full", () => assert.deepEqual(unrunnable(spriteFountain), []));
+await t("Sprite Fountain: it dies in its controller's Beginning Phase; its Deathknell repeats the play effect, a ready 3 M Temporary Sprite at base", async () => {
+  const s = game(); const f = onBoard(s, 0, spriteFountain); startTurn(s);
+  assert.ok(!s.players[0].gear.includes(f) && s.players[0].trash.some((c) => c.card === spriteFountain), "in the trash");
+  assert.equal(s.pending.length, 1, "its Deathknell is waiting");
+  await runChain(s, [keep, keep]);
+  const sp = s.players[0].units; assert.equal(sp.length, 1); assert.equal(sp[0].card.n, "Sprite token"); assert.equal(might(sp[0]), 3); assert.ok(sp[0].ready); assert.equal(sp[0].at, -1);
+});
+await t("Sprite Fountain: not the other side's Beginning Phase", () => {
+  const s = game(); const f = onBoard(s, 1, spriteFountain); startTurn(s);
+  assert.ok(s.players[1].gear.includes(f), "side 1 hasn't started its turn");
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
