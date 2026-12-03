@@ -125,6 +125,6 @@ export function expire(s, until) {
     if (u.mods) u.mods = u.mods.filter((m) => m.until === "lasting" || (until === "combat" && m.until === "turn"));
     if (until === "turn") { u.stun = false; u.movedT = false; }
   }
-  if (until === "turn") s.delayed = [];                              // "this turn" watchers end with the turn (§317.2)
+  if (until === "turn") { s.delayed = []; s.drawn = [0, 0]; }                              // "this turn" watchers end with the turn (§317.2)
   refreshStatics(s);
 }

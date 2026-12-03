@@ -554,7 +554,7 @@ export function startTurn(s) {
   const n = s.channelled[side] || side === s.first ? 2 : 3;
   s.channelled[side] = true;
   for (let i = 0; i < n && p.runeDeck.length; i++) p.runes.push({ id: s.nid++, d: p.runeDeck.shift(), ready: true });
-  s.phase = "draw"; draw(s, side, 1); cleanup(s);                     // §315.4: 1v1 has no first-draw skip (that's multiplayer only)
+  s.phase = "draw"; s.drawn = [0, 0]; draw(s, side, 1); cleanup(s);                     // §315.4: 1v1 has no first-draw skip (that's multiplayer only)
   s.phase = "main";
 }
 

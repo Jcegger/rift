@@ -3,7 +3,7 @@
 // Design and phases: engine/README.md. Rules cited by § number come from docs/rules.md and docs/rules-full.md.
 import { next, shuffle } from "./rng.mjs";
 import { might } from "./units.mjs";
-import { unrunnable } from "./effects.mjs";
+import { unrunnable, planOf } from "./effects.mjs";
 
 export const VICTORY = 8;          // §487.3 (1v1)
 export const BATTLEFIELDS = 2;     // §487.4
@@ -87,7 +87,11 @@ export function draw(s, side, n = 1) {
   const p = s.players[side];
   for (let i = 0; i < n; i++) {
     if (!p.deck.length) burnOut(s, side);
-    if (p.deck.length) p.hand.push(p.deck.shift());
+    if (p.deck.length) {
+      p.hand.push(p.deck.shift());
+      if (((s.drawn ||= [0, 0])[side] += 1) === 2)                   // "When you draw your second card each turn" (Frigid Jewel); `expire` resets the count
+        for (const g of p.gear) for (const x of planOf(g.card)?.watch || []) if (x.ev === "draw2") s.pending.push({ card: g.card, owner: g.owner, ctrl: g.owner, plan: x.plan, src: g.id, srcAt: g.at ?? -1 });
+    }
   }
 }
 

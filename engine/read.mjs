@@ -79,6 +79,8 @@ const CLAUSES = [
   [/^return (.+) to (?:its owner's|their owners') hands?$/i, (m, t) => ({ op: "bounce", target: t(m[1]) })],
   [/^give (.+?) ([+-]\d+) M this turn(, to a minimum of 1 M)?$/i, (m, t) => ({ op: "might", n: Number(m[2]), until: "turn", ...(m[3] ? { floor: 1 } : {}), target: t(m[1]) })],
   [/^discard (\d+|a card)$/i, (m) => ({ op: "discard", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1 })],
+  // "banish a card from any trash to give a unit [Assault 2] this turn" (Gust Monk): the card is chosen as it resolves; with none to banish, nothing happens
+  [/^(banish a card from any trash to )?give (.+?) \[(Assault|Shield|Deflect) (\d+)\] this turn$/i, (m, t) => { const x = t(m[2]); return x && { op: "keyword", keyword: m[3][0].toUpperCase() + m[3].slice(1).toLowerCase(), n: Number(m[4]), until: "turn", ...(m[1] ? { needBanish: true } : {}), target: x }; }],
   [/^give (.+?) \[(Temporary)\]$/i, (m, t) => ({ op: "keyword", keyword: m[2], target: t(m[1]) })],
   [/^its controller draws (\d+)$/i, (m, t) => ({ op: "drawCtrl", n: Number(m[1]), target: t("it") })],
   // "Its base M becomes N this turn": replaces the printed Might, buffs and grants still add on top (§475 layers: base first).
@@ -311,6 +313,13 @@ export function readPermanent(card) {
       if (!got) { out.why.push(`reads "${text}"`); continue; }
       (out.on[(ev[2] || ev[3]).toLowerCase()] ||= []).push(...got);
       if (ev[1]) out.effects.push(...got);
+      continue;
+    }
+    // "When you draw your second card each turn, <effect>" (Frigid Jewel): a gear's watcher, fired by `draw` (state.mjs)
+    const wd2 = card.t === "Gear" && /^When you draw your second card each turn, (.+)$/i.exec(text);
+    if (wd2) {
+      const got = clauses(wd2[1].replace(/\.$/, ""));
+      if (got) out.watch.push({ ev: "draw2", effects: got }); else out.why.push(`reads "${text}"`);
       continue;
     }
     // "When you play a spell|gear, <effect>" (§383.2.c): a watcher on the board; "me" is the watcher

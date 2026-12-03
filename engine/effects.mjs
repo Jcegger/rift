@@ -263,6 +263,13 @@ export async function resolve(s, players, item) {
     else if (e.each) us = units(s).filter((u) => fits(e.target, item.ctrl, u, undefined, e.target.bfRef ? objs.findLast((o) => o && o.bf != null)?.bf ?? -2 : item.srcAt));
     else if (e.slot != null) { const t = objs[e.slot]; if (t === NONE) continue; if (!t) { ignored = true; continue; } us = Array.isArray(t) ? t : [t]; }
     const chosenBf = objs.slice(0, e.slot ?? objs.length).findLast((o) => o && o.bf != null)?.bf;        // the battlefield an earlier "Choose a battlefield" picked
+    if (e.needBanish) {                                                 // the cost-like first half of "banish a card from any trash to …"
+      if (!us.length) continue;
+      const pool = s.players.flatMap((pl, side) => pl.trash.map((c) => ({ c, side })));
+      if (!pool.length) continue;
+      const o = pool.length === 1 ? { pick: pool[0] } : await ask(s, players, item.ctrl, "banish", pool.map((x) => ({ id: `bn:${x.c.id}`, label: `${n}: banish ${x.c.card.n} from ${who(x.side)}'s trash`, pick: x })));
+      const { c, side } = o.pick; s.players[side].trash.splice(s.players[side].trash.indexOf(c), 1); s.players[side].banish.push(c); log(s, `${n}: banishes ${c.card.n} from ${who(side)}'s trash`);
+    }
     const to = e.op === "move" ? (e.toBf ? chosenBf : e.target.dest === "base" ? -1 : item.targets[e.slot]?.dest) : undefined;     // chosen as it was played, not a target
     for (const u of us) { run(s, item, e, u, n, to); refreshStatics(s); }
     if (e.op === "draw") { draw(s, item.ctrl, e.n); log(s, `${who(item.ctrl)} draws ${e.n}`); }       // §414

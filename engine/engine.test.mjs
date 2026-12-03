@@ -1606,5 +1606,35 @@ await t("An Offer You Can't Refuse: kills a gear and its controller plays an exh
   assert.ok(gold && !gold.ready, "their exhausted Gold"); assert.ok(!s.players[0].gear.some((g) => g.card.n === "Gold"));
 });
 
+console.log("the second card drawn each turn (Frigid Jewel)");
+const [jewel] = R("Frigid Jewel");
+await t("Frigid Jewel reads in full", () => assert.deepEqual(unrunnable(jewel), []));
+await t("Frigid Jewel: the second card its controller draws in a turn gives a friendly unit +2 M, once; the count resets each turn", async () => {
+  const { draw } = await import("./state.mjs");
+  const s = game(); mainOf(s); onBoard(s, 0, jewel); const u = unit(s, 0, C.grunt, -1); s.drawn = [0, 0];
+  draw(s, 0, 1); assert.equal(s.pending.length, 0, "first card: nothing");
+  draw(s, 0, 1); assert.equal(s.pending.length, 1, "second card: the trigger"); draw(s, 0, 1); assert.equal(s.pending.length, 1, "third: nothing more");
+  await settle(s, [keep, keep]); await (await import("./turn.mjs")).runChain(s, [keep, keep]);
+  assert.equal(might(u), 3, "+2 M");
+  expire(s, "turn"); draw(s, 0, 1); assert.equal(s.pending.length, 0); draw(s, 0, 1); assert.equal(s.pending.length, 1, "a new turn counts again");
+});
+
+console.log("banish a card from any trash (Gust Monk)");
+const [monk] = R("Gust Monk");
+await t("Gust Monk reads in full", () => assert.deepEqual(unrunnable(monk), []));
+await t("Gust Monk: paying the additional cost banishes a card from a trash and gives a unit Assault 2; with an empty trash, nothing; unpaid, no trigger", async () => {
+  const play = async (extra, trashed) => {
+    const s = game(); mainOf(s); allRunes(s, 0, 6); const target = unit(s, 0, C.big, -1); give(s, 0, monk);
+    if (trashed) s.players[1].trash.push({ id: s.nid++, card: C.grunt, owner: 1 });
+    await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`play:${handId(s, 0, monk)}:-1${extra ? ":extra" : ""}`) && (extra || !o.id.includes("extra"))).id, [scripted(0, [`t:${target.id}`]), keep]);
+    return { s, target };
+  };
+  let r = await play(true, true);
+  assert.equal(r.s.players[1].trash.length, 0); assert.equal(r.s.players[1].banish.length, 1);
+  assert.ok(might(r.target) >= 3 && (r.target.mods || []).some((m) => m.kw === "Assault" && m.kn === 2), "Assault 2 this turn");
+  r = await play(true, false); assert.ok(!(r.target.mods || []).some((m) => m.kw === "Assault"), "nothing to banish: no Assault");
+  r = await play(false, true); assert.equal(r.s.players[1].trash.length, 1, "unpaid: the trigger never happens");
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);
