@@ -1416,5 +1416,40 @@ await t("Xin Zhao enters ready with two other units in base, exhausted with one,
   assert.equal(await play(2, 0), true); assert.equal(await play(1, 3), false); assert.equal(await play(0, 0), false);
 });
 
+console.log("two bounces in one spell (Star-Crossed)");
+const [starCrossed] = R("Star-Crossed");
+await t("Star-Crossed reads in full", () => assert.deepEqual(unrunnable(starCrossed), []));
+await t("Star-Crossed: a friendly and an enemy unit go back to their owners' hands; it can't be played without both", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[0].ctrl = 0;
+  const m = unit(s, 0, C.big, 0), e = unit(s, 1, C.big, -1); give(s, 0, starCrossed);
+  const os = castOpts(s, 0, starCrossed); assert.equal(os.length, 1, "one friendly, one enemy: one choice");
+  const h0 = s.players[0].hand.length, h1 = s.players[1].hand.length;
+  await act(s, 0, os[0].id);
+  assert.ok(!s.players[0].units.includes(m) && !s.players[1].units.includes(e));
+  assert.equal(s.players[0].hand.length, h0 - 1 + 1, "cast one, got one back"); assert.equal(s.players[1].hand.length, h1 + 1);
+  const s2 = game(); mainOf(s2); allRunes(s2, 0, 6); unit(s2, 0, C.big, -1); give(s2, 0, starCrossed);
+  assert.equal(castOpts(s2, 0, starCrossed).length, 0, "no enemy unit");
+});
+
+console.log("swapping Might (Switcheroo)");
+const [switcheroo] = R("Switcheroo");
+await t("Switcheroo reads in full", () => assert.deepEqual(unrunnable(switcheroo), []));
+await t("Switcheroo: the Mights trade for the turn (buffs count), one choice per pair, and it ends with the turn", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[0].ctrl = 0;
+  const a = unit(s, 0, C.grunt, 0), b = unit(s, 0, C.big, 0), far = unit(s, 0, C.big, 1); give(s, 0, switcheroo);
+  a.mods = [{ n: 1, until: "turn" }];                                    // a 1 M unit with +1: 2 M against 3 M
+  const os = castOpts(s, 0, switcheroo); assert.equal(os.length, 1, "one pair at one battlefield, not offered twice, not with the far unit");
+  await act(s, 0, os[0].id);
+  assert.equal(might(a), 3); assert.equal(might(b), 2); assert.equal(might(far), 3);
+  expire(s, "turn"); assert.equal(might(a), 1); assert.equal(might(b), 3);
+});
+await t("Switcheroo: if one unit is gone as it resolves, nothing swaps and the spell mistargets (§359.3.e.5)", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); allRunes(s, 1, 3); s.bfs[0].ctrl = 0;
+  const a = unit(s, 0, C.grunt, 0), b = unit(s, 1, C.big, 0); give(s, 0, switcheroo); give(s, 1, dodge);
+  await act(s, 0, castOpts(s, 0, switcheroo)[0].id, [keep, scripted(1, [`cast:${handId(s, 1, dodge)}:u${b.id}`])]);
+  assert.equal(b.at, -1); assert.equal(might(a), 1); assert.equal(might(b), 3);
+  assert.ok(s.log.some((e) => /^Switcheroo mistargets/.test(e.text)));
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);

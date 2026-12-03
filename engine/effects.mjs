@@ -158,7 +158,7 @@ export function targetsFor(s, side, plan, selfId, from, here) {
   for (const spec of plan.slots) {
     const cs = candidates(s, side, spec, selfId, from, here);
     const at = (r) => unitById(s, r.id)?.at;
-    acc = acc.flatMap((x) => cs.filter((c) => !spec.sameBf || at(c.ref) === at(x.refs.at(-1))).map((c) => ({ keys: [...x.keys, c.key], labels: [...x.labels, c.label], refs: [...x.refs, c.ref] })));
+    acc = acc.flatMap((x) => cs.filter((c) => (!spec.sameBf || at(c.ref) === at(x.refs.at(-1))) && (!spec.distinct || c.ref.id > x.refs.at(-1).id)).map((c) => ({ keys: [...x.keys, c.key], labels: [...x.labels, c.label], refs: [...x.refs, c.ref] })));
   }
   // Deflect (§809.1.c): each time an opponent's spell or ability chooses a unit with Deflect N, it costs N more Power, of any Domain
   // (§356.2.a.2). Two instructions choosing one unit pay twice. A choice the side can't afford isn't offered.
@@ -176,6 +176,14 @@ export async function resolve(s, players, item) {
   let ignored = false, declined = false;
   for (const e of plan.effects) {
     if (e.op === "choose") continue;
+    if (e.op === "swapMight") {                                         // both Mights are read as it resolves; the unit with more gets -d, the other +d (this turn)
+      const a = objs[e.slot - 1], b = objs[e.slot];
+      if (!a || !b) { ignored = true; continue; }                       // §359.3.e.12: a unit that left reads null, so no swap
+      const d = might(a) - might(b);
+      (a.mods ||= []).push({ n: -d, until: "turn" }); (b.mods ||= []).push({ n: d, until: "turn" });
+      log(s, `${n} swaps the Might of ${a.card.n} and ${b.card.n}`); refreshStatics(s);
+      continue;
+    }
     if (e.op === "edict") {                                             // "Each player kills one of their units|gear": chosen as it resolves
       for (const side of [item.ctrl, 1 - item.ctrl]) {
         const p = s.players[side], pool = e.kind === "units" ? p.units : p.gear;

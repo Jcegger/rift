@@ -58,6 +58,15 @@ const CLAUSES = [
   [/^exhaust (.+)$/i, (m, t) => ({ op: "exhaust", target: t(m[1]) })],
   [/^heal (.+)$/i, (m, t) => ({ op: "heal", target: t(m[1]) })],
   [/^recall (.+)$/i, (m, t) => ({ op: "recall", target: t(m[1]) })],
+  // Two linked targets again (Star-Crossed): a friendly unit and an enemy unit, anywhere, each returned to its owner's hand
+  [/^return a friendly unit and an enemy unit to their owners' hands$/i, () => [
+    { op: "bounce", target: { who: "unit", kind: "unit", side: "friendly", where: "any" } },
+    { op: "bounce", target: { who: "unit", kind: "unit", side: "enemy", where: "any" } }]],
+  // Swap (Switcheroo): two different units at one battlefield, either side's. At resolution the difference in Might is read once and
+  // becomes two "this turn" effects, +d and -d (FAQ, Gangplank, Naval; docs/rules-rulings.md, Switcheroo); if either unit is gone, nothing swaps.
+  [/^swap the M of two units at the same battlefield this turn$/i, () => [
+    { op: "choose", target: { who: "unit", kind: "unit", side: "any", where: "bf" } },
+    { op: "swapMight", target: { who: "unit", kind: "unit", side: "any", where: "bf", sameBf: true, distinct: true } }]],
   [/^return this to its owner's hand$/i, () => ({ op: "returnThis" })],
   [/^return (.+) to (?:its owner's|their owners') hands?$/i, (m, t) => ({ op: "bounce", target: t(m[1]) })],
   [/^give (.+?) ([+-]\d+) M this turn(, to a minimum of 1 M)?$/i, (m, t) => ({ op: "might", n: Number(m[2]), until: "turn", ...(m[3] ? { floor: 1 } : {}), target: t(m[1]) })],
