@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { newGame, viewFor, VICTORY } from "./state.mjs";
 import { mainPhase, startTurn, endTurn, setup, options, apply, payPlan, score, cleanup, playGame, ask, settle, groupMove, movable, might, act as engineAct } from "./turn.mjs";
 import { unrunnable } from "./effects.mjs";
+import { expire } from "./units.mjs";
 import { randomPlayer } from "./players/random.mjs";
 import { loadCatalog } from "../scripts/state.mjs";
 
@@ -1179,6 +1180,35 @@ await t("300 random games end without a crash, an illegal answer, or a card out 
   assert.ok(toks > 0 && golds > 0, `tokens are played (${toks}) and Gold pays (${golds})`);
   assert.ok(uses > 0 && adds > 0 && moon > 0, `abilities are used (${uses}), Adds pay (${adds}), the showdown-only legend Add among them (${moon})`);
   console.log(`       (${ended} of 300 reached a winner; ${reactions} Reaction and ${ambushes} Ambush plays in showdowns; ${responses} responses on a chain, ${mistargets} mistargets; ${realCasts} real spells resolved; ${uses} abilities used, ${adds} payments with an Add, ${moon} by the showdown-only legend; ${toks} unit tokens, ${golds} Gold payments; combats: ${JSON.stringify(combats)})`);
+});
+
+console.log("Flow (§829), a base Might that is set, and \"can't be chosen\"");
+const [dform, shroud] = R("Dragon Form", "Twilight Shroud");
+const toTrash = (s, side, card) => { const c = { id: s.nid++, card, owner: side }; s.players[side].trash.push(c); return c; };
+const flowOpts = (s, side, c) => options(s, side).filter((o) => o.id.startsWith(`flow:${c.id}:`));
+await t("Dragon Form and Twilight Shroud read in full, each with its Flow cost", () => {
+  for (const c of [dform, shroud]) assert.deepEqual(unrunnable(c), [], c.n);
+});
+await t("a Flow spell in the trash is offered only there, for its Flow cost; it is played, then banished, not trashed (§829.1.b.1)", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0); const u = unit(s, 0, C.grunt, 0), c = toTrash(s, 0, dform);
+  const os = flowOpts(s, 0, c); assert.ok(os.length, "offered from the trash");
+  await act(s, 0, os[0].id);
+  assert.equal(might(u), 5, "base Might 5 this turn");
+  assert.ok(!s.players[0].trash.includes(c)); assert.ok(s.players[0].banish.some((x) => x.id === c.id), "banished");
+  assert.equal(flowOpts(s, 0, c).length, 0, "no second play");
+});
+await t("Flow is not offered from hand or without the Energy for it", async () => {
+  const s = game(); mainOf(s); const c = toTrash(s, 0, dform);
+  assert.equal(flowOpts(s, 0, c).length, 0, "no runes, no Flow");
+});
+await t("Twilight Shroud: the unit can't be chosen by enemy spells this turn, but its own side can; it ends with the turn", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0); allRunes(s, 1); const u = unit(s, 0, C.big, 0); give(s, 0, shroud); give(s, 1, charm);
+  await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`cast:${handId(s, 0, shroud)}:`)).id);
+  assert.equal(might(u), 4, "+1 Might");
+  s.active = 1;
+  assert.equal(castOpts(s, 1, charm).filter((o) => o.label.includes(`(${u.id})`)).length, 0, "the enemy can't choose it");
+  expire(s, "turn");
+  assert.ok(castOpts(s, 1, charm).some((o) => o.label.includes(`(${u.id})`)), "chosen again next turn");
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");

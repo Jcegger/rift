@@ -250,6 +250,16 @@ export function options(s, side) {
       if (xc) for (const w of payWays(s, side, { ...k, e: k.e + xc.e, q: k.q + xc.q }, ctx)) out.push({ id: `play:${c.id}:${at}:extra${via(w)}`, label: `Play ${c.card.n} to ${to} paying the additional cost${w.label}`, act: { type: "play", card: c.id, at, extra: true, pay: w } });
     }
   }
+  // Flow (§829): a spell in the trash may be played for its Flow cost instead, at the same timing; it is banished after.
+  for (const c of p.trash) {
+    const plan = c.card.t === "Spell" && planOf(c.card);
+    if (!plan || !plan.flow || !timed(timing(c.card))) continue;
+    for (const g of targetsFor(s, side, plan, c.id)) {
+      for (const w of payWays(s, side, { ...plan.flow, x: g.tax }, { spell: true })) {
+        out.push({ id: `flow:${c.id}:${g.key}${via(w)}`, label: `Play ${c.card.n} from the trash with Flow${g.label}${g.tax ? ` (+${g.tax} Power for Deflect)` : ""}${w.label}`, act: { type: "play", card: c.id, flow: true, targets: g.refs, tax: g.tax, pay: w } });
+      }
+    }
+  }
   // Activated abilities (§377) of the permanents and legend this side controls; an Add is used only while paying (above).
   for (const obj of permanents(s, side)) {
     abilitiesOf(obj).forEach((ab) => {
@@ -308,14 +318,14 @@ export function apply(s, side, o) {
   if (!a) return;
   if (a.type === "play") {
     const down = a.from != null;
-    const c = down ? s.bfs[a.from].down[side] : [...p.hand, p.champ].find((x) => x && x.id === a.card);
-    const k = down ? { e: 0, q: 0, dom: ANY } : costOf(c.card), acc = a.accelerate ? 1 : 0;
+    const c = down ? s.bfs[a.from].down[side] : a.flow ? p.trash.find((x) => x.id === a.card) : [...p.hand, p.champ].find((x) => x && x.id === a.card);
+    const k = down ? { e: 0, q: 0, dom: ANY } : a.flow ? planOf(c.card).flow : costOf(c.card), acc = a.accelerate ? 1 : 0;
     pay(p, a.pay || payPlan(p, k.e + acc, k.dom, k.q + acc, a.tax || 0));
-    if (down) s.bfs[a.from].down[side] = null; else if (p.champ === c) p.champ = null; else p.hand.splice(p.hand.indexOf(c), 1);
+    if (down) s.bfs[a.from].down[side] = null; else if (a.flow) p.trash.splice(p.trash.indexOf(c), 1); else if (p.champ === c) p.champ = null; else p.hand.splice(p.hand.indexOf(c), 1);
     // §354, §359.3: a spell is finalized onto the chain and lingers there; a permanent resolves at once (§337.2, §359.2)
     if (c.card.t === "Spell") {
       const on = s.chain.at(-1);
-      s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: side, targets: a.targets || [], ...(down ? { from: a.from } : {}) });
+      s.chain.push({ id: c.id, card: c.card, owner: c.owner, ctrl: side, targets: a.targets || [], ...(a.flow ? { flow: true } : {}), ...(down ? { from: a.from } : {}) });
       log(s, `${who(side)} plays ${c.card.n}${o.label.slice(`Play ${c.card.n}`.length)}${on ? ` in response to ${on.card.n}` : ""}`);
     } else if (c.card.t === "Gear") {
       const at = a.at ?? -1;

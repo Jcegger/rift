@@ -16,7 +16,8 @@ export const kwN = (u, kw) => kwValue(u.card.x, kw) + (u.mods || []).filter((m) 
 // Might now: printed, plus Buff (§703) and every Might grant, plus [Assault X] while an attacker (§807.1.c) and [Shield X]
 // while a defender (§814.1); X omitted is 1.
 export function might(u) {
-  let m = u.card.m ?? 0;
+  const base = (u.mods || []).findLast((x) => x.base != null);
+  let m = base ? base.base : u.card.m ?? 0;
   if (u.buff) m += 1;
   for (const x of u.mods || []) if (x.n) m += x.n;
   if (u.role === "attacker") m += kwN(u, "Assault");

@@ -39,12 +39,13 @@ function build(card) {
     plan.effects.push({ ...card.fx, target: t, ...(t ? { slot: 0 } : {}) });
     return plan;
   }
-  const { effects, why, enters, extra, death = [], on = {}, watch = [], abilities = [], grants = [] } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
+  const { effects, why, enters, extra, flow, death = [], on = {}, watch = [], abilities = [], grants = [] } = card.t === "Spell" ? readSpell(card) : card.t === "Battlefield" ? readBattlefield(card) : readPermanent(card);
   plan.why.push(...why);
   if (death.length) { plan.death = { effects: [], slots: [] }; slot(plan.death, death); }   // a Deathknell is its own little plan (§808.2: each instance triggers separately)
   for (const [ev, es] of Object.entries(on)) { (plan.on ||= {})[ev] = { effects: [], slots: [] }; slot(plan.on[ev], es); }   // each own-event trigger is its own little plan
   if (watch.length) plan.watch = watch.map((w) => { const pl = { effects: [], slots: [] }; slot(pl, w.effects); return { ev: w.ev, nonRecruit: w.nonRecruit, plan: pl }; });
   if (grants.length) plan.grants = grants;                             // an Equipment's effect text, given to its unit while attached (§718.3)
+  if (flow) plan.flow = flow;                                          // a spell's Flow cost (§829)
   if (extra) plan.extra = extra;                                       // an optional additional cost to play (§363.2)
   if (enters) plan.enters = enters;                                    // a permanent's "I enter ready"; its effects are its play trigger's
   slot(plan, effects);
@@ -114,7 +115,8 @@ function candidates(s, ctrl, spec, selfId, from) {
   const name = (u) => `${who(u.owner)}'s ${u.card.n} (${u.id})`, here = (j) => (j < 0 ? "base" : s.bfs[j].name);
   // A move must change the unit's location (a unit already there isn't moved), so a unit that can't go anywhere isn't offered.
   const mover = (u) => !spec.dest || (spec.dest === "any" ? true : u.at >= 0);
-  const fit = units(s).filter((u) => fits(spec, ctrl, u, from) && mover(u));
+  const hidden = (u) => u.owner !== ctrl && (u.mods || []).some((m) => m.protect);       // "can't be chosen by enemy spells and abilities"
+  const fit = units(s).filter((u) => fits(spec, ctrl, u, from) && mover(u) && !hidden(u));
   if (spec.who === "group") return subsets(fit, spec.upTo).map((us) => ({ key: `g${us.map((u) => u.id).join("+")}`, label: us.map(name).join(", "), ref: { kind: "group", ids: us.map((u) => u.id) } }));
   if (spec.dest === "any") {                                                      // the unit and where it goes: chosen together as the spell is played
     return fit.flatMap((u) => [-1, ...s.bfs.map((_, j) => j)].filter((j) => j !== u.at)
@@ -193,7 +195,7 @@ export async function resolve(s, players, item) {
     if (e.op === "score") { s.players[item.ctrl].score += e.n; log(s, `${n}: ${who(item.ctrl)} scores ${e.n}`); }   // §473.1.a.1: not bound by the Final Point rule
   }
   if (ignored) log(s, `${n} mistargets: ignored (§359.3.e.5)`);
-  if (!item.trigger && !item.ability) s.players[item.owner].trash.push({ id: item.id, card: item.card, owner: item.owner });   // a trigger or an ability has no card to bin (§377.3.a.1)
+  if (!item.trigger && !item.ability) s.players[item.owner][item.flow ? "banish" : "trash"].push({ id: item.id, card: item.card, owner: item.owner });   // a Flow spell is banished instead (§829.1.b.1); a trigger or an ability has no card to bin (§377.3.a.1)
 }
 
 // "Discard N" (the controller picks the cards from their hand as it resolves; with fewer in hand, as many as they can).
@@ -257,6 +259,8 @@ function run(s, item, e, t, n, to) {
       mod({ n: d, until: e.until }); if (e.keyword) mod({ kw: e.keyword, kn: e.kn, until: e.until });
       log(s, `${n} gives ${t.card.n} ${d >= 0 ? "+" : ""}${d} Might`); break;
     }
+    case "baseMight": mod({ base: e.n, until: "turn" }); log(s, `${n} makes ${t.card.n}'s base Might ${e.n}`); break;
+    case "protect": mod({ protect: true, until: "turn" }); log(s, `${n}: ${t.card.n} can't be chosen by enemy spells and abilities`); break;
     case "keyword": for (const k of e.keywords || [e.keyword]) mod({ kw: k, kn: e.n ?? 1, until: e.until }); log(s, `${n} gives ${t.card.n} ${(e.keywords || [e.keyword]).join(", ")}`); break;
     case "bounce": if (t.card) { bounce(s, t); log(s, `${n} returns ${t.card.n} to hand`); } break;
     case "recall": t.at = -1; log(s, `${n} recalls ${t.card.n}`); break;                                      // §456: not a move
@@ -272,7 +276,7 @@ function run(s, item, e, t, n, to) {
     case "heal": t.damage = 0; break;                                                                        // §419.1
     case "counter":                                                                                          // §426.1.a: cleared from the chain, to the trash; no refund (§426.1.c)
       s.chain.splice(s.chain.indexOf(t), 1);
-      s.players[t.owner].trash.push({ id: t.id, card: t.card, owner: t.owner });
+      s.players[t.owner][t.flow ? "banish" : "trash"].push({ id: t.id, card: t.card, owner: t.owner });
       log(s, `${n} counters ${t.card.n}`); break;
   }
 }

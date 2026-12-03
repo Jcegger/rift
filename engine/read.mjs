@@ -54,6 +54,10 @@ const CLAUSES = [
   [/^discard (\d+|a card)$/i, (m) => ({ op: "discard", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1 })],
   [/^give (.+?) \[(Temporary)\]$/i, (m, t) => ({ op: "keyword", keyword: m[2], target: t(m[1]) })],
   [/^its controller draws (\d+)$/i, (m, t) => ({ op: "drawCtrl", n: Number(m[1]), target: t("it") })],
+  // "Its base M becomes N this turn": replaces the printed Might, buffs and grants still add on top (§475 layers: base first).
+  [/^its base M becomes (\d+) this turn$/i, (m, t) => ({ op: "baseMight", n: Number(m[1]), target: t("it") })],
+  // "It can't be chosen by enemy spells and abilities this turn": checked when an opponent chooses targets, not when it resolves.
+  [/^it can't be chosen by enemy spells and abilities this turn$/i, (m, t) => ({ op: "protect", target: t("it") })],
   [/^draw (\d+|a card)$/i, (m) => ({ op: "draw", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1 })],
   [/^counter a spell$/i, () => ({ op: "counter", target: { who: "unit", kind: "spell", side: "any", where: "any" } })],
   // Tokens (§185–187): played as a card is (§185.2.a), so with no place named the player picks base or a battlefield they
@@ -112,9 +116,12 @@ function clause(text) {
 // Each effect's `target` is a spec, or absent (draw). "who: unit" targets are chosen as the spell is played, one slot each.
 export function readSpell(card) {
   const effects = [], why = [];
+  let flow = null;
   ctx.has = false;
   for (const sn of sentencesOf(card)) {
     if (sn.reminderOnly) continue;
+    const fl = /^\[Flow\] \[e(\d+)\]((?:\{\w+\})*)$/i.exec(sn.text);       // §829: an alternate cost to play it from the trash; it is banished after
+    if (fl) { flow = { e: Number(fl[1]), q: (fl[2].match(/\{/g) || []).length, dom: (card.d || [])[0] || "rainbow" }; continue; }
     if (/^\[(Action|Reaction|Hidden)\]$/i.test(sn.text)) continue;   // timing is `timing()` in turn.mjs; hiding is not played yet
     const ch = /^Choose (an? .+?)\.?$/i.exec(sn.text), ct = ch && target(ch[1]);     // "Choose a unit." is a target chosen as the spell is played, used by "it" later
     if (ct && ct.who === "unit") { effects.push({ op: "choose", target: ct }); ctx.has = true; continue; }
@@ -125,7 +132,7 @@ export function readSpell(card) {
   }
   ctx.has = false;
   if (!effects.length && !why.length) why.push("no effect");
-  return { effects, why };
+  return { effects, why, ...(flow ? { flow } : {}) };
 }
 
 // ── permanents (phase 3 slice 2) ────────────────────────────────────────────────────────
