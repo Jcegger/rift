@@ -128,6 +128,7 @@ function ownEvent(s, side, bf, ev) {
 
 // "When I move" (§451): any move of the unit, by the Standard Move (§144) or by an effect, puts its trigger on the pending list.
 export function onMoved(s, u) {
+  u.movedT = true;                                                    // kept for "that moved this turn" (Siren's Song); `expire` clears it
   const pl = planOf(u.card)?.on?.move;
   if (pl && u.at !== undefined) s.pending.push({ card: u.card, owner: u.owner, ctrl: u.owner, plan: pl, src: u.id, srcAt: u.at });
 }

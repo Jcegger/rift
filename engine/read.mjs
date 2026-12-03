@@ -13,7 +13,7 @@
 //   sentence one clause, or clauses joined by ", then "; a card is its sentences in order, plus its [Action]/[Reaction]/[Hidden] lines
 import { sentencesOf } from "../lib/cardtext.mjs";
 
-const T = /^(?:(?:a|an) (?:(enemy|friendly) )?unit|(?:all|each) (?:(enemy|friendly) )?units|(your|friendly) units)(?: (at a battlefield|at battlefields|in a base|in bases|here))?(?: with (\d+) M or (less|more))?(?: without \[([A-Za-z-]+)\])?$/i;
+const T = /^(?:(?:a|an) (?:(enemy|friendly) )?unit|(?:all|each) (?:(enemy|friendly) )?units|(your|friendly) units)(?: (at a battlefield|at battlefields|in a base|in bases|here|there))?(?: with (\d+) M or (less|more))?(?: without \[([A-Za-z-]+)\])?(?: (that moved this turn))?$/i;
 
 // A target phrase → { who: "unit" (chosen as the spell is played, §355) | "each" (all of them as it resolves), side, where, max, min }.
 // "up to N friendly units" / "any number of friendly units", then the place words: a group, chosen as the spell is played (§355.5).
@@ -22,6 +22,8 @@ const G = /^(?:each of )?(?:up to (\d+|two|three|four)|any number of) (enemy |fr
 // A gear: "a gear" / "up to one gear" (Salvage), optionally of one side. Chosen as the spell is played; "up to one" may be none.
 const GEAR = /^(?:(?:a|an) |(up to one) )(?:(enemy|friendly) )?gear$/i;
 export function target(text) {
+  const up1 = /^up to one (?!gear)/i.test(text.trim());                        // "up to one enemy unit": a unit, or none
+  if (up1) { const t = target(text.trim().replace(/^up to one /i, "a ")); return t && { ...t, optionalTarget: true }; }
   const gm = GEAR.exec(text.trim());
   if (gm) return { who: "unit", kind: "gear", side: (gm[2] || "any").toLowerCase(), where: "any", ...(gm[1] ? { optionalTarget: true } : {}) };
   const g = G.exec(text.trim());
@@ -32,8 +34,8 @@ export function target(text) {
   if (!m) return null;
   const each = !/^(?:a|an) /i.test(text.trim());
   const side = (m[1] || m[2] || (m[3] ? "friendly" : "any")).toLowerCase();
-  const where = !m[4] ? "any" : /here/i.test(m[4]) ? "here" : /battlefield/i.test(m[4]) ? "bf" : "base";
-  return { who: each ? "each" : "unit", kind: "unit", side, where, ...(m[5] ? { [m[6].toLowerCase() === "less" ? "max" : "min"]: Number(m[5]) } : {}), ...(m[7] ? { without: m[7] } : {}) };
+  const where = !m[4] ? "any" : /here|there/i.test(m[4]) ? "here" : /battlefield/i.test(m[4]) ? "bf" : "base";
+  return { who: each ? "each" : "unit", kind: "unit", side, where, ...(/there/i.test(m[4] || "") ? { bfRef: true } : {}), ...(m[5] ? { [m[6].toLowerCase() === "less" ? "max" : "min"]: Number(m[5]) } : {}), ...(m[7] ? { without: m[7] } : {}), ...(m[8] ? { moved: true } : {}) };
 }
 
 const CLAUSES = [
@@ -41,6 +43,9 @@ const CLAUSES = [
   // move effect is a choice made while putting it on the chain). "to its/their base" fixes it (a unit's own base); otherwise any location
   // but where it is. An effect move doesn't exhaust (§144.2 is the Standard Move's cost). "and ready it" is its own instruction (FAQ, Ride the Wind).
   [/^move (.+?) to (?:its |their )?base$/i, (m, t) => mv(t(m[1]), "base")],
+  // To a battlefield an earlier "Choose a battlefield" picked (Moonfall, Resonating Strike): the destination is that choice
+  [/^move (.+?) to that battlefield$/i, (m, t) => { const x = t(m[1]); return ctx.bf && x && x.who === "unit" ? { op: "move", toBf: true, target: x.ref ? x : { ...x, dest: "chosen", linkBf: true } } : null; }],
+  [/^move that unit to that battlefield and give it ([+-]\d+) M this turn$/i, (m, t) => ctx.bf && ctx.has ? [{ op: "move", toBf: true, target: REF }, { op: "might", n: Number(m[1]), until: "turn", target: REF }] : null],
   [/^move (.+?)( and ready it)?$/i, (m, t) => mv(t(m[1]), "any", !!m[2])],
   [/^deal (\d+) to (.+)$/i, (m, t) => ({ op: "damage", n: Number(m[1]), target: t(m[2]) })],
   // An edict (§429): each player chooses one of their own as it resolves (not a target, so no Deflect); the controller first, then the other.
@@ -119,6 +124,7 @@ export const GOLD = { n: "Gold", t: "Gear", e: 0, d: [], g: [], x: "[Reaction][>
 // the sentence ("..., then ...") carries `chained` and is skipped with it. "If you do" as its own sentence is not read yet.
 const MAY = /^you may (?:pay \[e(\d+)\] to )?(.+)$/i;
 function clauses(text) {
+  text = text.trim().replace(/^then (?=give |move )/i, "");
   const m = MAY.exec(text.trim()), body = m ? m[2] : text; let got = body.split(/,? then /i).map(clause);
   if (got.some((e) => !e)) return null;
   got = got.flat();
@@ -129,7 +135,7 @@ function clauses(text) {
 // "it" and "its controller" mean the unit the spell's earlier instruction chose (§355.5): a reference to the last chosen slot, never a new one.
 // `ctx.has` is set while a spell is read once an earlier sentence chose one unit.
 const REF = { who: "unit", kind: "unit", ref: true };
-const ctx = { has: false };
+const ctx = { has: false, bf: false };
 
 // One clause → an effect, or null when it isn't exactly one of the shapes.
 function clause(text) {
@@ -148,7 +154,7 @@ function clause(text) {
 export function readSpell(card) {
   const effects = [], why = [];
   let flow = null, repeat = null;
-  ctx.has = false;
+  ctx.has = false; ctx.bf = false;
   for (const sn of sentencesOf(card)) {
     if (sn.reminderOnly) continue;
     const fl = /^\[Flow\] \[e(\d+)\]((?:\{\w+\})*)$/i.exec(sn.text);       // §829: an alternate cost to play it from the trash; it is banished after
@@ -156,6 +162,13 @@ export function readSpell(card) {
     const rp = /^\[Repeat\] \[e(\d+)\]((?:\{\w+\})*)$/i.exec(sn.text);       // §820: an optional additional cost; each instance paid runs the instructions once more
     if (rp) { const sy = (rp[2].match(/\{(\w+)\}/g) || []).map((x) => x.slice(1, -1)); repeat = { e: Number(rp[1]), q: sy.length, dom: sy.length ? (sy[0] === "A" ? "rainbow" : sy[0]) : "rainbow" }; continue; }
     if (/^\[(Action|Reaction|Hidden)\]$/i.test(sn.text)) continue;   // timing is `timing()` in turn.mjs; hiding is not played yet
+    // "Choose a battlefield where you have units." / "Choose a battlefield you control and a unit you control at a different location."
+    const cb = /^Choose a battlefield (where you have units|you control)(?: and a unit you control at a different location)?\.?$/i.exec(sn.text);
+    if (cb) {
+      effects.push({ op: "choose", target: { who: "unit", kind: "bf", cond: /control/i.test(cb[1]) ? "control" : "units" } }); ctx.bf = true;
+      if (/and a unit/i.test(sn.text)) { effects.push({ op: "choose", target: { who: "unit", kind: "unit", side: "friendly", where: "any", linkBf: true } }); ctx.has = true; }
+      continue;
+    }
     const ch = /^Choose (an? .+?)\.?$/i.exec(sn.text), ct = ch && target(ch[1]);     // "Choose a unit." is a target chosen as the spell is played, used by "it" later
     if (ct && ct.who === "unit") { effects.push({ op: "choose", target: ct }); ctx.has = true; continue; }
     const got = clauses(sn.text.replace(/\.$/, ""));
@@ -163,7 +176,7 @@ export function readSpell(card) {
     effects.push(...got);
     if (got.some((e) => e.target?.who === "unit" && !e.target.ref)) ctx.has = true;
   }
-  ctx.has = false;
+  ctx.has = false; ctx.bf = false;
   if (!effects.length && !why.length) why.push("no effect");
   return { effects, why, ...(flow ? { flow } : {}), ...(repeat ? { repeat } : {}) };
 }
@@ -212,6 +225,14 @@ export function readPermanent(card) {
       if (!d) { out.why.push(`reads "${text}"`); continue; }
       skip = si + 3; out.effects.push(d);
       if (/hold/i.test(lk[1])) (out.on.hold ||= []).push(d);
+      continue;
+    }
+    // "When you play me, you may choose a unit you control at another location. Move me to its location and it to my original location." (Tideturner):
+    // two places trade. The choice is made as the trigger goes on the chain, and "may" lets it be none.
+    const tt = card.t === "Unit" && /^When you play me, you may choose a unit you control at another location\.?$/i.test(text);
+    if (tt) {
+      if (!/^Move me to its location and it to my original location\.?$/i.test(sns[si + 1]?.text || "")) { out.why.push(`reads "${text}"`); continue; }
+      skip = si + 2; out.effects.push({ op: "swapPlaces", target: { who: "unit", kind: "unit", side: "friendly", where: "any", other: true, optionalTarget: true } });
       continue;
     }
     // "When I <event>, reveal the top card of your Main Deck. If it's a <type>, draw it. Otherwise, recycle it." (Apprentice Smith)

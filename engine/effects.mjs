@@ -98,7 +98,9 @@ function fits(spec, ctrl, u, from, here) {
   if (spec.where === "bf" && u.at < 0) return false;
   if (spec.where === "base" && u.at >= 0) return false;
   if (spec.tag && !(u.card.g || []).includes(spec.tag)) return false;
+  if (spec.other && u.at === here) return false;                // "at another location": not where the source is
   if (spec.stunned && !u.stun) return false;
+  if (spec.moved && !u.movedT) return false;                     // "that moved this turn": any move, the Standard Move or an effect's (§451)
   if (spec.attacking && u.role !== "attacker") return false;
   if (spec.defending && u.role !== "defender") return false;
   if (spec.without && new RegExp(`\\[${spec.without}(?:\\s+\\d+)?\\]`, "i").test(u.card.x || "")) return false;
@@ -110,6 +112,7 @@ function fits(spec, ctrl, u, from, here) {
 // A unit that left the board is not the same object, even if it came back (§359.3.e.4: it gets a new id when it does).
 function legal(s, spec, ctrl, ref, selfId, from, here) {
   if (ref.kind === "none") return NONE;
+  if (spec.kind === "bf") return ref.kind === "bf" && bfFits(s, spec, ctrl, ref.at) ? { bf: ref.at } : null;
   if (spec.kind === "gear") return s.players.flatMap((p) => p.gear).find((g) => g.id === ref.id && (spec.side === "any" || (spec.side === "friendly") === (g.owner === ctrl))) || null;
   if (spec.kind === "spell") return s.chain.find((i) => i.id === ref.id && i.id !== selfId && !i.trigger && !i.ability) || null;     // a trigger or an ability isn't a spell   // §355.9.c: never itself
   if (ref.kind === "group") {                                                    // the units still there and still fitting; none left is a mistarget
@@ -128,6 +131,8 @@ function subsets(items, max) {
   return out;
 }
 
+// A chosen battlefield: "where you have units" or "you control" (re-read as the spell resolves, like a unit's conditions).
+const bfFits = (s, spec, ctrl, j) => (spec.cond === "control" ? s.bfs[j].ctrl === ctrl : s.players[ctrl].units.some((u) => u.at === j));
 const NONE = { none: true };     // "up to one gear" chosen as none: nothing to do, and not a mistarget
 function candidates(s, ctrl, spec, selfId, from, here) {
   if (spec.kind === "gear") {
@@ -135,19 +140,21 @@ function candidates(s, ctrl, spec, selfId, from, here) {
     const out = gs.map(({ g }) => ({ key: `r${g.id}`, label: `${who(g.owner)}'s ${g.card.n} (${g.id})`, ref: { kind: "gear", id: g.id } }));
     return spec.optionalTarget ? [...out, { key: "none", label: "no gear", ref: { kind: "none" } }] : out;
   }
+  if (spec.kind === "bf") return s.bfs.map((_, j) => j).filter((j) => bfFits(s, spec, ctrl, j)).map((j) => ({ key: `f${j}`, label: s.bfs[j].name, ref: { kind: "bf", at: j } }));
   if (spec.kind === "spell") return s.chain.filter((i) => i.id !== selfId && !i.trigger && !i.ability).map((i) => ({ key: `i${i.id}`, label: `${who(i.ctrl)}'s ${i.card.n}`, ref: { kind: "spell", id: i.id } }));
   const name = (u) => `${who(u.owner)}'s ${u.card.n} (${u.id})`, place = (j) => (j < 0 ? "base" : s.bfs[j].name);
   // A move must change the unit's location (a unit already there isn't moved), so a unit that can't go anywhere isn't offered.
-  const mover = (u) => !spec.dest || (spec.dest === "any" ? true : u.at >= 0);
+  const mover = (u) => !spec.dest || (spec.dest === "any" || spec.dest === "chosen" ? true : u.at >= 0);
   const hidden = (u) => u.owner !== ctrl && (u.mods || []).some((m) => m.protect);       // "can't be chosen by enemy spells and abilities"
   const fit = units(s).filter((u) => fits(spec, ctrl, u, from, here) && mover(u) && !hidden(u));
+  const out0 = (cs) => (spec.optionalTarget ? [...cs, { key: "none", label: "no unit", ref: { kind: "none" } }] : cs);
   const loc = (u) => (u.at >= 0 ? `b${u.at}` : `base${u.owner}`);         // "at the same location": a base is its owner's own
   if (spec.who === "group") return subsets(fit, spec.upTo).filter((us) => !spec.sameLoc || us.every((u) => loc(u) === loc(us[0]))).map((us) => ({ key: `g${us.map((u) => u.id).join("+")}`, label: us.map(name).join(", "), ref: { kind: "group", ids: us.map((u) => u.id) } }));
   if (spec.dest === "any") {                                                      // the unit and where it goes: chosen together as the spell is played
     return fit.flatMap((u) => [-1, ...s.bfs.map((_, j) => j)].filter((j) => j !== u.at)
       .map((j) => ({ key: `u${u.id}>${j}`, label: `${name(u)} to ${place(j)}`, ref: { kind: "unit", id: u.id, dest: j } })));
   }
-  return fit.map((u) => ({ key: `u${u.id}`, label: name(u), ref: { kind: "unit", id: u.id } }));
+  return out0(fit.map((u) => ({ key: `u${u.id}`, label: name(u), ref: { kind: "unit", id: u.id } })));
 }
 
 // Every legal choice of targets as the spell is played (§355): one entry with none when it has no target; none at all when a
@@ -158,7 +165,7 @@ export function targetsFor(s, side, plan, selfId, from, here) {
   for (const spec of plan.slots) {
     const cs = candidates(s, side, spec, selfId, from, here);
     const at = (r) => unitById(s, r.id)?.at;
-    acc = acc.flatMap((x) => cs.filter((c) => (!spec.sameBf || at(c.ref) === at(x.refs.at(-1))) && (!spec.distinct || c.ref.id > x.refs.at(-1).id)).map((c) => ({ keys: [...x.keys, c.key], labels: [...x.labels, c.label], refs: [...x.refs, c.ref] })));
+    acc = acc.flatMap((x) => cs.filter((c) => (!spec.sameBf || at(c.ref) === at(x.refs.at(-1))) && (!spec.distinct || c.ref.id > x.refs.at(-1).id) && (!spec.linkBf || c.ref.kind === "none" || at(c.ref) !== x.refs.findLast((r) => r.kind === "bf")?.at)).map((c) => ({ keys: [...x.keys, c.key], labels: [...x.labels, c.label], refs: [...x.refs, c.ref] })));
   }
   // Deflect (§809.1.c): each time an opponent's spell or ability chooses a unit with Deflect N, it costs N more Power, of any Domain
   // (§356.2.a.2). Two instructions choosing one unit pay twice. A choice the side can't afford isn't offered.
@@ -225,9 +232,10 @@ export async function resolve(s, players, item) {
       if (plan) { pay(p, plan); log(s, `${who(item.ctrl)} pays ${e.payE} Energy for ${n}`); }
     }
     let us = [];
-    if (e.each) us = units(s).filter((u) => fits(e.target, item.ctrl, u, undefined, item.srcAt));
+    if (e.each) us = units(s).filter((u) => fits(e.target, item.ctrl, u, undefined, e.target.bfRef ? objs.findLast((o) => o && o.bf != null)?.bf ?? -2 : item.srcAt));
     else if (e.slot != null) { const t = objs[e.slot]; if (t === NONE) continue; if (!t) { ignored = true; continue; } us = Array.isArray(t) ? t : [t]; }
-    const to = e.op === "move" ? (e.target.dest === "base" ? -1 : item.targets[e.slot]?.dest) : undefined;     // chosen as it was played, not a target
+    const chosenBf = objs.slice(0, e.slot ?? objs.length).findLast((o) => o && o.bf != null)?.bf;        // the battlefield an earlier "Choose a battlefield" picked
+    const to = e.op === "move" ? (e.toBf ? chosenBf : e.target.dest === "base" ? -1 : item.targets[e.slot]?.dest) : undefined;     // chosen as it was played, not a target
     for (const u of us) { run(s, item, e, u, n, to); refreshStatics(s); }
     if (e.op === "draw") { draw(s, item.ctrl, e.n); log(s, `${who(item.ctrl)} draws ${e.n}`); }       // §414
     if (e.op === "discard") await discard(s, players, item, e.n);
@@ -323,6 +331,14 @@ function run(s, item, e, t, n, to) {
         arrive(s, t, to); onMoved(s, t);                                                                                   // §190.3.a.1: arriving at a battlefield its side doesn't control applies Contested
       }
       break;
+    case "swapPlaces": {                                                                                     // Tideturner: the source and the chosen unit trade locations (§451: both are moves)
+      const me = units(s).find((x) => x.id === item.src);
+      if (me && me.at !== undefined && t.at !== me.at) {
+        const a = me.at, b = t.at; log(s, `${n}: ${me.card.n} and ${t.card.n} swap places`);
+        arrive(s, me, b); arrive(s, t, a); onMoved(s, me); onMoved(s, t);
+      }
+      break;
+    }
     case "ready": t.ready = true; break;                                                                     // §416.1.b: already ready, nothing happens
     case "exhaust": t.ready = false; break;                                                                  // §415.1.b
     case "heal": t.damage = 0; break;                                                                        // §419.1

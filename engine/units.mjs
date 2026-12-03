@@ -123,7 +123,7 @@ export function arrive(s, u, at) {
 export function expire(s, until) {
   for (const p of s.players) for (const u of p.units) {
     if (u.mods) u.mods = u.mods.filter((m) => m.until === "lasting" || (until === "combat" && m.until === "turn"));
-    if (until === "turn") u.stun = false;
+    if (until === "turn") { u.stun = false; u.movedT = false; }
   }
   if (until === "turn") s.delayed = [];                              // "this turn" watchers end with the turn (§317.2)
   refreshStatics(s);

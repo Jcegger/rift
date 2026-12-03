@@ -1451,5 +1451,58 @@ await t("Switcheroo: if one unit is gone as it resolves, nothing swaps and the s
   assert.ok(s.log.some((e) => /^Switcheroo mistargets/.test(e.text)));
 });
 
+console.log("a unit that moved this turn (Siren's Song)");
+const [siren] = R("Siren's Song");
+await t("Siren's Song reads in full", () => assert.deepEqual(unrunnable(siren), []));
+await t("Siren's Song: only an enemy unit that moved this turn can be chosen, and it is moved; the mark ends with the turn", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[1].ctrl = 1;
+  const still = unit(s, 1, C.big, 1), mover = unit(s, 1, C.big, 1, true); give(s, 0, siren);
+  assert.equal(castOpts(s, 0, siren).length, 0, "no enemy unit has moved");
+  const { onMoved } = await import("./turn.mjs"); onMoved(s, mover);
+  const os = castOpts(s, 0, siren);
+  assert.ok(os.length > 0 && os.every((o) => o.label.includes(`(${mover.id})`)), "only the unit that moved");
+  await act(s, 0, os.find((o) => /to base/.test(o.label)).id);
+  assert.equal(mover.at, -1); assert.equal(still.at, 1);
+  expire(s, "turn"); assert.ok(!mover.movedT);
+});
+
+console.log("a chosen battlefield (Moonfall, Resonating Strike)");
+const [moonfall, resStrike] = R("Moonfall", "Resonating Strike");
+await t("Moonfall and Resonating Strike read in full", () => { for (const c of [moonfall, resStrike]) assert.deepEqual(unrunnable(c), [], c.n); });
+await t("Moonfall: the battlefield must hold my units; an enemy unit may move there, then enemy units there get -2 M, and none is allowed", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[0].ctrl = 0;
+  const mine = unit(s, 0, C.big, 0), there = unit(s, 1, C.big, 0), away = unit(s, 1, C.big, 1); give(s, 0, moonfall, 2);
+  const os = castOpts(s, 0, moonfall);
+  assert.ok(os.every((o) => o.label.includes(s.bfs[0].name)), "only the battlefield where I have units");
+  assert.ok(!os.some((o) => o.label.includes(`(${there.id})`)), "a unit already there isn't offered to move");
+  assert.ok(os.some((o) => /no unit/.test(o.label)), "up to one: none is allowed");
+  await act(s, 0, os.find((o) => o.label.includes(`(${away.id})`)).id);
+  assert.equal(away.at, 0); assert.equal(might(away), 1); assert.equal(might(there), 1); assert.equal(might(mine), 3);
+});
+await t("Resonating Strike: moves my unit from elsewhere to a battlefield I control and gives it +2 M", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[0].ctrl = 0;
+  const home = unit(s, 0, C.big, 0), far = unit(s, 0, C.grunt, -1); give(s, 0, resStrike);
+  const os = castOpts(s, 0, resStrike);
+  assert.equal(os.length, 1, "the battlefield I control, and only the unit not already there");
+  await act(s, 0, os[0].id);
+  assert.equal(far.at, 0); assert.equal(might(far), 3); assert.equal(might(home), 3);
+});
+
+console.log("trading places (Tideturner)");
+const [tideturner] = R("Tideturner");
+await t("Tideturner reads in full", () => assert.deepEqual(unrunnable(tideturner), []));
+await t("Tideturner: played to base, it trades places with a friendly unit elsewhere; a unit in the same place isn't offered", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[0].ctrl = 0;
+  const away = unit(s, 0, C.big, 0), inBase = unit(s, 0, C.grunt, -1); give(s, 0, tideturner);
+  await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`play:${handId(s, 0, tideturner)}:-1`)).id);
+  const tt = s.players[0].units.find((u) => u.card === tideturner);
+  assert.equal(tt.at, 0, "Tideturner moved to the other unit's battlefield"); assert.equal(away.at, -1, "and it came to base"); assert.equal(inBase.at, -1, "the unit already in base stays");
+});
+await t("Tideturner: with no unit elsewhere, it is played and stays", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); give(s, 0, tideturner);
+  await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`play:${handId(s, 0, tideturner)}:-1`)).id);
+  assert.equal(s.players[0].units.find((u) => u.card === tideturner).at, -1);
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);
