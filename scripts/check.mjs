@@ -3632,6 +3632,10 @@ section('The engine');
   const h = spawnSync(process.execPath, ['engine/players/heuristic.test.mjs'], { encoding: 'utf8' });
   const hf = (h.stdout || '').split('\n').filter((l) => /FAIL/.test(l));
   ok('engine/players/heuristic.test.mjs passes', h.status === 0, hf.slice(0, 3).join('; ') || (h.status ? (h.stderr || '').slice(0, 200) : ''));
+  // the agent player's plumbing, with a stand-in claude: no real calls
+  const g = spawnSync(process.execPath, ['engine/players/agent.test.mjs'], { encoding: 'utf8' });
+  const gf = (g.stdout || '').split('\n').filter((l) => /FAIL/.test(l));
+  ok('engine/players/agent.test.mjs passes (no real calls)', g.status === 0, gf.slice(0, 3).join('; ') || (g.status ? (g.stderr || '').slice(0, 200) : ''));
 }
 
 section('Model games');

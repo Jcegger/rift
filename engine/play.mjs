@@ -2,6 +2,7 @@
 //   node engine/play.mjs                                    heuristic against heuristic, every pairing, 20 games each
 //   node engine/play.mjs --a heuristic --b random --games 40
 //   node engine/play.mjs --pair Viktor-Diana --games 10 --log   one pairing; --log prints the first game's log
+//   node engine/play.mjs --pair Viktor-Diana --a agent [--max-calls 120]   a Claude agent (subscription only; 1 game unless --games)
 // Sides alternate who goes first. Not a verdict on the decks: it checks the players and the engine (crashes, bad answers,
 // game length, how often each side reacts on the other's turn). The verdict is phase 5, with agent players.
 import { loadCatalog } from "../scripts/state.mjs";
@@ -10,11 +11,12 @@ import { newGame } from "./state.mjs";
 import { playGame } from "./turn.mjs";
 import { randomPlayer } from "./players/random.mjs";
 import { heuristicPlayer } from "./players/heuristic.mjs";
+import { agentPlayer } from "./players/agent.mjs";
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const cat = await loadCatalog(), { lists } = await targetLists(cat);
-const make = (kind, seed) => (kind === "random" ? randomPlayer(seed) : heuristicPlayer({ cat }));
-const A = arg("a", "heuristic"), B = arg("b", "heuristic"), N = +arg("games", 20);
+const make = (kind, seed, legend) => (kind === "random" ? randomPlayer(seed) : kind === "agent" ? agentPlayer({ cat, legend, maxCalls: +arg("max-calls", 120) }) : heuristicPlayer({ cat }));
+const A = arg("a", "heuristic"), B = arg("b", "heuristic"), N = +arg("games", A === "agent" || B === "agent" ? 1 : 20);
 const pairs = arg("pair") ? [arg("pair").split("-")] : TARGET_LEGENDS.flatMap((x, i) => TARGET_LEGENDS.slice(i + 1).map((y) => [x, y]));
 
 export function reactions(s) {
@@ -29,13 +31,20 @@ for (const [L1, L2] of pairs) {
   let bad = 0, crashes = 0;
   for (let g = 0; g < N; g++) {
     const s = newGame(lists[L1][0].cards, lists[L2][0].cards, cat, { seed: 500 + g, first: g % 2 });
+    const players = [make(A, 2 * g + 1, L1), make(B, 2 * g + 2, L2)];
     try {
-      await playGame(s, [make(A, 2 * g + 1), make(B, 2 * g + 2)]);
+      await playGame(s, players);
     } catch (e) {
       crashes++; console.log(`  game ${g} crashed: ${e.stack.split("\n").slice(0, 3).join(" | ")}`); continue;
     }
     wins[s.winner === -1 ? 2 : s.winner]++; turns.push(s.turn); bad += s.badAnswers || 0;
     const r = reactions(s); react[0] += r[0]; react[1] += r[1];
+    for (const [i, p] of players.entries()) if (p.meter) {
+      const m = p.meter;
+      console.log(`  game ${g}, ${"AB"[i]} agent: winner ${s.winner === -1 ? "none" : "AB"[s.winner]} ${s.players[0].score}-${s.players[1].score} in ${s.turn} turns; ${m.calls} calls, ${(m.seconds / 60).toFixed(1)} min in calls, `
+        + `tokens in ${m.input} + cache read ${m.cacheRead} + cache write ${m.cacheWrite}, out ${m.output}; est. $${m.usd.toFixed(3)}; fallbacks ${JSON.stringify(m.fallback)}`);
+      if (process.argv.includes("--why")) for (const w of m.why) console.log(`    ${w}`);
+    }
     if (g === 0 && process.argv.includes("--log")) for (const e of s.log) console.log(`  T${e.turn} ${"AB"[e.side]}| ${e.text}`);
   }
   const avg = turns.length ? (turns.reduce((a, b) => a + b, 0) / turns.length).toFixed(1) : "-";

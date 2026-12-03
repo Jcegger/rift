@@ -29,7 +29,7 @@ forth. This engine has one state and gives both players priority wherever the ru
 | 1 | state, setup, mulligan, the six phases, paying, move and play of units and gear, scoring (Hold, Conquer, the eighth-point gate), burn out, cleanup, the hidden view, a random player | done 2 Dec |
 | 2 | chain, priority, showdowns, combat (§330–348, §461–468): reactions on the opponent's turn and holding runes become real choices | done 2 Dec |
 | 3 | card effects: an executor over `compile()`; a game refuses to start when a card in either list has an op it can't run | in three slices, below |
-| 4 | players: heuristic and a `claude -p` agent (capped), with a shared playbook per legend | heuristic done 3 Dec; agent next |
+| 4 | players: heuristic and a `claude -p` agent (capped), with a shared playbook per legend | heuristic and agent done 3 Dec; phase 5 waits on Jay's go |
 | 5 | the deciding test: agent Viktor against Diana and Ornn, 10 games each | |
 
 Phase 5's bar: agent Viktor wins 6 of 10 or fewer in each pairing (real play: about 50% and 36%; the old model: 96%).
@@ -157,8 +157,23 @@ and control). The weights are tuning, not data (`W`).
   Viktor 15–5 Ornn, Diana 12–8 Ornn. Against random it won 116 of 120. No crash and no bad answer in any of them. That isn't a
   verdict: phase 5 is agents.
 
-**Next: the agent player** (`claude -p`, Haiku, a hard `--max-budget-usd` a game, a playbook per legend for Viktor, Diana and
-Ornn only). One game first, then stop and show Jay its cost, time and calls (Decided, 2 Dec, in `HANDOVER.md`).
+**The agent (done 3 Dec), `engine/players/agent.mjs`.** `claude -p` on the subscription (Pro, OAuth), never the API: it
+refuses to start if `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, Bedrock, Vertex or Foundry is set, and strips them from the
+child's environment. Each call runs Haiku in an empty scratch folder with `--tools ""`, `--setting-sources ""`, `--strict-mcp-config`
+and `--no-session-persistence`, so no CLAUDE.md, hook or MCP server loads, plus a `--max-budget-usd` per call. The system prompt is
+a rules summary plus the legend's playbook (`engine/playbooks/<legend>.md`; Viktor, Diana and Ornn only), the same every call. The
+user message is the view as text and the numbered options, and the answer is `{choice, why}` (`--json-schema`). Only `main`,
+`showdown`, `chain`, `trigger-target` and the mulligan, with 2 or more options, go to Claude; the rest go to the heuristic. So do
+calls past `maxCalls` (120) or `maxUsd`, a timeout, and an unreadable answer, all counted in `player.meter`.
+Tests: `engine/players/agent.test.mjs` with a stand-in `claude` (no real calls).
+- **First game (3 Dec):** agent Viktor against heuristic Diana, `node engine/play.mjs --pair Viktor-Diana --a agent --why`. Viktor won
+  8–3 in 11 turns: 44 calls (21 main, 11 chain, 8 showdown, 3 trigger-target, 1 mulligan) and no fallbacks. 4.3 minutes in calls
+  (about 6 s each); tokens: cache read 74k, cache write 77k, output 40k (the output is most of it, about 900 a call). Estimated
+  $0.036 (the API-equivalent figure the CLI reports; a subscription isn't billed per call). The reasons read as sensible play
+  (hiding removal at a held battlefield, Stupefy then Bellows Breath to clear a defender), with two odd picks: Hidden Blade on
+  its own Bird, and Kennen's stun on its own Recruit.
+- **Phase 5 waits on Jay:** 10 games each of agent Viktor against agent Diana and agent Ornn, so about 40 agents' games' worth of
+  calls (both sides are agents).
 
 ## Limits so far (so the next slice knows where to start)
 
