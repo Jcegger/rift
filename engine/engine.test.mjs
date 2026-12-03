@@ -11,7 +11,7 @@ import { randomPlayer } from "./players/random.mjs";
 import { loadCatalog } from "../scripts/state.mjs";
 
 let failed = 0;
-const t = async (label, fn) => { try { await fn(); console.log(`  ok   ${label}`); } catch (e) { failed++; console.log(`  FAIL ${label} — ${e.message.split("\n")[0]}`); } };
+const t = async (label, fn) => { try { await fn(); console.log(`  ok   ${label}`); } catch (e) { failed++; console.log(`  FAIL ${label} — ${e.message.split("\n")[0]}`); if (process.env.STACK) console.log(e.stack); } };
 
 // ── a synthetic catalog and two lists ───────────────────────────────────────────────────
 const C = {
@@ -1260,6 +1260,19 @@ await t("Kennen: +2 M while a stunned enemy unit is at his battlefield, only the
   far.stun = true; cleanup(s); assert.equal(might(k), 2, "a stunned enemy elsewhere doesn't count");
   e.stun = true; cleanup(s); assert.equal(might(k), 4, "stunned enemy here");
   expire(s, "turn"); assert.equal(might(k), 2, "Stun ends with the turn");
+});
+
+console.log("\"If it was an enemy|a friendly unit\" (Blood Money)");
+const [bloodMoney] = R("Blood Money");
+await t("Blood Money reads in full", () => assert.deepEqual(unrunnable(bloodMoney), []));
+await t("Blood Money: killing an enemy unit gives one exhausted Gold, a friendly one two; a 3 M unit isn't a legal target", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); const foe = unit(s, 1, C.grunt, 1), mine = unit(s, 0, C.grunt, 0), big = unit(s, 1, C.big, 1); s.bfs[0].ctrl = 0; s.bfs[1].ctrl = 1; give(s, 0, bloodMoney, 2);
+  const golds = () => s.players[0].gear.filter((g) => g.card.n === "Gold");
+  assert.ok(!castOpts(s, 0, bloodMoney).some((o) => o.label.includes(`(${big.id})`)), "3 M is too big");
+  await act(s, 0, castOpts(s, 0, bloodMoney).find((o) => o.label.includes(`(${foe.id})`)).id);
+  assert.ok(!s.players[1].units.includes(foe)); assert.equal(golds().length, 1, "one Gold for an enemy"); assert.ok(golds().every((g) => !g.ready), "exhausted");
+  await act(s, 0, castOpts(s, 0, bloodMoney).find((o) => o.label.includes(`(${mine.id})`)).id);
+  assert.ok(!s.players[0].units.includes(mine)); assert.equal(golds().length, 3, "two more for a friendly unit");
 });
 
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");

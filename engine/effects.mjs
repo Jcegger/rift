@@ -177,6 +177,10 @@ export async function resolve(s, players, item) {
       if (g) { s.players[item.owner].gear.splice(s.players[item.owner].gear.indexOf(g), 1); s.players[item.owner].hand.push({ id: g.id, card: g.card, owner: g.owner }); log(s, `${g.card.n} returns to hand`); }
       continue;
     }
+    if (e.ifWas) {                                                      // "If it was an enemy|a friendly unit": the spell's chosen unit, by who controlled it
+      const was = objs[plan.slots.length - 1];
+      if (!was || Array.isArray(was) || (e.ifWas === "enemy") !== (was.owner !== item.ctrl)) continue;
+    }
     if (e.chained && declined) continue;                                // the rest of a "you may …, then …" sentence goes with its first part
     if (e.optional) {                                                   // "you may": the controller decides as it resolves (§383.3.a)
       declined = true;

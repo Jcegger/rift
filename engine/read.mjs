@@ -58,6 +58,8 @@ const CLAUSES = [
   [/^its base M becomes (\d+) this turn$/i, (m, t) => ({ op: "baseMight", n: Number(m[1]), target: t("it") })],
   // "It can't be chosen by enemy spells and abilities this turn": checked when an opponent chooses targets, not when it resolves.
   [/^it can't be chosen by enemy spells and abilities this turn$/i, (m, t) => ({ op: "protect", target: t("it") })],
+  // "If it was an enemy|a friendly unit, <clause>" (Blood Money): the unit the spell chose, judged by its controller as it was; the inner clause is one of these shapes
+  [/^if it was (an enemy|a friendly) unit, (.+)$/i, (m) => { if (!ctx.has) return null; const e = clause(m[2]); return e && !e.ifWas ? { ...e, ifWas: /enemy/i.test(m[1]) ? "enemy" : "friendly" } : null; }],
   // Empower (§827, §442, §443): a binary status. "Empower this" is an Empower ability's effect; "disempower it" removes it (§443);
   // the "if" is checked as it resolves, and "kill it if it has N M or less" reads its Might after the disempower before it (§475).
   [/^empower this$/i, () => ({ op: "empowerThis" })],
