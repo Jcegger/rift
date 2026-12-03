@@ -1291,5 +1291,32 @@ await t("Raucous Anthem: readies every friendly unit and gives each +3 M this tu
   assert.ok(a.ready && b.ready && !e.ready, "mine ready, theirs not"); assert.equal(might(a), 4); assert.equal(might(b), 4); assert.equal(might(e), 1);
 });
 
+console.log("delayed \"this turn\" triggers (§384): Imperial Decree, Deadly Flourish");
+const [impDecree, flourish] = R("Imperial Decree", "Deadly Flourish");
+await t("Imperial Decree and Deadly Flourish read in full", () => { for (const c of [impDecree, flourish]) assert.deepEqual(unrunnable(c), [], c.n); });
+await t("Deadly Flourish: if the unit dies this turn, its caster plays an exhausted Gold; if it lives, nothing", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[1].ctrl = 1; const a = unit(s, 1, C.grunt, 1), b = unit(s, 1, C.big, 1); unit(s, 1, C.grunt, 1); give(s, 0, flourish, 2);
+  const golds = () => s.players[0].gear.filter((g) => g.card.n === "Gold");
+  await act(s, 0, castOpts(s, 0, flourish).find((o) => o.label.includes(`(${b.id})`)).id);       // 3 damage on a 3 M unit
+  assert.ok(!s.players[1].units.includes(b)); assert.equal(golds().length, 1, "it died: one Gold"); assert.ok(!golds()[0].ready, "exhausted");
+  s.players[1].units.push({ id: s.nid++, card: { ...C.big, m: 9 }, owner: 1, at: 1, ready: true, damage: 0 });
+  const big9 = s.players[1].units.at(-1);
+  await act(s, 0, castOpts(s, 0, flourish).find((o) => o.label.includes(`(${big9.id})`)).id);
+  assert.ok(s.players[1].units.includes(big9)); assert.equal(golds().length, 1, "it lived: no more Gold");
+});
+await t("Deadly Flourish: the watcher ends with the turn", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[1].ctrl = 1; const u = { ...C.big, m: 9 }, a = unit(s, 1, u, 1); unit(s, 1, C.grunt, 1); give(s, 0, flourish);
+  await act(s, 0, castOpts(s, 0, flourish)[0].id); assert.equal(s.delayed.length, 1);
+  expire(s, "turn"); assert.equal(s.delayed.length, 0);
+});
+await t("Imperial Decree: any unit that takes damage this turn is killed (here from a spell); damage before it resolves does nothing, and it ends with the turn", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[0].ctrl = 0; s.bfs[1].ctrl = 1; const bigA = { ...C.big, m: 9 }, mine = unit(s, 0, bigA, 0), foe = unit(s, 1, bigA, 1); unit(s, 1, C.grunt, 1); give(s, 0, impDecree); give(s, 0, flourish);
+  foe.damage = 1; cleanup(s); assert.ok(s.players[1].units.includes(foe), "damage before the Decree does nothing");
+  await act(s, 0, castOpts(s, 0, impDecree)[0].id);
+  await act(s, 0, castOpts(s, 0, flourish).find((o) => o.label.includes(`(${foe.id})`)).id);
+  assert.ok(!s.players[1].units.includes(foe), "3 damage on a 9 M unit still kills it with the Decree");
+  expire(s, "turn"); assert.equal(s.delayed.length, 0);
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);

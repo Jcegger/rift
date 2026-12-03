@@ -75,6 +75,7 @@ export function kill(s, u) {
     if (w === u || (w.damage > 0 && w.damage >= might(w))) continue;
     for (const x of planOf(w.card)?.watch || []) if (x.ev === "die" && !(x.nonRecruit && (u.card.g || []).includes("Recruit"))) s.pending.push({ card: w.card, owner: w.owner, ctrl: w.owner, plan: x.plan, src: w.id, srcAt: w.at });
   }
+  trigger(s, "die", u);                                              // "When it dies this turn": from where it died, like a Deathknell
   p.units.splice(p.units.indexOf(u), 1);
   toTrash(s, u);
   log(s, `${u.card.n} dies`);
@@ -88,6 +89,11 @@ export function bounce(s, u) {
   if (!u.card.token) p.hand.push({ id: s.nid++, card: u.card, owner: u.owner });
 }
 
+// Delayed triggers (§384): a registered "this turn" watcher (`s.delayed`: { ev: "die" | "damage", unit?, plan, card, owner, ctrl }) goes to the
+// pending triggers when its event happens to a unit; `src` is that unit, for plans that act on it ("kill it").
+export function trigger(s, ev, u) {
+  for (const d of s.delayed || []) if (d.ev === ev && (d.unit == null || d.unit === u.id)) s.pending.push({ card: d.card, owner: d.owner, ctrl: d.ctrl, plan: d.plan, src: u.id, srcAt: u.at });
+}
 // A unit arrives at a location. At a battlefield its side doesn't control, it applies Contested if the battlefield isn't
 // Contested already (§190.3.a.1); the showdown that follows decides control (§323.7, §348.2.a).
 export function arrive(s, u, at) {
@@ -103,5 +109,6 @@ export function expire(s, until) {
     if (u.mods) u.mods = u.mods.filter((m) => m.until === "lasting" || (until === "combat" && m.until === "turn"));
     if (until === "turn") u.stun = false;
   }
+  if (until === "turn") s.delayed = [];                              // "this turn" watchers end with the turn (§317.2)
   refreshStatics(s);
 }

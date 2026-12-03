@@ -13,7 +13,7 @@ import { draw, log, who } from "./state.mjs";
 import { ask } from "./ask.mjs";
 import { shuffle } from "./rng.mjs";
 import { payPlan, pay, onMoved } from "./turn.mjs";
-import { might, kill, bounce, kwN, arrive, toTrash, attach, refreshStatics } from "./units.mjs";
+import { might, kill, bounce, kwN, arrive, toTrash, attach, refreshStatics, trigger } from "./units.mjs";
 
 const SYN = {
   "unit-bf": { who: "unit", kind: "unit", side: "any", where: "bf", choose: true },
@@ -167,6 +167,8 @@ export async function resolve(s, players, item) {
       if (x) { g.splice(g.indexOf(x), 1); toTrash(s, x); log(s, `${x.card.n} dies`); }
       continue;
     }
+    if (e.op === "onDamage") { (s.delayed ||= []).push({ ev: "damage", unit: null, plan: { effects: [{ op: "killUnit" }], slots: [] }, card: item.card, owner: item.owner, ctrl: item.ctrl }); log(s, `${n}: any unit that takes damage this turn is killed`); continue; }
+    if (e.op === "killUnit") { const x = units(s).find((y) => y.id === item.src); if (x) kill(s, x); continue; }
     if (e.op === "empowerThis") {                                       // §827: the source, if it is still there (a unit or the legend); binary (§442.1.a)
       const p = s.players[item.owner], x = p.units.find((y) => y.id === item.src) || (p.legend.id === item.src ? p.legend : null);
       if (x && !x.emp) { x.emp = true; log(s, `${n}: ${x.card.n} is Empowered`); }
@@ -260,8 +262,9 @@ function run(s, item, e, t, n, to) {
   const mod = (m) => { (t.mods ||= []).push(m); };
   if (e.ifMax != null && might(t) > e.ifMax) return;                                                         // "… if it has N M or less": read now, after what came before
   switch (e.op) {
+    case "onDie": (s.delayed ||= []).push({ ev: "die", unit: t.id, plan: { effects: e.then, slots: [] }, card: item.card, owner: item.owner, ctrl: item.ctrl }); break;
     case "disempower": if (t.emp) { t.emp = false; log(s, `${n} disempowers ${t.card.n}`); } break;           // §443
-    case "damage": t.damage = (t.damage || 0) + e.n; log(s, `${n} deals ${e.n} to ${t.card.n}`); break;       // §418.1.b, §418.1.e
+    case "damage": t.damage = (t.damage || 0) + e.n; log(s, `${n} deals ${e.n} to ${t.card.n}`); if (e.n > 0) trigger(s, "damage", t); break;       // §418.1.b, §418.1.e
     case "kill": kill(s, t); break;
     case "drawCtrl": draw(s, t.owner, e.n); log(s, `${n}: ${who(t.owner)} draws ${e.n}`); break;     // "Its controller draws N": the unit's controller, even if it just died
     case "attach": { const g = s.players[item.owner].gear.find((x) => x.id === item.src); if (g) attach(s, g, t); break; }   // §435: needs the gear still on the board                                                                          // §429.1

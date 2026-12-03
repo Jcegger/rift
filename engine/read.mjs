@@ -62,6 +62,10 @@ const CLAUSES = [
   [/^it can't be chosen by enemy spells and abilities this turn$/i, (m, t) => ({ op: "protect", target: t("it") })],
   // "If it was an enemy|a friendly unit, <clause>" (Blood Money): the unit the spell chose, judged by its controller as it was; the inner clause is one of these shapes
   [/^if it was (an enemy|a friendly) unit, (.+)$/i, (m) => { if (!ctx.has) return null; const e = clause(m[2]); return e && !Array.isArray(e) && !e.ifWas ? { ...e, ifWas: /enemy/i.test(m[1]) ? "enemy" : "friendly" } : null; }],
+  // Delayed triggers, "this turn" (§384 delayed triggered abilities): registered as the spell resolves, gone at the end of the turn.
+  // "When it dies this turn, <clause>" watches the chosen unit (its own clauses may name no target); "When any unit takes damage this turn, kill it" watches all.
+  [/^when it dies this turn, (.+)$/i, (m, t) => { const inner = clause(m[1]); const x = t("it"); return x && inner && !Array.isArray(inner) && !inner.target && !inner.ifWas ? { op: "onDie", then: [inner], target: x } : null; }],
+  [/^when any unit takes damage this turn, kill it$/i, () => ({ op: "onDamage" })],
   // Empower (§827, §442, §443): a binary status. "Empower this" is an Empower ability's effect; "disempower it" removes it (§443);
   // the "if" is checked as it resolves, and "kill it if it has N M or less" reads its Might after the disempower before it (§475).
   [/^empower this$/i, () => ({ op: "empowerThis" })],

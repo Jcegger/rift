@@ -7,7 +7,7 @@ import { VICTORY, other, unitsAt, log, draw, who } from "./state.mjs";
 import { next, shuffle } from "./rng.mjs";
 import { planOf, targetsFor, resolve } from "./effects.mjs";
 import { ask } from "./ask.mjs";
-import { might, strike, kill, hasKw, expire, arrive, toTrash, refreshStatics } from "./units.mjs";
+import { might, strike, kill, hasKw, expire, arrive, toTrash, refreshStatics, trigger } from "./units.mjs";
 const ANY = "rainbow";
 const HIDDEN = /(^|\n)\s*\[Hidden\]/i;
 export { ask, might, kill };
@@ -498,6 +498,7 @@ async function combatSteps(s, players, bf) {
     const byA = await assign(s, players, c.attacker, aSum, def);      // §467.2.c: the attacker assigns first
     const byD = await assign(s, players, c.defender, dSum, att);
     for (const [u, n] of [...byA, ...byD]) u.damage = (u.damage || 0) + n;   // §467.2.d: dealt together
+    for (const [u, n] of [...byA, ...byD]) if (n > 0) trigger(s, "damage", u);
     log(s, `combat at ${b.name}: ${who(c.attacker)} ${aSum} Might against ${who(c.defender)} ${dSum}`);
   }
   // §468.1: the Combat Cleanup: lethal kills (3a), then heal all units (3c), then recall attackers if defenders remain (3d)
