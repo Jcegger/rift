@@ -4,7 +4,7 @@ Where the last session stopped. Rewrite it at the end of a session; git is the l
 what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross-project list is one line per thread in
 `~/projects/dotclaude/HUB.md`.
 
-**Updated:** 2026-12-03 (engine rebuild: plan stages 1 and 2 done, Viktor #1 (22/22) and Diana #1 (24/24) run in full; the day's mechanisms are listed under Next item 1; git has the commits; `node scripts/check.mjs` green at the last push)
+**Updated:** 2026-12-03 (phase 4 heuristic player done, agent next; engine rebuild: plan stages 1 and 2 done, Viktor #1 (22/22) and Diana #1 (24/24) run in full; the day's mechanisms are listed under Next item 1; git has the commits; `node scripts/check.mjs` green at the last push)
 
 ## State
 
@@ -83,7 +83,7 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
    (banish a card from any trash), Hwei (`ifDisc`), Vex Apathetic (`subject`, `noMove`), Fizz (`playFromTrash`; the spell is Recycled, a countered one isn't yet), then [Vision] (a play-trigger Predict), Patched Porobot (`ifGear`), Bedeviling Stranger (`ifUnitsAt`,
    `linkBf: "at"`), Abandoned Hall (a battlefield's `anyPlayer` watcher), Vex Cheerless (`costFor` in turn.mjs: a spell cost layer, §356.4).
    Ornn #1 added: Aspiring Engineer, Defy and Not So Fast (counters with cost/choice limits), Mask of Foresight (`alone` watcher), Brutalizer and Guardian Angel (gear grants: `freshMight`, `shield`), Ornn's Forge (gear discount in `costFor`, `s.gearPlayed`), Veiled Temple (`detach`).
-   **Next: phase 4, players** (a heuristic, then the capped `claude -p` agent) on Viktor #1, Diana #1 and Ornn #1: the lists to run the phase 5 test on are all complete. The other lists above can wait. **XP is built** (Jay, 3 Dec: "let's get xp built"; cards with an XP option can still be played without it): `p.xp`, "Gain N XP", [Hunt N], "spend N XP as an additional cost", "When it wins a combat", Scuttle Crab's hand and facedown
+   **Phase 4's heuristic player is done (3 Dec, `engine/players/heuristic.mjs`, README "Phase 4")**: it holds runes for its best reactive card, reacts on the opponent's turn through the same evaluator, and stages attacks from base; tested rule by rule, and it beats random 116 of 120; `node engine/play.mjs` runs the phase 5 lists. **Next: the agent player** (`claude -p`, Haiku, capped, playbooks for Viktor, Diana and Ornn only), one game, then stop and show Jay the cost. Card coverage stays on the three phase 5 lists until phase 5 passes (Jay, 3 Dec); the other lists can wait. **XP is built** (Jay, 3 Dec: "let's get xp built"; cards with an XP option can still be played without it): `p.xp`, "Gain N XP", [Hunt N], "spend N XP as an additional cost", "When it wins a combat", Scuttle Crab's hand and facedown
    reveal (`s.known`, `s.lookDown`, in `viewFor`). **Not built: [Level N]** ("while you have N XP" abilities; Mosstomper, Honeyfruit, 40 or so cards, none in the frozen lists yet). Known gaps: Facebreaker's second target isn't re-checked at resolution; Rockfall Path's token and
    facedown guards are untested; a Temporary unit's Deathknell doesn't fire at the Beginning Phase (units use splice, not `kill`); a repeat cost in
    another domain than the card's is paid wrong. Run on `opusplan`; the steps are repetitive and well tested.

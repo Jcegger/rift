@@ -108,16 +108,17 @@ export const who = (side) => (side === 0 ? "A" : "B");
 // The most a side may see of the game: everything public, its own hand, and only the count of the other's (§108.7.e).
 export function viewFor(s, side) {
   const me = s.players[side], op = s.players[other(side)];
-  const unit = (u) => ({ id: u.id, name: u.card.n, might: might(u), damage: u.damage || 0, ready: u.ready, at: u.at, stunned: !!u.stun, buffed: !!u.buff });
+  const unit = (u) => ({ id: u.id, code: u.card.c, name: u.card.n, might: might(u), damage: u.damage || 0, ready: u.ready, at: u.at, stunned: !!u.stun, buffed: !!u.buff });
   const pub = (p) => ({ score: p.score, xp: p.xp || 0, handCount: p.hand.length, deckCount: p.deck.length, runes: p.runes.map((r) => ({ id: r.id, d: r.d, ready: r.ready })),
-    runeDeckCount: p.runeDeck.length, units: p.units.map(unit), gear: p.gear.map((g) => ({ id: g.id, name: g.card.n, ready: g.ready, at: g.at ?? -1, on: g.on ?? null })),
-    trash: p.trash.map((c) => c.card.n), banish: p.banish.map((c) => c.card.n), legend: { name: p.legend.card.n, ready: p.legend.ready },
+    runeDeckCount: p.runeDeck.length, units: p.units.map(unit), gear: p.gear.map((g) => ({ id: g.id, code: g.card.c, name: g.card.n, ready: g.ready, at: g.at ?? -1, on: g.on ?? null })),
+    trash: p.trash.map((c) => c.card.n), banish: p.banish.map((c) => c.card.n), legend: { id: p.legend.id, code: p.legend.card.c, name: p.legend.card.n, ready: p.legend.ready },
     champion: p.champ ? p.champ.card.n : null });
   return { side, turn: s.turn, active: s.active, phase: s.phase, victory: VICTORY,
-    showdown: s.showdown ? { ...s.showdown } : null,
-    chain: s.chain.map((i) => ({ id: i.id, name: i.card.n, text: i.card.x || "", controller: i.ctrl, targets: i.targets })),   // public (§328)
+    showdown: s.showdown ? { ...s.showdown } : null, combat: s.combat ? { ...s.combat } : null,   // who attacks is public (§466.2.c)
+    chain: s.chain.map((i) => ({ id: i.id, code: i.card.c, name: i.card.n, kind: i.trigger ? "trigger" : i.ability ? "ability" : "spell", text: i.card.x || "", controller: i.ctrl, targets: i.targets })),   // public (§328)
     bfs: s.bfs.map((b, i) => ({ i, name: b.name, ctrl: b.ctrl, contested: b.contested, scoredThisTurn: s.scored[side][i],
       facedown: b.down.map((d, sd) => (d ? (sd === side || s.lookDown?.[side] ? { id: d.id, name: d.card.n, hiddenOnTurn: d.turn } : { hidden: true }) : null)) })),   // a facedown card is Private to its controller (§128.4, §107.3.f)
-    me: { ...pub(me), hand: me.hand.map((c) => ({ id: c.id, name: c.card.n, text: c.card.x || "", cost: { e: c.card.e || 0, p: c.card.p || 0, d: c.card.d || [] }, type: c.card.t, might: c.card.m ?? null })) },
+    me: { ...pub(me), hand: me.hand.map((c) => ({ id: c.id, code: c.card.c, name: c.card.n, text: c.card.x || "", cost: { e: c.card.e || 0, p: c.card.p || 0, d: c.card.d || [] }, type: c.card.t, might: c.card.m ?? null })),
+      champ: me.champ ? { id: me.champ.id, code: me.champ.card.c, name: me.champ.card.n } : null },
     opponent: pub(op), known: s.known?.[side] || null, log: s.log.slice(-40).map((e) => `T${e.turn} ${e.text}`) };
 }

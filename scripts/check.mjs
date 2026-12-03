@@ -3628,6 +3628,10 @@ section('The engine');
   const r = spawnSync(process.execPath, ['engine/engine.test.mjs'], { encoding: 'utf8' });
   const fails = (r.stdout || '').split('\n').filter((l) => /FAIL/.test(l));
   ok('engine/engine.test.mjs passes', r.status === 0, fails.slice(0, 3).join('; ') || (r.status ? (r.stderr || '').slice(0, 200) : ''));
+  // phase 4's heuristic player: its hold-up, move and reaction rules, and whole games against the random player
+  const h = spawnSync(process.execPath, ['engine/players/heuristic.test.mjs'], { encoding: 'utf8' });
+  const hf = (h.stdout || '').split('\n').filter((l) => /FAIL/.test(l));
+  ok('engine/players/heuristic.test.mjs passes', h.status === 0, hf.slice(0, 3).join('; ') || (h.status ? (h.stderr || '').slice(0, 200) : ''));
 }
 
 section('Model games');

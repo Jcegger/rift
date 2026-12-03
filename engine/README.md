@@ -29,7 +29,7 @@ forth. This engine has one state and gives both players priority wherever the ru
 | 1 | state, setup, mulligan, the six phases, paying, move and play of units and gear, scoring (Hold, Conquer, the eighth-point gate), burn out, cleanup, the hidden view, a random player | done 2 Dec |
 | 2 | chain, priority, showdowns, combat (§330–348, §461–468): reactions on the opponent's turn and holding runes become real choices | done 2 Dec |
 | 3 | card effects: an executor over `compile()`; a game refuses to start when a card in either list has an op it can't run | in three slices, below |
-| 4 | players: heuristic and a `claude -p` agent (capped), with a shared playbook per legend | |
+| 4 | players: heuristic and a `claude -p` agent (capped), with a shared playbook per legend | heuristic done 3 Dec; agent next |
 | 5 | the deciding test: agent Viktor against Diana and Ornn, 10 games each | |
 
 Phase 5's bar: agent Viktor wins 6 of 10 or fewer in each pairing (real play: about 50% and 36%; the old model: 96%).
@@ -116,7 +116,10 @@ slice so each op is pinned by a § number, and `unrunnable(card)` names every ca
    (a game refuses to start on a card with an op it can't run) over every list in the pool.
 
 Run phase 2 on Opus (`/model opus`): the priority and focus ordering is where a quiet mistake would rebuild the old
-model's blind spot. Phases 3 and 4 are repetitive and well tested, so the default `opusplan` is enough.
+model's blind spot. Phase 3 is repetitive and well tested, so the default `opusplan` is enough. Phase 4's player design
+(the heuristic's hold-up and reaction policy, the agent harness and prompt) also goes on Opus: a heuristic that never holds
+runes would rebuild the old model's bias. Its wiring, tests and repeat runs go back to `opusplan`. Phase 4 is system work
+for every legend; only the playbook is per legend, and card coverage stays on Viktor #1, Diana #1 and Ornn #1 until phase 5.
 
 ## The target (decided 2 Dec): work the cards phase 5 needs, in the order it needs them
 
@@ -132,6 +135,30 @@ Diana list run, play 50 random games between them to catch engine faults (not a 
 **The gate (done 2 Dec):** `newGame` throws, naming the cards, when either list has a card `unrunnableIn` (`state.mjs`) lists:
 the legend and battlefields are cards too: a legend is read like a permanent (its abilities); a battlefield with text has no plan yet. `{ allowPartial: true }` lets a test through.
 Real lists are refused until their cards run, so a game can never be played as a different deck.
+
+## Phase 4: players
+
+**The heuristic (done 3 Dec), `engine/players/heuristic.mjs`.** It sees only `viewFor` and the offered ids, like any player. The view
+now carries card codes (hand, units, gear, chain, legend, own champion) and who attacks in a combat, all public or its own. It
+rebuilds a small board from the view and plays each option on a copy. A spell's or a trigger's effects come from the card's own
+`planOf` plan, so it reads cards exactly as the engine runs them. It scores the result: unit value (Might, plus combat keywords),
+points, control, cards in hand, and how a showdown or combat open at a battlefield would end (§467.2.c assignment, §468 recall
+and control). The weights are tuning, not data (`W`).
+- **Holding up:** on its own turn, a play that would leave fewer ready runes than its best reactive card's Energy costs that card's
+  expected value (`holdUse`). On the opponent's turn the same evaluator decides counters, combat tricks, Quick-Draw gear and Ambush,
+  and a play must beat passing by `react`.
+- **Moves:** an attack goes in when the units kill every defender with one left standing, plus a margin when the defender has runes
+  up and cards. An empty battlefield gets the smallest unit. A held battlefield is defended up to what the opponent has in base.
+  While the opponent holds a battlefield, spare units wait in base (attacks come from base, §144.4), and surplus defenders go back.
+- Not modelled: gear other than Equipment's Might, "this turn" effects outside a showdown (a flat `generic` value), the opponent's
+  likely hand, and two-turn plans beyond staging. Temporary effects used before an attack on its own turn are undervalued.
+- Tests: `engine/players/heuristic.test.mjs` (each rule, plus 40 games against random: it must win 36 or more). Games between the
+  phase 5 lists: `node engine/play.mjs` (below). 3 Dec, 20 games a pairing, heuristic against heuristic: Viktor 12–8 Diana,
+  Viktor 15–5 Ornn, Diana 12–8 Ornn. Against random it won 116 of 120. No crash and no bad answer in any of them. That isn't a
+  verdict: phase 5 is agents.
+
+**Next: the agent player** (`claude -p`, Haiku, a hard `--max-budget-usd` a game, a playbook per legend for Viktor, Diana and
+Ornn only). One game first, then stop and show Jay its cost, time and calls (Decided, 2 Dec, in `HANDOVER.md`).
 
 ## Limits so far (so the next slice knows where to start)
 
@@ -152,4 +179,5 @@ Real lists are refused until their cards run, so a game can never be played as a
 
 ## Run
 
-`node engine/engine.test.mjs` (also in `scripts/check.mjs`, section "The engine"); `node engine/coverage.mjs [Spell|Unit|Gear|Legend] [-v]`.
+`node engine/engine.test.mjs` and `node engine/players/heuristic.test.mjs` (both in `scripts/check.mjs`, section "The engine"); `node engine/coverage.mjs [Spell|Unit|Gear|Legend] [-v]`;
+`node engine/play.mjs [--a heuristic|random] [--b …] [--games N] [--pair Viktor-Diana] [--log]` (games between the phase 5 lists).
