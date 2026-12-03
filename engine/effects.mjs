@@ -60,6 +60,7 @@ function build(card) {
 function slot(plan, effects) {
   for (const e of effects) {
     if (e.target?.who === "each") plan.effects.push({ ...e, each: true });
+    else if (e.target?.ref) plan.effects.push({ ...e, slot: plan.slots.length - 1 });      // "it": the last unit chosen
     else if (e.target) { plan.slots.push(e.target); plan.effects.push({ ...e, slot: plan.slots.length - 1 }); }
     else plan.effects.push(e);
   }
@@ -246,6 +247,7 @@ function run(s, item, e, t, n, to) {
   switch (e.op) {
     case "damage": t.damage = (t.damage || 0) + e.n; log(s, `${n} deals ${e.n} to ${t.card.n}`); break;       // §418.1.b, §418.1.e
     case "kill": kill(s, t); break;
+    case "drawCtrl": draw(s, t.owner, e.n); log(s, `${n}: ${who(t.owner)} draws ${e.n}`); break;     // "Its controller draws N": the unit's controller, even if it just died
     case "attach": { const g = s.players[item.owner].gear.find((x) => x.id === item.src); if (g) attach(s, g, t); break; }   // §435: needs the gear still on the board                                                                          // §429.1
     case "stun": if (!t.stun) { t.stun = true; log(s, `${n} stuns ${t.card.n}`); } break;                      // §424.1.a.1: not again
     case "buff": if (!t.buff) { t.buff = true; log(s, `${n} buffs ${t.card.n}`); } break;                      // §427.1.b.1: one at most

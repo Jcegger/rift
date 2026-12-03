@@ -13,7 +13,7 @@
 //   sentence one clause, or clauses joined by ", then "; a card is its sentences in order, plus its [Action]/[Reaction]/[Hidden] lines
 import { sentencesOf } from "../lib/cardtext.mjs";
 
-const T = /^(?:(?:a|an) (?:(enemy|friendly) )?unit|(?:all|each) (?:(enemy|friendly) )?units|(your|friendly) units)(?: (at a battlefield|at battlefields|in a base|in bases))?(?: with (\d+) M or (less|more))?$/i;
+const T = /^(?:(?:a|an) (?:(enemy|friendly) )?unit|(?:all|each) (?:(enemy|friendly) )?units|(your|friendly) units)(?: (at a battlefield|at battlefields|in a base|in bases))?(?: with (\d+) M or (less|more))?(?: without \[([A-Za-z-]+)\])?$/i;
 
 // A target phrase → { who: "unit" (chosen as the spell is played, §355) | "each" (all of them as it resolves), side, where, max, min }.
 // "up to N friendly units" / "any number of friendly units", then the place words: a group, chosen as the spell is played (§355.5).
@@ -29,7 +29,7 @@ export function target(text) {
   const each = !/^(?:a|an) /i.test(text.trim());
   const side = (m[1] || m[2] || (m[3] ? "friendly" : "any")).toLowerCase();
   const where = !m[4] ? "any" : /battlefield/i.test(m[4]) ? "bf" : "base";
-  return { who: each ? "each" : "unit", kind: "unit", side, where, ...(m[5] ? { [m[6].toLowerCase() === "less" ? "max" : "min"]: Number(m[5]) } : {}) };
+  return { who: each ? "each" : "unit", kind: "unit", side, where, ...(m[5] ? { [m[6].toLowerCase() === "less" ? "max" : "min"]: Number(m[5]) } : {}), ...(m[7] ? { without: m[7] } : {}) };
 }
 
 const CLAUSES = [
@@ -52,6 +52,8 @@ const CLAUSES = [
   [/^return (.+) to (?:its owner's|their owners') hands?$/i, (m, t) => ({ op: "bounce", target: t(m[1]) })],
   [/^give (.+?) ([+-]\d+) M this turn(, to a minimum of 1 M)?$/i, (m, t) => ({ op: "might", n: Number(m[2]), until: "turn", ...(m[3] ? { floor: 1 } : {}), target: t(m[1]) })],
   [/^discard (\d+|a card)$/i, (m) => ({ op: "discard", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1 })],
+  [/^give (.+?) \[(Temporary)\]$/i, (m, t) => ({ op: "keyword", keyword: m[2], target: t(m[1]) })],
+  [/^its controller draws (\d+)$/i, (m, t) => ({ op: "drawCtrl", n: Number(m[1]), target: t("it") })],
   [/^draw (\d+|a card)$/i, (m) => ({ op: "draw", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1 })],
   [/^counter a spell$/i, () => ({ op: "counter", target: { who: "unit", kind: "spell", side: "any", where: "any" } })],
   // Tokens (§185–187): played as a card is (§185.2.a), so with no place named the player picks base or a battlefield they
@@ -89,13 +91,18 @@ function clauses(text) {
   return got;
 }
 
+// "it" and "its controller" mean the unit the spell's earlier instruction chose (§355.5): a reference to the last chosen slot, never a new one.
+// `ctx.has` is set while a spell is read once an earlier sentence chose one unit.
+const REF = { who: "unit", kind: "unit", ref: true };
+const ctx = { has: false };
+
 // One clause → an effect, or null when it isn't exactly one of the shapes.
 function clause(text) {
   for (const [re, make] of CLAUSES) {
     const m = re.exec(text.trim());
     if (!m) continue;
     let bad = false;
-    const e = make(m, (x) => { const t = target(x); if (!t) bad = true; return t; });
+    const e = make(m, (x) => { const t = /^(it|them)$/i.test(x.trim()) ? (ctx.has ? REF : null) : target(x); if (!t) bad = true; return t; });
     return bad ? null : e;
   }
   return null;
@@ -105,13 +112,18 @@ function clause(text) {
 // Each effect's `target` is a spec, or absent (draw). "who: unit" targets are chosen as the spell is played, one slot each.
 export function readSpell(card) {
   const effects = [], why = [];
+  ctx.has = false;
   for (const sn of sentencesOf(card)) {
     if (sn.reminderOnly) continue;
     if (/^\[(Action|Reaction|Hidden)\]$/i.test(sn.text)) continue;   // timing is `timing()` in turn.mjs; hiding is not played yet
+    const ch = /^Choose (an? .+?)\.?$/i.exec(sn.text), ct = ch && target(ch[1]);     // "Choose a unit." is a target chosen as the spell is played, used by "it" later
+    if (ct && ct.who === "unit") { effects.push({ op: "choose", target: ct }); ctx.has = true; continue; }
     const got = clauses(sn.text.replace(/\.$/, ""));
     if (!got) { why.push(`reads "${sn.text}"`); continue; }
     effects.push(...got);
+    if (got.some((e) => e.target?.who === "unit" && !e.target.ref)) ctx.has = true;
   }
+  ctx.has = false;
   if (!effects.length && !why.length) why.push("no effect");
   return { effects, why };
 }

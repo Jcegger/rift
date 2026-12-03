@@ -605,6 +605,27 @@ await t("\"When I defend\" triggers for the defending side only when a combat be
   assert.equal(s.players[1].hand.length, h1 + 1, "the defender drew"); assert.equal(s.players[0].hand.length, h0, "the attacker did not");
 });
 
+const callS = S("Call", "Choose a friendly unit without [Temporary].\nGive it [Temporary].\nDraw 2.");
+const bladeS = S("Blade", "Kill a unit at a battlefield.\nIts controller draws 2.");
+await t("\"Choose a unit. Give it [Temporary].\": the choice is made as it is played, \"it\" is that unit, and it dies at its controller's next Beginning Phase", async () => {
+  assert.deepEqual(unrunnable(callS), []);
+  const s = table(callS); runes(s, 0, 3); const a = unit(s, 0, C.grunt, -1), b = unit(s, 0, C.big, -1), e = unit(s, 1, C.grunt, -1), h = s.players[0].hand.length;
+  const o = options(s, 0).filter((x) => /^Play Call/.test(x.label)); assert.equal(o.length, 2, "only my two units are choosable: " + o.map((x) => x.label).join(" | "));
+  await act(s, 0, o[0].id);
+  assert.equal(s.players[0].hand.length, h - 1 + 2, "drew 2");
+  const hit = [a, b].filter((u) => (u.mods || []).some((m) => m.kw === "Temporary")); assert.equal(hit.length, 1, "exactly one unit got [Temporary]");
+  assert.ok(!(e.mods || []).length, "the enemy did not");
+  s.turn = s.first === 0 ? 2 : 1; startTurn(s); assert.equal(s.active, 0, "my Beginning Phase");
+  assert.ok(!s.players[0].units.includes(hit[0]), "the [Temporary] unit died (§315.2)"); assert.equal(s.players[0].units.length, 1, "the other lives");
+});
+await t("\"Kill a unit. Its controller draws 2.\": the unit's controller draws, though it just died", async () => {
+  assert.deepEqual(unrunnable(bladeS), []);
+  const s = table(bladeS); runes(s, 0, 3); s.bfs[0].ctrl = 0; const v = unit(s, 1, C.grunt, 0), h1 = s.players[1].hand.length, h0 = s.players[0].hand.length;
+  const o = options(s, 0).find((x) => /^Play Blade/.test(x.label)); assert.ok(o, "playable");
+  await act(s, 0, o.id);
+  assert.ok(!s.players[1].units.includes(v), "dead"); assert.equal(s.players[1].hand.length, h1 + 2, "its controller drew 2"); assert.equal(s.players[0].hand.length, h0 - 1, "I did not");
+});
+
 const mayPay = U("Payer", "When you play me, you may pay [e2] to draw 1, then draw 1.");
 const mayChain = U("Chain", "When you play me, you may draw 1, then draw 1.");
 const optionalOf = (seen) => seen.filter((x) => x.kind === "optional");

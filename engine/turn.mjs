@@ -513,7 +513,7 @@ export function startTurn(s) {
   s.phase = "awaken";                                                 // §315.1.b: ready everything
   for (const x of [...p.units, ...p.gear, ...p.runes, p.legend]) x.ready = true;
   s.phase = "beginning";                                              // §315.2: Temporary dies first, then the Scoring Step (Holds)
-  for (const u of p.units.filter((x) => /\[Temporary\]/i.test(x.card.x || ""))) { p.units.splice(p.units.indexOf(u), 1); toTrash(s, u); log(s, `${u.card.n} (Temporary) dies`); }
+  for (const u of p.units.filter((x) => hasKw(x, "Temporary"))) { p.units.splice(p.units.indexOf(u), 1); toTrash(s, u); log(s, `${u.card.n} (Temporary) dies`); }
   cleanup(s);
   s.bfs.forEach((b, i) => { if (b.ctrl === side) score(s, side, i, "hold"); });
   cleanup(s);
