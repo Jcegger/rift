@@ -227,8 +227,12 @@ export async function resolve(s, players, item) {
       log(s, `${who(item.ctrl)} plays ${c.card.n} from the trash (${n})`);
       continue;
     }
+    if (e.op === "gainXp") { s.players[item.ctrl].xp = (s.players[item.ctrl].xp || 0) + e.n; log(s, `${n}: ${who(item.ctrl)} gains ${e.n} XP`); continue; }
+    if (e.op === "revealHand") { const o = 1 - item.ctrl; (s.known ||= [null, null])[item.ctrl] = { turn: s.turn, hand: s.players[o].hand.map((c) => c.card.n) }; log(s, `${n}: ${who(o)} reveals their hand`); continue; }
+    if (e.op === "lookDown") { (s.lookDown ||= [false, false])[item.ctrl] = true; continue; }
     if (e.op === "edict") {                                             // "Each player kills one of their units|gear": chosen as it resolves
       for (const side of [item.ctrl, 1 - item.ctrl]) {
+        if (e.skipCtrlIfPaid && item.paid && side === item.ctrl) continue;
         const p = s.players[side], pool = e.kind === "units" ? p.units : p.gear;
         if (!pool.length) continue;
         const pick = pool.length === 1 ? pool[0] : (await ask(s, players, side, "edict", pool.map((x) => ({ id: `k:${x.id}`, label: `${n}: kill ${who(x.owner)}'s ${x.card.n} (${x.id})`, obj: x })))).obj;
@@ -372,6 +376,7 @@ function run(s, item, e, t, n, to) {
   const mod = (m) => { (t.mods ||= []).push(m); };
   if (e.ifMax != null && might(t) > e.ifMax) return;                                                         // "… if it has N M or less": read now, after what came before
   switch (e.op) {
+    case "onWin": (s.delayed ||= []).push({ ev: "win", unit: t.id, plan: { effects: e.then, slots: [] }, card: item.card, owner: item.owner, ctrl: item.ctrl }); break;     // "When it wins a combat this turn"
     case "onDie": (s.delayed ||= []).push({ ev: "die", unit: t.id, plan: { effects: e.then, slots: [] }, card: item.card, owner: item.owner, ctrl: item.ctrl }); break;
     case "disempower": if (t.emp) { t.emp = false; log(s, `${n} disempowers ${t.card.n}`); } break;           // §443
     case "damage": t.damage = (t.damage || 0) + e.n; log(s, `${n} deals ${e.n} to ${t.card.n}`); if (e.n > 0) trigger(s, "damage", t); break;       // §418.1.b, §418.1.e

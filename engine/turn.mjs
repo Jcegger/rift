@@ -276,7 +276,7 @@ export function options(s, side) {
       }
       // An optional additional cost (§363.2): offered as its own way to play; the "if you paid" trigger needs it (`a.extra`)
       const xc = t === "Unit" && planOf(c.card).extra;
-      if (xc) for (const w of payWays(s, side, { ...k, e: k.e + xc.e, q: k.q + xc.q }, ctx)) out.push({ id: `play:${c.id}:${at}:extra${via(w)}`, label: `Play ${c.card.n} to ${to} paying the additional cost${w.label}`, act: { type: "play", card: c.id, at, extra: true, pay: w } });
+      if (xc && (p.xp || 0) >= (xc.xp || 0)) for (const w of payWays(s, side, { ...k, e: k.e + xc.e, q: k.q + xc.q }, ctx)) out.push({ id: `play:${c.id}:${at}:extra${via(w)}`, label: `Play ${c.card.n} to ${to} paying the additional cost${w.label}`, act: { type: "play", card: c.id, at, extra: true, pay: w } });
     }
   }
   // Flow (§829): a spell in the trash may be played for its Flow cost instead, at the same timing; it is banished after.
@@ -352,6 +352,7 @@ export function apply(s, side, o) {
     const c = down ? s.bfs[a.from].down[side] : a.flow ? p.trash.find((x) => x.id === a.card) : [...p.hand, p.champ].find((x) => x && x.id === a.card);
     const k = down ? { e: 0, q: 0, dom: ANY } : a.flow ? planOf(c.card).flow : costFor(s, side, c.card), acc = a.accelerate ? 1 : 0;
     pay(p, a.pay || payPlan(p, k.e + acc, k.dom, k.q + acc, a.tax || 0));
+    if (a.extra && planOf(c.card).extra?.xp) p.xp -= planOf(c.card).extra.xp;                // "You may spend N XP as an additional cost" (§730.2)
     if (down) s.bfs[a.from].down[side] = null; else if (a.flow) p.trash.splice(p.trash.indexOf(c), 1); else if (p.champ === c) p.champ = null; else p.hand.splice(p.hand.indexOf(c), 1);
     // §354, §359.3: a spell is finalized onto the chain and lingers there; a permanent resolves at once (§337.2, §359.2)
     if (c.card.t === "Spell") {
@@ -370,7 +371,7 @@ export function apply(s, side, o) {
       const plan = planOf(c.card);
       const u = { id: c.id, card: c.card, owner: side, at: -1, ready: plan.enters === "ready" || (plan.enters?.ifOtherInBase != null && p.units.filter((x) => x.at === -1).length >= plan.enters.ifOtherInBase) || !!a.accelerate, damage: 0 };   // §178.1.a.1: units enter exhausted; "I enter ready" replaces that (§369.3)
       p.units.push(u); arrive(s, u, a.at); onOppPlayed(s, side, u); log(s, `${who(side)} plays ${c.card.n} to ${a.at === -1 ? "base" : s.bfs[a.at].name}`);
-      if (plan.effects.length && (a.extra || !plan.effects[0].ifPaid)) s.pending.push({ card: c.card, owner: side, ctrl: side, plan, src: u.id, srcAt: u.at, ...(down ? { from: a.from } : {}) });   // §383.3: "When you play me" goes on the chain once the unit is on the board
+      if (plan.effects.length && (a.extra || !plan.effects[0].ifPaid)) s.pending.push({ card: c.card, owner: side, ctrl: side, plan, src: u.id, srcAt: u.at, ...(a.extra ? { paid: true } : {}), ...(down ? { from: a.from } : {}) });   // §383.3: "When you play me" goes on the chain once the unit is on the board
     }
   } else if (a.type === "hide") {                                     // §811.1.b: [A] is one Power of any Domain; §811.1.c.2: no chain
     const c = [...p.hand, p.champ].find((x) => x && x.id === a.card);
@@ -440,7 +441,7 @@ async function flushTriggers(s, players) {
     if (!gs.length) { log(s, `${t.card.n}'s trigger has no legal target`); continue; }
     const g = gs.length === 1 ? gs[0] : (await ask(s, players, t.ctrl, "trigger-target", gs.map((x) => ({ id: `tgt:${x.key}`, label: `${t.card.n}${x.label}`, g: x })))).g;
     if (g.tax) pay(s.players[t.ctrl], payPlan(s.players[t.ctrl], 0, ANY, 0, g.tax));
-    s.chain.push({ id, card: t.card, owner: t.owner, ctrl: t.ctrl, targets: g.refs, trigger: true, plan: t.plan, src: t.src, srcAt: t.srcAt ?? -1, ...(t.subject != null ? { subject: t.subject } : {}), ...(t.from != null ? { from: t.from } : {}) });
+    s.chain.push({ id, card: t.card, owner: t.owner, ctrl: t.ctrl, targets: g.refs, trigger: true, plan: t.plan, src: t.src, srcAt: t.srcAt ?? -1, ...(t.subject != null ? { subject: t.subject } : {}), ...(t.paid ? { paid: true } : {}), ...(t.from != null ? { from: t.from } : {}) });
     log(s, `${who(t.ctrl)}'s ${t.card.n} triggers${g.label}`);
   }
 }
@@ -535,6 +536,10 @@ async function combatSteps(s, players, bf) {
   // §468.1: the Combat Cleanup: lethal kills (3a), then heal all units (3c), then recall attackers if defenders remain (3d)
   for (const p of s.players) for (const u of p.units.slice()) if (u.damage > 0 && u.damage >= might(u)) kill(s, u);
   for (const p of s.players) for (const u of p.units) u.damage = 0;
+  {                                                                   // a combat is won by the side whose units alone are present after damage (FAQ, "tie"); "When it wins a combat"
+    const left = [0, 1].filter((x) => unitsAt(s, x, bf).length);
+    if (left.length === 1) for (const u of unitsAt(s, left[0], bf)) trigger(s, "win", u);
+  }
   let recalled = false;
   if (role("defender").length) for (const u of role("attacker")) { u.at = -1; recalled = true; log(s, `${u.card.n} is recalled`); }   // §456: not a move
   // §468.3: the result

@@ -50,7 +50,7 @@ const CLAUSES = [
   [/^move (.+?)( and ready it)?$/i, (m, t) => mv(t(m[1]), "any", !!m[2])],
   [/^deal (\d+) to (.+)$/i, (m, t) => ({ op: "damage", n: Number(m[1]), target: t(m[2]) })],
   // An edict (§429): each player chooses one of their own as it resolves (not a target, so no Deflect); the controller first, then the other.
-  [/^each player kills one of their (units|gear)$/i, (m) => ({ op: "edict", kind: m[1].toLowerCase() })],
+  [/^each player (?:kills|must kill) one of their (units|gear)$/i, (m) => ({ op: "edict", kind: m[1].toLowerCase() })],
   [/^kill (.+)$/i, (m, t) => ({ op: "kill", target: t(m[1]) })],
   // Two linked targets (Facebreaker): the second is chosen at the first one's battlefield (§355: both are chosen as the spell is played)
   [/^\[?stun\]? a friendly unit and an enemy unit at the same battlefield$/i, () => [
@@ -93,6 +93,7 @@ const CLAUSES = [
   // Delayed triggers, "this turn" (§384 delayed triggered abilities): registered as the spell resolves, gone at the end of the turn.
   // "When it dies this turn, <clause>" watches the chosen unit (its own clauses may name no target); "When any unit takes damage this turn, kill it" watches all.
   [/^when it dies this turn, (.+)$/i, (m, t) => { const inner = clause(m[1]); const x = t("it"); return x && inner && !Array.isArray(inner) && !inner.target && !inner.ifWas ? { op: "onDie", then: [inner], target: x } : null; }],
+  [/^when it wins a combat this turn, (.+)$/i, (m, t) => { const inner = clause(m[1]); const x = t("it"); return x && inner && !Array.isArray(inner) && !inner.target && !inner.ifWas ? { op: "onWin", then: [inner], target: x } : null; }],
   [/^when any unit takes damage this turn, kill it$/i, () => ({ op: "onDamage" })],
   // Empower (§827, §442, §443): a binary status. "Empower this" is an Empower ability's effect; "disempower it" removes it (§443);
   // the "if" is checked as it resolves, and "kill it if it has N M or less" reads its Might after the disempower before it (§475).
@@ -106,6 +107,8 @@ const CLAUSES = [
   // The owner of the unit (or gear) an earlier instruction chose gains something (Retreat, An Offer You Can't Refuse): read as it resolves, even if the object just left
   [/^its owner channels (\d+|a|one) runes? exhausted$/i, (m, t) => { const x = t("it"); return x && { op: "channel", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1, target: x }; }],
   [/^its (?:owner|controller) plays (a|one) Gold gear token exhausted$/i, (m, t) => { const x = t("it"); return x && { op: "token", n: 1, ready: false, token: GOLD, place: "base", forIt: true, target: x }; }],
+  // XP (§728–733): a counter on the player. "Gain N XP" is the controller's.
+  [/^gain (\d+) XP$/i, (m) => ({ op: "gainXp", n: Number(m[1]) })],
   [/^draw (\d+|a card)$/i, (m) => ({ op: "draw", n: /^\d+$/.test(m[1]) ? Number(m[1]) : 1 })],
   // "Counter a spell unless its controller pays [eN]" (Hard Bargain): the spell's controller decides as this resolves
   [/^counter a spell unless its controller pays \[e(\d+)\]$/i, (m) => ({ op: "counter", unlessE: Number(m[1]), target: { who: "unit", kind: "spell", side: "any", where: "any" } })],
@@ -280,6 +283,9 @@ export function readPermanent(card) {
     if (sm && card.t === "Unit") { out.stunMight = (out.stunMight || 0) + Number(sm[1]); continue; }
     const empM = /^\[Empowered\]\[>\] I have \+(\d+) M\.?$/i.exec(text);
     if (empM) { out.empMight = (out.empMight || 0) + Number(empM[1]); continue; }
+    // "[Hunt N]" (§823): "When I conquer or hold, gain N XP"
+    const hm = card.t === "Unit" && /^\[Hunt(?: (\d+))?\]$/i.exec(text.replace(/\s*\(.*$/, "").trim());
+    if (hm) { const e = { op: "gainXp", n: hm[1] ? Number(hm[1]) : 1 }; (out.on.conquer ||= []).push(e); (out.on.hold ||= []).push({ ...e }); continue; }
     if (KW_LINE.test(text)) {
       const bad = kwNames(text).filter((k) => !RUN_KW.test(k) || (/^(Deploy|Quick-Draw)$/i.test(k) && card.t !== "Gear"));
       if (bad.length) out.why.push(`keyword [${bad[0]}]`);
@@ -289,6 +295,10 @@ export function readPermanent(card) {
     }
     // "You may pay [eN]/{D} as an additional cost to play me." (§363.2) and its linked "When you play me, if you paid the additional cost, …"
     // (§383.3: an intervening if, so with the cost unpaid the trigger never goes on the chain). One symbol, in the card's own domain.
+    const xs = card.t === "Unit" && /^You may spend (\d+) XP as an additional cost to play me\.$/i.exec(text);
+    if (xs) { out.extra = { e: 0, q: 0, xp: Number(xs[1]) }; continue; }
+    const ip = card.t === "Unit" && /^If you paid my additional cost, you don't kill a unit this way\.?$/i.test(text);
+    if (ip) { const ed = out.effects.findLast((x) => x.op === "edict"); if (ed) ed.skipCtrlIfPaid = true; else out.why.push(`reads "${text}"`); continue; }
     const ex = card.t === "Unit" && /^You may pay (?:\[e(\d+)\])?(?:\{([A-Za-z]+)\})? as an additional cost to play me\.$/i.exec(text);
     if (ex && (ex[1] || ex[2])) {
       if (ex[2] && (card.d || [])[0] !== ex[2]) out.why.push(`reads "${text}" (a domain other than the card's)`); else out.extra = { e: Number(ex[1] || 0), q: ex[2] ? 1 : 0 };
@@ -318,6 +328,17 @@ export function readPermanent(card) {
     }
     // "[Deathknell][>] <effect>" (§808): "when I die, <effect>", on the chain before the unit reaches the trash (§808.1.d.2)
     const dk = /^\[Deathknell\]\[>\] (.+)$/i.exec(text);
+    if (dk && card.t === "Unit" && /^Choose an opponent\.?$/i.test(dk[1])) {          // Scuttle Crab: in a 1v1 the opponent is the other side; the lines after it are its instructions
+      let k = si + 1;
+      for (; k < sns.length; k++) {
+        const t2 = sns[k].text, g = /^Gain (\d+) XP\.?$/i.exec(t2);
+        if (/^They reveal their hand\.?$/i.test(t2)) out.death.push({ op: "revealHand" });
+        else if (/^You can look at their facedown cards this turn\.?$/i.test(t2)) out.death.push({ op: "lookDown" });
+        else if (g) out.death.push({ op: "gainXp", n: Number(g[1]) });
+        else break;
+      }
+      skip = k; continue;
+    }
     if (dk && card.t === "Gear" && /^Repeat this gear's play effect\.?$/i.test(dk[1])) { out.repeatPlay = true; continue; }   // its play effect again, as a Deathknell (Sprite Fountain)
     if (dk) {
       const got = (card.t === "Unit" || card.t === "Gear") && clauses(dk[1].replace(/\.$/, ""));

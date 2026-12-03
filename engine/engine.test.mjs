@@ -1724,5 +1724,41 @@ await t("Vex, Cheerless: while she is in combat her side's spells cost 1 Energy 
   assert.equal(costFor(s, 0, cheap).e, 1, "minimum of 1 Energy"); assert.equal(costFor(s, 0, C.big).e, C.big.e, "units are not spells");
 });
 
+console.log("XP (§728–733): Herald of Spring, Scuttle Crab, Safety Inspector, Grim Resolve");
+const [xpHerald, xpCrab, xpInspector, xpGrim] = R("Herald of Spring", "Scuttle Crab", "Safety Inspector", "Grim Resolve");
+await t("the XP cards read in full", () => { for (const c of [xpHerald, xpCrab, xpInspector, xpGrim]) assert.deepEqual(unrunnable(c), [], c.n); });
+await t("Herald of Spring: gains 2 XP when played, and [Hunt] gains 1 when it conquers; XP is public in the view", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); give(s, 0, xpHerald);
+  await act(s, 0, options(s, 0).find((o) => o.id.startsWith(`play:${handId(s, 0, xpHerald)}:-1`)).id);
+  assert.equal(s.players[0].xp, 2); const h = s.players[0].units.find((u) => u.card === xpHerald); h.ready = true;
+  await act(s, 0, `move:${h.id}:0`); assert.equal(s.players[0].xp, 3, "conquered: +1 XP"); assert.equal(viewFor(s, 1).opponent.xp, 3);
+});
+await t("Scuttle Crab: when it dies its owner gains 1 XP, sees the opponent's hand and, this turn, their facedown cards", async () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); allRunes(s, 1, 6); const c = unit(s, 0, xpCrab, -1); give(s, 1, C.big);
+  const { kill } = await import("./units.mjs"); kill(s, c); await (await import("./turn.mjs")).runChain(s, [keep, keep]);
+  assert.equal(s.players[0].xp, 1); assert.deepEqual(viewFor(s, 0).known.hand.length, s.players[1].hand.length); assert.equal(viewFor(s, 1).known, null);
+  assert.ok(s.lookDown[0]); expire(s, "turn"); assert.ok(!s.lookDown);
+});
+await t("Safety Inspector: each player kills one of their units; paying 3 XP means its player kills none", async () => {
+  const play = async (xp) => {
+    const s = game(); mainOf(s); allRunes(s, 0, 6); s.players[0].xp = xp; const mine = unit(s, 0, C.grunt, -1), foe = unit(s, 1, C.grunt, -1); give(s, 0, xpInspector);
+    const opts = options(s, 0).filter((o) => o.id.startsWith(`play:${handId(s, 0, xpInspector)}:-1`));
+    await act(s, 0, (xp >= 3 ? opts.find((o) => o.id.includes(":extra")) : opts.find((o) => !o.id.includes(":extra"))).id);
+    return { s, mine, foe };
+  };
+  let r = await play(0); assert.ok(!r.s.players[0].units.includes(r.mine) && !r.s.players[1].units.includes(r.foe), "unpaid: each kills their own");
+  r = await play(3); assert.equal(r.s.players[0].xp, 0, "3 XP spent"); assert.ok(r.s.players[0].units.includes(r.mine), "paid: no kill for its player"); assert.ok(!r.s.players[1].units.includes(r.foe), "the opponent still kills one");
+  assert.ok(!(await play(2)).s.players[0].units.some((u) => u.id === -1) && !options((await play(2)).s, 0).some((o) => o.id.includes(":extra")), "2 XP: the paid way isn't offered");
+});
+await t("Grim Resolve: +3 M, and when that unit wins a combat this turn its controller gains 2 XP; a lost combat gains none", async () => {
+  const run = async (foeM) => {
+    const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[1].ctrl = 1; const mine = unit(s, 0, C.grunt, -1), foe = unit(s, 1, { ...C.big, m: foeM }, 1); give(s, 0, xpGrim);
+    await act(s, 0, castOpts(s, 0, xpGrim).find((o) => o.label.includes(`(${mine.id})`)).id);
+    await act(s, 0, `move:${mine.id}:1`, [scripted(0, []), keep]);
+    return s;
+  };
+  assert.equal((await run(2)).players[0].xp, 2, "4 Might beats 2: won"); assert.equal((await run(9)).players[0].xp, 0, "lost");
+});
+
 console.log(failed ? `\n${failed} FAILED` : "\nall engine checks pass");
 process.exit(failed ? 1 : 0);

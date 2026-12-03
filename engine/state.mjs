@@ -66,7 +66,7 @@ export function newGame(listA, listB, cat, { seed = 1, first = 0, allowPartial =
     const make = (card) => ({ id: s.nid++, card, owner: side });
     s.players.push({ side, legend: { id: s.nid++, card: d.legend, owner: side, ready: true }, champ: d.champ ? make(d.champ) : null,
       deck: shuffle(s, d.main.map(make)), hand: [], trash: [], banish: [],
-      runeDeck: shuffle(s, d.runes.slice()), runes: [], units: [], gear: [], gold: 0, score: 0 });
+      runeDeck: shuffle(s, d.runes.slice()), runes: [], units: [], gear: [], gold: 0, score: 0, xp: 0 });
   });
   // Each player brings one of their registered battlefields, chosen at random (§487.5).
   decks.forEach((d, side) => {
@@ -109,7 +109,7 @@ export const who = (side) => (side === 0 ? "A" : "B");
 export function viewFor(s, side) {
   const me = s.players[side], op = s.players[other(side)];
   const unit = (u) => ({ id: u.id, name: u.card.n, might: might(u), damage: u.damage || 0, ready: u.ready, at: u.at, stunned: !!u.stun, buffed: !!u.buff });
-  const pub = (p) => ({ score: p.score, handCount: p.hand.length, deckCount: p.deck.length, runes: p.runes.map((r) => ({ id: r.id, d: r.d, ready: r.ready })),
+  const pub = (p) => ({ score: p.score, xp: p.xp || 0, handCount: p.hand.length, deckCount: p.deck.length, runes: p.runes.map((r) => ({ id: r.id, d: r.d, ready: r.ready })),
     runeDeckCount: p.runeDeck.length, units: p.units.map(unit), gear: p.gear.map((g) => ({ id: g.id, name: g.card.n, ready: g.ready, at: g.at ?? -1, on: g.on ?? null })),
     trash: p.trash.map((c) => c.card.n), banish: p.banish.map((c) => c.card.n), legend: { name: p.legend.card.n, ready: p.legend.ready },
     champion: p.champ ? p.champ.card.n : null });
@@ -117,7 +117,7 @@ export function viewFor(s, side) {
     showdown: s.showdown ? { ...s.showdown } : null,
     chain: s.chain.map((i) => ({ id: i.id, name: i.card.n, text: i.card.x || "", controller: i.ctrl, targets: i.targets })),   // public (§328)
     bfs: s.bfs.map((b, i) => ({ i, name: b.name, ctrl: b.ctrl, contested: b.contested, scoredThisTurn: s.scored[side][i],
-      facedown: b.down.map((d, sd) => (d ? (sd === side ? { id: d.id, name: d.card.n, hiddenOnTurn: d.turn } : { hidden: true }) : null)) })),   // a facedown card is Private to its controller (§128.4, §107.3.f)
+      facedown: b.down.map((d, sd) => (d ? (sd === side || s.lookDown?.[side] ? { id: d.id, name: d.card.n, hiddenOnTurn: d.turn } : { hidden: true }) : null)) })),   // a facedown card is Private to its controller (§128.4, §107.3.f)
     me: { ...pub(me), hand: me.hand.map((c) => ({ id: c.id, name: c.card.n, text: c.card.x || "", cost: { e: c.card.e || 0, p: c.card.p || 0, d: c.card.d || [] }, type: c.card.t, might: c.card.m ?? null })) },
-    opponent: pub(op), log: s.log.slice(-40).map((e) => `T${e.turn} ${e.text}`) };
+    opponent: pub(op), known: s.known?.[side] || null, log: s.log.slice(-40).map((e) => `T${e.turn} ${e.text}`) };
 }
