@@ -14,7 +14,7 @@ Viktor #1 6, #2 7, #3 10 · Diana #1 16, #2 18, #3 16 · Ornn #1 12, #2 16, #3 1
 - **Xin Zhao, Vigilant** ("I enter ready if you have two or more other units in your base"): a conditional of the existing "enters ready".
 - Exit: Viktor #1 plays in the engine. Then Viktor #2 adds Seat of Power, Eclipse, Divining Shells.
 
-## Stage 2: Diana #1 (16 cards; 11 shared by all three Diana lists)
+## Stage 2: Diana #1 (16 cards; 11 shared by all three Diana lists): DONE 3 Dec, 24 of 24 run
 Build by family, since each family clears several cards at once:
 1. **[Repeat]** (Hard Bargain, Bellows Breath) and **"Counter … unless its controller pays"**; later Defy / Not So Fast (counter variants, Ornn).
 2. **[Predict]** (Eclipse, Diana, Lunari): look at the top cards, order them; needs a rule read first (`rules-question`).
