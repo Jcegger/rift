@@ -24,3 +24,13 @@ was partly the heuristic (issue 3). Stopped by Jay and Claude to fix the floods 
 - **Diana reacts little:** 2 plays on Viktor's turn in 2 games (T2 and T6 of game 1); her chain and showdown plays are mostly on her own turn. The 3 Dec
   run had 26 in 9 games. Watch it over the full 10: it's the thing the test is about. Viktor's 11 are mostly Hidden cards played from facedown on her turn.
 - Flood (issue 3) did not reproduce in the probe: it depends on the line of play. The logging stays on; the full run will name it if it recurs.
+
+## 4 Dec batch 1: games 2-3 (`viktor-diana-batch-g2-3.txt`): Viktor 8-3 (13 turns), 8-3 (10 turns)
+
+- Audit: 0 side confusion, 0 errors, 0 own-unit targeting; game 3 T7-T9 read line by line, reasons match the board.
+- **Issue 3 named: Bellows Breath.** Game 3, Viktor: T8 122 options (110 Bellows), T10 247 and 545 (118 and 268 distinct Bellows labels). The labels are really
+  different (up to 3 units at one location, 10 or so units out), so the interchangeable-unit merge can't remove them. 3 of Viktor's ~31 decisions went to the heuristic.
+  Fix options, not yet chosen: (a) raise `MAX_OPTIONS` (about 300 is still a short prompt, but near-identical lines may confuse Haiku); (b) show the agent the top
+  ~40 by the heuristic's own score plus every other card's best play; (c) two steps: agent picks the card and Repeat, the heuristic picks the targets.
+- Diana: many "Pass priority" calls on her own spells (19 in 2 games): wasted calls, not wrong play. Could skip asking when the chain holds only her own spell.
+- Running tally (games 0-3 of this rerun; only probe games 0-1 and batch 1's game 2 were fully agent on both sides): Viktor 4, Diana 0.
