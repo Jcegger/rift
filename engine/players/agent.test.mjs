@@ -82,6 +82,18 @@ await t("the rendered state shows the opponent's hand only as a count", () => {
   const text = render(viewFor(s, 0), "main", [{ id: "pass", label: "Pass" }]);
   assert.ok(!text.includes("Secret Card")); assert.match(text, /Opponent: .*\d+ cards in hand/);
 });
+await t("identical labels are shown once; too many distinct options go to the heuristic; both are cheap", async () => {
+  const s = state(), view = viewFor(s, 0);
+  const same = Array.from({ length: 500 }, (_, i) => ({ id: `x:${i}`, label: i % 2 ? "Play Bellows Breath targeting A's Recruit token" : "Pass (end the Main Phase)" }));
+  const a = player(); const id = await a.choose({ view, kind: "main", options: same });
+  assert.ok(same.some((o) => o.id === id)); assert.equal(a.meter.calls, 1);          // 2 distinct labels: one call, not 500 options
+  assert.ok(!/^3\./m.test(readFileSync(logf, "utf8") && JSON.parse(readFileSync(logf, "utf8")).input));
+  const many = Array.from({ length: 200 }, (_, i) => ({ id: `y:${i}`, label: `Option ${i}` }));
+  const b = player(); const id2 = await b.choose({ view, kind: "main", options: many });
+  assert.ok(many.some((o) => o.id === id2)); assert.equal(b.meter.calls, 0); assert.equal(b.meter.fallback["too many options"], 1);
+  const one = Array.from({ length: 9 }, (_, i) => ({ id: `z:${i}`, label: "Same" }));
+  const c = player(); assert.equal(await c.choose({ view, kind: "main", options: one }), "z:0"); assert.equal(c.meter.calls, 0);
+});
 
 console.log(failed ? `\n${failed} agent check(s) failed` : "\nall agent checks pass");
 process.exit(failed ? 1 : 0);

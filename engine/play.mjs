@@ -51,7 +51,7 @@ for (const [L1, L2] of pairs) {
     for (const [i, p] of players.entries()) if (p.meter) {
       const m = p.meter;
       console.log(`  game ${g}, ${"AB"[i]} agent: winner ${s.winner === -1 ? "none" : "AB"[s.winner]} ${s.players[0].score}-${s.players[1].score} in ${s.turn} turns; ${m.calls} calls, ${(m.seconds / 60).toFixed(1)} min in calls, `
-        + `tokens in ${m.input} + cache read ${m.cacheRead} + cache write ${m.cacheWrite}, out ${m.output}; est. $${m.usd.toFixed(3)}; fallbacks ${JSON.stringify(m.fallback)}`);
+        + `tokens in ${m.input} + cache read ${m.cacheRead} + cache write ${m.cacheWrite}, out ${m.output}; est. $${m.usd.toFixed(3)}; fallbacks ${JSON.stringify(m.fallback)}; CLI turns ${m.turns} for ${m.calls} calls${m.extraTurns.length ? ` (multi-turn: ${m.extraTurns.join("; ")})` : ""}${m.big.length ? `; big prompts: ${m.big.join("; ")}` : ""}`);
       if (process.argv.includes("--why")) for (const w of m.why) console.log(`    ${w}`);
     }
     if (g === 0 && process.argv.includes("--log")) for (const e of s.log) console.log(`  T${e.turn} ${"AB"[e.side]}| ${e.text}`);

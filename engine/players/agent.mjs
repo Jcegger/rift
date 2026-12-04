@@ -69,6 +69,7 @@ export function render(view, kind, options) {
   return L.join("\n");
 }
 
+const MAX_OPTIONS = 80;
 export function agentPlayer({ cat, legend, onPick, maxCalls = 120, maxUsd = 2, model = "haiku", timeoutMs = 60000, perCallUsd = 0.1, bin = process.env.RIFT_CLAUDE || "claude", fallback } = {}) {
   const set = API_ENV.filter((k) => process.env[k]);
   if (set.length) throw new Error(`agent player: ${set.join(", ")} is set, so claude -p would bill the API, not the subscription. Unset it to run agents.`);
@@ -77,7 +78,7 @@ export function agentPlayer({ cat, legend, onPick, maxCalls = 120, maxUsd = 2, m
   const h = fallback || heuristicPlayer({ cat });
   const cwd = mkdtempSync(join(tmpdir(), "rift-agent-"));
   const env = { ...process.env }; for (const k of API_ENV) delete env[k];
-  const meter = { calls: 0, usd: 0, input: 0, cacheRead: 0, cacheWrite: 0, output: 0, seconds: 0, fallback: {}, why: [] };
+  const meter = { calls: 0, usd: 0, input: 0, cacheRead: 0, cacheWrite: 0, output: 0, seconds: 0, turns: 0, extraTurns: [], big: [], fallback: {}, why: [] };
   const fell = (r) => { meter.fallback[r] = (meter.fallback[r] || 0) + 1; };
 
   function call(prompt) {
@@ -108,16 +109,26 @@ export function agentPlayer({ cat, legend, onPick, maxCalls = 120, maxUsd = 2, m
   return {
     name: "agent", meter,
     async choose(q) {
-      const { view, kind, options } = q;
+      const { view, kind } = q; let { options } = q;
       if (!ASKED.has(kind) || options.length < 2) return h.choose(q);
       if (meter.calls >= maxCalls) { fell("call cap"); return h.choose(q); }
       if (meter.usd >= maxUsd) { fell("cost cap"); return h.choose(q); }
       meter.calls++;
-      const r = await call(render(view, kind, options));
+      // Options with the same label look the same to the agent (Bellows Breath with [Repeat] offers thousands of target combinations),
+      // so show each label once; past MAX_OPTIONS distinct labels the heuristic chooses.
+      const seen = new Set(), shown = options.filter((o) => (seen.has(o.label) ? false : seen.add(o.label)));
+      if (shown.length > MAX_OPTIONS) { meter.calls--; fell("too many options"); return h.choose(q); }
+      options = shown;
+      if (options.length < 2) { meter.calls--; return options[0].id; }
+      const prompt = render(view, kind, options);
+      if (prompt.length > 20000) meter.big.push(`T${view.turn} ${kind}: ${options.length} options, ${prompt.length} chars`);
+      const r = await call(prompt);
       if (r.error) { fell(r.error.split(":")[0]); return h.choose(q); }
       const j = r.json, u = j.usage || {};
       meter.usd += j.total_cost_usd || 0; meter.input += u.input_tokens || 0; meter.output += u.output_tokens || 0;
       meter.cacheRead += u.cache_read_input_tokens || 0; meter.cacheWrite += u.cache_creation_input_tokens || 0;
+      meter.turns += j.num_turns || 1;
+      if ((j.num_turns || 1) > 1) meter.extraTurns.push(`T${view.turn} ${kind}: ${j.num_turns} turns, $${(j.total_cost_usd || 0).toFixed(3)}`);
       if (j.is_error) { fell(`error ${String(j.subtype || j.result || "").slice(0, 40)}`); return h.choose(q); }
       const p = pickFrom(j, options.length);
       if (!p) { fell("bad answer"); return h.choose(q); }

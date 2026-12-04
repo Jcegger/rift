@@ -4,4 +4,4 @@ Diana (Scorn of the Moon): a reactive tempo deck that moves units at instant spe
 - Ride the Wind (Action) moves a unit and readies it: it lets you take an empty battlefield or join a fight during a showdown.
 - Moonfall (Action): at a battlefield where you have units, you may move up to one enemy unit there, then enemy units there get -2 Might this turn. Strong inside a combat showdown.
 - Hwei, Brooding Painter (5 Might) and Vex, Apathetic (4 Might, Deflect; stuns units the opponent plays while she is at a battlefield) are your big bodies; Fizz recasts a cheap spell from your trash.
-- Plan: don't overcommit on your own turn. Take an empty battlefield, defend with tricks, and punish the opponent's attacks and plays on their turn. Spending all your runes on your own turn wastes this deck.
+- Plan: build your board and take battlefields on your own turn, and spend what Energy is left on reactions during the opponent's turn.

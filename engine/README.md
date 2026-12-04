@@ -30,7 +30,7 @@ forth. This engine has one state and gives both players priority wherever the ru
 | 2 | chain, priority, showdowns, combat (§330–348, §461–468): reactions on the opponent's turn and holding runes become real choices | done 2 Dec |
 | 3 | card effects: an executor over `compile()`; a game refuses to start when a card in either list has an op it can't run | in three slices, below |
 | 4 | players: heuristic and a `claude -p` agent (capped), with a shared playbook per legend | heuristic and agent done 3 Dec |
-| 5 | the deciding test: agent Viktor against Diana and Ornn, 10 games each | Viktor–Diana 10–0 (3 Dec); Ornn not run |
+| 5 | the deciding test: agent Viktor against Diana and Ornn, 10 games each | Viktor–Diana 10–0 (3 Dec), 8–2 with Diana's "don't overcommit" removed (not a verdict: between the bars); Ornn not run |
 
 Phase 5's bar: agent Viktor wins 6 of 10 or fewer in each pairing (real play: about 50% and 36%; the old model: 96%).
 If the agents also give him 9 or more, missing reactive play isn't the cause.
