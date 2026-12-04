@@ -1400,6 +1400,14 @@ await t("Bellows Breath with Repeat: costs one more [e1]{Mind}; the instructions
   await act(s, 0, both.id);
   assert.equal(a.damage, 2, "a: hit by both executions"); assert.equal(b.damage, 1, "b: only the first");
 });
+await t("Bellows Breath with Repeat on a board of identical units: swapping equal units isn't a new option (it was 15,353 on a token board)", () => {
+  const s = game(); mainOf(s); allRunes(s, 0, 6); s.bfs[0].ctrl = 0; for (let i = 0; i < 5; i++) unit(s, 0, C.big, 0); for (let i = 0; i < 5; i++) unit(s, 1, C.big, 0); give(s, 0, bellows);
+  const rep = options(s, 0).filter((o) => o.id.startsWith(`rep:${handId(s, 0, bellows)}:`));
+  assert.ok(rep.length < 300, `${rep.length} Repeat options (30,625 without the merge: 175 groups, squared)`);
+  const s2 = game(); mainOf(s2); allRunes(s2, 0, 6); s2.bfs[0].ctrl = 0; unit(s2, 0, C.big, 0); unit(s2, 0, C.grunt, 0); give(s2, 0, bellows);
+  const r2 = options(s2, 0).filter((o) => o.id.startsWith(`rep:${handId(s2, 0, bellows)}:`));
+  assert.ok(r2.length >= 6, `different units stay different (${r2.length})`);
+});
 await t("Repeat isn't offered without the Energy and Power for it", () => {
   const s = game(); mainOf(s); const k = { ...bellows }; runes(s, 0, 1); unit(s, 1, C.big, 0); give(s, 0, bellows);
   assert.equal(options(s, 0).filter((o) => o.id.startsWith("rep:")).length, 0);

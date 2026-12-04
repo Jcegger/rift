@@ -40,6 +40,12 @@ Answer with JSON: {"choice": <option number>, "why": "<a few words>"}.`;
 
 const icon = (t) => (t || "").replace(/:rb_energy_(\d+):/g, "[$1 Energy]").replace(/:rb_rune_(\w+):/g, "[$1 Power]").replace(/:rb_might:/g, "Might").replace(/:rb_exhaust:/g, "[Exhaust]").replace(/:rb_(\w+):/g, "[$1]").replace(/\s+/g, " ").trim();
 
+// The engine names the sides "A" and "B" in its log and option labels; an agent reads "A" as itself ("A is me"). Say "you" and "the opponent".
+export function seen(text, side) {
+  const nm = (x) => (x === (side === 0 ? "A" : "B") ? "you" : "the opponent");
+  return text.replace(/\b([AB])'s\b/g, (_, x) => (x === (side === 0 ? "A" : "B") ? "your" : "the opponent's")).replace(/\b([AB])\b(?= [a-z])/g, (_, x) => nm(x));
+}
+
 export function render(view, kind, options) {
   const me = view.me, op = view.opponent, who = (side) => (side === view.side ? "you" : "opponent");
   const unit = (u) => `${u.name} (${u.might} Might${u.damage ? `, ${u.damage} damage` : ""}${u.ready ? "" : ", exhausted"}${u.stunned ? ", stunned" : ""})`;
@@ -61,11 +67,11 @@ export function render(view, kind, options) {
   if (me.champ) L.push(`  (Champion zone) ${me.champ.name}`);
   if (view.showdown) L.push(`A ${view.showdown.combat ? "combat " : ""}showdown is open at battlefield ${view.showdown.bf}${view.combat ? `; ${who(view.combat.attacker)} attacking` : ""}.`);
   if (view.chain.length) L.push(`The chain (newest last): ${view.chain.map((c) => `${who(c.controller)}: ${c.name}${c.kind !== "spell" ? ` (${c.kind})` : ""}`).join("; ")}.`);
-  L.push(`Recent events:`, ...view.log.slice(-15).map((l) => `  ${l}`));
+  L.push(`Recent events:`, ...view.log.slice(-15).map((l) => `  ${seen(l, view.side)}`));
   const what = { main: "Your Main Phase: choose one action (you will be asked again after it). Passing ends your turn.",
     showdown: "A showdown: you have focus. Play an Action or Reaction, or pass.", chain: "Something is on the chain and you have priority. Respond with a Reaction, or pass to let it resolve.",
     "trigger-target": "Choose the target for your triggered ability.", mulligan: "Mulligan: set aside up to 2 cards to draw replacements, or keep." }[kind] || kind;
-  L.push("", what, ...options.map((o, i) => `${i + 1}. ${o.label}`));
+  L.push("", what, ...options.map((o, i) => `${i + 1}. ${seen(o.label, view.side)}`));
   return L.join("\n");
 }
 

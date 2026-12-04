@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { newGame, viewFor } from "../state.mjs";
 import { options } from "../turn.mjs";
-import { agentPlayer, render } from "./agent.mjs";
+import { agentPlayer, render, seen } from "./agent.mjs";
 
 let failed = 0;
 const t = async (label, fn) => { try { await fn(); console.log(`  ok   ${label}`); } catch (e) { failed++; console.log(`  FAIL ${label} — ${e.message.split("\n")[0]}`); if (process.env.STACK) console.log(e.stack); } };
@@ -93,6 +93,13 @@ await t("identical labels are shown once; too many distinct options go to the he
   assert.ok(many.some((o) => o.id === id2)); assert.equal(b.meter.calls, 0); assert.equal(b.meter.fallback["too many options"], 1);
   const one = Array.from({ length: 9 }, (_, i) => ({ id: `z:${i}`, label: "Same" }));
   const c = player(); assert.equal(await c.choose({ view, kind: "main", options: one }), "z:0"); assert.equal(c.meter.calls, 0);
+});
+await t("sides read as \"you\" and \"the opponent\", never A and B; card names with a capital A stay", () => {
+  assert.equal(seen("Play Stupefy targeting B's Gust Monk (55)", 0), "Play Stupefy targeting the opponent's Gust Monk (55)");
+  assert.equal(seen("Play Bellows Breath targeting A's Carrion Dredger (7)", 0), "Play Bellows Breath targeting your Carrion Dredger (7)");
+  assert.equal(seen("Play Bellows Breath targeting A's Carrion Dredger (7)", 1), "Play Bellows Breath targeting the opponent's Carrion Dredger (7)");
+  assert.equal(seen("T4 A plays Hidden Blade", 1), "T4 the opponent plays Hidden Blade");
+  assert.equal(seen("A Moment of Calm resolves", 0), "A Moment of Calm resolves");
 });
 
 console.log(failed ? `\n${failed} agent check(s) failed` : "\nall agent checks pass");

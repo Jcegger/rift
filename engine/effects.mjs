@@ -187,7 +187,27 @@ export function targetsFor(s, side, plan, selfId, from, here) {
   // Deflect (§809.1.c): each time an opponent's spell or ability chooses a unit with Deflect N, it costs N more Power, of any Domain
   // (§356.2.a.2). Two instructions choosing one unit pay twice. A choice the side can't afford isn't offered.
   const tax = (refs) => refs.reduce((n, r) => n + (r.kind === "group" ? r.ids : r.kind === "unit" ? [r.id] : []).reduce((m, id) => { const u = unitById(s, id); return m + (u && u.owner !== side ? kwN(u, "Deflect") : 0); }, 0), 0);
-  return acc.map((x) => ({ key: x.keys.join(","), label: ` targeting ${x.labels.join(" and ")}`, refs: x.refs, tax: tax(x.refs) }));
+  return interchangeable(s, acc.map((x) => ({ key: x.keys.join(","), label: ` targeting ${x.labels.join(" and ")}`, refs: x.refs, tax: tax(x.refs) })));
+}
+
+// Two target choices that differ only by swapping units in the same state (same card, owner, place, Might, damage, buffs, attached gear:
+// a pile of identical Recruits) are one move: keep the first. Bellows Breath's Repeat chose up to three units twice, which gave
+// 15,353 options on a board of tokens. Exact: the swap is a permutation of identical units, so every outcome is the same.
+function unitSig(s, id) {
+  const u = unitById(s, id); if (!u) return `?${id}`;
+  try { return JSON.stringify([u.card.c ?? u.card.n, u.owner, u.at, u.damage || 0, u.ready, !!u.stun, !!u.buff, might(u), u.mods || [], s.players.flatMap((p) => p.gear).filter((g) => g.on === u.id).map((g) => g.card.n)]); } catch { return `#${id}`; }
+}
+function interchangeable(s, opts) {
+  if (opts.length < 2) return opts;
+  const seen = new Set(), out = [];
+  for (const o of opts) {
+    const first = new Map(), key = o.refs.map((r) => (r.kind === "unit" || r.kind === "group" ? { ...r, ids: r.kind === "unit" ? [r.id] : r.ids } : r)).map((r) => {
+      if (!r.ids) return JSON.stringify(r);
+      return (r.kind === "unit" ? "u" : "g") + (r.dest != null ? `>${r.dest}` : "") + r.ids.map((id) => { const sg = unitSig(s, id); if (!first.has(id)) first.set(id, `${sg}#${[...first.keys()].filter((k) => unitSig(s, k) === sg).length}`); return first.get(id); }).sort().join("|");
+    }).join("/") + `$${o.tax}`;
+    if (!seen.has(key)) { seen.add(key); out.push(o); }
+  }
+  return out;
 }
 
 // ── resolving (§340.1, §359.3) ──────────────────────────────────────────────────────────
