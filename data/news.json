@@ -1,14 +1,14 @@
 {
- "generatedAt": "2026-12-03",
+ "generatedAt": "2026-12-04",
  "source": "api.dotgg.gg/cgfw/getposts, filtered to riftbound.gg",
  "note": "Titles only; the endpoint carries no body text. Champion matching is done in the app so the name fold is not duplicated.",
  "pagesRead": 8,
  "postsSeen": 1600,
  "cutShort": null,
- "carriedFromPrevious": 78,
+ "carriedFromPrevious": 79,
  "tags": {
+  "Events": 24,
   "Metagame": 27,
-  "Events": 23,
   "News": 62,
   "Guides": 9,
   "Legends": 24,
@@ -16,6 +16,15 @@
   "Rules": 2
  },
  "posts": [
+  {
+   "title": "Convergence Fest: Everything You Need to Know",
+   "dt": "2026-12-03",
+   "url": "https://riftbound.gg/convergence-fest",
+   "tags": [
+    "Events"
+   ],
+   "author": "Riftbound.gg"
+  },
   {
    "title": "Riftbound Meta Report - Best Decks for Post-Ban Radiance - New Meta Tier List Page Now Live!",
    "dt": "2026-12-01",
@@ -359,7 +368,7 @@
    "author": "Den"
   },
   {
-   "title": "Evelynn, Agony's Embrace Guide - Best Decks & Cards: Radiance Theorycraft",
+   "title": "Evelynn, Agony's Embrace Guide - Best Decks & Cards: Radiance Post-Ban Update",
    "dt": "2026-10-14",
    "url": "https://riftbound.gg/evelynn-agonys-embrace-guide",
    "tags": [
