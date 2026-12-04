@@ -14,3 +14,13 @@ Add a line each time a run shows a problem that isn't the question being tested.
 
 Same command, same seeds, the two fixes above. Game 0 Viktor 8-3 (13 turns), game 1 Viktor 8-6 (16 turns). Not a verdict: two games, and Viktor's side
 was partly the heuristic (issue 3). Stopped by Jay and Claude to fix the floods before spending more.
+
+## 4 Dec audit of the rerun and probe logs
+
+- Side confusion ("A is me" and the like): 0 lines in both logs. 0 bad answers, 0 crashes, no timeouts.
+- Spells aimed at the player's own units (5): all deliberate and sound (Hidden Blade on a Temporary Sprite that dies anyway, Wages of Pain on its own
+  Dredger for the Bird, Stupefy on its own Fizz, Star-Crossed saving Diana). None is the old bug.
+- Clean agent games so far: only the 2 probe games (`viktor-diana-flood-probe.txt`: Viktor 8-2, 8-4). The rerun's games 0 and 1 had 3 and 14 heuristic turns for Viktor.
+- **Diana reacts little:** 2 plays on Viktor's turn in 2 games (T2 and T6 of game 1); her chain and showdown plays are mostly on her own turn. The 3 Dec
+  run had 26 in 9 games. Watch it over the full 10: it's the thing the test is about. Viktor's 11 are mostly Hidden cards played from facedown on her turn.
+- Flood (issue 3) did not reproduce in the probe: it depends on the line of play. The logging stays on; the full run will name it if it recurs.

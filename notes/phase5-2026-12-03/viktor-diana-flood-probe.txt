@@ -1,0 +1,401 @@
+
+=== game 0: A Viktor (agent) vs B Diana (agent), A goes first ===
+T0     A Viktor agent (mulligan) -> Keep the rest  "Keep the full hand. Sprite Fountain gives an early 3 Might body, and both Carrion Dredgers are cheap units that leave Birds on death, which fits the go-wide plan. Redrawing would only add variance."
+T0     B Diana agent (mulligan) -> Set aside Ride the Wind  "Ride the Wind needs Chaos Power, which Diana's Calm/Mind runes likely can't supply, so it's the weakest card. Swapping it for a fresh draw keeps Gust Monk, Siren's Song and Flash for board presence and reactions."
+T0     B Diana agent (mulligan) -> Keep the rest  "Keep the hand. Gust Monk is my only unit, and Ride the Wind, Flash, and Siren's Song all fit the reactive Diana plan. Swapping cards would leave me with too few units and too little interaction."
+T1     A Viktor agent (main) -> Play Carrion Dredger to your base  "Turn 1 with 2 energy: Carrion Dredger uses both runes for a body now, and its death leaves a Bird. Herald's 1-energy Recruit is weaker, and Salvage has no gear target."
+T1 A| A plays Carrion Dredger to base
+T2     B Diana agent (main) -> Play Diana, Lunari to your base  "Diana is the strongest body available and fits the board-building plan. Fizz and the extra-cost Gust Monk have no value with an empty trash."
+T2 B| B plays Diana, Lunari to base
+T3     A Viktor agent (main) -> Play Sprite Fountain to your base  "Fountain makes a ready 3 Might Sprite. Then Dredger and the Sprite can each move into an empty battlefield, since Diana is exhausted and can't block, aiming to conquer both this turn."
+T3 A| A plays Sprite Fountain
+T3 A| A's Sprite Fountain triggers
+T3 A| Sprite Fountain (trigger) resolves
+T3 A| A plays a Sprite token to base ready
+T3     A Viktor agent (main) -> Move Sprite token (91) to battlefield 0 (Forbidding Waste)  "Opponent has no units at either battlefield, so the ready Sprite token conquers Forbidding Waste for a point now. Next I can send Carrion Dredger to the other battlefield for a second conquest. With only one ready rune, I can't cast my hand anyway."
+T3 A| A moves Sprite token to Forbidding Waste
+T3 A| showdown at Forbidding Waste; A has focus
+T3 A| A conquers Forbidding Waste: 1
+T3 A| the showdown at Forbidding Waste closes
+T3     A Viktor agent (main) -> Move Carrion Dredger (7) to battlefield 1 (Ravenbloom Conservatory)  "Ravenbloom Conservatory is empty and enemy Diana is exhausted, so moving Carrion Dredger there should conquer it for a second point now. Dredger's death trigger also leaves a Bird if Diana trades later."
+T3 A| A moves Carrion Dredger to Ravenbloom Conservatory
+T3 A| showdown at Ravenbloom Conservatory; A has focus
+T3     A Viktor agent (showdown) -> Hide Wages of Pain at battlefield 0 (Forbidding Waste)  "Hide Wages of Pain at Forbidding Waste for 1 rune, then cast it free later as a Reaction for 3 damage. The Ravenbloom showdown has no enemy units, so passing there just lets the conquest resolve. My only ready rune can't cover a 3-Energy spell or a 2-Energy unit this turn anyway."
+T3 A| A hides a card at Forbidding Waste
+T3 A| A conquers Ravenbloom Conservatory: 2
+T3 A| the showdown at Ravenbloom Conservatory closes
+T3     A Viktor agent (main) -> Hide Kennen, Keeper of Balance at battlefield 1 (Ravenbloom Conservatory)  "Hide Kennen at Ravenbloom: only one ready rune, and a hidden Kennen can later be cast free as a Reaction. That beats a 1 Might Recruit from Herald, which I'd otherwise make with the same Energy."
+T3 A| A hides a card at Ravenbloom Conservatory
+T3     A Viktor agent (main) -> Use Herald of the Arcane  "Spare Energy can't cast my hand (both cost 2), and the playbook says to convert idle Energy into a Recruit with Herald, which adds a body for scoring."
+T3 A| A uses Herald of the Arcane
+T3 A| Herald of the Arcane (ability) resolves
+T3 A| A plays a Recruit token to Forbidding Waste
+T4     B Diana agent (main) -> Move Diana, Lunari (43) to battlefield 1 (Ravenbloom Conservatory)  "Ravenbloom's only defender is a 1-Might exhausted Dredger, so Diana (3 Might) should win the combat and conquer it. Forbidding Waste has 4 total Might that would kill her. Opponent has 0 ready runes, so tricks are limited, and I keep all 5 Energy for Flash or Siren's Song in the showdown."
+T4 B| B moves Diana, Lunari to Ravenbloom Conservatory
+T4 B| combat showdown at Ravenbloom Conservatory; B has focus
+T4 B| A's Ravenbloom Conservatory triggers
+T4 B| B's Diana, Lunari triggers
+T4     B Diana agent (chain) -> Pass priority  "Passing keeps Diana (3 Might) attacking into Carrion Dredger (1 Might) to win the combat and contest Ravenbloom. Flash would only pull Diana back to base and waste the attack."
+T4     A Viktor agent (chain) -> Play Kennen, Keeper of Balance from facedown at battlefield 1 (Ravenbloom Conservatory)  "Kennen from facedown adds a real defender at Ravenbloom. With Dredger, the combined Might can kill Diana (3 Might) and keep the battlefield. Passing loses Dredger for nothing. Wages of Pain on my own tokens just wastes cards."
+T4 B| A plays Kennen, Keeper of Balance to Ravenbloom Conservatory
+T4     A Viktor agent (trigger-target) -> Kennen, Keeper of Balance targeting B's Diana, Lunari (43)  "Ping Diana, Lunari now. She has 3 Might, so the damage leaves her weakened. My Dredger (1) and Kennen (2) then total 3 in the combat, which should kill her and keep Ravenbloom."
+T4 B| A's Kennen, Keeper of Balance triggers targeting B's Diana, Lunari (43)
+T4     A Viktor agent (chain) -> Pass priority  "Both Wages of Pain options target my own tokens, which only loses bodies for no gain. Pass and let Kennen's trigger resolve against Diana, Lunari."
+T4     B Diana agent (chain) -> Play Flash targeting B's Diana, Lunari (43) (using Scorn of the Moon)  "Flash pulls Diana back to base, dodging Kennen's trigger and the losing fight. Paying with Scorn of the Moon's showdown-only Energy keeps my rune Energy free."
+T4 B| B plays Flash targeting B's Diana, Lunari (43) (using Scorn of the Moon) in response to Kennen, Keeper of Balance
+T4     A Viktor agent (chain) -> Pass priority  "Options 2 and 3 would burn my own Sprite or Recruit tokens. Passing lets Kennen's trigger and the opponent's Flash resolve, and keeps Wages of Pain hidden for a better target."
+T4 B| Flash resolves
+T4 B| Flash moves Diana, Lunari to base
+T4     A Viktor agent (chain) -> Pass priority  "Wages of Pain would only kill my own Sprite or Recruit tokens, which gains nothing. Diana already fled to base, so passing lets the chain resolve and keeps my board intact."
+T4 B| Kennen, Keeper of Balance (trigger) resolves
+T4     A Viktor agent (chain) -> Pass priority  "Diana was already pulled back to base by their Flash, so the combat is moot. Wages of Pain would only kill one of my own tokens, so I pass and keep the card."
+T4 B| Diana, Lunari (trigger) resolves
+T4 B| B pays 1 Energy for Diana, Lunari
+T4 B| B predicts: keeps the top card
+T4 B| Diana, Lunari: B reveals An Offer You Can't Refuse and draws it
+T4     A Viktor agent (chain) -> Pass priority  "Diana already fled to base, so the combat is off. Wages of Pain would only hit my own Sprite or Recruit tokens. Pass and keep the card facedown."
+T4 B| Ravenbloom Conservatory (trigger) resolves
+T4 B| Ravenbloom Conservatory: A reveals Stupefy and draws it
+T4     B Diana agent (showdown) -> Play Ride the Wind targeting B's Diana, Lunari (43) to Ravenbloom Conservatory  "Ride the Wind moves Diana into the open Ravenbloom fight and readies her. Her 3 Might can kill both Kennen (2) and Carrion Dredger (1), trading one unit for two. The opponent has no ready runes to respond."
+T4 B| B plays Ride the Wind targeting B's Diana, Lunari (43) to Ravenbloom Conservatory
+T4     A Viktor agent (chain) -> Pass priority  "Wages of Pain can only hit my own tokens at battlefield 0, which just throws away units. I have no ready runes for Stupefy, so pass and let Ride the Wind resolve."
+T4 B| Ride the Wind resolves
+T4 B| Ride the Wind moves Diana, Lunari to Ravenbloom Conservatory
+T4     A Viktor agent (showdown) -> Pass focus  "Wages of Pain would only kill my own tokens (Sprite and Recruit) at the wrong battlefield. Passing keeps them, and the combat at battlefield 1 is already favorable: Kennen plus Dredger deal 3 to Diana's 3 Might."
+T4 B| combat at Ravenbloom Conservatory: B 3 Might against A 3
+T4 B| Carrion Dredger dies
+T4 B| Kennen, Keeper of Balance dies
+T4 B| Diana, Lunari dies
+T4 B| combat at Ravenbloom Conservatory ends: no result
+T4 B| A's Carrion Dredger triggers
+T4     A Viktor agent (chain) -> Pass priority  "Wages of Pain would only kill my own Sprite or Recruit tokens. Passing lets the Dredger trigger give me a Bird, and the opponent's board is empty."
+T4 B| Carrion Dredger (trigger) resolves
+T4 B| A plays a Bird token to base
+T5 A| Sprite Fountain dies
+T5 A| Sprite token (Temporary) dies
+T5 A| A holds Forbidding Waste: 3
+T5 A| A's Sprite Fountain triggers
+T5     A Viktor agent (chain) -> Pass priority  "Sprite Fountain trigger is ours and beneficial; no threat on the chain, so Stupefy and Wages would waste resources. Pass to let it resolve and get the 3 Might Sprite."
+T5 A| Sprite Fountain (trigger) resolves
+T5 A| A plays a Sprite token to base ready
+T5     A Viktor agent (main) -> Move Bird token (100) to battlefield 1 (Ravenbloom Conservatory)  "Opponent has no units, so moving the ready Bird to Ravenbloom Conservatory conquers it for a free point. Afterward I can still spend energy on Dredger or Herald."
+T5 A| A moves Bird token to Ravenbloom Conservatory
+T5 A| showdown at Ravenbloom Conservatory; A has focus
+T5     A Viktor agent (showdown) -> Pass focus  "No enemy units at Ravenbloom, so every option only hurts my own tokens or wastes cards. Passing focus keeps my resources and hand intact."
+T5 A| A conquers Ravenbloom Conservatory: 4
+T5 A| the showdown at Ravenbloom Conservatory closes
+T5     A Viktor agent (main) -> Play Carrion Dredger to your base  "Opponent has no units, so I already hold both battlefields. Carrion Dredger to base adds a body and a Bird on death for 2 energy, keeping 1 energy for Herald's Recruit or a Stupefy reaction."
+T5 A| A plays Carrion Dredger to base
+T5     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields are already mine and the opponent has no units, so there's nothing to gain this turn. Passing keeps my one ready rune open for a Stupefy reaction on their turn, which matters more than making a Recruit now."
+T6     B Diana agent (main) -> Play Gust Monk to your base  "Opponent leads 4-0 and I have no board. Gust Monk as a 2-Might body for 2 Energy adds a unit now and keeps 4 Energy open for Stupefy and Siren's Song on their turn. Paying the extra Energy for Assault isn't worth it, since it leaves too little for reactions."
+T6 B| B plays Gust Monk to base
+T6     B Diana agent (main) -> Play Fizz, Trickster to your base  "Down 0-4, I need board presence. Fizz is the only real 3-Might body I can afford with 4 ready energy. Stupefy can't kill anything (1-Might targets stay at 1), and Frigid Jewel plus Fizz is more than my energy."
+T6 B| B plays Fizz, Trickster to base
+T6 B| B's Fizz, Trickster triggers
+T6     B Diana agent (chain) -> Play Stupefy targeting A's Sprite token (104)  "Stupefy on the Sprite token is the only target that gains real value: it drops a 3-Might token to 2 and draws a card. The other targets already sit at 1 Might and would be wasted. Spending my one ready rune now is free, since it readies again next turn."
+T6 B| B plays Stupefy targeting A's Sprite token (104) in response to Fizz, Trickster
+T6     A Viktor agent (chain) -> Pass priority  "Opponent's Stupefy only shrinks my Sprite to 2 Might. Responding wastes my Stupefy or Wages on my own units. Pass and save Stupefy for a close combat."
+T6 B| Stupefy resolves
+T6 B| Stupefy gives Sprite token -1 Might
+T6 B| B draws 1
+T6     A Viktor agent (chain) -> Pass priority  "Passing keeps Stupefy for a close combat later. The Wages of Pain option would only kill my own Recruit, and the other Stupefy targets have no real payoff."
+T6 B| Fizz, Trickster (trigger) resolves
+T6 B| B plays Ride the Wind from the trash (Fizz, Trickster)
+T6     A Viktor agent (chain) -> Pass priority  "Pass. Ride the Wind's effect is unclear, and none of my Stupefy or Wages targets gain anything here. Wages on my own Recruit is a waste. Keep the last ready rune and Stupefy for a close combat."
+T6 B| Ride the Wind resolves
+T6 B| Ride the Wind moves Gust Monk to Forbidding Waste
+T6 B| combat showdown at Forbidding Waste; B has focus
+T6     B Diana agent (showdown) -> Pass focus  "Gust Monk (2 Might) already beats the Recruit (-1 Might), so combat wins the battlefield without spending Energy. Passing keeps Gust for a later reaction, since I have only one usable Energy from the legend."
+T6     A Viktor agent (showdown) -> Play Wages of Pain from facedown at battlefield 0 (Forbidding Waste) targeting B's Gust Monk (55)  "Wages of Pain (free from facedown) kills Gust Monk before damage, so the attacker dies and I keep Forbidding Waste and my Recruit. Passing lets the Recruit die and gives the opponent the battlefield."
+T6 B| A plays Wages of Pain from facedown at battlefield 0 (Forbidding Waste) targeting B's Gust Monk (55)
+T6     A Viktor agent (chain) -> Pass priority  "Wages of Pain's 3 damage already kills Gust Monk (2 Might), so passing lets it resolve. Stupefy on their side can't save it, and I'd rather keep my ready rune."
+T6     B Diana agent (chain) -> Play Gust targeting B's Gust Monk (55) (using Scorn of the Moon)  "Gust my own Gust Monk in response to Wages of Pain. It returns to hand, so the removal fizzles and I keep the unit for 1 Energy. Gusting the Recruit or Bird would still lose the Monk."
+T6 B| B plays Gust targeting B's Gust Monk (55) (using Scorn of the Moon) in response to Wages of Pain
+T6     A Viktor agent (chain) -> Play Stupefy targeting B's Gust Monk (55)  "Stupefy on their Gust Monk gives -1 Might to offset their Gust and helps make sure my Wages of Pain kills it. It costs only my one ready rune and draws a card."
+T6 B| A plays Stupefy targeting B's Gust Monk (55) in response to Gust
+T6 B| Stupefy resolves
+T6 B| Stupefy gives Gust Monk -1 Might
+T6 B| A draws 1
+T6 B| Gust resolves
+T6 B| Gust returns Gust Monk to hand
+T6 B| Wages of Pain resolves
+T6 B| A plays a Gold token exhausted
+T6 B| Wages of Pain mistargets: ignored (§359.3.e.5)
+T6 B| combat at Forbidding Waste ends: A wins
+T7 A| Sprite token (Temporary) dies
+T7 A| A holds Forbidding Waste: 5
+T7 A| A holds Ravenbloom Conservatory: 6
+T7     A Viktor agent (main) -> Hide Hidden Blade at battlefield 0 (Forbidding Waste)  "Both battlefields are already mine, so holding them through my next turn scores 2 points for the win. Opponent's Fizz (3 Might) is their only threat to retake one. Hiding Hidden Blade at Forbidding Waste sets a free Reaction kill on Fizz if it moves in, and I can hide the second copy next."
+T7 A| A hides a card at Forbidding Waste
+T7     A Viktor agent (main) -> Play Viktor, Leader to battlefield 0 (Forbidding Waste) (using Gold)  "Add Viktor as a defender at Forbidding Waste, paid with Gold so runes stay open for the hidden Hidden Blade reaction on their turn. Both battlefields are held, so holding them at my next turn start gets me to 8."
+T7 A| A plays Viktor, Leader to Forbidding Waste
+T7     A Viktor agent (main) -> Pass (end the Main Phase)  "No ready runes, so I can't hide or cast anything. Both battlefields are already mine and scored this turn, and the opponent has no units out. Moving Dredger only exposes it to Fizz. Passing keeps my units in place and ends the turn."
+T8     B Diana agent (main) -> Move Fizz, Trickster (47) to battlefield 1 (Ravenbloom Conservatory)  "Opponent leads 6-0 and needs 2 more points. Fizz (3 Might) moving to Ravenbloom hits a lone 1-Might Bird token. Fizz survives and I conquer the battlefield for a point. Opponent has no ready runes to react."
+T8 B| B moves Fizz, Trickster to Ravenbloom Conservatory
+T8 B| combat showdown at Ravenbloom Conservatory; B has focus
+T8 B| A's Ravenbloom Conservatory triggers
+T8     A Viktor agent (chain) -> Pass priority  "Hidden Blade can't save the Bird or touch Fizz here, and both targets are my own units at base. All my runes are exhausted, so I can't cast anything else. Keep the removal for a real enemy threat."
+T8     B Diana agent (chain) -> Play Stupefy targeting A's Recruit token (93) (using Scorn of the Moon)  "Stupefy paid with Scorn of the Moon's showdown-only Energy costs no rune energy and draws a card. Its -1 Might barely matters on a 1-Might token, but the card is free value while I stay behind on points."
+T8 B| B plays Stupefy targeting A's Recruit token (93) (using Scorn of the Moon) in response to Ravenbloom Conservatory
+T8     A Viktor agent (chain) -> Play Hidden Blade from facedown at battlefield 0 (Forbidding Waste) targeting A's Recruit token (93)  "Stupefy kills the 1-Might token anyway. Hidden Blade on my own token fizzles their Stupefy, so they don't draw, and I draw 2. Passing gives them a card and I keep only a Hidden Blade. Not Viktor."
+T8 B| A plays Hidden Blade from facedown at battlefield 0 (Forbidding Waste) targeting A's Recruit token (93) in response to Stupefy
+T8 B| Hidden Blade resolves
+T8 B| Recruit token dies
+T8 B| Hidden Blade: A draws 2
+T8 B| Stupefy resolves
+T8 B| B draws 1
+T8 B| Stupefy mistargets: ignored (§359.3.e.5)
+T8 B| Ravenbloom Conservatory (trigger) resolves
+T8 B| Ravenbloom Conservatory: A reveals Cull the Weak and draws it
+T8 B| combat at Ravenbloom Conservatory: B 3 Might against A 1
+T8 B| Bird token dies
+T8 B| B conquers Ravenbloom Conservatory: 1
+T8 B| combat at Ravenbloom Conservatory ends: B wins
+T8 B| A's Viktor, Leader triggers
+T8 B| Viktor, Leader (trigger) resolves
+T8 B| A plays a Recruit token to base
+T8     B Diana agent (main) -> Play Gust Monk to battlefield 1 (Ravenbloom Conservatory)  "Deploy Gust Monk to my held battlefield to defend it, skipping the extra cost so 4 energy stays open for Siren's Song or other reactions on the opponent's turn."
+T8 B| B plays Gust Monk to Ravenbloom Conservatory
+T8     B Diana agent (main) -> Hide Tideturner at battlefield 1 (Ravenbloom Conservatory)  "Hide Tideturner at Ravenbloom for 1 rune. It stays as a free reaction later, and I keep 4 energy for Siren's Song or other reactions on the opponent's turn. Playing it openly now just exposes a 2-Might body."
+T8 B| B hides a card at Ravenbloom Conservatory
+T8     B Diana agent (main) -> Pass (end the Main Phase)  "Frigid Jewel is weak here, and spending 2 Energy would leave too little to hold Siren's Song for the opponent's turn. Passing keeps all 4 ready runes open for reactions."
+T9 A| A holds Forbidding Waste: 7
+T9     A Viktor agent (main) -> Pass (end the Main Phase)  "Already hold Forbidding Waste with Viktor there. Opponent's units are at Ravenbloom and can't reach it this turn (no Ganking seen), so passing keeps the hold and wins the point at the start of my next turn."
+T10 B| B holds Ravenbloom Conservatory: 2
+T10     B Diana agent (main) -> Play Tideturner from facedown at battlefield 1 (Ravenbloom Conservatory)  "Opponent is at 7 and holds Forbidding Waste, so they score the winning point at the start of their turn unless I contest it now. Moving units to base or passing can't reach that battlefield. Playing Tideturner from facedown is the only option that might relocate a unit into Forbidding Waste for a fight."
+T10 B| B plays Tideturner to Ravenbloom Conservatory
+T10 B| B's Tideturner triggers targeting no unit
+T10     B Diana agent (chain) -> Pass priority  "Tideturner's trigger targets no unit, so nothing is threatened. Retreat would only waste Energy and tempo. Pass and keep Energy for a real threat."
+T10 B| Tideturner (trigger) resolves
+T10     B Diana agent (main) -> Pass (end the Main Phase)  "Opponent holds Forbidding Waste and will score the 8th point at the start of their turn, and I can't take it this turn since my units would be exhausted by moving. Passing keeps 7 runes open for reactions like Siren's Song or Retreat during their turn."
+T11 A| A holds Forbidding Waste: 8
+T11 A| A wins 8-2
+  game 0, A agent: winner A 8-2 in 11 turns; 35 calls, 3.4 min in calls, tokens in 70 + cache read 60027 + cache write 64292, out 26543; est. $0.027; fallbacks {}; CLI turns 70 for 35 calls (multi-turn: T0 mulligan: 2 turns, $0.000; T1 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 showdown: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T4 chain: 2 turns, $0.001; T4 trigger-target: 2 turns, $0.001; T4 chain: 2 turns, $0.001; T4 chain: 2 turns, $0.001; T4 chain: 2 turns, $0.001; T4 chain: 2 turns, $0.000; T4 chain: 2 turns, $0.000; T4 chain: 2 turns, $0.001; T4 showdown: 2 turns, $0.001; T4 chain: 2 turns, $0.000; T5 chain: 2 turns, $0.000; T5 main: 2 turns, $0.001; T5 showdown: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 showdown: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T7 main: 2 turns, $0.002; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T8 chain: 2 turns, $0.001; T8 chain: 2 turns, $0.001; T9 main: 2 turns, $0.001)
+  game 0, B agent: winner A 8-2 in 11 turns; 20 calls, 2.0 min in calls, tokens in 40 + cache read 35957 + cache write 33106, out 16677; est. $0.015; fallbacks {}; CLI turns 40 for 20 calls (multi-turn: T0 mulligan: 2 turns, $0.000; T0 mulligan: 2 turns, $0.000; T2 main: 2 turns, $0.000; T4 main: 2 turns, $0.001; T4 chain: 2 turns, $0.001; T4 chain: 2 turns, $0.001; T4 showdown: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 showdown: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 chain: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 chain: 2 turns, $0.000; T10 main: 2 turns, $0.001)
+
+=== game 1: A Viktor (agent) vs B Diana (agent), B goes first ===
+T0     B Diana agent (mulligan) -> Set aside Frigid Jewel  "Frigid Jewel is the weakest card in this hand for a reactive Diana deck. Setting it aside for a replacement keeps Retreat, The Syren, Moonfall and Diana intact."
+T0     B Diana agent (mulligan) -> Keep the rest  "Keep the full hand. Moonfall is a strong card for this deck, and Retreat and The Syren are useful reactive and tempo tools. Setting aside cards only gives a random replacement, and the hand is already reasonable."
+T0     A Viktor agent (mulligan) -> Set aside Imperial Decree  "Imperial Decree is the clunkiest card here (5 Energy + 2 Order Power) for a go-wide deck. Setting it aside for a replacement draw improves my early curve. The hand has no units, so this gives me a chance to find cheap bodies."
+T0     A Viktor agent (mulligan) -> Set aside Shadow's Call  "The hand has no units, and Shadow's Call needs a friendly unit to target, so it is dead until I draw bodies. Imperial Decree is not offered for mulligan, so Shadow's Call is the best swap. Cull the Weak and the Sword stay because they fit the unit-heavy plan later."
+T1     B Diana agent (main) -> Play The Syren to your base  "Opponent has 0 runes and no units, so they can't threaten a reaction on their turn. Using my 2 runes to deploy The Syren now develops my board, and the runes ready again next turn."
+T1 B| B plays The Syren
+T2     A Viktor agent (main) -> Play Sprite Fountain to your base  "Sprite Fountain gives a ready 3 Might Sprite now, and its deathknell replays the effect for another Sprite next turn. That builds a board early and uses my rune mana well."
+T2 A| A plays Sprite Fountain
+T2 A| A's Sprite Fountain triggers
+T2 A| Sprite Fountain (trigger) resolves
+T2 A| A plays a Sprite token to base ready
+T2     A Viktor agent (main) -> Move Sprite token (89) to battlefield 0 (Forbidding Waste)  "Opponent has no units, so moving the 3 Might Sprite to Forbidding Waste conquers it uncontested for an immediate point. Taking both battlefields early is the plan."
+T2 A| A moves Sprite token to Forbidding Waste
+T2 A| showdown at Forbidding Waste; A has focus
+T2     A Viktor agent (showdown) -> Pass focus  "Opponent has no units at Forbidding Waste, so no combat to influence. Bellows Breath on my own 3-Might Sprite just wastes a card. Passing focus lets the uncontested showdown end and my Sprite conquers."
+T2     B Diana agent (showdown) -> Play Gust targeting A's Sprite token (89) (using Scorn of the Moon)  "Sprite token is the only unit attacking my empty battlefield; Gust bounces it (tokens vanish), denying the opponent an easy conquer point for 1 Energy."
+T2 A| B plays Gust targeting A's Sprite token (89) (using Scorn of the Moon)
+T2 A| Gust resolves
+T2 A| Gust returns Sprite token to hand
+T2 A| the showdown at Forbidding Waste closes
+T2     A Viktor agent (main) -> Use Herald of the Arcane  "Spare Energy makes a 1 Might Recruit via Herald, adding a body to go wide toward battlefield control. Nothing else is castable with one ready rune."
+T2 A| A uses Herald of the Arcane
+T2 A| Herald of the Arcane (ability) resolves
+T2 A| A plays a Recruit token to base
+T3     B Diana agent (main) -> Play Vex, Apathetic to your base  "Vex is a 4-Might body I can afford with all 4 runes, and she stuns opponent units played while she's at a battlefield. Diana's cost is unclear, so Vex is the safer board development now."
+T3 B| B plays Vex, Apathetic to base
+T4 A| Sprite Fountain dies
+T4 A| A's Sprite Fountain triggers
+T4 A| Sprite Fountain (trigger) resolves
+T4 A| A plays a Sprite token to base ready
+T4     A Viktor agent (main) -> Play Hunting Dog to your base  "Spend 3 energy on Hunting Dog (3 Might, leaves a Bird on death), then use Herald with the last rune for another Recruit. Builds a go-wide board for the battlefield race."
+T4 A| A plays Hunting Dog to base
+T4     A Viktor agent (main) -> Use Herald of the Arcane  "Spend my only ready rune on Herald's Recruit ability (I can't afford Hidden Blade or Cull anyway). Then move the Recruit and Sprite to separate empty battlefields next to conquer both, since Vex is exhausted at base and can't contest."
+T4 A| A uses Herald of the Arcane
+T4 A| Herald of the Arcane (ability) resolves
+T4 A| A plays a Recruit token to base
+T4     A Viktor agent (main) -> Move Sprite token (97) to battlefield 0 (Forbidding Waste)  "Both battlefields are empty and Vex is exhausted, so moving the ready 3-Might Sprite to Forbidding Waste conquers it for a point. Next I can send the Recruit to Ravenbloom for the second."
+T4 A| A moves Sprite token to Forbidding Waste
+T4 A| showdown at Forbidding Waste; A has focus
+T4     B Diana agent (showdown) -> Pass focus  "Vex is at base, not in the Forbidding Waste fight, so Retreat would only bounce her for no gain and waste Energy. Pass focus and keep the Energy for a better Reaction."
+T4 A| A conquers Forbidding Waste: 1
+T4 A| the showdown at Forbidding Waste closes
+T4     A Viktor agent (main) -> Move Recruit token (91) to battlefield 1 (Ravenbloom Conservatory)  "Ravenbloom Conservatory is empty and uncontrolled, so moving the ready Recruit there conquers it for an immediate point at no cost. All my runes are exhausted, so hiding Hidden Blade isn't affordable this turn."
+T4 A| A moves Recruit token to Ravenbloom Conservatory
+T4 A| showdown at Ravenbloom Conservatory; A has focus
+T4     A Viktor agent (showdown) -> Hide Hidden Blade at battlefield 0 (Forbidding Waste)  "Hide Hidden Blade at my held battlefield to keep removal ready as a free Reaction later; no enemy units are at battlefield 1 to target now."
+T4 A| A hides a card at Forbidding Waste
+T4     B Diana agent (showdown) -> Pass focus  "Vex is safe in base and not in the Ravenbloom showdown. Retreat would waste tempo and return her to hand for no gain. Pass focus."
+T4 A| A conquers Ravenbloom Conservatory: 2
+T4 A| the showdown at Ravenbloom Conservatory closes
+T5     B Diana agent (main) -> Move Vex, Apathetic (81) to battlefield 1 (Ravenbloom Conservatory)  "Vex (4 Might) attacks Ravenbloom, where only a 1-Might exhausted Recruit defends. Vex should win the fight, kill the Recruit, and conquer the battlefield for my first point. Forbidding Waste carries a facedown card, so it's the riskier target."
+T5 B| B moves Vex, Apathetic to Ravenbloom Conservatory
+T5 B| combat showdown at Ravenbloom Conservatory; B has focus
+T5 B| A's Ravenbloom Conservatory triggers
+T5     A Viktor agent (chain) -> Pass priority  "Hidden Blade on my own Sprite wastes a removal card for only 2 cards drawn. The Sprite dies next turn anyway, and Hidden Blade is better saved for Vex or another real threat. Pass."
+T5     B Diana agent (chain) -> Pass priority  "Vex (4 Might) easily beats the 1-Might Recruit and wins the fight. Retreat would cancel my attack. The opponent has no ready runes, so passing is safe."
+T5 B| Ravenbloom Conservatory (trigger) resolves
+T5 B| Ravenbloom Conservatory: A reveals Trifarian Captain and recycles it
+T5     B Diana agent (showdown) -> Pass focus  "Opponent has no ready runes, so they can't respond. Vex (4 Might) beats the 1-Might Recruit at Ravenbloom, so passing lets combat resolve and conquers the battlefield without spending Energy."
+T5     A Viktor agent (showdown) -> Pass focus  "Hidden Blade on my own Sprite doesn't save the Recruit and wastes a removal spell. Keep it hidden to answer Vex or another real threat later."
+T5 B| combat at Ravenbloom Conservatory: B 4 Might against A 1
+T5 B| Recruit token dies
+T5 B| B conquers Ravenbloom Conservatory: 1
+T5 B| combat at Ravenbloom Conservatory ends: B wins
+T5     B Diana agent (main) -> Play Diana, Lunari to battlefield 1 (Ravenbloom Conservatory)  "Deploy Diana to Ravenbloom Conservatory to reinforce the battlefield I just conquered and add a defender alongside exhausted Vex. This builds board presence and keeps Energy-based reactions on the opponent's turn possible."
+T5 B| B plays Diana, Lunari to Ravenbloom Conservatory
+T5     B Diana agent (main) -> Play Moonfall targeting Ravenbloom Conservatory and A's Hunting Dog (19)  "Moonfall pulls their Hunting Dog into my Ravenbloom force, where -2 Might leaves it at 1 and my Vex and Diana kill it. That trades one card for their best unit, and the opponent has no ready runes to respond."
+T5 B| B plays Moonfall targeting Ravenbloom Conservatory and A's Hunting Dog (19)
+T5     A Viktor agent (chain) -> Play Hidden Blade from facedown at battlefield 0 (Forbidding Waste) targeting A's Sprite token (97)  "Sprite token dies at my next turn anyway, so Hidden Blade on it is nearly free: I draw 2 cards and dodge the 3-Might body being hit by Moonfall. Saving it for Vex would hand the opponent 2 cards."
+T5 B| A plays Hidden Blade from facedown at battlefield 0 (Forbidding Waste) targeting A's Sprite token (97) in response to Moonfall
+T5 B| Hidden Blade resolves
+T5 B| Sprite token dies
+T5 B| Hidden Blade: A draws 2
+T5 B| Moonfall resolves
+T5 B| Moonfall moves Hunting Dog to Ravenbloom Conservatory
+T5 B| Moonfall gives Hunting Dog -2 Might
+T5 B| Forbidding Waste is uncontrolled
+T5 B| combat showdown at Ravenbloom Conservatory; A has focus
+T5 B| B's Ravenbloom Conservatory triggers
+T5 B| B's Diana, Lunari triggers
+T5     B Diana agent (chain) -> Pass priority  "Hunting Dog is at 1 Might minus 2 from Moonfall, so it deals no damage and should die to our defenders. Our only Energy is The Scorn of the Moon's one, so I'd rather save Gust and Retreat for a later threat."
+T5 B| Diana, Lunari (trigger) resolves
+T5     B Diana agent (chain) -> Pass priority  "Hunting Dog is at -1 Might this turn and will die in combat to my defenders, so no reaction is needed. Retreat and Gust would only waste cards or bounce my own units."
+T5 B| Ravenbloom Conservatory (trigger) resolves
+T5 B| Ravenbloom Conservatory: B reveals Stupefy and draws it
+T5     B Diana agent (showdown) -> Pass focus  "Hunting Dog is at 0 effective Might after Moonfall, so it deals no damage and dies to my 7 Might. Passing keeps my Energy and cards, and avoids wasting a Gust or Retreat on my own units."
+T5 B| combat at Ravenbloom Conservatory: A 1 Might against B 7
+T5 B| Hunting Dog dies
+T5 B| combat at Ravenbloom Conservatory ends: B wins
+T5 B| A's Hunting Dog triggers
+T5 B| Hunting Dog (trigger) resolves
+T5 B| A plays a Bird token to base
+T6     A Viktor agent (main) -> Move Recruit token (99) to battlefield 0 (Forbidding Waste)  "Forbidding Waste is empty and uncontrolled, so moving in conquers it for a point now. Bird follows next to the same battlefield, and I can hide cards there later."
+T6 A| A moves Recruit token to Forbidding Waste
+T6 A| showdown at Forbidding Waste; A has focus
+T6     A Viktor agent (showdown) -> Pass focus  "Forbidding Waste has no enemy units, so passing lets my Recruit conquer it uncontested. Casting spells here would only hurt my own units and waste cards."
+T6     B Diana agent (showdown) -> Play Gust targeting A's Recruit token (99) (using Scorn of the Moon)  "Gust the lone Recruit token at Forbidding Waste. It removes their only unit there, so they can't conquer the empty battlefield unopposed. Diana's showdown Energy covers the 1 cost."
+T6 A| B plays Gust targeting A's Recruit token (99) (using Scorn of the Moon)
+T6 A| Gust resolves
+T6 A| Gust returns Recruit token to hand
+T6     A Viktor agent (showdown) -> Pass focus  "Forbidding Waste has no units on either side after the Gust, so no spell here changes the fight. Passing focus keeps my cards and runes for better use."
+T6 A| the showdown at Forbidding Waste closes
+T6     A Viktor agent (main) -> Play Viktor, Leader to your base  "Develop Viktor to base: he generates Recruits when my non-Recruit units die, building the go-wide board. Removal on exhausted Vex or Diana is poor value now, since Hidden Blade gives the opponent 2 cards."
+T6 A| A plays Viktor, Leader to base
+T6 A| B's Vex, Apathetic triggers
+T6 A| Vex, Apathetic (trigger) resolves
+T6 A| Vex, Apathetic stuns Viktor, Leader
+T6 A| Vex, Apathetic: Viktor, Leader can't be moved this turn
+T6     A Viktor agent (main) -> Move Bird token (106) to battlefield 0 (Forbidding Waste)  "Bird moves to unclaimed Forbidding Waste, which has no enemy units, so it conquers the battlefield for a point. Bellows Breath would hurt my own units or not kill anything."
+T6 A| A moves Bird token to Forbidding Waste
+T6 A| showdown at Forbidding Waste; A has focus
+T6     A Viktor agent (showdown) -> Pass focus  "Opponent has no units at Forbidding Waste, so my Bird should take it uncontested. Bellows Breath would only waste runes and hurt my own Viktor and Bird."
+T6 A| A conquers Forbidding Waste: 3
+T6 A| the showdown at Forbidding Waste closes
+T6     A Viktor agent (main) -> Use Herald of the Arcane  "Spend the spare ready rune's Energy on Herald's 1 Might Recruit to add a body, per the playbook; the other options need more resources or are poor trades right now."
+T6 A| A uses Herald of the Arcane
+T6 A| Herald of the Arcane (ability) resolves
+T6 A| A plays a Recruit token to Forbidding Waste
+T6     A Viktor agent (main) -> Hide Hidden Blade at battlefield 0 (Forbidding Waste)  "Hide Hidden Blade at Forbidding Waste, which I control. It sets up a free removal reaction against the opponent's units there, and passing would waste the turn."
+T6 A| A hides a card at Forbidding Waste
+T7 B| B holds Ravenbloom Conservatory: 2
+T7     B Diana agent (main) -> Play Ride the Wind targeting B's Vex, Apathetic (81) to Forbidding Waste  "Ride the Wind moves Vex (4 Might) into Forbidding Waste to fight the two 1-Might tokens. Vex should kill both and survive, conquering the battlefield for a point (2 to 3). Diana keeps Ravenbloom, and I keep about 4 runes for Stupefy or Retreat reactions."
+T7 B| B plays Ride the Wind targeting B's Vex, Apathetic (81) to Forbidding Waste
+T7     B Diana agent (chain) -> Pass priority  "Let Ride the Wind resolve. Vex (4 Might) readies and attacks Forbidding Waste against two 1-Might tokens, so she survives and we conquer it. The opponent has no ready runes, so their hidden card is their only response. Retreat and Stupefy would only waste cards on my own move or on tokens that don't matter."
+T7     A Viktor agent (chain) -> Pass priority  "Save Hidden Blade for Vex, the 4-Might threat, once it arrives at Forbidding Waste. Killing my own token now only gains cards and a Recruit, and Vex would still take the battlefield."
+T7 B| Ride the Wind resolves
+T7 B| Ride the Wind moves Vex, Apathetic to Forbidding Waste
+T7 B| combat showdown at Forbidding Waste; B has focus
+T7     B Diana agent (showdown) -> Pass focus  "Vex (4 Might) vs two 1-Might tokens: combat kills both and we conquer Forbidding Waste. Stupefy can't kill (min 1 Might), and Retreat would only hurt us. Pass focus and keep Energy for later."
+T7     A Viktor agent (showdown) -> Play Hidden Blade from facedown at battlefield 0 (Forbidding Waste) targeting B's Vex, Apathetic (81)  "Hidden Blade on Vex (4 Might) kills the only attacker before damage. Passing would lose both tokens and the battlefield. Opponent draws 2, but we keep Forbidding Waste and both tokens."
+T7 B| A plays Hidden Blade from facedown at battlefield 0 (Forbidding Waste) targeting B's Vex, Apathetic (81)
+T7     B Diana agent (chain) -> Play Retreat targeting B's Vex, Apathetic (81) (using Scorn of the Moon)  "Retreat Vex to hand in response to Hidden Blade, paying with Scorn of the Moon's showdown-only Energy so my rune Energy stays free. Saves my 4-Might unit from the unknown Hidden Blade effect."
+T7 B| B plays Retreat targeting B's Vex, Apathetic (81) (using Scorn of the Moon) in response to Hidden Blade
+T7     B Diana agent (chain) -> Pass priority  "My Retreat resolves first and returns Vex to hand, so Hidden Blade fizzles. No Stupefy target helps, so I save the energy and pass."
+T7 B| Retreat resolves
+T7 B| Retreat returns Vex, Apathetic to hand
+T7 B| Retreat: B channels 1 exhausted
+T7     B Diana agent (chain) -> Play Stupefy targeting A's Viktor, Leader (2)  "Vex is already back in hand, so Hidden Blade has no real target. Stupefy costs 1 Energy from ready runes that refresh next turn anyway, and it draws a card. Targeting Viktor is the only option with real effect; the tokens are already at 1 Might and Diana is my own unit."
+T7 B| B plays Stupefy targeting A's Viktor, Leader (2) in response to Hidden Blade
+T7 B| Stupefy resolves
+T7 B| Stupefy gives Viktor, Leader -1 Might
+T7 B| B draws 1
+T7 B| Hidden Blade resolves
+T7 B| Hidden Blade mistargets: ignored (§359.3.e.5)
+T7     B Diana agent (showdown) -> Play Ride the Wind targeting B's Diana, Lunari (43) to Forbidding Waste  "Ride the Wind moves Diana (3 Might) from Ravenbloom into the fight at Forbidding Waste and readies her. Their two 1-Might tokens total 2 damage, so she survives and can kill both, conquering the battlefield for a point. The opponent has 0 ready runes, so they have little response. Ravenbloom stays mine until they take it."
+T7 B| B plays Ride the Wind targeting B's Diana, Lunari (43) to Forbidding Waste
+T7 B| Ride the Wind resolves
+T7 B| Ride the Wind moves Diana, Lunari to Forbidding Waste
+T7 B| Ravenbloom Conservatory is uncontrolled
+T7 B| combat at Forbidding Waste: B 3 Might against A 2
+T7 B| Bird token dies
+T7 B| Recruit token dies
+T7 B| B conquers Forbidding Waste: 3
+T7 B| combat at Forbidding Waste ends: B wins
+T7 B| A's Viktor, Leader triggers
+T7 B| Viktor, Leader (trigger) resolves
+T7 B| A plays a Recruit token to base
+T7     B Diana agent (main) -> Pass (end the Main Phase)  "Can't cast my hand with only 1 ready rune. Moving Diana back to base just exhausts her and gives up the battlefield presence. The Syren's effect is unclear. Passing keeps Diana ready at Forbidding Waste to defend it on the opponent's turn."
+T8     A Viktor agent (main) -> Move Viktor, Leader (2) to battlefield 0 (Forbidding Waste)  "Viktor (4 Might) attacks Diana (3 Might) at Forbidding Waste. Viktor should survive and kill Diana, which conquers the battlefield for a point. I can add the Recruit afterward for a safety margin against a trick."
+T8 A| A moves Viktor, Leader to Forbidding Waste
+T8 A| combat showdown at Forbidding Waste; A has focus
+T8 A| B's Diana, Lunari triggers
+T8 A| Diana, Lunari (trigger) resolves
+T8 A| B pays 1 Energy for Diana, Lunari
+T8 A| B predicts: keeps the top card
+T8 A| Diana, Lunari: B reveals Hard Bargain and draws it
+T8     A Viktor agent (showdown) -> Pass focus  "Facebreaker would stun my own Viktor, stopping its combat damage. Passing lets Viktor (4 Might) kill Diana (1 Might) and take the battlefield while surviving."
+T8 A| combat at Forbidding Waste: A 4 Might against B 1
+T8 A| Diana, Lunari dies
+T8 A| A conquers Forbidding Waste: 4
+T8 A| combat at Forbidding Waste ends: A wins
+T8     A Viktor agent (main) -> Move Recruit token (117) to battlefield 1 (Ravenbloom Conservatory)  "Ravenbloom Conservatory is empty and uncontested, so moving the ready Recruit there conquers it for an immediate point (5-3). The opponent has no units to answer it, and I keep Forbidding Waste."
+T8 A| A moves Recruit token to Ravenbloom Conservatory
+T8 A| showdown at Ravenbloom Conservatory; A has focus
+T8     A Viktor agent (showdown) -> Hide Facebreaker at battlefield 0 (Forbidding Waste)  "Hiding Facebreaker at my held Forbidding Waste costs only 1 rune and banks a free Reaction for later. The opponent has no units to fight here, so passing gains nothing."
+T8 A| A hides a card at Forbidding Waste
+T8 A| A conquers Ravenbloom Conservatory: 5
+T8 A| the showdown at Ravenbloom Conservatory closes
+T8     A Viktor agent (main) -> Use Herald of the Arcane  "Xin Zhao needs 4 runes' worth of cost but I have only 3 runes. Herald's 1-Energy Recruit adds a body cheaply, and I'm holding no reaction I need to save energy for."
+T8 A| A uses Herald of the Arcane
+T8 A| Herald of the Arcane (ability) resolves
+T8 A| A plays a Recruit token to Forbidding Waste
+T8     A Viktor agent (main) -> Pass (end the Main Phase)  "Cull the Weak only makes me sacrifice a Recruit since the opponent has no units. Pass and keep the ready runes for a Reaction or the Viktor Recruit."
+T9     B Diana agent (main) -> Play Hwei, Brooding Painter to your base  "Hwei is my biggest body at 5 Might, outclassing Viktor's 4. Playing it to base uses 6 of my 8 runes, leaving 2 for a possible follow-up."
+T9 B| B plays Hwei, Brooding Painter to base
+T9     B Diana agent (main) -> Pass (end the Main Phase)  "Passing keeps my 2 ready runes open for Hard Bargain on the opponent's turn. The Syren is a weak gear with only 2 ready runes, and playing it would leave no reaction mana. Vex is unaffordable this turn."
+T10 A| A holds Forbidding Waste: 6
+T10 A| A holds Ravenbloom Conservatory: 7
+T10     A Viktor agent (main) -> Use Herald of the Arcane  "Already hold both battlefields, so I need only one more hold to win. Herald's 1-Energy Recruit adds a defender at the battlefields for cheap, and I keep runes for later."
+T10 A| A uses Herald of the Arcane
+T10 A| Herald of the Arcane (ability) resolves
+T10 A| A plays a Recruit token to Forbidding Waste
+T10     A Viktor agent (main) -> Pass (end the Main Phase)  "I already hold both battlefields at 7 points. Passing keeps them secure, and holding either one at the start of my next turn wins. Opponent has only Hwei, which can threaten just one battlefield."
+T11     B Diana agent (main) -> Play Vex, Apathetic to your base  "Vex adds a 4-Might body to base for 4 Energy while keeping 5 Energy for Hard Bargain. Hwei can still attack Ravenbloom next, where only a 1-Might recruit defends, to conquer it."
+T11 B| B plays Vex, Apathetic to base
+T11     B Diana agent (main) -> Move Hwei, Brooding Painter (60) to battlefield 1 (Ravenbloom Conservatory)  "Opponent is at 7 and holds both battlefields, so I must score. Hwei (5 Might) attacking Ravenbloom faces only one 1-Might Recruit token, so Hwei survives and kills it, and I conquer the battlefield for a point. Forbidding Waste has Viktor plus a hidden card, so attacking there would just trade Hwei away."
+T11 B| B moves Hwei, Brooding Painter to Ravenbloom Conservatory
+T11 B| B's Hwei, Brooding Painter triggers
+T11 B| Hwei, Brooding Painter (trigger) resolves
+T11 B| B draws 1
+T11 B| B discards Fizz, Trickster
+T11 B| Hwei, Brooding Painter: B readies runes
+T11 B| Hwei, Brooding Painter gives Hwei, Brooding Painter +3 Might
+T11 B| combat showdown at Ravenbloom Conservatory; B has focus
+T11 B| A's Ravenbloom Conservatory triggers
+T11 B| Ravenbloom Conservatory (trigger) resolves
+T11 B| Ravenbloom Conservatory: A reveals Bellows Breath and draws it
+T11     B Diana agent (showdown) -> Play Moonfall targeting Ravenbloom Conservatory and A's Viktor, Leader (2) (using Scorn of the Moon)  "Moonfall pulls Viktor into the fight and gives enemies -2: Viktor drops to 2 Might and dies to Hwei, and the token dies at -1. That kills their leader and conquers Ravenbloom. Paying with Scorn of the Moon's showdown energy saves my rune Energy for Hard Bargain on their turn."
+T11 B| B plays Moonfall targeting Ravenbloom Conservatory and A's Viktor, Leader (2) (using Scorn of the Moon)
+T11     B Diana agent (chain) -> Pass priority  "Hard Bargain on my own Moonfall would only make me pay 2 Energy to keep my own spell. Let Moonfall resolve; it moves an enemy and gives their units -2 Might in this showdown."
+T11 B| Moonfall resolves
+T11 B| Moonfall moves Viktor, Leader to Ravenbloom Conservatory
+T11 B| Moonfall gives Viktor, Leader -2 Might
+T11 B| Moonfall gives Recruit token -2 Might
+T11 B| combat at Ravenbloom Conservatory: B 8 Might against A 1
+T11 B| Viktor, Leader dies
+T11 B| Recruit token dies
+T11 B| B conquers Ravenbloom Conservatory: 4
+T11 B| combat at Ravenbloom Conservatory ends: B wins
+T11     B Diana agent (main) -> Pass (end the Main Phase)  "Hwei is already holding Ravenbloom, and control stays with me without it. Pulling her back gains nothing. Passing keeps runes open for Hard Bargain on the opponent's turn."
+T12 A| A holds Forbidding Waste: 8
+T12 A| A wins 8-4
+  game 1, A agent: winner A 8-4 in 12 turns; 32 calls, 3.4 min in calls, tokens in 64 + cache read 55640 + cache write 63188, out 24623; est. $0.026; fallbacks {}; CLI turns 64 for 32 calls (multi-turn: T0 mulligan: 2 turns, $0.000; T0 mulligan: 2 turns, $0.001; T2 main: 2 turns, $0.001; T2 main: 2 turns, $0.000; T2 showdown: 2 turns, $0.000; T2 main: 2 turns, $0.000; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 showdown: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 showdown: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T6 main: 2 turns, $0.003; T6 showdown: 2 turns, $0.001; T6 showdown: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 showdown: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 showdown: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 showdown: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 showdown: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001)
+  game 1, B agent: winner A 8-4 in 12 turns; 31 calls, 3.0 min in calls, tokens in 62 + cache read 54065 + cache write 53340, out 22308; est. $0.022; fallbacks {}; CLI turns 62 for 31 calls (multi-turn: T0 mulligan: 2 turns, $0.000; T0 mulligan: 2 turns, $0.000; T1 main: 2 turns, $0.000; T2 showdown: 2 turns, $0.001; T3 main: 2 turns, $0.001; T4 showdown: 2 turns, $0.001; T4 showdown: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 showdown: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 showdown: 2 turns, $0.001; T6 showdown: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 showdown: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 showdown: 2 turns, $0.001; T7 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 showdown: 2 turns, $0.001; T11 chain: 2 turns, $0.001; T11 main: 2 turns, $0.001)
+Viktor (agent) vs Diana (agent): 2-0 in 2; 11.5 turns on average; plays on the other's turn 11 / 2; 0 bad answers; 0 crashes; 708.4s
