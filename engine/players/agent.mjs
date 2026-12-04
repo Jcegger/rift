@@ -84,7 +84,7 @@ export function agentPlayer({ cat, legend, onPick, maxCalls = 120, maxUsd = 2, m
   const h = fallback || heuristicPlayer({ cat });
   const cwd = mkdtempSync(join(tmpdir(), "rift-agent-"));
   const env = { ...process.env }; for (const k of API_ENV) delete env[k];
-  const meter = { calls: 0, usd: 0, input: 0, cacheRead: 0, cacheWrite: 0, output: 0, seconds: 0, turns: 0, extraTurns: [], big: [], fallback: {}, why: [] };
+  const meter = { calls: 0, usd: 0, input: 0, cacheRead: 0, cacheWrite: 0, output: 0, seconds: 0, turns: 0, extraTurns: [], big: [], floods: [], fallback: {}, why: [] };
   const fell = (r) => { meter.fallback[r] = (meter.fallback[r] || 0) + 1; };
 
   function call(prompt) {
@@ -123,7 +123,12 @@ export function agentPlayer({ cat, legend, onPick, maxCalls = 120, maxUsd = 2, m
       // Options with the same label look the same to the agent (Bellows Breath with [Repeat] offers thousands of target combinations),
       // so show each label once; past MAX_OPTIONS distinct labels the heuristic chooses.
       const seen = new Set(), shown = options.filter((o) => (seen.has(o.label) ? false : seen.add(o.label)));
-      if (shown.length > MAX_OPTIONS) { meter.calls--; fell("too many options"); return h.choose(q); }
+      if (shown.length > MAX_OPTIONS) {
+        meter.calls--; fell("too many options");
+        const cards = {}; for (const o of shown) { const m = /^(?:Play|Use|Hide|Move) (.+?)(?: with Repeat| targeting| to | at |$)/.exec(o.label); const k = m ? m[1] : o.label.slice(0, 30); cards[k] = (cards[k] || 0) + 1; }
+        meter.floods.push(`T${view.turn} ${kind}: ${shown.length} distinct of ${options.length}; by card ${JSON.stringify(Object.fromEntries(Object.entries(cards).sort((a, b) => b[1] - a[1]).slice(0, 3)))}; e.g. ${shown[2]?.label?.slice(0, 120)}`);
+        return h.choose(q);
+      }
       options = shown;
       if (options.length < 2) { meter.calls--; return options[0].id; }
       const prompt = render(view, kind, options);
