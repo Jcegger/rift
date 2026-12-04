@@ -34,3 +34,15 @@ was partly the heuristic (issue 3). Stopped by Jay and Claude to fix the floods 
   ~40 by the heuristic's own score plus every other card's best play; (c) two steps: agent picks the card and Repeat, the heuristic picks the targets.
 - Diana: many "Pass priority" calls on her own spells (19 in 2 games): wasted calls, not wrong play. Could skip asking when the chain holds only her own spell.
 - Running tally (games 0-3 of this rerun; only probe games 0-1 and batch 1's game 2 were fully agent on both sides): Viktor 4, Diana 0.
+
+## 4 Dec batch 2: games 4-5 (`viktor-diana-batch-g4-5.txt`): Viktor 8-2 (11 turns), **Diana 8-7** (17 turns, her first win)
+
+- Audit: 0 side confusion, 0 errors; 1 own-unit spell (Hidden Blade on Viktor's own crippled Captain, a sound sacrifice).
+- Diana reacts: 10 plays on Viktor's turns in this batch (against 2 in the probe, 7 in batch 1), e.g. Hard Bargain countering Bellows Breath while Viktor was tapped out.
+- **The flood decided game 5's story.** Viktor flooded 4 times in game 4 and 3 in game 5 (all Bellows Breath: 81 to 581 labels). Game 5, T6, a flooded turn: the
+  heuristic played Xin Zhao, then Bellows Breath with Repeat into Diana's 5 open runes; she countered it with Hard Bargain and kept her units. An agent Viktor might not
+  have walked into that. So games 3, 4 and 5 are contaminated (3, 4 and 3 heuristic turns for Viktor).
+- **Fix (issue 3): chosen 4 Dec, option (c).** Past 80 distinct labels, a spell's target variants (over 6 of them) collapse to one line ("Play Bellows Breath (148 target
+  choices; the referee picks the best targets)"); the agent chooses the spell and when, the heuristic picks the targets from that spell's options. Test added. The
+  agent can no longer pick Bellows' targets itself: that is the price, and it is small next to the heuristic choosing the whole turn.
+- Clean agent games so far: probe games 0-1 and batch 1's game 2: Viktor 3, Diana 0. Games 3, 4 and 5 get rerun with the fix.

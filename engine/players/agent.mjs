@@ -123,14 +123,24 @@ export function agentPlayer({ cat, legend, onPick, maxCalls = 120, maxUsd = 2, m
       // Options with the same label look the same to the agent (Bellows Breath with [Repeat] offers thousands of target combinations),
       // so show each label once; past MAX_OPTIONS distinct labels the heuristic chooses.
       const seen = new Set(), shown = options.filter((o) => (seen.has(o.label) ? false : seen.add(o.label)));
+      // Past MAX_OPTIONS distinct labels, a spell's many target choices collapse into one line ("Play Bellows Breath (148 target choices ...)"):
+      // the agent still decides what to cast and when, the heuristic picks the targets from that spell's options. Still too many: the heuristic plays.
+      let groups = null;
       if (shown.length > MAX_OPTIONS) {
-        meter.calls--; fell("too many options");
         const cards = {}; for (const o of shown) { const m = /^(?:Play|Use|Hide|Move) (.+?)(?: with Repeat| targeting| to | at |$)/.exec(o.label); const k = m ? m[1] : o.label.slice(0, 30); cards[k] = (cards[k] || 0) + 1; }
-        meter.floods.push(`T${view.turn} ${kind}: ${shown.length} distinct of ${options.length}; by card ${JSON.stringify(Object.fromEntries(Object.entries(cards).sort((a, b) => b[1] - a[1]).slice(0, 3)))}; e.g. ${shown[2]?.label?.slice(0, 120)}`);
-        return h.choose(q);
+        const note = `T${view.turn} ${kind}: ${shown.length} distinct of ${options.length}; by card ${JSON.stringify(Object.fromEntries(Object.entries(cards).sort((x, y) => y[1] - x[1]).slice(0, 3)))}; e.g. ${shown[2]?.label?.slice(0, 120)}`;
+        const by = new Map(); for (const o of shown) { const k = o.label.replace(/ targeting .*$/, ""); if (!by.has(k)) by.set(k, []); by.get(k).push(o); }
+        const out = []; groups = new Map();
+        for (const [k, os] of by) {
+          if (os.length > 6) { const g = { id: `grp:${k}`, label: `${k} (${os.length} target choices; the referee picks the best targets)` }; groups.set(g.id, os); out.push(g); } else out.push(...os);
+        }
+        if (out.length > MAX_OPTIONS) { meter.calls--; fell("too many options"); meter.floods.push(`${note}; still ${out.length} after grouping`); return h.choose(q); }
+        meter.floods.push(`${note}; grouped to ${out.length}`);
+        shown.length = 0; shown.push(...out);
       }
+      const done = async (o) => (groups?.has(o.id) ? h.choose({ ...q, options: groups.get(o.id) }) : o.id);
       options = shown;
-      if (options.length < 2) { meter.calls--; return options[0].id; }
+      if (options.length < 2) { meter.calls--; return done(options[0]); }
       const prompt = render(view, kind, options);
       if (prompt.length > 20000) meter.big.push(`T${view.turn} ${kind}: ${options.length} options, ${prompt.length} chars`);
       const r = await call(prompt);
@@ -145,7 +155,7 @@ export function agentPlayer({ cat, legend, onPick, maxCalls = 120, maxUsd = 2, m
       if (!p) { fell("bad answer"); return h.choose(q); }
       meter.why.push(`T${view.turn} ${kind}: ${options[p.k - 1].label} (${p.why})`);
       onPick?.({ view, kind, label: options[p.k - 1].label, why: p.why });
-      return options[p.k - 1].id;
+      return done(options[p.k - 1]);
     },
   };
 }

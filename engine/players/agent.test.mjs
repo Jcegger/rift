@@ -94,6 +94,18 @@ await t("identical labels are shown once; too many distinct options go to the he
   const one = Array.from({ length: 9 }, (_, i) => ({ id: `z:${i}`, label: "Same" }));
   const c = player(); assert.equal(await c.choose({ view, kind: "main", options: one }), "z:0"); assert.equal(c.meter.calls, 0);
 });
+await t("a flood of one spell's targets collapses to one line: the agent chooses the spell, the heuristic the targets", async () => {
+  const s = state(), view = viewFor(s, 0), got = [];
+  const opts = [{ id: "pass", label: "Pass (end the Main Phase)" }, ...Array.from({ length: 120 }, (_, i) => ({ id: `b:${i}`, label: `Play Bellows Breath targeting A's Grunt (${i})` })), { id: "dog", label: "Play Hunting Dog to base" }];
+  const a = player({ fallback: { choose: async (q) => { got.push(q.options.length); return q.options.at(-1).id; } } });
+  const id = await a.choose({ view, kind: "main", options: opts });
+  assert.equal(id, "b:119", "the heuristic picked among the Bellows Breath options");
+  assert.deepEqual(got, [120], "and saw exactly those 120");
+  assert.equal(a.meter.calls, 1); assert.equal(a.meter.fallback["too many options"], undefined);
+  const sent = JSON.parse(readFileSync(logf, "utf8")).input;
+  assert.match(sent, /2\. Play Bellows Breath \(120 target choices/); assert.ok(!/Grunt \(7\)/.test(sent.split("Your hand")[1] || ""), "the 120 variants are not listed");
+  assert.equal(a.meter.floods.length, 1);
+});
 await t("sides read as \"you\" and \"the opponent\", never A and B; card names with a capital A stay", () => {
   assert.equal(seen("Play Stupefy targeting B's Gust Monk (55)", 0), "Play Stupefy targeting the opponent's Gust Monk (55)");
   assert.equal(seen("Play Bellows Breath targeting A's Carrion Dredger (7)", 0), "Play Bellows Breath targeting your Carrion Dredger (7)");
