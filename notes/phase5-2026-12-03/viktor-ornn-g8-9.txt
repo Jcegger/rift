@@ -1,0 +1,673 @@
+
+=== game 8: A Viktor (agent) vs B Ornn (agent), A goes first ===
+T0     A Viktor agent (mulligan) -> Keep the rest  "Keep the hand. Carrion Dredger is a solid 2-drop that makes a Bird when it dies, fitting the go-wide plan. Facebreaker is flexible removal, Shadow's Call replaces itself, and B.F. Sword is a strong late-game threat. Setting any of them aside would weaken a hand that already has a good curve."
+T0     B Ornn agent (mulligan) -> Keep the rest  "Keep all four cards. Sprite Fountain, Sterak's Gage, and Pit Crew all fit the gear plan, and Defy is a useful counter. Mulliganing would throw away good cards."
+T1     A Viktor agent (main) -> Play Carrion Dredger to your base  "Uses both Energy for a body on turn 1. Dredger leaves a Bird when it dies, which fits the go-wide plan. Herald's Recruit only costs 1, so it can wait."
+T1 A| A plays Carrion Dredger to base
+T2     B Ornn agent (main) -> Play Sprite Fountain to your base (using Fire Below the Mountain)  "Ornn's legend effect pays for gear, so Sprite Fountain via Fire Below the Mountain saves runes and adds a 3 Might token to base. Pit Crew or Gage would use all three runes for less value."
+T2 B| B plays Sprite Fountain
+T2 B| B's Sprite Fountain triggers
+T2 B| Sprite Fountain (trigger) resolves
+T2 B| B plays a Sprite token to base ready
+T2     B Ornn agent (main) -> Move Sprite token (89) to battlefield 0 (Treasure Hoard)  "Sprite token is ready and the opponent has no units at Treasure Hoard, so moving there conquers it uncontested for an early point."
+T2 B| B moves Sprite token to Treasure Hoard
+T2 B| showdown at Treasure Hoard; B has focus
+T2 B| B conquers Treasure Hoard: 1
+T2 B| the showdown at Treasure Hoard closes
+T2 B| B's Treasure Hoard triggers
+T2 B| Treasure Hoard (trigger) resolves
+T2 B| B pays 1 Energy for Treasure Hoard
+T2 B| B plays a Gold token exhausted
+T3     A Viktor agent (main) -> Move Carrion Dredger (9) to battlefield 1 (Seat of Power)  "Seat of Power is empty and uncontested, so moving Carrion Dredger there conquers it for a point now. Attacking Treasure Hoard into the 3-Might Sprite would just lose the Dredger. Viktor can be played afterward if energy allows."
+T3 A| A moves Carrion Dredger to Seat of Power
+T3 A| showdown at Seat of Power; A has focus
+T3     A Viktor agent (showdown) -> Pass focus  "Opponent has no units at Seat of Power, so passing lets my Dredger conquer it unopposed. Bellows Breath would only hurt my own Dredger or fail to kill the 3 Might Sprite at the other battlefield."
+T3 A| A conquers Seat of Power: 1
+T3 A| the showdown at Seat of Power closes
+T3 A| A's Seat of Power triggers
+T3 A| Seat of Power (trigger) resolves
+T3     A Viktor agent (main) -> Play Viktor, Leader to battlefield 1 (Seat of Power)  "Deploy Viktor directly to Seat of Power to reinforce the battlefield I just conquered and build board presence; the Sprite token is exhausted and the opponent has no units there, so this secures the point and sets up future holds."
+T3 A| A plays Viktor, Leader to Seat of Power
+T3     A Viktor agent (main) -> Hide Facebreaker at battlefield 1 (Seat of Power)  "Hiding Facebreaker at Seat of Power sets up a free Reaction later, using a spare resource instead of wasting the turn. Passing gains nothing."
+T3 A| A hides a card at Seat of Power
+T4 B| Sprite Fountain dies
+T4 B| Sprite token (Temporary) dies
+T4 B| Treasure Hoard is uncontrolled
+T4 B| B's Sprite Fountain triggers
+T4     B Ornn agent (chain) -> Pass priority  "I have no units for Sterak's Gage to attach to, so responding now gains nothing. Let the Sprite Fountain trigger resolve and keep runes for later."
+T4 B| Sprite Fountain (trigger) resolves
+T4 B| B plays a Sprite token to base ready
+T4     B Ornn agent (main) -> Play Ornn, Blacksmith to your base (using Gold)  "Ornn, Blacksmith is the engine: playing him now with Gold saves runes and digs 4 cards deep for gear, setting up gear every turn."
+T4 B| B plays Ornn, Blacksmith to base
+T4 B| B's Ornn, Blacksmith triggers
+T4 B| Ornn, Blacksmith (trigger) resolves
+T4 B| Ornn, Blacksmith: B looks at the top 4
+T4 B| B reveals Sterak's Gage and draws it
+T4 B| B recycles 3
+T4     B Ornn agent (main) -> Move Sprite token (98) to battlefield 0 (Treasure Hoard)  "Treasure Hoard is empty and uncontrolled, so the ready 3-Might Sprite conquers it for a point. The opponent's units at Seat of Power are exhausted, so the Sprite is safe this turn. Moving to Seat of Power would be a combat I'd likely lose to Viktor."
+T4 B| B moves Sprite token to Treasure Hoard
+T4 B| showdown at Treasure Hoard; B has focus
+T4 B| B conquers Treasure Hoard: 2
+T4 B| the showdown at Treasure Hoard closes
+T4 B| B's Treasure Hoard triggers
+T4 B| Treasure Hoard (trigger) resolves
+T5 A| A holds Seat of Power: 2
+T5     A Viktor agent (main) -> Play Trifarian Captain to battlefield 1 (Seat of Power)  "Trifarian Captain draws a card and adds a body to hold Seat of Power against Ornn's 5 Might; uses 2 energy while keeping the runes flexible."
+T5 A| A plays Trifarian Captain to Seat of Power
+T5 A| A's Trifarian Captain triggers
+T5 A| Trifarian Captain (trigger) resolves
+T5 A| Trifarian Captain: A looks at the top 4
+T5 A| A reveals Hunting Dog and draws it
+T5 A| A recycles 3
+T5     A Viktor agent (main) -> Play Shadow's Call targeting A's Carrion Dredger (9)  "Shadow's Call on Carrion Dredger draws 2 now. Dredger dies at my next Beginning Phase, leaving a Bird with Deflect, and Viktor makes a Recruit. That turns a 1-Might body into two cards plus two bodies, and keeps Viktor safe."
+T5 A| A plays Shadow's Call targeting A's Carrion Dredger (9)
+T5 A| Shadow's Call resolves
+T5 A| Shadow's Call gives Carrion Dredger Temporary
+T5 A| A draws 2
+T5     A Viktor agent (main) -> Pass (end the Main Phase)  "Already scored Seat of Power this turn and have no ready runes. Moving units out would only weaken my hold. Passing keeps Viktor, Dredger and Captain on the battlefield."
+T6 B| Sprite token (Temporary) dies
+T6 B| Treasure Hoard is uncontrolled
+T6     B Ornn agent (main) -> Move Ornn, Blacksmith (43) to battlefield 0 (Treasure Hoard)  "Treasure Hoard is empty and uncontrolled, so Ornn (5 Might) conquers it for a point with no combat. The opponent has 0 ready runes, so they can't react. I can still develop units afterward with my runes."
+T6 B| B moves Ornn, Blacksmith to Treasure Hoard
+T6 B| showdown at Treasure Hoard; B has focus
+T6     B Ornn agent (showdown) -> Pass focus  "Ornn is alone at Treasure Hoard with no enemy units there, so passing wins the showdown and conquers it. Save the runes for gear in the main phase."
+T6 B| B conquers Treasure Hoard: 3
+T6 B| the showdown at Treasure Hoard closes
+T6 B| B's Treasure Hoard triggers
+T6     B Ornn agent (chain) -> Play Sterak's Gage to your base (using Fire Below the Mountain)  "Gage attaches on play to Ornn, making him 8 Might to hold Treasure Hoard. Paying through Fire Below the Mountain saves my runes for Defy."
+T6 B| B plays Sterak's Gage
+T6 B| B's Sterak's Gage triggers targeting B's Ornn, Blacksmith (43)
+T6     B Ornn agent (chain) -> Pass priority  "Sterak's Gage is already on the chain. Passing lets its Quick-Draw attach to Ornn at Treasure Hoard. Option 2 would spend a second Gage and cost resources for no clear gain."
+T6 B| Sterak's Gage (trigger) resolves
+T6 B| Sterak's Gage is attached to Ornn, Blacksmith
+T6     B Ornn agent (chain) -> Pass priority  "Only my own Treasure Hoard trigger is on the chain, and nothing needs answering. Option 2 would spend 3 Energy and 2 Calm on a second Gage for no real gain. Passing lets the trigger resolve and keeps runes for Defy."
+T6 B| Treasure Hoard (trigger) resolves
+T6 B| B pays 1 Energy for Treasure Hoard
+T6 B| B plays a Gold token exhausted
+T6     B Ornn agent (main) -> Play Scuttle Crab to your base  "Cheap 2-Energy play that adds a body at base to defend Treasure Hoard, draws a card, and leaves the Ornn-held point safe. Pit Crew and the Gage are likely unaffordable with 3 ready runes."
+T6 B| B plays Scuttle Crab to base
+T6 B| B's Scuttle Crab triggers
+T6 B| Scuttle Crab (trigger) resolves
+T6 B| B draws 1
+T7 A| A holds Seat of Power: 3
+T7     A Viktor agent (main) -> Play Hunting Dog to your base  "Develop a 3-Might body to base for board presence and trade value; keeps Seat of Power held with Viktor and Captain, and leaves energy for a Herald recruit later. Dog's death also leaves a Bird."
+T7 A| A plays Hunting Dog to base
+T7     A Viktor agent (main) -> Play Sprite Fountain to your base  "Sprite Fountain makes a ready 3 Might Sprite now; it can move to Treasure Hoard this turn to contest or conquer while Ornn is exhausted, and the Fountain recurs via deathknell."
+T7 A| A plays Sprite Fountain
+T7 A| A's Sprite Fountain triggers
+T7 A| Sprite Fountain (trigger) resolves
+T7 A| A plays a Sprite token to base ready
+T7     A Viktor agent (main) -> Move Sprite token (113) to battlefield 0 (Treasure Hoard)  "Sprite token dies next turn anyway, so attacking Treasure Hoard is free. Ornn is exhausted and may not defend, so this could conquer for a point (4-3). If Ornn blocks, only the doomed Sprite is lost."
+T7 A| A moves Sprite token to Treasure Hoard
+T7 A| combat showdown at Treasure Hoard; A has focus
+T7     A Viktor agent (showdown) -> Play Bellows Breath targeting A's Carrion Dredger (9), A's Viktor, Leader (2)  "Bellows Breath on Dredger and Captain kills both at Seat of Power, and Viktor triggers twice for two Recruits plus Dredger's Bird. Go-wide value for one cheap spell; the Sprite was dying anyway and can't beat Ornn."
+T7 A| A plays Bellows Breath targeting A's Carrion Dredger (9), A's Viktor, Leader (2)
+T7     B Ornn agent (chain) -> Play Defy targeting A's Bellows Breath  "Runes refresh on my turn, so spending my one ready rune now is nearly free. Countering Bellows Breath trades a card for a card and disrupts the opponent's showdown."
+T7 A| B plays Defy targeting A's Bellows Breath in response to Bellows Breath
+T7 A| Defy resolves
+T7 A| Defy counters Bellows Breath
+T7 A| combat at Treasure Hoard: A 3 Might against B 8
+T7 A| Sprite token dies
+T7 A| combat at Treasure Hoard ends: B wins
+T7 A| A's Viktor, Leader triggers
+T7 A| Viktor, Leader (trigger) resolves
+T7 A| A plays a Recruit token to base
+T7     A Viktor agent (main) -> Pass (end the Main Phase)  "No ready runes to spend, and the Seat of Power is already held with my units there. Moving units back to base only weakens that position, so I pass."
+T8 B| B holds Treasure Hoard: 4
+T8 B| B's Ornn, Blacksmith triggers
+T8     B Ornn agent (chain) -> Pass priority  "Ornn's trigger only digs for gear. Playing Gage now would spend the same 7 runes I need for gear in my main phase, and the opponent has no ready runes to threaten a response. Pass and develop."
+T8 B| Ornn, Blacksmith (trigger) resolves
+T8 B| Ornn, Blacksmith: B looks at the top 4
+T8 B| B reveals Cloth Armor and draws it
+T8 B| B recycles 3
+T8     B Ornn agent (main) -> Play Pit Crew to your base  "Develop first: Pit Crew to base, then Cloth Armor readies it. Ornn holds Treasure Hoard, and the opponent has no ready runes to respond with."
+T8 B| B plays Pit Crew to base
+T8     B Ornn agent (main) -> Play Sterak's Gage to your base (using Fire Below the Mountain and Gold)  "Develop a 3-Might Sterak's Gage using both Fire and Gold, as the playbook prescribes. It also readies Pit Crew, and keeping Ornn at Treasure Hoard holds my scored battlefield without a risky attack into their 6 total Might plus a facedown card."
+T8 B| B plays Sterak's Gage
+T8     B Ornn agent (trigger-target) -> Sterak's Gage targeting B's Pit Crew (66)  "Ornn already dominates Treasure Hoard at 8 Might. Putting the Gage on Pit Crew (3 Might) builds a second real threat instead of stacking more on Ornn or a 0-Might Crab, which helps me contest Seat of Power."
+T8 B| B's Sterak's Gage triggers targeting B's Pit Crew (66)
+T8 B| B's Pit Crew triggers
+T8     B Ornn agent (chain) -> Play Cloth Armor to your base  "Cloth Armor adds another gear play, which readies Pit Crew again, and it attaches to a unit on play. The opponent has no ready runes, so spending my one ready rune now costs little."
+T8 B| B plays Cloth Armor
+T8     B Ornn agent (trigger-target) -> Cloth Armor targeting B's Pit Crew (66)  "Pit Crew is my strongest non-Ornn body (3 Might, already has Gage), so Cloth Armor there gives the best combat value. Ornn already has plenty of Might, and Scuttle Crab at 0 Might gains little."
+T8 B| B's Cloth Armor triggers targeting B's Pit Crew (66)
+T8 B| B's Pit Crew triggers
+T8 B| Pit Crew (trigger) resolves
+T8 B| Cloth Armor (trigger) resolves
+T8 B| Cloth Armor is attached to Pit Crew
+T8 B| Pit Crew (trigger) resolves
+T8 B| Sterak's Gage (trigger) resolves
+T8 B| Sterak's Gage is attached to Pit Crew
+T8     B Ornn agent (main) -> Pass (end the Main Phase)  "Attacking Seat of Power into 6 total enemy Might would trade away Pit Crew for little. Ornn holds Treasure Hoard, which scores at the start of my next turn. I have no energy left for Guardian Angel or Defy, so passing is the best option."
+T9 A| Sprite Fountain dies
+T9 A| A holds Seat of Power: 4
+T9 A| A's Sprite Fountain triggers
+T9 A| Sprite Fountain (trigger) resolves
+T9 A| A plays a Sprite token to base ready
+T9     A Viktor agent (main) -> Play Sprite Fountain to your base  "Ornn (8 Might) makes attacking Treasure Hoard a losing trade, so build board instead. Sprite Fountain adds a ready 3 Might body at base and a repeat effect on death, keeping Seat of Power defended for next turn's hold point. Next I can add Carrion Dredger with the remaining energy."
+T9 A| A plays Sprite Fountain
+T9 A| A's Sprite Fountain triggers
+T9 A| Sprite Fountain (trigger) resolves
+T9 A| A plays a Sprite token to base ready
+T9     A Viktor agent (main) -> Use Herald of the Arcane  "Attacking Ornn (8 Might) with single units just feeds them to combat, and the opponent has no ready runes. Our Seat of Power point is already banked and control persists. Herald makes a free-ish Recruit with spare Energy, then Dredger can follow with the remaining Energy."
+T9 A| A uses Herald of the Arcane
+T9 A| Herald of the Arcane (ability) resolves
+T9 A| A plays a Recruit token to Seat of Power
+T9     A Viktor agent (main) -> Play Carrion Dredger to battlefield 1 (Seat of Power)  "Seat of Power is mine and the opponent has no ready runes to react. Adding Carrion Dredger there gives another body to defend the hold against Pit Crew and Ornn. Cull the Weak would only let them kill their weakest unit."
+T9 A| A plays Carrion Dredger to Seat of Power
+T9     A Viktor agent (main) -> Pass (end the Main Phase)  "Seat of Power is already mine with 8 total Might defending against Pit Crew's 6. Attacking Treasure Hoard into Ornn (8 Might) just loses units, and I have no ready runes for Cull the Weak. Passing keeps the board and lets the Sprites help defend."
+T10 B| B holds Treasure Hoard: 5
+T10 B| B's Ornn, Blacksmith triggers
+T10 B| Ornn, Blacksmith (trigger) resolves
+T10 B| Ornn, Blacksmith: B looks at the top 4
+T10 B| B reveals Brutalizer and draws it
+T10 B| B recycles 3
+T10     B Ornn agent (main) -> Play Brutalizer to your base  "Develop gear each turn as the playbook says. Brutalizer to base adds a threat to equip later without risking Pit Crew into six defending Might at Seat of Power. I keep Defy and Shroud for the key fight."
+T10 B| B plays Brutalizer
+T10 B| B's Pit Crew triggers
+T10 B| Pit Crew (trigger) resolves
+T10     B Ornn agent (main) -> Move Pit Crew (66) to battlefield 1 (Seat of Power)  "Pit Crew (6 Might) attacks Seat of Power. Enemy ready blockers total about 5 damage (Viktor 4 + Captain 1), so Pit Crew survives and kills both if they block, and a conquer would be a second point. I keep energy and Defy/Twilight Shroud in reserve for their facedown card."
+T10 B| B moves Pit Crew to Seat of Power
+T10 B| combat showdown at Seat of Power; B has focus
+T10     A Viktor agent (showdown) -> Pass focus  "Facebreaker's best option (Viktor, 4 dmg) can't kill the 6-Might Pit Crew alone. Passing lets combat happen: my 8 total Might kills Pit Crew, and Viktor's trigger makes Recruits from any non-Recruit losses. Keeping Facebreaker hidden for later saves it."
+T10 B| combat at Seat of Power: B 6 Might against A 8
+T10 B| Carrion Dredger dies
+T10 B| Viktor, Leader dies
+T10 B| Trifarian Captain dies
+T10 B| Pit Crew dies
+T10 B| combat at Seat of Power ends: A wins
+T10 B| Sterak's Gage is recalled
+T10 B| Cloth Armor is recalled
+T10 B| A's Carrion Dredger triggers
+T10 B| Carrion Dredger (trigger) resolves
+T10 B| A plays a Bird token to base
+T10     B Ornn agent (main) -> Play Guardian Angel to your base  "Play Guardian Angel to base: it's gear, which the playbook says to deploy every turn, and it costs only Energy, leaving Power for Poro Snax and equips. Ornn stays put holding Treasure Hoard."
+T10 B| B plays Guardian Angel
+T10     B Ornn agent (main) -> Play Guardian Angel to your base  "Develops a gear card, per playbook. Ornn stays on Treasure Hoard to guard it and keep the hold point. Attacking Seat of Power with a 0-Might Crab is too risky. Leaves some energy for Defy."
+T10 B| B plays Guardian Angel
+T10     B Ornn agent (main) -> Play Poro Snax to your base (using Fire Below the Mountain)  "Play Poro Snax via Fire Below the Mountain to draw a card and develop gear, saving ready runes. Ornn holds Treasure Hoard unopposed, and Defy isn't affordable alongside it anyway."
+T10 B| B plays Poro Snax
+T10 B| B's Poro Snax triggers
+T10 B| Poro Snax (trigger) resolves
+T10 B| B draws 1
+T10     B Ornn agent (main) -> Move Scuttle Crab (70) to battlefield 1 (Seat of Power)  "Seat of Power's only defenders are exhausted, so the 0-Might Scuttle Crab can likely conquer it unopposed for a point (5 to 6). Ornn stays on Treasure Hoard to hold it, and this keeps my runes free for Defy."
+T10 B| B moves Scuttle Crab to Seat of Power
+T10 B| combat showdown at Seat of Power; B has focus
+T10     A Viktor agent (showdown) -> Pass focus  "Scuttle Crab has 0 Might, so it deals no damage; my two 1-Might units kill it in combat anyway. Passing keeps Facebreaker and avoids losing a unit."
+T10 B| combat at Seat of Power: B 0 Might against A 2
+T10 B| Scuttle Crab dies
+T10 B| combat at Seat of Power ends: A wins
+T10 B| B's Scuttle Crab triggers
+T10 B| Scuttle Crab (trigger) resolves
+T10 B| Scuttle Crab: A reveals their hand
+T10 B| Scuttle Crab: B gains 1 XP
+T10     B Ornn agent (main) -> Play Charm targeting A's Hunting Dog (17) to Treasure Hoard  "Charm Hunting Dog (3 Might, their biggest) into Treasure Hoard so Ornn (8 Might) kills it on defense. Opponent has 0 ready runes, so they can't answer with a paid Reaction."
+T10 B| B plays Charm targeting A's Hunting Dog (17) to Treasure Hoard
+T10     B Ornn agent (chain) -> Pass priority  "Defy would cancel my own Charm, which pulls their 3-Might Hunting Dog into my 8-Might Ornn's battlefield. Let it resolve and keep the rune."
+T10 B| Charm resolves
+T10 B| Charm moves Hunting Dog to Treasure Hoard
+T10 B| combat showdown at Treasure Hoard; A has focus
+T10 B| combat at Treasure Hoard: A 3 Might against B 8
+T10 B| Hunting Dog dies
+T10 B| combat at Treasure Hoard ends: B wins
+T10 B| A's Hunting Dog triggers
+T10 B| Hunting Dog (trigger) resolves
+T10 B| A plays a Bird token to base
+T10     B Ornn agent (main) -> Pass (end the Main Phase)  "Ornn at 8 Might already holds Treasure Hoard and scores next turn. Passing keeps my one ready rune open for Defy on the opponent's turn, which protects the lead. Poro Snax would spend that rune."
+T11 A| Sprite Fountain dies
+T11 A| Sprite token (Temporary) dies
+T11 A| Sprite token (Temporary) dies
+T11 A| A holds Seat of Power: 5
+T11 A| A's Sprite Fountain triggers
+T11 A| Sprite Fountain (trigger) resolves
+T11 A| A plays a Sprite token to base ready
+T11     A Viktor agent (main) -> Play Cull the Weak  "Cull the Weak: I sacrifice a 1-Might token while the opponent's only unit, 8-Might Ornn, dies. That clears Treasure Hoard so my units can take it next."
+T11 A| A plays Cull the Weak
+T11     B Ornn agent (chain) -> Play Defy targeting A's Cull the Weak  "Defy is cheap and my runes refresh on my turn. Cull the Weak is likely aimed at my board, and Ornn is my key unit holding Treasure Hoard. Countering it protects that position."
+T11 A| B plays Defy targeting A's Cull the Weak in response to Cull the Weak
+T11 A| Defy resolves
+T11 A| Defy counters Cull the Weak
+T11     A Viktor agent (main) -> Play B.F. Sword to your base  "Opponent has 0 ready runes, so no reactions. Sword uses 4 of my 5 ready energy, leaving 1 for Herald's recruit. Wages can't kill 8-Might Ornn, and attacking Treasure Hoard into Ornn would just lose units. I keep Seat of Power."
+T11 A| A plays B.F. Sword
+T11     A Viktor agent (main) -> Use Herald of the Arcane  "Ornn (8 Might) makes attacking Treasure Hoard impossible now, and Seat of Power is already mine. Spend spare Energy on Herald's 1 Might Recruit to go wider; keep units home."
+T11 A| A uses Herald of the Arcane
+T11 A| Herald of the Arcane (ability) resolves
+T11 A| A plays a Recruit token to Seat of Power
+T11     A Viktor agent (main) -> Pass (end the Main Phase)  "Seat of Power is already mine and the opponent has no units there. Sending units into Treasure Hoard would feed them to Ornn (8 Might). I have no ready runes left, so passing keeps my board intact."
+T12 B| B holds Treasure Hoard: 6
+T12 B| B's Ornn, Blacksmith triggers
+T12 B| Ornn, Blacksmith (trigger) resolves
+T12 B| Ornn, Blacksmith: B looks at the top 4
+T12 B| B reveals Poro Snax and draws it
+T12 B| B recycles 3
+T12     B Ornn agent (main) -> Play Twilight Shroud targeting B's Ornn, Blacksmith (43)  "Cast Twilight Shroud on Ornn first: +1 Might (9) and shields him from the opponent's facedown card or spells. Then move him to Seat of Power to fight the 1-Might defenders and conquer for the 7th point."
+T12 B| B plays Twilight Shroud targeting B's Ornn, Blacksmith (43)
+T12 B| Twilight Shroud resolves
+T12 B| Twilight Shroud gives Ornn, Blacksmith +1 Might
+T12 B| Twilight Shroud: Ornn, Blacksmith can't be chosen by enemy spells and abilities
+T12     B Ornn agent (main) -> Play Sprite Fountain to your base (using Fire Below the Mountain)  "Develop board with Sprite Fountain via Fire Below the Mountain; Ornn stays on Treasure Hoard to hold it, and the Sprite token adds 3 Might while the Deathknell can repeat its effect."
+T12 B| B plays Sprite Fountain
+T12 B| B's Sprite Fountain triggers
+T12 B| Sprite Fountain (trigger) resolves
+T12 B| B plays a Sprite token to base ready
+T12     B Ornn agent (main) -> Play Poro Snax to your base  "Develop gear and draw a card with Poro Snax; keeps Ornn holding Treasure Hoard and avoids a weak attack into Seat of Power while the opponent has blockers."
+T12 B| B plays Poro Snax
+T12 B| B's Poro Snax triggers
+T12 B| Poro Snax (trigger) resolves
+T12 B| B draws 1
+T12     B Ornn agent (main) -> Use Brutalizer targeting B's Sprite token (151)  "Equip Brutalizer on the Sprite token before attacking. It is a 3-Might unit with no gear, and the Seat of Power defenders are only two 1-Might units. A buffed Sprite should survive combat and conquer for the 7th point. Ornn stays on Treasure Hoard to keep holding it."
+T12 B| B uses Brutalizer targeting B's Sprite token (151)
+T12 B| Brutalizer (ability) resolves
+T12 B| Brutalizer is attached to Sprite token
+T12     B Ornn agent (main) -> Move Sprite token (151) to battlefield 1 (Seat of Power)  "Sprite token (6 Might with Brutalizer) attacks Seat of Power. Enemy defenders total only 3 Might and the opponent has no ready runes, so the Sprite survives and conquers for a point (7-5)."
+T12 B| B moves Sprite token to Seat of Power
+T12 B| combat showdown at Seat of Power; B has focus
+T12     A Viktor agent (showdown) -> Play Facebreaker from facedown at battlefield 1 (Seat of Power) targeting A's Recruit token (130) and B's Sprite token (151)  "My runes are all exhausted, so Wages of Pain and Cull the Weak are unavailable. The free Facebreaker adds 1 damage to the 6-Might Sprite, but it still survives with my 3 defenders' 3 combat damage. The battlefield is likely lost either way, so using the free card now is the only extra value."
+T12 B| A plays Facebreaker from facedown at battlefield 1 (Seat of Power) targeting A's Recruit token (130) and B's Sprite token (151)
+T12 B| Facebreaker resolves
+T12 B| Facebreaker stuns Recruit token
+T12 B| Facebreaker stuns Sprite token
+T12 B| combat at Seat of Power: B 0 Might against A 2
+T12 B| Sprite token is recalled
+T12 B| combat at Seat of Power ends: no result
+T12     B Ornn agent (main) -> Play Aspiring Engineer to battlefield 0 (Treasure Hoard)  "Deploy Aspiring Engineer directly to Treasure Hoard to reinforce my held battlefield, and its ETB returns a gear from trash. Keeps Ornn safe at base and adds a defender."
+T12 B| B plays Aspiring Engineer to Treasure Hoard
+T12 B| B's Aspiring Engineer triggers
+T12 B| Aspiring Engineer (trigger) resolves
+T12 B| Aspiring Engineer: B returns Sprite Fountain to hand
+T12     B Ornn agent (main) -> Play Sprite Fountain to your base  "Sprite Fountain adds a ready 3 Might Sprite to base and its Deathknell can repeat the effect. It's the only affordable development with my 2 ready runes. Ornn gains nothing by moving to base, and Seat of Power is a bad attack target."
+T12 B| B plays Sprite Fountain
+T12 B| B's Sprite Fountain triggers
+T12 B| Sprite Fountain (trigger) resolves
+T12 B| B plays a Sprite token to base ready
+T12     B Ornn agent (main) -> Pass (end the Main Phase)  "No ready runes, so no gear. Sprite attacking Seat of Power risks an even trade against three 1-Might defenders with no conquest. Ornn can't reach Seat directly, so pass and keep Treasure Hoard solid."
+T13 A| Sprite token (Temporary) dies
+T13 A| A holds Seat of Power: 6
+T13     A Viktor agent (main) -> Play Hidden Blade targeting B's Ornn, Blacksmith (43)  "Ornn (8 Might) is the blocker at Treasure Hoard and only Hidden Blade can remove it. The opponent has no ready runes or cards to respond, so this is a clean window. Wages of Pain on Aspiring Engineer can follow to clear the battlefield for a conquer."
+T13 A| A plays Hidden Blade targeting B's Ornn, Blacksmith (43)
+T13 A| Hidden Blade resolves
+T13 A| Ornn, Blacksmith dies
+T13 A| Hidden Blade: B draws 2
+T13 A| Sterak's Gage is recalled
+T13     A Viktor agent (main) -> Play Wages of Pain targeting B's Aspiring Engineer (45)  "Wages of Pain kills Aspiring Engineer, clearing Treasure Hoard. Opponent has no ready runes to respond, so I can then send a token there to conquer for point 7."
+T13 A| A plays Wages of Pain targeting B's Aspiring Engineer (45)
+T13 A| Wages of Pain resolves
+T13 A| Wages of Pain deals 3 to Aspiring Engineer
+T13 A| A plays a Gold token exhausted
+T13 A| Aspiring Engineer dies
+T13 A| Treasure Hoard is uncontrolled
+T13     A Viktor agent (main) -> Move Bird token (140) to battlefield 0 (Treasure Hoard)  "Treasure Hoard is uncontested, so moving a unit there conquers it for a point (7-6). The opponent's board is only base Sprites, and I keep Seat of Power."
+T13 A| A moves Bird token to Treasure Hoard
+T13 A| showdown at Treasure Hoard; A has focus
+T13 A| A conquers Treasure Hoard: 7
+T13 A| the showdown at Treasure Hoard closes
+T13 A| A's Treasure Hoard triggers
+T13 A| Treasure Hoard (trigger) resolves
+T13 A| A pays 1 Energy for Treasure Hoard
+T13 A| A plays a Gold token exhausted
+T13     A Viktor agent (main) -> Use B.F. Sword targeting A's Carrion Dredger (7)  "Both battlefields are mine and I need one more point. Equipping the Sword on Carrion Dredger makes my Seat of Power defender stronger before the opponent's Sprites can attack."
+T13 A| A uses B.F. Sword targeting A's Carrion Dredger (7)
+T13 A| B.F. Sword (ability) resolves
+T13 A| B.F. Sword is attached to Carrion Dredger
+T13     A Viktor agent (main) -> Use Herald of the Arcane  "Both battlefields already held this turn. My only card, Cull the Weak, is unaffordable with one ready rune, and I hold no reaction. Spending the spare Energy on a Herald Recruit adds a body for free value."
+T13 A| A uses Herald of the Arcane
+T13 A| Herald of the Arcane (ability) resolves
+T13 A| A plays a Recruit token to Treasure Hoard
+T13     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields are mine and already garrisoned. Holding one at my next turn start wins (7 to 8), and shuffling 1-Might recruits adds little. Passing keeps the current defense intact."
+T14 B| Sprite Fountain dies
+T14 B| Sprite Fountain dies
+T14 B| Sprite token (Temporary) dies
+T14 B| Sprite token (Temporary) dies
+T14 B| B's Sprite Fountain triggers
+T14 B| B's Sprite Fountain triggers
+T14 B| Sprite Fountain (trigger) resolves
+T14 B| B plays a Sprite token to base ready
+T14 B| Sprite Fountain (trigger) resolves
+T14 B| B plays a Sprite token to base ready
+T14     B Ornn agent (main) -> Play Brutalizer to your base  "Opponent is one point from winning, so I need board presence. Playing gear is the plan, and Brutalizer costs only 2 energy and feeds later equips. I can still spend the remaining runes on units this turn."
+T14 B| B plays Brutalizer
+T14     B Ornn agent (main) -> Move Sprite token (170) to battlefield 0 (Treasure Hoard)  "Opponent holds both battlefields and sits at 7, so they win at their turn start unless I take both; I can't beat the 4-Might Dredger at Seat of Power. Start by sending a Sprite to Treasure Hoard to try to conquer it and score a point, then send the second Sprite there too to win that combat."
+T14 B| B moves Sprite token to Treasure Hoard
+T14 B| combat showdown at Treasure Hoard; B has focus
+T14 B| combat at Treasure Hoard: B 3 Might against A 2
+T14 B| Bird token dies
+T14 B| Recruit token dies
+T14 B| B conquers Treasure Hoard: 7
+T14 B| combat at Treasure Hoard ends: B wins
+T14 B| B's Treasure Hoard triggers
+T14 B| Treasure Hoard (trigger) resolves
+T14 B| B pays 1 Energy for Treasure Hoard
+T14 B| B plays a Gold token exhausted
+T14     B Ornn agent (main) -> Play Patched Porobot to battlefield 0 (Treasure Hoard)  "Score is 7-7 and I hold Treasure Hoard, which scores at my next turn start. Playing Patched Porobot there adds a body to defend it against Carrion Dredger, and it develops gear for a possible draw."
+T14 B| B plays Patched Porobot to Treasure Hoard
+T14 B| B's Patched Porobot triggers
+T14 B| Patched Porobot (trigger) resolves
+T14 B| B draws 1
+T14     B Ornn agent (main) -> Play Brutalizer to your base  "Follows the gear plan: develop Brutalizer to base with my ready runes. Keeps Treasure Hoard held without attacking into Carrion Dredger's 4 Might at Seat of Power."
+T14 B| B plays Brutalizer
+T14     B Ornn agent (main) -> Use Brutalizer targeting B's Sprite token (171)  "Hoard is held but my Hoard units are exhausted. Equipping Brutalizer to the ready base Sprite (171) adds Might to a defender against Carrion Dredger, without spending Fire Below the Mountain."
+T14 B| B uses Brutalizer targeting B's Sprite token (171)
+T14 B| Brutalizer (ability) resolves
+T14 B| Brutalizer is attached to Sprite token
+T14     B Ornn agent (main) -> Use Sterak's Gage targeting B's Sprite token (171) (using Fire Below the Mountain)  "Opponent holds Seat of Power and would score to 8 at their turn start, so I must contest it. Stacking Sterak's Gage on Sprite 171 raises its Might before moving to battlefield 1, using Fire Below the Mountain to pay. Opponent has no ready runes to react this turn."
+T14 B| B uses Sterak's Gage targeting B's Sprite token (171) (using Fire Below the Mountain)
+T14 B| Sterak's Gage (ability) resolves
+T14 B| Sterak's Gage is attached to Sprite token
+T14     B Ornn agent (main) -> Move Sprite token (171) to battlefield 1 (Seat of Power)  "Sprite 171 has 9 Might, enemy Seat of Power force totals about 6 Might, so it survives and kills all three units. With no enemy units left, I conquer Seat of Power for my 8th point and win. Opponent's runes are exhausted, limiting their showdown response."
+T14 B| B moves Sprite token to Seat of Power
+T14 B| combat showdown at Seat of Power; B has focus
+T14 B| combat at Seat of Power: B 9 Might against A 6
+T14 B| Recruit token dies
+T14 B| Carrion Dredger dies
+T14 B| Recruit token dies
+T14 B| B conquers Seat of Power: 8
+T14 B| combat at Seat of Power ends: B wins
+T14 B| B wins 7-8
+T14 B| B.F. Sword is recalled
+  game 8, A agent: winner B 7-8 in 14 turns; 31 calls, 3.9 min in calls, tokens in 62 + cache read 52297 + cache write 60602, out 40449; est. $0.033; fallbacks {}; CLI turns 62 for 31 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T1 main: 2 turns, $0.000; T3 main: 2 turns, $0.001; T3 showdown: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.002; T7 main: 2 turns, $0.002; T7 showdown: 2 turns, $0.002; T7 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.002; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T10 showdown: 2 turns, $0.001; T10 showdown: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T12 showdown: 2 turns, $0.002; T13 main: 2 turns, $0.001; T13 main: 2 turns, $0.001; T13 main: 2 turns, $0.001; T13 main: 2 turns, $0.001; T13 main: 2 turns, $0.001; T13 main: 2 turns, $0.001)
+    flood: T5 main: 98 distinct of 98; by card {"Bellows Breath":90,"Shadow's Call":3,"Pass (end the Main Phase)":1}; e.g. Play Shadow's Call targeting A's Viktor, Leader (2); grouped to 10
+    flood: T7 main: 102 distinct of 103; by card {"Bellows Breath":90,"Hunting Dog":2,"Carrion Dredger":2}; e.g. Play Cull the Weak; grouped to 14
+    flood: T7 main: 119 distinct of 120; by card {"Bellows Breath":110,"Carrion Dredger":2,"Pass (end the Main Phase)":1}; e.g. Play Bellows Breath targeting A's Carrion Dredger (9); grouped to 11
+  game 8, B agent: winner B 7-8 in 14 turns; 45 calls, 5.2 min in calls, tokens in 94 + cache read 74338 + cache write 90777, out 51938; est. $0.045; fallbacks {}; CLI turns 91 for 45 calls (multi-turn: T0 mulligan: 2 turns, $0.000; T2 main: 2 turns, $0.001; T2 main: 2 turns, $0.000; T4 chain: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 showdown: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 main: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T8 chain: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 trigger-target: 2 turns, $0.001; T8 chain: 2 turns, $0.001; T8 trigger-target: 2 turns, $0.001; T8 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.002; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 chain: 2 turns, $0.001; T10 main: 2 turns, $0.001; T11 chain: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 3 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.002; T14 main: 2 turns, $0.001; T14 main: 2 turns, $0.001; T14 main: 2 turns, $0.001; T14 main: 2 turns, $0.001; T14 main: 2 turns, $0.001; T14 main: 2 turns, $0.002; T14 main: 2 turns, $0.002)
+
+=== game 9: A Viktor (agent) vs B Ornn (agent), B goes first ===
+T0     B Ornn agent (mulligan) -> Set aside Twilight Shroud  "Hand has no units, so I need to find creatures to carry gear. Twilight Shroud is the weakest card here and needs a unit to target, so I'll redraw it for a chance at a unit."
+T0     B Ornn agent (mulligan) -> Keep the rest  "Keep the hand. Cloth Armor is a cheap 1-energy gear, Guardian Angel is 2, and Twilight Shroud is a useful trick. Sterak's Gage is pricey but strong, and redrawing would give up a playable curve."
+T0     A Viktor agent (mulligan) -> Set aside Cull the Weak  "Cull the Weak is the weakest opener with no units on board and needs an Order Power. Setting it aside to redraw keeps both 3-cost Dogs and the 2-cost Dredger for a go-wide curve."
+T0     A Viktor agent (mulligan) -> Keep the rest  "Keep the rest: Carrion Dredger is a 2-drop for turn 2, Hunting Dogs leave Birds on death, and the deck wants to trade freely. Set-aside cards would just be replaced with random draws."
+T1     B Ornn agent (main) -> Play Clockwork Keeper to your base  "Permanent 2-Might body for 2 Energy. Sprite Fountain's tokens are temporary, so a real unit develops the board better on turn 1."
+T1 B| B plays Clockwork Keeper to base
+T2     A Viktor agent (main) -> Play Hunting Dog to your base  "Uses all 3 energy for the strongest body: a 3 Might Hunting Dog plus a 1 Might Deflect Bird token, which outclasses their 2 Might Clockwork Keeper. Dredger plus a Recruit gives two weaker bodies."
+T2 A| A plays Hunting Dog to base
+T3     B Ornn agent (main) -> Play Sprite Fountain to your base (using Fire Below the Mountain)  "Sprite Fountain via Fire Below the Mountain gives a 3 Might token now, using the legend's resources. Its Deathknell repeats the play effect, so it makes more tokens later. This matches Ornn's tempo plan better than a cheaper gear."
+T3 B| B plays Sprite Fountain
+T3 B| B's Sprite Fountain triggers
+T3     B Ornn agent (chain) -> Pass priority  "Sprite Fountain trigger isn't a threat. Cloth Armor can be played in my main phase with the same rune cost, so no need to react now."
+T3 B| Sprite Fountain (trigger) resolves
+T3 B| B plays a Sprite token to base ready
+T3     B Ornn agent (main) -> Play Brutalizer to your base  "Use both ready runes to develop gear each turn, per the playbook. Brutalizer adds Might for later equipped attacks. Holding back attacks until I have a Might edge."
+T3 B| B plays Brutalizer
+T3     B Ornn agent (main) -> Move Sprite token (91) to battlefield 0 (Treasure Hoard)  "Opponent has no ready blockers (Hunting Dog is exhausted), so moving my 3-Might Sprite token to Treasure Hoard conquers it for a point now. I can send Clockwork Keeper to Seat of Power next to take the second battlefield too."
+T3 B| B moves Sprite token to Treasure Hoard
+T3 B| showdown at Treasure Hoard; B has focus
+T3 B| B conquers Treasure Hoard: 1
+T3 B| the showdown at Treasure Hoard closes
+T3 B| B's Treasure Hoard triggers
+T3 B| Treasure Hoard (trigger) resolves
+T3     B Ornn agent (main) -> Move Clockwork Keeper (52) to battlefield 1 (Seat of Power)  "Seat of Power is empty and uncontested, so moving Clockwork Keeper there conquers it for an immediate point. The opponent's Hunting Dog is exhausted and can't defend, and I have no ready runes for Brutalizer."
+T3 B| B moves Clockwork Keeper to Seat of Power
+T3 B| showdown at Seat of Power; B has focus
+T3 B| B conquers Seat of Power: 2
+T3 B| the showdown at Seat of Power closes
+T3 B| B's Seat of Power triggers
+T3 B| Seat of Power (trigger) resolves
+T3 B| Seat of Power: B draws 1
+T3     B Ornn agent (main) -> Play Seal of Focus to your base  "Seal of Focus ramps calm Power for gear, which the playbook prioritizes. Brutalizer moves are less useful now, and passing wastes development."
+T3 B| B plays Seal of Focus
+T3     B Ornn agent (main) -> Use Brutalizer targeting B's Clockwork Keeper (52) (using Seal of Focus)  "Seal of Focus pays the equip cost with no rune needed. Brutalizer on the 2-Might Clockwork Keeper adds the most relative Might and makes it a real threat to the opponent's 3-Might Hunting Dog."
+T3 B| B uses Brutalizer targeting B's Clockwork Keeper (52) (using Seal of Focus)
+T3 B| Brutalizer (ability) resolves
+T3 B| Brutalizer is attached to Clockwork Keeper
+T4     A Viktor agent (main) -> Play Viktor, Leader to your base  "Down 0-2 with an empty board on our side. Viktor, Leader adds a strong body and makes Recruits when our units die, so it fits the go-wide, trade-freely plan. Attacking the 3-Might Sprite now would be an even trade at best."
+T4 A| A plays Viktor, Leader to base
+T4     A Viktor agent (main) -> Move Hunting Dog (18) to battlefield 0 (Treasure Hoard)  "Attack Treasure Hoard with Hunting Dog: its 3 Might trades with the exhausted 3 Might Sprite, and the Dog's death leaves a Bird and Viktor makes a Recruit. Seat of Power's Clockwork Keeper is likely bigger with Brutalizer, so Hoard is the better target."
+T4 A| A moves Hunting Dog to Treasure Hoard
+T4 A| combat showdown at Treasure Hoard; A has focus
+T4 A| combat at Treasure Hoard: A 3 Might against B 3
+T4 A| Hunting Dog dies
+T4 A| Sprite token dies
+T4 A| combat at Treasure Hoard ends: no result
+T4 A| A's Hunting Dog triggers
+T4 A| A's Viktor, Leader triggers
+T4 A| Viktor, Leader (trigger) resolves
+T4 A| A plays a Recruit token to base
+T4 A| Hunting Dog (trigger) resolves
+T4 A| A plays a Bird token to base
+T4     A Viktor agent (main) -> Use Herald of the Arcane  "Only 1 ready rune, nothing else castable for 1 Energy; spend it on Herald's Recruit to add a body per playbook."
+T4 A| A uses Herald of the Arcane
+T4 A| Herald of the Arcane (ability) resolves
+T4 A| A plays a Recruit token to base
+T5 B| Sprite Fountain dies
+T5 B| B holds Seat of Power: 3
+T5 B| B's Sprite Fountain triggers
+T5     B Ornn agent (chain) -> Pass priority  "Let the Sprite Fountain trigger resolve. I'll develop gear in my main phase with full rune info, instead of committing payments mid-chain."
+T5 B| Sprite Fountain (trigger) resolves
+T5 B| B plays a Sprite token to base ready
+T5     B Ornn agent (main) -> Play Ornn, Blacksmith to battlefield 1 (Seat of Power) (using Seal of Focus)  "Deploy Ornn directly to Seat of Power using Seal of Focus. This reinforces the battlefield I already hold, makes it harder for the opponent to contest, and uses Seal's resources to reach the cost."
+T5 B| B plays Ornn, Blacksmith to Seat of Power
+T5 B| B's Ornn, Blacksmith triggers
+T5 B| Ornn, Blacksmith (trigger) resolves
+T5 B| Ornn, Blacksmith: B looks at the top 4
+T5 B| B reveals Poro Snax and draws it
+T5 B| B recycles 3
+T5     B Ornn agent (main) -> Move Sprite token (106) to battlefield 0 (Treasure Hoard)  "Opponent has no units at Treasure Hoard, so the ready Sprite token conquers it for a point (3 to 4). Seat of Power is already mine, so moving there gains nothing."
+T5 B| B moves Sprite token to Treasure Hoard
+T5 B| showdown at Treasure Hoard; B has focus
+T5 B| B conquers Treasure Hoard: 4
+T5 B| the showdown at Treasure Hoard closes
+T5 B| B's Treasure Hoard triggers
+T5 B| Treasure Hoard (trigger) resolves
+T5     B Ornn agent (main) -> Pass (end the Main Phase)  "Both battlefields are already mine and Clockwork Keeper is ready at Seat of Power, so it can defend there. Moving it to base would exhaust it and gain nothing, so passing is better."
+T6     A Viktor agent (main) -> Move Recruit token (99) to battlefield 0 (Treasure Hoard)  "Opponent's Sprite at Treasure Hoard is exhausted and they have no ready runes, so a 1-Might Recruit should take the battlefield cheaply. Then I'll deploy Dog and Dredger for bodies, keeping Viktor home."
+T6 A| A moves Recruit token to Treasure Hoard
+T6 A| combat showdown at Treasure Hoard; A has focus
+T6     A Viktor agent (showdown) -> Pass focus  "Facebreaker would only save a 1-Might Recruit token and cost a card plus 2 Energy. The Hoard isn't winnable this combat either way, so I'll keep Facebreaker for a better swing and let the token go."
+T6 A| combat at Treasure Hoard: A 1 Might against B 3
+T6 A| Recruit token dies
+T6 A| combat at Treasure Hoard ends: B wins
+T6     A Viktor agent (main) -> Play Hunting Dog to your base  "Down 0-4, so build the board. Hunting Dog is the biggest body I can afford. Attacking into Ornn and Clockwork Keeper loses units, and Viktor's board needs bodies first. Carrion Dredger and Herald's Recruit can follow with the remaining energy."
+T6 A| A plays Hunting Dog to base
+T6     A Viktor agent (main) -> Move Viktor, Leader (2) to battlefield 0 (Treasure Hoard)  "Opponent has 0 ready runes, so no reactions. Viktor (4 Might) attacking Treasure Hoard kills the 3 Might Sprite and survives the 3 damage, so I conquer it for a point."
+T6 A| A moves Viktor, Leader to Treasure Hoard
+T6 A| combat showdown at Treasure Hoard; A has focus
+T6     A Viktor agent (showdown) -> Pass focus  "Passing lets Viktor (4 Might) kill the 3 Might Sprite and survive its 3 damage, conquering Treasure Hoard. Facebreaker would stun my own Viktor and prevent that damage."
+T6 A| combat at Treasure Hoard: A 4 Might against B 3
+T6 A| Sprite token dies
+T6 A| A conquers Treasure Hoard: 1
+T6 A| combat at Treasure Hoard ends: A wins
+T6 A| A's Treasure Hoard triggers
+T6 A| Treasure Hoard (trigger) resolves
+T6 A| A pays 1 Energy for Treasure Hoard
+T6 A| A plays a Gold token exhausted
+T6     A Viktor agent (main) -> Play Sprite Fountain to your base  "Sprite Fountain gives a 3 Might body now and a repeat sprite each turn, building a wide board to defend Treasure Hoard and contest Seat of Power."
+T6 A| A plays Sprite Fountain
+T6 A| A's Sprite Fountain triggers
+T6 A| Sprite Fountain (trigger) resolves
+T6 A| A plays a Sprite token to base ready
+T6     A Viktor agent (main) -> Move Sprite token (114) to battlefield 1 (Seat of Power)  "Sprite dies next turn anyway; attacking Seat of Power trades it into Clockwork Keeper (Ornn is exhausted and can't block). Keeps Bird and Recruit home."
+T6 A| A moves Sprite token to Seat of Power
+T6 A| combat showdown at Seat of Power; A has focus
+T6     A Viktor agent (showdown) -> Pass focus  "Passing keeps my runes free. Hiding Facebreaker would need Power I likely lack, and it can't save the Sprite against Ornn and Clockwork Keeper anyway."
+T6 A| combat at Seat of Power: A 3 Might against B 8
+T6 A| Sprite token dies
+T6 A| Clockwork Keeper dies
+T6 A| combat at Seat of Power ends: B wins
+T6 A| Brutalizer is recalled
+T6 A| A's Viktor, Leader triggers
+T6 A| Viktor, Leader (trigger) resolves
+T6 A| A plays a Recruit token to base
+T6     A Viktor agent (main) -> Hide Facebreaker at battlefield 0 (Treasure Hoard)  "Attacking Seat of Power into exhausted 5-Might Ornn just feeds units. Hiding Facebreaker at my controlled Treasure Hoard sets up a free stun later as a Reaction."
+T6 A| A hides a card at Treasure Hoard
+T6     A Viktor agent (main) -> Pass (end the Main Phase)  "Opponent's Ornn is 5 Might and would kill any small unit I send to Seat of Power. Their base is empty, so nothing can attack Treasure Hoard next turn, and my units are safest at base. I have no runes ready, so passing keeps everything intact."
+T7 B| B holds Seat of Power: 5
+T7 B| B's Ornn, Blacksmith triggers
+T7     B Ornn agent (chain) -> Play Sterak's Gage to your base (using Fire Below the Mountain and Seal of Focus)  "Opponent has 0 ready runes, so they can barely respond. Sterak's Gage paid with Fire and Seal power attaches to Ornn for +3 Might, a strong gear play that builds the board while I hold Seat of Power."
+T7 B| B plays Sterak's Gage
+T7 B| B's Sterak's Gage triggers targeting B's Ornn, Blacksmith (43)
+T7     B Ornn agent (chain) -> Play Cloth Armor to your base  "Opponent has 0 ready runes, so little risk of a response. Cloth Armor costs only 1 Energy and attaches to Ornn, adding a gear for the plan."
+T7 B| B plays Cloth Armor
+T7 B| B's Cloth Armor triggers targeting B's Ornn, Blacksmith (43)
+T7     B Ornn agent (chain) -> Pass priority  "Only 3 ready runes, so Sterak's Gage (3 Energy + 2 Power) isn't affordable as a Reaction. The chain is my own gear triggers already resolving, so passing lets them finish and keeps my Ornn and equipment setup."
+T7 B| Cloth Armor (trigger) resolves
+T7 B| Cloth Armor is attached to Ornn, Blacksmith
+T7     B Ornn agent (chain) -> Pass priority  "Sterak's Gage is already played and its attach trigger is on the chain. Option 2 would spend another Reaction for no clear gain, so I'll let the chain resolve and keep resources for my main phase."
+T7 B| Sterak's Gage (trigger) resolves
+T7 B| Sterak's Gage is attached to Ornn, Blacksmith
+T7     B Ornn agent (chain) -> Pass priority  "Ornn's trigger should resolve. Ornn already carries Sterak's Gage and Cloth Armor, so a second Gage now would spend 5 resources for little. I'd rather keep the copy in hand as a combat trick and play gear next turn."
+T7 B| Ornn, Blacksmith (trigger) resolves
+T7 B| Ornn, Blacksmith: B looks at the top 4
+T7 B| B reveals Sprite Fountain and draws it
+T7 B| B recycles 3
+T7     B Ornn agent (main) -> Play Sprite Fountain to your base  "Sprite Fountain adds a 3 Might ready token to base now, and its Deathknell can repeat the play effect. Ornn already holds Seat of Power, so developing board presence is the best use of 3 ready runes."
+T7 B| B plays Sprite Fountain
+T7 B| B's Sprite Fountain triggers
+T7 B| Sprite Fountain (trigger) resolves
+T7 B| B plays a Sprite token to base ready
+T7     B Ornn agent (main) -> Move Sprite token (123) to battlefield 0 (Treasure Hoard)  "Viktor at Treasure Hoard is exhausted, so it can't block. Sending the ready Sprite there should conquer the battlefield for a point and move the score to 6. Ornn stays on Seat of Power holding it. The facedown card is a risk, but it's a reasonable one to take."
+T7 B| B moves Sprite token to Treasure Hoard
+T7 B| combat showdown at Treasure Hoard; B has focus
+T7     A Viktor agent (showdown) -> Play Facebreaker from facedown at battlefield 0 (Treasure Hoard) targeting A's Viktor, Leader (2) and B's Sprite token (123)  "Facebreaker from facedown kills the attacking 3 Might Sprite before damage, protecting Viktor and keeping Treasure Hoard. Passing would let the attack resolve against my board."
+T7 B| A plays Facebreaker from facedown at battlefield 0 (Treasure Hoard) targeting A's Viktor, Leader (2) and B's Sprite token (123)
+T7 B| Facebreaker resolves
+T7 B| Facebreaker stuns Viktor, Leader
+T7 B| Facebreaker stuns Sprite token
+T7 B| combat at Treasure Hoard: B 0 Might against A 0
+T7 B| Sprite token is recalled
+T7 B| combat at Treasure Hoard ends: no result
+T7     B Ornn agent (main) -> Play Poro Snax to your base  "Poro Snax is cheap and draws a card. Ornn already holds Seat of Power with 8 Might and the opponent has no units there, so I keep him in place and build my gear and card advantage."
+T7 B| B plays Poro Snax
+T7 B| B's Poro Snax triggers
+T7 B| Poro Snax (trigger) resolves
+T7 B| B draws 1
+T7     B Ornn agent (main) -> Pass (end the Main Phase)  "All my runes are exhausted, so the Brutalizer uses are likely unaffordable. Ornn already holds Seat of Power at 8 Might with no enemy there. Moving him to base gains nothing. Passing keeps the lead at 5-1 and leaves Ornn in place to hold."
+T8 A| Sprite Fountain dies
+T8 A| A holds Treasure Hoard: 2
+T8 A| A's Sprite Fountain triggers
+T8 A| Sprite Fountain (trigger) resolves
+T8 A| A plays a Sprite token to base ready
+T8     A Viktor agent (main) -> Play Trifarian Captain to your base  "Trifarian Captain to base adds a body and digs for a card. Single-unit attacks into Ornn (8 Might) would just feed him, and moves are resolved one at a time, so a group attack isn't possible this turn."
+T8 A| A plays Trifarian Captain to base
+T8 A| A's Trifarian Captain triggers
+T8 A| Trifarian Captain (trigger) resolves
+T8 A| Trifarian Captain: A looks at the top 4
+T8 A| A reveals Xin Zhao, Vigilant and draws it
+T8 A| A recycles 3
+T8     A Viktor agent (main) -> Play Xin Zhao, Vigilant to battlefield 0 (Treasure Hoard) (using Gold)  "Xin Zhao enters ready (6 units in base) and Gold saves runes. Places a 4 Might tank at Treasure Hoard to hold it against the opponent's Sprite and any follow-up, while Ornn's 8 Might makes attacking Seat of Power a bad trade now."
+T8 A| A plays Xin Zhao, Vigilant to Treasure Hoard
+T8     A Viktor agent (main) -> Use Herald of the Arcane  "Ornn (8 Might, geared) at Seat of Power would eat any single attacker, and I can't gather units into one combat since each move starts combat immediately. Spend the spare Energy on Herald for a free Recruit body, then hold Treasure Hoard."
+T8 A| A uses Herald of the Arcane
+T8 A| Herald of the Arcane (ability) resolves
+T8 A| A plays a Recruit token to Treasure Hoard
+T8     A Viktor agent (main) -> Pass (end the Main Phase)  "Seat of Power has an 8 Might Ornn; attacking there would lose units for nothing. Passing keeps Treasure Hoard defended, and I score a hold point next turn if it stays mine."
+T9 B| Sprite Fountain dies
+T9 B| Sprite token (Temporary) dies
+T9 B| B holds Seat of Power: 6
+T9 B| B's Sprite Fountain triggers
+T9 B| B's Ornn, Blacksmith triggers
+T9     B Ornn agent (chain) -> Play Sterak's Gage to your base (using Fire Below the Mountain and Seal of Focus)  "Play Sterak's Gage now onto Ornn (8 to 11 Might) using the legend and Seal of Focus for gear, saving runes for Poro Snax and Guardian Angel."
+T9 B| B plays Sterak's Gage
+T9 B| B's Sterak's Gage triggers targeting B's Ornn, Blacksmith (43)
+T9     B Ornn agent (chain) -> Pass priority  "Pass. The pending Gage trigger just attaches to Ornn, and a second Gage would cost 3 Energy and 2 Power for little gain. Keep the runes for Defy or later plays."
+T9 B| Sterak's Gage (trigger) resolves
+T9 B| Sterak's Gage is attached to Ornn, Blacksmith
+T9     B Ornn agent (chain) -> Pass priority  "Ornn already has Sterak's Gage and sits at 11 Might holding Seat of Power. A second Gage would cost 5 runes for little gain, and the opponent has no ready runes to answer. Passing lets the triggers resolve."
+T9 B| Ornn, Blacksmith (trigger) resolves
+T9 B| Ornn, Blacksmith: B looks at the top 4
+T9 B| B reveals Mask of Foresight and draws it
+T9 B| B recycles 3
+T9     B Ornn agent (chain) -> Pass priority  "Sprite Fountain trigger is harmless. Ornn already carries Sterak's Gage and 11 Might, so a second Gage now adds little. Passing keeps runes for gear in my main phase or for Defy on the opponent's turn."
+T9 B| Sprite Fountain (trigger) resolves
+T9 B| B plays a Sprite token to base ready
+T9     B Ornn agent (main) -> Play Poro Snax to your base  "Ornn already holds Seat of Power at 11 Might. Sending the 3-Might Sprite into Treasure Hoard's 4-Might defenders just loses it. Poro Snax draws a card and develops gear for the 6-2 race without exposing anything."
+T9 B| B plays Poro Snax
+T9 B| B's Poro Snax triggers
+T9     B Ornn agent (chain) -> Pass priority  "Let Poro Snax resolve. Playing Sterak's Gage would cost 3 Energy and 2 Power, and I have only 3 ready runes after already recycling this turn. Ornn already carries Gage, so the extra copy adds little now. Keeping resources is better."
+T9 B| Poro Snax (trigger) resolves
+T9 B| B draws 1
+T9     B Ornn agent (main) -> Play Scuttle Crab to battlefield 1 (Seat of Power)  "Opponent has no ready runes, so no reaction risk. Scuttle Crab to my held Seat of Power adds a 0-Might holder, draws a card, and uses 2 of my 3 ready runes. Attacking Treasure Hoard into 4-Might units with 3-Might Sprite is bad."
+T9 B| B plays Scuttle Crab to Seat of Power
+T9 B| B's Scuttle Crab triggers
+T9 B| Scuttle Crab (trigger) resolves
+T9 B| B draws 1
+T9     B Ornn agent (main) -> Pass (end the Main Phase)  "Ornn already holds Seat of Power and we're ahead 6-2. Moving Ornn or the Sprite into the enemy's Treasure Hoard force would lose units. Passing keeps my one ready rune open for Defy on the opponent's turn."
+T10 A| Sprite token (Temporary) dies
+T10 A| A holds Treasure Hoard: 3
+T10     A Viktor agent (main) -> Play Hidden Blade targeting B's Ornn, Blacksmith (43)  "Hidden Blade kills Ornn (11 Might), their only real threat, clearing Seat of Power so my base units can contest and take it. Opponent draws 2, an acceptable cost."
+T10 A| A plays Hidden Blade targeting B's Ornn, Blacksmith (43)
+T10     B Ornn agent (chain) -> Play Defy targeting A's Hidden Blade  "Hidden Blade targets my 11-Might Ornn, my key unit holding Seat of Power. Defy can counter it now, and the opponent's Hidden Blade costs no more than the Defy limit. Spending it here protects the board."
+T10 A| B plays Defy targeting A's Hidden Blade in response to Hidden Blade
+T10 A| Defy resolves
+T10 A| Defy counters Hidden Blade
+T10     A Viktor agent (main) -> Play Carrion Dredger to your base  "Attacking Ornn (11 Might) at Seat of Power just loses units. Adding Carrion Dredger to base builds board depth and leaves a Bird on death, while keeping Treasure Hoard defended."
+T10 A| A plays Carrion Dredger to base
+T10     A Viktor agent (main) -> Use Herald of the Arcane  "Ornn (11 Might) makes attacking Seat of Power suicidal. Treasure Hoard is already held. Spend spare Energy on Herald for another Recruit body, then pass."
+T10 A| A uses Herald of the Arcane
+T10 A| Herald of the Arcane (ability) resolves
+T10 A| A plays a Recruit token to Treasure Hoard
+T10     A Viktor agent (main) -> Pass (end the Main Phase)  "Attacking Seat of Power into Ornn (11 Might) would just lose units. I already hold Treasure Hoard with no enemy there, so passing keeps it as a defended point and saves the hand for later."
+T11 B| Sprite token (Temporary) dies
+T11 B| B holds Seat of Power: 7
+T11 B| B's Ornn, Blacksmith triggers
+T11     B Ornn agent (chain) -> Pass priority  "Ornn's trigger only digs for gear, and Gage gains nothing now since no combat is happening. Passing keeps my 7 runes for main-phase gear plays."
+T11 B| Ornn, Blacksmith (trigger) resolves
+T11 B| Ornn, Blacksmith: B looks at the top 4
+T11 B| B reveals Sprite Fountain and draws it
+T11 B| B recycles 3
+T11     B Ornn agent (main) -> Play Patched Porobot to battlefield 1 (Seat of Power)  "Seat of Power is worth a point at my next turn start and I'm at 7. Playing Patched Porobot to battlefield 1 adds a defender there and draws a card, since I control 6 gear. Ornn can't attack from the battlefield directly, so defending the seat is the priority."
+T11 B| B plays Patched Porobot to Seat of Power
+T11 B| B's Patched Porobot triggers
+T11     B Ornn agent (chain) -> Pass priority  "Patched Porobot's draw trigger is harmless to let resolve. I'm ahead 7-3 with Ornn holding Seat of Power, so I'll save the Gage cost and runes for a better moment."
+T11 B| Patched Porobot (trigger) resolves
+T11 B| B draws 1
+T11     B Ornn agent (main) -> Play Sprite Fountain to your base (using Fire Below the Mountain)  "Sprite Fountain gives a 3-Might token now and a repeat each time it dies, building board presence while I hold Seat of Power and lead 7-3. Using Fire Below the Mountain adds resources to afford it."
+T11 B| B plays Sprite Fountain
+T11 B| B's Sprite Fountain triggers
+T11     B Ornn agent (chain) -> Pass priority  "Ornn already dominates Seat of Power at 11 Might and the opponent has no units there. Keeping 3 runes ready preserves Sterak's Gage as a flexible Reaction combat trick on their turn."
+T11 B| Sprite Fountain (trigger) resolves
+T11 B| B plays a Sprite token to base ready
+T11     B Ornn agent (main) -> Play Mask of Foresight to your base  "I already hold Seat of Power with Ornn (11 Might) and Crab ready there, so I score 8 at the start of my next turn if I keep it. Mask of Foresight gives Ornn +1 Might when he defends alone, which helps protect the point. Attacking Treasure Hoard now would lose the Sprite into 9 defending Might."
+T11 B| B plays Mask of Foresight
+T11     B Ornn agent (main) -> Play Poro Snax to your base (using Seal of Focus)  "Ornn holds Seat of Power safely; moving the Sprite into Treasure Hoard loses it to 10 enemy Might. Playing Poro Snax via Seal of Focus is cheap and draws a card to build resources."
+T11 B| B plays Poro Snax
+T11 B| B's Poro Snax triggers
+T11 B| Poro Snax (trigger) resolves
+T11 B| B draws 1
+T11     B Ornn agent (main) -> Pass (end the Main Phase)  "Already held Seat of Power; I score my 8th point at the start of my next turn if I keep it. Ornn (11 Might) defends it, so keep all units there and pass. Moving the Sprite into Treasure Hoard would just lose it to Viktor and Xin Zhao."
+T12 A| A holds Treasure Hoard: 4
+T12     A Viktor agent (main) -> Play Thousand-Tailed Watcher to your base with Accelerate  "Opponent holds Seat of Power and wins at 8 next turn, so I must conquer it now. Accelerated Watcher enters ready as a 7-Might attacker, and its -3 shrinks Ornn to 8. Then I can send everything at Seat, kill all three defenders, and keep survivors. Skip Decree, since it would kill my own damaged units."
+T12 A| A plays Thousand-Tailed Watcher to base
+T12 A| A's Thousand-Tailed Watcher triggers
+T12 A| Thousand-Tailed Watcher (trigger) resolves
+T12 A| Thousand-Tailed Watcher gives Ornn, Blacksmith -3 Might
+T12 A| Thousand-Tailed Watcher gives Scuttle Crab +0 Might
+T12 A| Thousand-Tailed Watcher gives Patched Porobot -1 Might
+T12 A| Thousand-Tailed Watcher gives Sprite token -2 Might
+T12     A Viktor agent (main) -> Use Herald of the Arcane  "Spend my spare ready rune on Viktor's Recruit first. I can't afford Shadow's Call (2) or Imperial Decree, so the Energy is otherwise unused. Next I'll attack Seat of Power with the base units to stop the opponent's hold and conquer it, keeping Treasure Hoard garrisoned."
+T12 A| A uses Herald of the Arcane
+T12 A| Herald of the Arcane (ability) resolves
+T12 A| A plays a Recruit token to Treasure Hoard
+T12     A Viktor agent (main) -> Move Thousand-Tailed Watcher (33) to battlefield 1 (Seat of Power)  "Opponent holds Seat of Power and would score the hold point on their turn to reach 8. I must conquer it now. Their side has no ready runes, so no tricks. Watcher has already cut Ornn to 5 Might. I'll start committing the big attacker, Hunting Dog, from base to Seat, and send the rest in next."
+T12 A| A moves Thousand-Tailed Watcher to Seat of Power
+T12 A| combat showdown at Seat of Power; A has focus
+T12 A| combat at Seat of Power: A 7 Might against B 11
+T12 A| Thousand-Tailed Watcher dies
+T12 A| Scuttle Crab dies
+T12 A| Patched Porobot dies
+T12 A| combat at Seat of Power ends: B wins
+T12 A| A's Viktor, Leader triggers
+T12 A| B's Scuttle Crab triggers
+T12 A| Scuttle Crab (trigger) resolves
+T12 A| Scuttle Crab: A reveals their hand
+T12 A| Scuttle Crab: B gains 1 XP
+T12 A| Viktor, Leader (trigger) resolves
+T12 A| A plays a Recruit token to base
+T12     A Viktor agent (main) -> Move Bird token (100) to battlefield 1 (Seat of Power)  "Opponent holds Seat of Power and wins at their next turn start unless I conquer it. Only a full base attack (6 units, 8 Might) can kill Ornn (8 Might). It may leave a survivor if Ornn's effective damage is less than expected. Starting with the Bird to Seat of Power."
+T12 A| A moves Bird token to Seat of Power
+T12 A| combat showdown at Seat of Power; A has focus
+T12 A| B's Mask of Foresight triggers
+T12 A| Mask of Foresight (trigger) resolves
+T12 A| Mask of Foresight gives Ornn, Blacksmith +1 Might
+T12 A| combat at Seat of Power: A 1 Might against B 11
+T12 A| Bird token dies
+T12 A| combat at Seat of Power ends: B wins
+T12 A| A's Viktor, Leader triggers
+T12 A| Viktor, Leader (trigger) resolves
+T12 A| A plays a Recruit token to base
+T12     A Viktor agent (main) -> Pass (end the Main Phase)  "Ornn (9 Might) holds Seat of Power and I can't reach lethal: ready attackers total 7 Might and 0 runes are ready for Imperial Decree. Attacking only loses units, and the opponent scores the hold at their turn start regardless. Passing."
+T13 B| Sprite Fountain dies
+T13 B| Sprite token (Temporary) dies
+T13 B| B holds Seat of Power: 8
+T13 B| B wins 4-8
+  game 9, A agent: winner B 4-8 in 13 turns; 30 calls, 4.8 min in calls, tokens in 60 + cache read 50610 + cache write 61217, out 52373; est. $0.039; fallbacks {}; CLI turns 60 for 30 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T0 mulligan: 2 turns, $0.000; T2 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T6 main: 2 turns, $0.002; T6 showdown: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.002; T6 showdown: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 showdown: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T7 showdown: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T12 main: 2 turns, $0.005; T12 main: 2 turns, $0.003; T12 main: 2 turns, $0.002; T12 main: 2 turns, $0.003; T12 main: 2 turns, $0.002)
+  game 9, B agent: winner B 4-8 in 13 turns; 40 calls, 3.7 min in calls, tokens in 88 + cache read 69888 + cache write 76836, out 34649; est. $0.033; fallbacks {}; CLI turns 82 for 40 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T0 mulligan: 2 turns, $0.000; T1 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 chain: 2 turns, $0.000; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 main: 3 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T9 chain: 3 turns, $0.001; T9 chain: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T10 chain: 2 turns, $0.001; T11 chain: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 chain: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 chain: 2 turns, $0.001; T11 main: 2 turns, $0.002; T11 main: 2 turns, $0.001; T11 main: 2 turns, $0.001)
+Viktor (agent) vs Ornn (agent): 0-2 in 10; 13.5 turns on average; plays on the other's turn 4 / 3; 0 bad answers; 0 crashes; 1063.4s

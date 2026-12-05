@@ -1,0 +1,453 @@
+
+=== game 0: A Viktor (agent) vs B Ornn (agent), A goes first ===
+T0     A Viktor agent (mulligan) -> Keep the rest  "Keep all four. Two Carrion Dredgers are cheap bodies that fit the go-wide plan and leave Bird tokens on death. Sprite Fountain and Salvage are useful too, and redrawing would cost card quality."
+T0     B Ornn agent (mulligan) -> Keep the rest  "Keep the hand: two Poro Snax are gear that draw cards, fitting the playbook, and Defy and Charm are useful interaction. Swapping cards risks a worse replacement."
+T1     A Viktor agent (main) -> Play Carrion Dredger to your base  "Turn 1 development: Carrion Dredger uses both runes, adds a body and leaves a Bird when it dies, fitting the go-wide plan."
+T1 A| A plays Carrion Dredger to base
+T2     B Ornn agent (main) -> Play Poro Snax to your base (using Fire Below the Mountain)  "Play Poro Snax via Fire Below the Mountain to save runes. It's a gear that draws a card, and it develops the gear plan. This keeps runes free for later plays and avoids spending on Charm, which has no clear target value yet."
+T2 B| B plays Poro Snax
+T2 B| B's Poro Snax triggers
+T2 B| Poro Snax (trigger) resolves
+T2 B| B draws 1
+T2     B Ornn agent (main) -> Play Brutalizer to your base  "Uses both ready runes for efficient gear development, matching the gear-every-turn plan; Pit Crew can't be cast yet and Charm just relocates a 1-Might unit to an empty battlefield for little gain."
+T2 B| B plays Brutalizer
+T3     A Viktor agent (main) -> Play Sprite Fountain to your base  "Sprite Fountain gives a ready 3 Might Sprite. Then Dredger and the Sprite can each move to an empty battlefield and conquer both this turn. The opponent has no units to contest them."
+T3 A| A plays Sprite Fountain
+T3 A| A's Sprite Fountain triggers
+T3 A| Sprite Fountain (trigger) resolves
+T3 A| A plays a Sprite token to base ready
+T3     A Viktor agent (main) -> Move Sprite token (92) to battlefield 0 (Forbidding Waste)  "Opponent has no units to contest. Sending the ready 3 Might Sprite to Forbidding Waste conquers it for a point for free; I can send Dredger to Seat of Power next."
+T3 A| A moves Sprite token to Forbidding Waste
+T3 A| showdown at Forbidding Waste; A has focus
+T3 A| A conquers Forbidding Waste: 1
+T3 A| the showdown at Forbidding Waste closes
+T3     A Viktor agent (main) -> Move Carrion Dredger (7) to battlefield 1 (Seat of Power)  "Opponent has no units on the board, so moving Carrion Dredger to empty Seat of Power conquers it for a point with no combat risk."
+T3 A| A moves Carrion Dredger to Seat of Power
+T3 A| showdown at Seat of Power; A has focus
+T3     A Viktor agent (showdown) -> Hide Wages of Pain at battlefield 0 (Forbidding Waste)  "Hide Wages of Pain at my controlled Forbidding Waste for 1 rune. It becomes a free 3-damage Reaction later, and my hand has nothing else to spend this rune on. Passing still lets the Dredger take Seat of Power."
+T3 A| A hides a card at Forbidding Waste
+T3 A| A conquers Seat of Power: 2
+T3 A| the showdown at Seat of Power closes
+T3 A| A's Seat of Power triggers
+T3 A| Seat of Power (trigger) resolves
+T3 A| Seat of Power: A draws 1
+T3     A Viktor agent (main) -> Use Herald of the Arcane  "Both battlefields are mine and there's no combat to win now. Spend the one ready rune on Herald's 1-Might Recruit for another body, per the playbook, instead of holding Stupefy."
+T3 A| A uses Herald of the Arcane
+T3 A| Herald of the Arcane (ability) resolves
+T3 A| A plays a Recruit token to Forbidding Waste
+T3     A Viktor agent (main) -> Hide Kennen, Keeper of Balance at battlefield 1 (Seat of Power)  "Hiding Kennen at Seat of Power I can't cast him this turn anyway. Hidden, he can be played free as a Reaction later, and he's safe from sorcery-speed removal. Passing wastes the setup."
+T3 A| A hides a card at Seat of Power
+T4     B Ornn agent (main) -> Play Ornn, Blacksmith to your base  "Ornn, Blacksmith develops my strongest engine now: he digs for gear when played, and the opponent has no ready runes to respond on my turn. Poro Snax or Pit Crew would be weaker plays."
+T4 B| B plays Ornn, Blacksmith to base
+T4 B| B's Ornn, Blacksmith triggers
+T4     A Viktor agent (chain) -> Pass priority  "Opponent has no units at either battlefield to target. Wages of Pain would only hit my own tokens, and Kennen is better saved. Passing lets Ornn's trigger resolve without wasting cards."
+T4 B| Ornn, Blacksmith (trigger) resolves
+T4 B| Ornn, Blacksmith: B looks at the top 4
+T4 B| B recycles 4
+T4     B Ornn agent (main) -> Use Brutalizer targeting B's Ornn, Blacksmith (43) (using Fire Below the Mountain)  "Equip Brutalizer to Ornn now, paying via Fire Below the Mountain so my runes stay open for Defy or Poro Snax. Ornn is my main threat and gear is the deck's plan."
+T4 B| B uses Brutalizer targeting B's Ornn, Blacksmith (43) (using Fire Below the Mountain)
+T4     A Viktor agent (chain) -> Pass priority  "Wages of Pain on my own tokens would waste them; Kennen isn't a clear reaction here. Brutalizer only buffs their own Ornn, so I'll pass and keep my hidden cards for a better moment."
+T4 B| Brutalizer (ability) resolves
+T4 B| Brutalizer is attached to Ornn, Blacksmith
+T5 A| Sprite Fountain dies
+T5 A| Sprite token (Temporary) dies
+T5 A| A holds Forbidding Waste: 3
+T5 A| A holds Seat of Power: 4
+T5 A| A's Sprite Fountain triggers
+T5     A Viktor agent (chain) -> Pass priority  "Nothing worth responding to: Stupefy barely affects 6-Might Ornn, Wages of Pain would waste on my own Recruit, and Kennen isn't a reaction. Let the Sprite Fountain trigger resolve and keep runes open."
+T5 A| Sprite Fountain (trigger) resolves
+T5 A| A plays a Sprite token to base ready
+T5     A Viktor agent (main) -> Play Carrion Dredger to your base  "Opponent has no ready runes, so no reactions now. Deploy Carrion Dredger to base as a safe body, keeping 1 Energy open for Stupefy on their turn. Both battlefields stay held."
+T5 A| A plays Carrion Dredger to base
+T5     A Viktor agent (main) -> Play Kennen, Keeper of Balance from facedown at battlefield 1 (Seat of Power)  "Play Kennen from facedown for free to add a body at Seat of Power; I'm already up 4-0 and holding both battlefields, so more units to defend them is the priority. Wages of Pain stays hidden for a better target than my own Recruit."
+T5 A| A plays Kennen, Keeper of Balance to Seat of Power
+T5     A Viktor agent (trigger-target) -> Kennen, Keeper of Balance targeting A's Kennen, Keeper of Balance (23)  "Readying Kennen (2 Might) leaves him as a ready defender at Seat of Power against Ornn's attack. Readying the base Dredger only gives a 1 Might unit that is still at base."
+T5 A| A's Kennen, Keeper of Balance triggers targeting A's Kennen, Keeper of Balance (23)
+T5     A Viktor agent (chain) -> Pass priority  "Kennen's trigger has no threat to answer. Stupefy and Wages of Pain on my own units waste cards, and the opponent has no units at either battlefield to target. Pass and keep Stupefy for a later combat."
+T5 A| Kennen, Keeper of Balance (trigger) resolves
+T5     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields already scored and held; no enemy units to fight. Keep the one ready rune open for a Stupefy Reaction on the opponent's turn instead of spending it on Herald. Other options waste cards or tokens."
+T6     B Ornn agent (main) -> Play Poro Snax to your base  "Play Poro Snax first to draw a card and keep 4 runes open for Defy. Then attack Seat of Power with Ornn (6 Might) next, since it outmuscles their Dredger and Kennen to conquer."
+T6 B| B plays Poro Snax
+T6 B| B's Poro Snax triggers
+T6     A Viktor agent (chain) -> Pass priority  "Opponent's Poro Snax trigger is harmless to me; no useful Reaction target. Stupefy and Wages of Pain would only waste cards or hit my own units. Pass and keep the rune and cards for my own turn."
+T6 B| Poro Snax (trigger) resolves
+T6 B| B draws 1
+T6     B Ornn agent (main) -> Play Sprite Fountain to your base (using Fire Below the Mountain)  "Play Sprite Fountain for a ready 3-Might token first, then attack Seat of Power with Ornn and the token to beat Kennen and Dredger and conquer for a point. Paying through Fire Below the Mountain saves more runes."
+T6 B| B plays Sprite Fountain
+T6 B| B's Sprite Fountain triggers
+T6     A Viktor agent (chain) -> Pass priority  "Sprite Fountain trigger is harmless. Stupefy and Wages of Pain would only waste cards or hit my own units. Keep resources for later."
+T6 B| Sprite Fountain (trigger) resolves
+T6 B| B plays a Sprite token to base ready
+T6     B Ornn agent (main) -> Move Ornn, Blacksmith (43) to battlefield 1 (Seat of Power)  "Ornn (6 Might) attacking Seat of Power outclasses its defenders (1 and 2 Might), so it should kill them and conquer for a point. Still behind 0-4, so I need to take points where I can."
+T6 B| B moves Ornn, Blacksmith to Seat of Power
+T6 B| combat showdown at Seat of Power; B has focus
+T6     A Viktor agent (showdown) -> Pass focus  "Ornn has 6 Might and my defenders deal only 3, so no spell line kills it this combat. Stupefy or Bellows would not save my units, so I pass and keep Stupefy for a close fight later."
+T6 B| combat at Seat of Power: B 6 Might against A 3
+T6 B| Carrion Dredger dies
+T6 B| Kennen, Keeper of Balance dies
+T6 B| B conquers Seat of Power: 1
+T6 B| combat at Seat of Power ends: B wins
+T6 B| A's Carrion Dredger triggers
+T6 B| B's Seat of Power triggers
+T6     A Viktor agent (chain) -> Pass priority  "Nothing useful to save here: Stupefy on any unit won't change the outcome, and Wages of Pain would only kill my own Recruit. Pass and keep Wages of Pain facedown for a better target."
+T6 B| Seat of Power (trigger) resolves
+T6     A Viktor agent (chain) -> Pass priority  "Seat of Power already resolved and no Stupefy target changes the outcome. Wages of Pain would only kill my own Recruit. Keep Stupefy for a close combat."
+T6 B| Carrion Dredger (trigger) resolves
+T6 B| A plays a Bird token to base
+T6     B Ornn agent (main) -> Move Sprite token (109) to battlefield 0 (Forbidding Waste)  "Free move: my ready 3-Might Sprite attacks Forbidding Waste against a 1-Might Recruit. Win the fight, conquer for a point (2-4), and save Charm and Defy for later. Risk: opponent's facedown card."
+T6 B| B moves Sprite token to Forbidding Waste
+T6 B| combat showdown at Forbidding Waste; B has focus
+T6     A Viktor agent (showdown) -> Play Wages of Pain from facedown at battlefield 0 (Forbidding Waste) targeting B's Sprite token (109)  "Wages of Pain deals 3 damage, killing the opponent's 3-Might Sprite attacker at Forbidding Waste. My Recruit survives, so I keep control of the battlefield and don't lose a unit."
+T6 B| A plays Wages of Pain from facedown at battlefield 0 (Forbidding Waste) targeting B's Sprite token (109)
+T6     A Viktor agent (chain) -> Pass priority  "Wages of Pain's 3 damage already kills the 3-Might Sprite, so no Stupefy is needed. Passing keeps my last ready rune for Viktor's Recruit or a later Reaction."
+T6     B Ornn agent (chain) -> Play Defy targeting A's Wages of Pain  "Defy counters Wages of Pain, saving my 3-Might Sprite token and trading one card for one. Defy costs only 1 Energy and 1 Calm Power, and I have 2 ready runes that can't cast Pit Crew this turn anyway."
+T6 B| B plays Defy targeting A's Wages of Pain in response to Wages of Pain
+T6     A Viktor agent (chain) -> Play Stupefy targeting B's Sprite token (109)  "Defy counters Wages, so my units can't win this fight; my Recruit dies either way. My one ready rune refreshes on my turn, so Stupefy costs nothing real. Cast it on their Sprite for the cantrip draw and a small damage cut."
+T6 B| A plays Stupefy targeting B's Sprite token (109) in response to Defy
+T6 B| Stupefy resolves
+T6 B| Stupefy gives Sprite token -1 Might
+T6 B| A draws 1
+T6 B| Defy resolves
+T6 B| Defy counters Wages of Pain
+T6 B| combat at Forbidding Waste: B 2 Might against A -1
+T6 B| Recruit token dies
+T6 B| B conquers Forbidding Waste: 2
+T6 B| combat at Forbidding Waste ends: B wins
+T6     B Ornn agent (main) -> Play Charm targeting A's Sprite token (103) to Seat of Power  "Charm moves their 3-Might Sprite token into Ornn (6 Might) at Seat of Power: it dies, Ornn survives. Exhausted units still fought this turn, so the free kill works."
+T6 B| B plays Charm targeting A's Sprite token (103) to Seat of Power
+T6 B| Charm resolves
+T6 B| Charm moves Sprite token to Seat of Power
+T6 B| combat showdown at Seat of Power; A has focus
+T6 B| combat at Seat of Power: A 3 Might against B 6
+T6 B| Sprite token dies
+T6 B| combat at Seat of Power ends: B wins
+T7     A Viktor agent (main) -> Play Hidden Blade targeting B's Ornn, Blacksmith (43)  "Hidden Blade kills Ornn (6 Might), their biggest threat. Seat of Power would then be empty of enemies, so Carrion Dredger can move in and conquer it next."
+T7 A| A plays Hidden Blade targeting B's Ornn, Blacksmith (43)
+T7 A| Hidden Blade resolves
+T7 A| Ornn, Blacksmith dies
+T7 A| Hidden Blade: B draws 2
+T7 A| Brutalizer is recalled
+T7 A| Seat of Power is uncontrolled
+T7     A Viktor agent (main) -> Move Bird token (112) to battlefield 1 (Seat of Power)  "Seat of Power is uncontrolled with no enemy units, so moving the Bird token there conquers it for a point (4 to 5). The token is expendable, and Dredger stays home ready. Herald can still be used afterward with spare Energy."
+T7 A| A moves Bird token to Seat of Power
+T7 A| showdown at Seat of Power; A has focus
+T7     A Viktor agent (showdown) -> Pass focus  "Opponent has 0 ready runes, so they can't respond. No enemy units are at Seat of Power, so passing lets my Bird conquer it for a point without spending cards."
+T7 A| A conquers Seat of Power: 5
+T7 A| the showdown at Seat of Power closes
+T7 A| A's Seat of Power triggers
+T7 A| Seat of Power (trigger) resolves
+T7     A Viktor agent (main) -> Move Carrion Dredger (9) to battlefield 0 (Forbidding Waste)  "Move Dredger to Forbidding Waste: the opponent's Sprite is exhausted, so it likely can't block and I conquer for a 6th point. If it does fight, the Dredger's death leaves a Bird via Viktor. Keeps Hidden Blade for a real threat."
+T7 A| A moves Carrion Dredger to Forbidding Waste
+T7 A| combat showdown at Forbidding Waste; A has focus
+T7     A Viktor agent (showdown) -> Pass focus  "Pass: Dredger (1 Might) and the Sprite token (1 Might) trade evenly. The opponent has no ready runes to respond. Dredger's death leaves a Bird with Deflect, and Viktor triggers a Recruit. Keeps my cards in hand."
+T7 A| combat at Forbidding Waste: A 1 Might against B 1
+T7 A| Carrion Dredger dies
+T7 A| Sprite token dies
+T7 A| combat at Forbidding Waste ends: no result
+T7 A| A's Carrion Dredger triggers
+T7 A| Carrion Dredger (trigger) resolves
+T7 A| A plays a Bird token to base
+T7     A Viktor agent (main) -> Use Herald of the Arcane  "Opponent has no units to fight, so spend spare Energy on Herald's 1-Might Recruit to add bodies and keep taking ground, as the playbook suggests. Salvage and Hidden Blade have no good target right now."
+T7 A| A uses Herald of the Arcane
+T7 A| Herald of the Arcane (ability) resolves
+T7 A| A plays a Recruit token to Seat of Power
+T7     A Viktor agent (main) -> Play Salvage targeting B's Sprite Fountain (77)  "Salvage kills Sprite Fountain, their main token engine, and draws a card. The opponent has no units to pressure, so removing their best gear is the highest-value play available."
+T7 A| A plays Salvage targeting B's Sprite Fountain (77)
+T7 A| Salvage resolves
+T7 A| Sprite Fountain dies
+T7 A| A draws 1
+T7 A| B's Sprite Fountain triggers
+T7 A| Sprite Fountain (trigger) resolves
+T7 A| B plays a Sprite token to base ready
+T7     A Viktor agent (main) -> Hide Hidden Blade at battlefield 1 (Seat of Power)  "Hiding Hidden Blade at Seat of Power sets up a free removal Reaction against the opponent's Sprite or an attacker, and I hold the battlefield I just scored."
+T7 A| A hides a card at Seat of Power
+T8 B| Sprite token (Temporary) dies
+T8     B Ornn agent (main) -> Play Pit Crew to your base  "Develop a 3-Might body now; next turn or this turn, playing gear (Brutalizer) readies Pit Crew. Opponent has no units in my lane to fear yet, and I'm down 2-5, so I need board presence."
+T8 B| B plays Pit Crew to base
+T8     B Ornn agent (main) -> Play Brutalizer to your base  "Play Brutalizer to base: develops gear and readies Pit Crew via its trigger, so Pit Crew can then attack Seat of Power while the opponent's tokens stay exhausted."
+T8 B| B plays Brutalizer
+T8 B| B's Pit Crew triggers
+T8     A Viktor agent (chain) -> Pass priority  "Passing keeps Hidden Blade for a real enemy unit at Seat of Power; killing my own token only draws 2 and wastes the removal."
+T8 B| Pit Crew (trigger) resolves
+T8     B Ornn agent (main) -> Move Pit Crew (66) to battlefield 1 (Seat of Power)  "Pit Crew is ready and the opponent's Seat of Power has only two 1-Might exhausted tokens. Pit Crew should win the combat and conquer for a point (2 to 3). Afterward, playing Seal of Focus can ready Pit Crew again to defend."
+T8 B| B moves Pit Crew to Seat of Power
+T8 B| combat showdown at Seat of Power; B has focus
+T8     A Viktor agent (showdown) -> Play Hidden Blade from facedown at battlefield 1 (Seat of Power) targeting B's Pit Crew (66)  "Hidden Blade on the attacking Pit Crew kills their 3 Might unit before damage. That saves my Bird and Recruit tokens, which would otherwise both die to it, and the opponent draws 2 as the cost."
+T8 B| A plays Hidden Blade from facedown at battlefield 1 (Seat of Power) targeting B's Pit Crew (66)
+T8 B| Hidden Blade resolves
+T8 B| Pit Crew dies
+T8 B| Hidden Blade: B draws 2
+T8 B| combat at Seat of Power ends: A wins
+T8     B Ornn agent (main) -> Play Seal of Focus to your base (using Fire Below the Mountain)  "Runes are all spent, so Seal of Focus needs the Fire Below the Mountain legend's resource to pay its 1 Calm Power. Playing gear every turn is the plan, and this develops the Seal that adds resources later."
+T8 B| B plays Seal of Focus
+T9 A| A holds Seat of Power: 6
+T9     A Viktor agent (main) -> Move Bird token (117) to battlefield 0 (Forbidding Waste)  "Opponent has no units on board, so Bird 117 from base can conquer the empty Forbidding Waste uncontested for a point (7 of 8)."
+T9 A| A moves Bird token to Forbidding Waste
+T9 A| showdown at Forbidding Waste; A has focus
+T9     A Viktor agent (showdown) -> Pass focus  "Opponent has no units at Forbidding Waste, so passing lets my Bird conquer it. Bellows Breath would only damage my own tokens and waste resources."
+T9 A| A conquers Forbidding Waste: 7
+T9 A| the showdown at Forbidding Waste closes
+T9     A Viktor agent (main) -> Play Viktor, Leader to battlefield 0 (Forbidding Waste)  "Already hold both battlefields and need one more point; opponent has no units on board. Viktor to Forbidding Waste adds defensive presence there to secure the hold and sets up scoring on my next turn."
+T9 A| A plays Viktor, Leader to Forbidding Waste
+T9     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields are already mine and the opponent has no units. Control persists, so moving tokens gains nothing. Pass to end the turn and score the hold next turn."
+T10     B Ornn agent (main) -> Play Sprite Fountain to your base (using Fire Below the Mountain)  "Opponent holds both battlefields and will score the 8th point at the start of their turn. I can't stop that this turn, so I'll maximize board presence: Sprite Fountain via Fire Below the Mountain gives a ready 3-Might token that can attack Seat of Power next turn."
+T10 B| B plays Sprite Fountain
+T10 B| B's Sprite Fountain triggers
+T10 B| Sprite Fountain (trigger) resolves
+T10 B| B plays a Sprite token to base ready
+T10     B Ornn agent (main) -> Move Sprite token (130) to battlefield 1 (Seat of Power)  "Opponent holds both battlefields at 7 points and will score the winning hold point next turn, so I can't stop it this turn. Sprite (3 Might) attacking Seat of Power beats both 1-Might defenders and conquers it for a point, the best available."
+T10 B| B moves Sprite token to Seat of Power
+T10 B| combat showdown at Seat of Power; B has focus
+T10 B| combat at Seat of Power: B 3 Might against A 2
+T10 B| Bird token dies
+T10 B| Recruit token dies
+T10 B| B conquers Seat of Power: 3
+T10 B| combat at Seat of Power ends: B wins
+T10 B| A's Viktor, Leader triggers
+T10 B| B's Seat of Power triggers
+T10 B| Seat of Power (trigger) resolves
+T10 B| Viktor, Leader (trigger) resolves
+T10 B| A plays a Recruit token to base
+T10     B Ornn agent (main) -> Play Patched Porobot to your base  "Opponent holds Forbidding Waste and scores at their turn start to reach 8. I have no ready attacker that can reach it this turn, so I can't flip control. Playing Patched Porobot to base draws a card with 6 gear out, the best available play in a likely lost position."
+T10 B| B plays Patched Porobot to base
+T10 B| B's Patched Porobot triggers
+T10 B| Patched Porobot (trigger) resolves
+T10 B| B draws 1
+T10     B Ornn agent (main) -> Play Scuttle Crab to battlefield 1 (Seat of Power)  "Opponent scores Forbidding Waste at the start of their turn to reach 8, and I have no ready units to conquer it this turn. Nothing here prevents that. Scuttle Crab to Seat of Power draws a card and keeps my held battlefield occupied in case the game continues."
+T10 B| B plays Scuttle Crab to Seat of Power
+T10 B| B's Scuttle Crab triggers
+T10 B| Scuttle Crab (trigger) resolves
+T10 B| B draws 1
+T10     B Ornn agent (main) -> Use Poro Snax  "Opponent holds Forbidding Waste and will score the 8th point at the start of their turn. None of my units can move or attack this turn, so I can't conquer it. Poro Snax at least draws a card while I look for any out."
+T10 B| Poro Snax dies
+T10 B| B uses Poro Snax
+T10 B| Poro Snax (ability) resolves
+T10 B| B draws 1
+T10     B Ornn agent (main) -> Use Brutalizer targeting B's Sprite token (130) (using Seal of Focus)  "All my units are exhausted and I have no ready attackers, so I can't contest Forbidding Waste this turn. Equipping Brutalizer on the Sprite token via Seal of Focus adds Might for next combat at no resource cost."
+T10 B| B uses Brutalizer targeting B's Sprite token (130) (using Seal of Focus)
+T10 B| Brutalizer (ability) resolves
+T10 B| Brutalizer is attached to Sprite token
+T10     B Ornn agent (main) -> Pass (end the Main Phase)  "Sprite token already holds Brutalizer at 6 Might on the battlefield I control. Moving the equipment only shuffles it to weaker units, so passing keeps the strongest setup."
+T11 A| A holds Forbidding Waste: 8
+T11 A| A wins 8-3
+  game 0, A agent: winner A 8-3 in 11 turns; 38 calls, 3.4 min in calls, tokens in 76 + cache read 64106 + cache write 70477, out 31075; est. $0.030; fallbacks {}; CLI turns 76 for 38 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T1 main: 2 turns, $0.000; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 showdown: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T4 chain: 2 turns, $0.001; T4 chain: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 trigger-target: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 main: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 showdown: 2 turns, $0.003; T6 chain: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 showdown: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 showdown: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 showdown: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T8 chain: 2 turns, $0.001; T8 showdown: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 showdown: 2 turns, $0.000; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001)
+  game 0, B agent: winner A 8-3 in 11 turns; 22 calls, 2.7 min in calls, tokens in 44 + cache read 32970 + cache write 45046, out 26496; est. $0.023; fallbacks {}; CLI turns 44 for 22 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T2 main: 2 turns, $0.001; T2 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.002; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.002; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.002; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001)
+
+=== game 1: A Viktor (agent) vs B Ornn (agent), B goes first ===
+T0     B Ornn agent (mulligan) -> Keep the rest  "Keep the hand. Seal of Focus ramps gear, Porobot and Pit Crew are playable units, and Charm is a usable cheap spell. Swapping cards is a random gamble."
+T0     A Viktor agent (mulligan) -> Set aside Imperial Decree  "Hand has no early units and Imperial Decree is the most expensive card (5 Energy + Order Power). Setting it aside to redraw helps the go-wide plan."
+T0     A Viktor agent (mulligan) -> Set aside B.F. Sword  "Hand has no early units; B.F. Sword costs 4 and needs a unit on board. Swapping it for a replacement draw improves early curve for a go-wide plan."
+T1     B Ornn agent (main) -> Play Seal of Focus to your base (using Fire Below the Mountain)  "Play Seal of Focus using Fire Below the Mountain's resources, saving both runes for Patched Porobot next. Develops gear on turn 1 and keeps the curve going."
+T1 B| B plays Seal of Focus
+T1     B Ornn agent (main) -> Play Patched Porobot to your base  "Cloth Armor has no unit to attach to yet, so develop a body now. Porobot uses both runes and gives me a board presence for later gear."
+T1 B| B plays Patched Porobot to base
+T1 B| B's Patched Porobot triggers
+T1 B| Patched Porobot (trigger) resolves
+T2     A Viktor agent (main) -> Play Sprite Fountain to your base  "Sprite Fountain uses my three runes for a ready 3 Might Sprite that can grab or attack a battlefield this turn-cycle. Bellows Breath can't kill the 2 Might Porobot alone, and Herald's Recruit is weaker tempo."
+T2 A| A plays Sprite Fountain
+T2 A| A's Sprite Fountain triggers
+T2 A| Sprite Fountain (trigger) resolves
+T2 A| A plays a Sprite token to base ready
+T2     A Viktor agent (main) -> Move Sprite token (90) to battlefield 0 (Forbidding Waste)  "Sprite token is ready and the opponent's only unit is exhausted at base, so moving it to the empty Forbidding Waste conquers it for an immediate point."
+T2 A| A moves Sprite token to Forbidding Waste
+T2 A| showdown at Forbidding Waste; A has focus
+T2     A Viktor agent (showdown) -> Pass focus  "Sprite is alone at Forbidding Waste; Porobot is at their base, so Bellows Breath gains nothing. Pass lets the Sprite conquer the battlefield unopposed, and I keep my cards."
+T2 A| A conquers Forbidding Waste: 1
+T2 A| the showdown at Forbidding Waste closes
+T2     A Viktor agent (main) -> Use Herald of the Arcane  "Use Herald to make a 1 Might Recruit with my spare ready rune's Energy. It adds a body to hold Forbidding Waste and builds the go-wide board. Bellows Breath can't kill the 2 Might Porobot alone, and Hidden Blade would tie up the same rune."
+T2 A| A uses Herald of the Arcane
+T2 A| Herald of the Arcane (ability) resolves
+T2 A| A plays a Recruit token to Forbidding Waste
+T2     A Viktor agent (main) -> Hide Hidden Blade at battlefield 0 (Forbidding Waste)  "Hide Hidden Blade at my controlled Forbidding Waste for 1 rune. It sets up a free removal Reaction later, and I have no other use for the spare mana this turn."
+T2 A| A hides a card at Forbidding Waste
+T3     B Ornn agent (main) -> Play Pit Crew to your base  "Developing Pit Crew to base builds board. Attacking Forbidding Waste with a 2-Might Porobot into a 3-Might Sprite plus 1-Might Recruit is bad. Charm only shuffles tokens. Pit Crew can ready off my next gear play."
+T3 B| B plays Pit Crew to base
+T3     B Ornn agent (main) -> Play Charm targeting A's Sprite token (90) to Seat of Power (using Seal of Focus)  "Charm the Sprite to Seat of Power using Seal of Focus, saving my ready rune for Cloth Armor, which readies Pit Crew. Forbidding Waste is then left with only the 1-Might Recruit, and the opponent has no ready runes for a reaction. Pit Crew can then attack and conquer it."
+T3 B| B plays Charm targeting A's Sprite token (90) to Seat of Power (using Seal of Focus)
+T3     A Viktor agent (chain) -> Pass priority  "Pass. The Sprite is a temporary token that dies soon anyway, so spending Hidden Blade on it only nets 2 cards. I'd rather keep Hidden Blade for a real opposing unit like Pit Crew. Forbidding Waste stays mine with the Recruit."
+T3 B| Charm resolves
+T3 B| Charm moves Sprite token to Seat of Power
+T3 B| showdown at Seat of Power; A has focus
+T3     A Viktor agent (showdown) -> Pass focus  "Keep Hidden Blade hidden for a real enemy unit; the 1-Might Recruit is still a body and control of Forbidding Waste persists without it. Passing focus."
+T3 B| A conquers Seat of Power: 2
+T3 B| the showdown at Seat of Power closes
+T3 B| A's Seat of Power triggers
+T3     A Viktor agent (chain) -> Pass priority  "Keep Hidden Blade facedown as removal for a real enemy unit. Using it on my own 1-Might Recruit only draws 2 and gives up a body, and I already hold both battlefields."
+T3 B| Seat of Power (trigger) resolves
+T3 B| Seat of Power: A draws 1
+T3     B Ornn agent (main) -> Move Patched Porobot (63) to battlefield 0 (Forbidding Waste)  "Their Recruit at Forbidding Waste is exhausted, so it can't block. Porobot should conquer for a point. The facedown card is a risk, but taking a point now beats passing."
+T3 B| B moves Patched Porobot to Forbidding Waste
+T3 B| combat showdown at Forbidding Waste; B has focus
+T3     A Viktor agent (showdown) -> Play Hidden Blade from facedown at battlefield 0 (Forbidding Waste) targeting B's Patched Porobot (63)  "Hidden Blade on Porobot kills the only attacker, so combat ends with no damage and I keep Forbidding Waste. The cost is that the opponent draws 2, but that beats losing my Recruit for nothing or killing my own token."
+T3 B| A plays Hidden Blade from facedown at battlefield 0 (Forbidding Waste) targeting B's Patched Porobot (63)
+T3 B| Hidden Blade resolves
+T3 B| Patched Porobot dies
+T3 B| Hidden Blade: B draws 2
+T3 B| combat at Forbidding Waste ends: A wins
+T4 A| Sprite Fountain dies
+T4 A| Sprite token (Temporary) dies
+T4 A| Seat of Power is uncontrolled
+T4 A| A holds Forbidding Waste: 3
+T4 A| A's Sprite Fountain triggers
+T4 A| Sprite Fountain (trigger) resolves
+T4 A| A plays a Sprite token to base ready
+T4     A Viktor agent (main) -> Move Sprite token (99) to battlefield 1 (Seat of Power)  "Move the 3 Might Sprite to uncontested Seat of Power to conquer it for a point. Pit Crew is exhausted, so no block. Captain and Herald's Recruit can follow with the remaining Energy."
+T4 A| A moves Sprite token to Seat of Power
+T4 A| showdown at Seat of Power; A has focus
+T4     A Viktor agent (showdown) -> Pass focus  "Seat of Power has no enemy units, so the showdown has no combat to affect. Bellows Breath would only spend runes for no gain, so pass focus."
+T4 A| A conquers Seat of Power: 4
+T4 A| the showdown at Seat of Power closes
+T4 A| A's Seat of Power triggers
+T4 A| Seat of Power (trigger) resolves
+T4 A| Seat of Power: A draws 1
+T4     A Viktor agent (main) -> Play Hunting Dog to battlefield 0 (Forbidding Waste)  "Hunting Dog (3 Might) to Forbidding Waste adds a defender that holds the battlefield against Pit Crew; its death leaves a Bird, and it uses my 3 ready runes."
+T4 A| A plays Hunting Dog to Forbidding Waste
+T4     A Viktor agent (main) -> Hide Hidden Blade at battlefield 0 (Forbidding Waste)  "Hide Hidden Blade at Forbidding Waste, a battlefield I control. It sets up a free Reaction kill if the opponent's Pit Crew moves in, and I keep the Recruit on the battlefield to hold it."
+T4 A| A hides a card at Forbidding Waste
+T4     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields are already scored this turn and I have no ready runes. Moving the Recruit to base only exhausts it and removes a defender from Forbidding Waste, so passing is better."
+T5     B Ornn agent (main) -> Play Ornn, Blacksmith to your base (using Seal of Focus)  "Opponent leads 4-0 with a facedown card at Forbidding Waste, so attacking into it is risky. Playing Ornn with Seal of Focus develops my strongest engine, which digs for gear and adds resources for future turns."
+T5 B| B plays Ornn, Blacksmith to base
+T5 B| B's Ornn, Blacksmith triggers
+T5     B Ornn agent (chain) -> Play Cloth Armor to your base  "Spend my one ready rune on Cloth Armor now; playing a gear readies Pit Crew, and runes refresh next turn anyway."
+T5 B| B plays Cloth Armor
+T5     B Ornn agent (trigger-target) -> Cloth Armor targeting B's Pit Crew (64)  "Pit Crew at 3 Might is the weaker body and gets pushed past the 3-Might enemy units (Hunting Dog, Sprite). Ornn already has 5 Might, so the extra value does more on Pit Crew."
+T5 B| B's Cloth Armor triggers targeting B's Pit Crew (64)
+T5 B| B's Pit Crew triggers
+T5     A Viktor agent (chain) -> Pass priority  "Pass. Hidden Blade is better saved as removal for an enemy unit like Ornn or Pit Crew. Using it on my own Recruit or Hunting Dog only trades a card for a draw, and I have no ready runes to respond anyway."
+T5 B| Pit Crew (trigger) resolves
+T5     A Viktor agent (chain) -> Pass priority  "Hidden Blade on my own units just trades away a body for cards. Better to hold it for an enemy unit at Forbidding Waste, like Ornn if he attacks there."
+T5 B| Cloth Armor (trigger) resolves
+T5 B| Cloth Armor is attached to Pit Crew
+T5     A Viktor agent (chain) -> Pass priority  "Hidden Blade on my own Recruit or Dog only wastes a removal spell. Its best targets are the opponent's units, and none are at my battlefield. Pass and keep it hidden."
+T5 B| Ornn, Blacksmith (trigger) resolves
+T5 B| Ornn, Blacksmith: B looks at the top 4
+T5 B| B reveals Mask of Foresight and draws it
+T5 B| B recycles 3
+T5     B Ornn agent (main) -> Play Seal of Focus to your base (using Fire Below the Mountain)  "Play Seal of Focus via Fire Below the Mountain first: the gear triggers Pit Crew, and it adds resources. Then Pit Crew can move to Seat of Power, where the only enemy unit (Sprite) is exhausted and can't block. That is an uncontested conquer, and it avoids the facedown card at Forbidding Waste."
+T5 B| B plays Seal of Focus
+T5 B| B's Pit Crew triggers
+T5     A Viktor agent (chain) -> Pass priority  "Keep Hidden Blade for a better target, like the opponent's Pit Crew or Ornn in combat. Killing my own Dog or Recruit only gains cards and loses board presence, and I'm ahead on points, so I'll let the Pit Crew trigger resolve."
+T5 B| Pit Crew (trigger) resolves
+T5     B Ornn agent (main) -> Move Pit Crew (64) to battlefield 1 (Seat of Power)  "Seat of Power's only defender is an exhausted 3-Might Sprite token, so attacking there may conquer for a point, or at worst trade Pit Crew for a token. Forbidding Waste has a facedown card and 4 total Might, so it's too risky."
+T5 B| B moves Pit Crew to Seat of Power
+T5 B| combat showdown at Seat of Power; B has focus
+T5     A Viktor agent (showdown) -> Pass focus  "Hidden Blade only hits units at battlefield 0, so it can't affect this fight at Seat of Power. Both options would just kill my own units to draw 2 for nothing. Pass focus."
+T5 B| combat at Seat of Power: B 3 Might against A 3
+T5 B| Sprite token dies
+T5 B| Pit Crew dies
+T5 B| combat at Seat of Power ends: no result
+T5 B| Cloth Armor is recalled
+T5     B Ornn agent (main) -> Use Cloth Armor targeting B's Ornn, Blacksmith (43)  "Cloth Armor is recalled and I have no other use for spare resources this turn. Attaching it to Ornn adds Might to my strongest unit and fits the gear plan. Passing wastes the option."
+T5 B| B uses Cloth Armor targeting B's Ornn, Blacksmith (43)
+T5     A Viktor agent (chain) -> Pass priority  "Hidden Blade would only kill my own Recruit or Hunting Dog, which is a pure loss. Opponent's Cloth Armor on Ornn isn't a threat I can profitably answer, so pass and keep the hidden card for a better target."
+T5 B| Cloth Armor (ability) resolves
+T5 B| Cloth Armor is attached to Ornn, Blacksmith
+T6 A| A holds Forbidding Waste: 5
+T6     A Viktor agent (main) -> Play Trifarian Captain to your base  "Add a body and dig a card with Trifarian Captain, keeping it at base out of Ornn's reach. Leaves energy for Herald's Recruit and Hidden Blade as a reaction at Forbidding Waste."
+T6 A| A plays Trifarian Captain to base
+T6 A| A's Trifarian Captain triggers
+T6     A Viktor agent (chain) -> Pass priority  "Hidden Blade on my own Recruit or Hunting Dog would just kill my own units. Passing lets the Captain trigger resolve, and I keep Hidden Blade for a real enemy target."
+T6 A| Trifarian Captain (trigger) resolves
+T6 A| Trifarian Captain: A looks at the top 4
+T6 A| A reveals Xin Zhao, Vigilant and draws it
+T6 A| A recycles 3
+T6     A Viktor agent (main) -> Use Herald of the Arcane  "Already hold Forbidding Waste with no enemy there; Seat of Power unreachable this turn since my units are at battlefield 0 or exhausted at base. Herald makes a free-body Recruit for 1 Energy, adding board presence before passing."
+T6 A| A uses Herald of the Arcane
+T6     A Viktor agent (chain) -> Pass priority  "Pass. Hidden Blade is my only answer to enemy units, and the opponent has none at Forbidding Waste. Killing my own Recruit or Dog just wastes it."
+T6 A| Herald of the Arcane (ability) resolves
+T6 A| A plays a Recruit token to Forbidding Waste
+T6     A Viktor agent (main) -> Pass (end the Main Phase)  "Keep Hunting Dog and Recruit at Forbidding Waste to defend it against Ornn. Hidden Blade on my own units just gives cards away, and Bellows Breath does nothing useful to a 5 Might Ornn. Pass with one rune left."
+T7     B Ornn agent (main) -> Play Sterak's Gage to your base (using Fire Below the Mountain and Seal of Focus)  "Sterak's Gage via Fire Below the Mountain and Seal of Focus. Gage attaches to Ornn for 8 Might, so Ornn can then attack Forbidding Waste, beat the Hunting Dog and Recruits, and conquer for a point."
+T7 B| B plays Sterak's Gage
+T7 B| B's Sterak's Gage triggers targeting B's Ornn, Blacksmith (43)
+T7     A Viktor agent (chain) -> Pass priority  "Passing keeps Hidden Blade for an enemy unit. Killing my own units only draws 2 and gives little value now, and Sterak's Gage on Ornn doesn't threaten my board here."
+T7 B| Sterak's Gage (trigger) resolves
+T7 B| Sterak's Gage is attached to Ornn, Blacksmith
+T7     B Ornn agent (main) -> Move Ornn, Blacksmith (43) to battlefield 0 (Forbidding Waste)  "Ornn at 8 Might with two attached gear far outclasses the defenders at Forbidding Waste (1, 3, and an exhausted 1 Might). Attacking should kill the defenders and conquer the battlefield for my first point. The opponent has only 1 ready rune for a trick, so the risk is low."
+T7 B| B moves Ornn, Blacksmith to Forbidding Waste
+T7 B| combat showdown at Forbidding Waste; B has focus
+T7     A Viktor agent (showdown) -> Play Hidden Blade from facedown at battlefield 0 (Forbidding Waste) targeting B's Ornn, Blacksmith (43)  "Hidden Blade on Ornn kills the 8-Might attacker outright, which Bellows Breath pings can't do cheaply. The opponent draws 2, but losing Ornn and its gear is worth far more."
+T7 B| A plays Hidden Blade from facedown at battlefield 0 (Forbidding Waste) targeting B's Ornn, Blacksmith (43)
+T7 B| Hidden Blade resolves
+T7 B| Ornn, Blacksmith dies
+T7 B| Hidden Blade: B draws 2
+T7 B| Cloth Armor is recalled
+T7 B| Sterak's Gage is recalled
+T7     A Viktor agent (showdown) -> Pass focus  "Ornn is already dead and the opponent has no units left at Forbidding Waste. Bellows Breath would only damage my own units, so I pass focus and keep the battlefield."
+T7 B| combat at Forbidding Waste ends: A wins
+T7     B Ornn agent (main) -> Play Pit Crew to your base  "Opponent leads 5-0 and I have no units. Pit Crew is the strongest body (3 Might) I can afford, and it readies when I later play gear."
+T7 B| B plays Pit Crew to base
+T7     B Ornn agent (main) -> Use Cloth Armor targeting B's Pit Crew (66)  "Behind 0-5, need board presence. Cloth Armor on Pit Crew adds Might cheaply and keeps Sterak's Gage for later. Option 4 would spend a Seal of Focus."
+T7 B| B uses Cloth Armor targeting B's Pit Crew (66)
+T7 B| Cloth Armor (ability) resolves
+T7 B| Cloth Armor is attached to Pit Crew
+T7     B Ornn agent (main) -> Use Sterak's Gage targeting B's Pit Crew (66) (using Seal of Focus)  "Down 0-5, I need board presence. Attaching Sterak's Gage to Pit Crew using Seal of Focus spends a gear-based resource instead of runes, and keeps my ready rune open for a Reaction on the opponent's turn."
+T7 B| B uses Sterak's Gage targeting B's Pit Crew (66) (using Seal of Focus)
+T7 B| Sterak's Gage (ability) resolves
+T7 B| Sterak's Gage is attached to Pit Crew
+T8 A| A holds Forbidding Waste: 6
+T8     A Viktor agent (main) -> Move Trifarian Captain (35) to battlefield 1 (Seat of Power)  "Trifarian Captain moves to empty Seat of Power and conquers it for an immediate point (6 to 7). Forbidding Waste is already held, so a hold point at my next turn start would reach 8 if I keep it."
+T8 A| A moves Trifarian Captain to Seat of Power
+T8 A| showdown at Seat of Power; A has focus
+T8     A Viktor agent (showdown) -> Pass focus  "Seat of Power has no enemy units, so passing lets my Captain conquer it for a point. Bellows Breath and Wages would waste resources on my own units, and hiding cards is unnecessary this turn."
+T8 A| A conquers Seat of Power: 7
+T8 A| the showdown at Seat of Power closes
+T8 A| A's Seat of Power triggers
+T8 A| Seat of Power (trigger) resolves
+T8 A| Seat of Power: A draws 1
+T8     A Viktor agent (main) -> Pass (end the Main Phase)  "Already at 7 with both battlefields held. Opponent has only Pit Crew able to move this turn, so it can take at most one battlefield. Holding the other gives the 8th point at the start of my next turn. Passing keeps runes open."
+T9     B Ornn agent (main) -> Play Mask of Foresight to your base  "Opponent holds Seat of Power and Forbidding Waste, so they score the winning hold point next turn no matter what. Only one unit can move this turn, so I can't take both. Mask of Foresight first gives Pit Crew +1 Might for a solo attack, then I attack Forbidding Waste and try to take it."
+T9 B| B plays Mask of Foresight
+T9 B| B's Pit Crew triggers
+T9     B Ornn agent (chain) -> Pass priority  "Pit Crew trigger is harmless to let resolve. A second Sterak's Gage costs all my runes and adds little. Save resources for main-phase gear, equip, and attacks."
+T9 B| Pit Crew (trigger) resolves
+T9     B Ornn agent (main) -> Move Pit Crew (66) to battlefield 0 (Forbidding Waste)  "Opponent holds Seat of Power and will score the hold point for the win on their turn; I can only move one unit this turn. Pit Crew (6 Might, +1 alone from Mask of Foresight) beats Forbidding Waste's 5 total Might and conquers it for a point, the best available."
+T9 B| B moves Pit Crew to Forbidding Waste
+T9 B| combat showdown at Forbidding Waste; B has focus
+T9 B| B's Mask of Foresight triggers
+T9     B Ornn agent (chain) -> Pass priority  "Pit Crew attacking alone with Mask of Foresight (+1) gives about 7 Might against 5 total defender Might. Pit Crew survives and conquers, so no extra spend is needed. Passing keeps the Gage cost and the runes free."
+T9 B| Mask of Foresight (trigger) resolves
+T9 B| Mask of Foresight gives Pit Crew +1 Might
+T9     B Ornn agent (showdown) -> Pass focus  "Pit Crew with Mask has about 8 Might against 5 total enemy Might, so it wins the combat and survives. Passing keeps my runes for the Main Phase gear plays."
+T9     A Viktor agent (showdown) -> Play Facebreaker targeting A's Recruit token (92) and B's Pit Crew (66)  "Facebreaker stuns Pit Crew so it deals no combat damage, saving all my units. Stunning my own Recruit costs only 1 damage. Pit Crew (8 Might) survives, so Wages of Pain would be a waste."
+T9 B| A plays Facebreaker targeting A's Recruit token (92) and B's Pit Crew (66)
+T9     B Ornn agent (chain) -> Play Sterak's Gage to your base (using Seal of Focus and Seal of Focus)  "Respond with Sterak's Gage on Pit Crew to add Might and save it from Facebreaker. Paying with both Seals keeps the runes free for the rest of the turn. I'm far behind (0-7), so I need this fight."
+T9 B| B plays Sterak's Gage
+T9 B| B's Sterak's Gage triggers targeting B's Pit Crew (66)
+T9 B| B's Pit Crew triggers
+T9 B| Pit Crew (trigger) resolves
+T9 B| Sterak's Gage (trigger) resolves
+T9 B| Sterak's Gage is attached to Pit Crew
+T9 B| Facebreaker resolves
+T9 B| Facebreaker stuns Recruit token
+T9 B| Facebreaker stuns Pit Crew
+T9     A Viktor agent (showdown) -> Pass focus  "Pit Crew's 10 Might can't be killed with my remaining mana, so spells just waste cards. I already hold Seat of Power with no enemy there, so I should score the hold at the start of my turn for the 8th point and win. Passing keeps my resources."
+T9 B| combat at Forbidding Waste: B 0 Might against A 4
+T9 B| Pit Crew is recalled
+T9 B| combat at Forbidding Waste ends: no result
+T9     B Ornn agent (main) -> Move Pit Crew (66) to battlefield 0 (Forbidding Waste)  "Opponent needs one more point, so I must contest. Pit Crew at 10 Might (with Gage and Mask) outclasses Forbidding Waste's defenders (3+1+1 total), so it should kill them all, survive, and conquer for my first point and to break their hold."
+T9 B| B moves Pit Crew to Forbidding Waste
+T9 B| combat showdown at Forbidding Waste; B has focus
+T9 B| B's Mask of Foresight triggers
+T9 B| Mask of Foresight (trigger) resolves
+T9 B| Mask of Foresight gives Pit Crew +1 Might
+T9     A Viktor agent (showdown) -> Play Salvage targeting B's Sterak's Gage (81)  "Pit Crew (11+ Might) can't be killed with my ~5 Might plus affordable spells. Salvage to kill an attached Sterak's Gage shrinks its Might, draws a card, and keeps me ahead at 7 points."
+T9 B| A plays Salvage targeting B's Sterak's Gage (81)
+T9 B| Salvage resolves
+T9 B| Sterak's Gage dies
+T9 B| A draws 1
+T9     A Viktor agent (showdown) -> Pass focus  "We're at 7 and already hold Seat of Power with no enemy units there, so holding it at the start of my turn scores the 8th point. Killing the 8-Might Pit Crew would take far more Bellows Breath than I can afford, so I'll save my resources and pass."
+T9 B| combat at Forbidding Waste: B 0 Might against A 4
+T9 B| Pit Crew is recalled
+T9 B| combat at Forbidding Waste ends: no result
+T9     B Ornn agent (main) -> Play Patched Porobot to your base  "Porobot draws a card (4 other gear on board) and adds a body. Opponent is at 7 points, so I need card advantage and board presence. It costs 2 of my 3 ready energy, which leaves room for later plays."
+T9 B| B plays Patched Porobot to base
+T9 B| B's Patched Porobot triggers
+T9 B| Patched Porobot (trigger) resolves
+T9 B| B draws 1
+T10 A| A holds Forbidding Waste: 8
+T10 A| A holds Seat of Power: 9
+T10 A| A wins 9-0
+  game 1, A agent: winner A 9-0 in 10 turns; 37 calls, 3.4 min in calls, tokens in 74 + cache read 62419 + cache write 74174, out 31801; est. $0.031; fallbacks {}; CLI turns 74 for 37 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T0 mulligan: 2 turns, $0.000; T2 main: 2 turns, $0.001; T2 main: 2 turns, $0.001; T2 showdown: 2 turns, $0.001; T2 main: 2 turns, $0.001; T2 main: 2 turns, $0.001; T3 chain: 2 turns, $0.001; T3 showdown: 2 turns, $0.001; T3 chain: 2 turns, $0.001; T3 showdown: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 showdown: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 showdown: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 chain: 2 turns, $0.000; T6 main: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 main: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 showdown: 2 turns, $0.001; T7 showdown: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 showdown: 2 turns, $0.001; T8 main: 2 turns, $0.002; T9 showdown: 2 turns, $0.002; T9 showdown: 2 turns, $0.002; T9 showdown: 2 turns, $0.001; T9 showdown: 2 turns, $0.001)
+  game 1, B agent: winner A 9-0 in 10 turns; 25 calls, 2.5 min in calls, tokens in 50 + cache read 39250 + cache write 43818, out 22958; est. $0.021; fallbacks {}; CLI turns 50 for 25 calls (multi-turn: T0 mulligan: 2 turns, $0.000; T1 main: 2 turns, $0.001; T1 main: 2 turns, $0.000; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 trigger-target: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 showdown: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001)
+Viktor (agent) vs Ornn (agent): 2-0 in 2; 10.5 turns on average; plays on the other's turn 9 / 1; 0 bad answers; 0 crashes; 719.5s

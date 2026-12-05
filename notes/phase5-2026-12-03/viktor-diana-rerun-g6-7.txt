@@ -1,0 +1,388 @@
+
+=== game 6: A Viktor (agent) vs B Diana (agent), A goes first ===
+T0     A Viktor agent (mulligan) -> Keep the rest  "The numbered move list wasn't included in the prompt, so this is a guess. Option 1 is most likely the default main-phase action, such as channeling runes, since I have no runes and can't cast anything yet."
+T0     B Diana agent (mulligan) -> Set aside Frigid Jewel  "Frigid Jewel is the weakest card in hand and costs 2 Energy for a minor effect. Setting it aside for a fresh draw improves the hand, while the reactive spells that fit the playbook stay."
+T0     B Diana agent (mulligan) -> Keep the rest  "Keep the hand: Gust, Hard Bargain, and Siren's Song are all cheap reactions that fit the Diana plan, and Frigid Jewel is a playable gear. Setting any aside would only trade away useful interaction for a random draw."
+T1     A Viktor agent (main) -> Play Carrion Dredger to your base  "Dredger uses both runes to develop a body on turn 1; it leaves a Bird when it dies, fitting the go-wide plan."
+T1 A| A plays Carrion Dredger to base
+T2     B Diana agent (main) -> Play Diana, Lunari to your base  "Diana is my strongest body and the offered play; passing wastes tempo, and Eclipse on a 1-Might Dredger is a poor trade."
+T2 B| B plays Diana, Lunari to base
+T3     A Viktor agent (main) -> Play Viktor, Leader to your base  "Develop Viktor, Leader to base for the go-wide plan: he makes Recruits when my non-Recruit units die. Moving Dredger alone risks it into Diana, and the Sword costs 4 for a weaker board."
+T3 A| A plays Viktor, Leader to base
+T3     A Viktor agent (main) -> Move Carrion Dredger (7) to battlefield 0 (Rockfall Path)  "Rockfall Path is empty, so moving Carrion Dredger there conquers it for a point now. If the opponent attacks it with Diana, the Dredger's death leaves a Bird and Viktor makes a Recruit, so the trade costs little."
+T3 A| A moves Carrion Dredger to Rockfall Path
+T3 A| showdown at Rockfall Path; A has focus
+T3     B Diana agent (showdown) -> Play Gust targeting A's Carrion Dredger (7) (using Scorn of the Moon)  "Gust the lone 1-Might Dredger before combat resolves. With no defenders of mine, it would conquer Rockfall Path and score. Diana's showdown Energy covers the 1 cost."
+T3 A| B plays Gust targeting A's Carrion Dredger (7) (using Scorn of the Moon)
+T3 A| Gust resolves
+T3 A| Gust returns Carrion Dredger to hand
+T3 A| the showdown at Rockfall Path closes
+T4     B Diana agent (main) -> Move Diana, Lunari (43) to battlefield 0 (Rockfall Path)  "Diana moves to empty Rockfall Path to conquer it for a point; keep all 5 runes open for Eclipse or Siren's Song on the opponent's turn."
+T4 B| B moves Diana, Lunari to Rockfall Path
+T4 B| showdown at Rockfall Path; B has focus
+T4 B| B's Diana, Lunari triggers
+T4     B Diana agent (chain) -> Pass priority  "Eclipse on Viktor at base does nothing useful; opponent has no units at Rockfall Path, so Diana's move should conquer it. Keep energy for later reactions."
+T4 B| Diana, Lunari (trigger) resolves
+T4 B| B pays 1 Energy for Diana, Lunari
+T4 B| B predicts: keeps the top card
+T4 B| Diana, Lunari: B reveals Tideturner and leaves it on top
+T4     B Diana agent (showdown) -> Pass focus  "Rockfall Path has no enemy defenders, so passing lets Diana conquer it. Spending Energy on Eclipse or Moonfall would be wasted here, and I want to keep Energy for the opponent's turn."
+T4 B| B conquers Rockfall Path: 1
+T4 B| the showdown at Rockfall Path closes
+T4     B Diana agent (main) -> Play Eclipse targeting A's Viktor, Leader (2)  "Eclipse (-4 Might) kills Viktor (4 Might) now while the opponent has 0 ready runes and cannot respond. Clean 1-for-1 that removes their main body and keeps Rockfall Path safe."
+T4 B| B plays Eclipse targeting A's Viktor, Leader (2)
+T4 B| Eclipse resolves
+T4 B| Eclipse gives Viktor, Leader -4 Might
+T4 B| B predicts: keeps the top card
+T5     A Viktor agent (main) -> Play Wages of Pain targeting B's Diana, Lunari (43)  "Wages of Pain deals 3 and kills Diana, Lunari (3 Might) at Rockfall Path. That clears the only enemy unit, so Viktor can then move in and conquer the battlefield next."
+T5 A| A plays Wages of Pain targeting B's Diana, Lunari (43)
+T5 A| Wages of Pain resolves
+T5 A| Wages of Pain deals 3 to Diana, Lunari
+T5 A| A plays a Gold token exhausted
+T5 A| Diana, Lunari dies
+T5 A| Rockfall Path is uncontrolled
+T5     A Viktor agent (main) -> Move Viktor, Leader (2) to battlefield 0 (Rockfall Path)  "Both sides have no units, so Viktor (4 Might) moves to uncontested Rockfall Path and conquers it for a point at no resource cost. Opponent can't attack back next turn, since new units enter exhausted."
+T5 A| A moves Viktor, Leader to Rockfall Path
+T5 A| showdown at Rockfall Path; A has focus
+T5     A Viktor agent (showdown) -> Pass focus  "Opponent has no units at Rockfall Path, so Viktor takes it uncontested. Salvage would just sacrifice my Gold to draw one card, which costs resources I need. Pass."
+T5     B Diana agent (showdown) -> Play Siren's Song targeting A's Viktor, Leader (2) to base (using Scorn of the Moon)  "Siren's Song to base pulls Viktor out of the Rockfall Path fight, so the attack fizzles and I keep the battlefield contest. Option 3 would just move him to an empty battlefield, letting them take it. Energy covers the 2 cost via my ready rune plus the legend's showdown Energy."
+T5 A| B plays Siren's Song targeting A's Viktor, Leader (2) to base (using Scorn of the Moon)
+T5 A| Siren's Song resolves
+T5 A| Siren's Song moves Viktor, Leader to base
+T5     A Viktor agent (showdown) -> Play Salvage targeting no gear  "Viktor is already back at base, so the fight is effectively over. Salvage with no gear target draws a card using runes that refresh on my turn, and I keep the Gold token."
+T5 A| A plays Salvage targeting no gear
+T5 A| Salvage resolves
+T5 A| A draws 1
+T5 A| the showdown at Rockfall Path closes
+T6     B Diana agent (main) -> Play Traveling Merchant to your base  "Board is empty on my side; Traveling Merchant gives a body to build presence and later move to battlefields. Tideturner has no useful swap target yet, and I keep 5 runes for Hard Bargain and other reactions."
+T6 B| B plays Traveling Merchant to base
+T6     B Diana agent (main) -> Play Tideturner to your base  "Develop board: a 2-Might body at base, costing 2 Energy and leaving 3 ready for Hard Bargain or other reactions on the opponent's turn. Its move ability has no target now, so it's just a body."
+T6 B| B plays Tideturner to base
+T6 B| B's Tideturner triggers targeting no unit
+T6 B| Tideturner (trigger) resolves
+T7     A Viktor agent (main) -> Play Trifarian Captain to your base  "Cheap unit to base for going wide and card selection; keeps 4 energy for Dredger, Herald, and Stupefy reaction. Viktor's conquer is next, once the rest of my board is set."
+T7 A| A plays Trifarian Captain to base
+T7 A| A's Trifarian Captain triggers
+T7     A Viktor agent (chain) -> Pass priority  "Stupefy has no lethal target here; the -1 Might on a 2-Might unit doesn't swing anything yet. Pass and save it for a close combat, where it matters more."
+T7 A| Trifarian Captain (trigger) resolves
+T7 A| Trifarian Captain: A looks at the top 4
+T7 A| A reveals Hunting Dog and draws it
+T7 A| A recycles 3
+T7     A Viktor agent (main) -> Play Hunting Dog to your base  "Develop a 3 Might body to base with 4 ready runes; it leaves Herald's Recruit option for spare Energy and avoids overcommitting to a contested battlefield this turn."
+T7 A| A plays Hunting Dog to base
+T7     A Viktor agent (main) -> Move Viktor, Leader (2) to battlefield 0 (Rockfall Path)  "Rockfall Path has no enemy units, so moving Viktor there conquers it for a point with no combat. Viktor is the only ready unit that can move, and this is the clearest scoring play."
+T7 A| A moves Viktor, Leader to Rockfall Path
+T7 A| showdown at Rockfall Path; A has focus
+T7     A Viktor agent (showdown) -> Pass focus  "Opponent has no units at Rockfall Path, so Viktor conquers uncontested. Stupefy on my own units would weaken them, and on their base units it does nothing to this fight. Pass focus and keep the ready rune and Stupefy for a reaction on their turn."
+T7 A| A conquers Rockfall Path: 1
+T7 A| the showdown at Rockfall Path closes
+T7     A Viktor agent (main) -> Use Herald of the Arcane  "Herald's ability makes a free-ish 1 Might Recruit for 1 Energy, adding a body to go wide. Stupefy has no target worth it now, and holding the rune for a reaction isn't needed here."
+T7 A| A uses Herald of the Arcane
+T7 A| Herald of the Arcane (ability) resolves
+T7 A| A plays a Recruit token to base
+T8     B Diana agent (main) -> Move Traveling Merchant (78) to battlefield 0 (Rockfall Path)  "Opponent's units are all exhausted, so Viktor can't defend. Moving Traveling Merchant to Rockfall Path should conquer it back for a point, and Tideturner can then take the empty Ravenbloom Conservatory."
+T8 B| B moves Traveling Merchant to Rockfall Path
+T8 B| B's Traveling Merchant triggers
+T8     B Diana agent (chain) -> Pass priority  "Let the Merchant trigger resolve. Flash would only undo my own move for 2 Energy. I'd rather hold Flash and Hard Bargain for a later showdown or the opponent's turn."
+T8 B| Traveling Merchant (trigger) resolves
+T8 B| B discards Moonfall
+T8 B| B draws 1
+T8 B| combat showdown at Rockfall Path; B has focus
+T8     B Diana agent (showdown) -> Play Flash targeting B's Traveling Merchant (78) (using Scorn of the Moon)  "Flash moves Merchant back to base, saving it from Viktor's 4 Might without losing it to hand. Paying with Scorn of the Moon's showdown Energy conserves my rune Energy for the opponent's turn."
+T8 B| B plays Flash targeting B's Traveling Merchant (78) (using Scorn of the Moon)
+T8     B Diana agent (chain) -> Pass priority  "Let my own Flash resolve: it moves Traveling Merchant back to base, dodging Viktor (4 Might) in the fight. Retreat or Hard Bargain would waste cards and energy here."
+T8 B| Flash resolves
+T8 B| Flash moves Traveling Merchant to base
+T8 B| B's Traveling Merchant triggers
+T8     B Diana agent (chain) -> Pass priority  "Merchant already fled to base via Flash, so no threat needs saving. Retreat would spend a card and energy for nothing. Pass and keep resources for later reactions."
+T8 B| Traveling Merchant (trigger) resolves
+T8 B| B discards Hard Bargain
+T8 B| B draws 1
+T8     B Diana agent (showdown) -> Pass focus  "Passing focus. Retreat would only bounce my own unit and cost a rune, and I have no unit at the battlefield to save. Gust is not listed as playable here, so I keep Energy for later reactions."
+T8 B| combat at Rockfall Path ends: A wins
+T8     B Diana agent (main) -> Move Tideturner (76) to battlefield 1 (Ravenbloom Conservatory)  "Ravenbloom Conservatory is empty and unclaimed, so moving Tideturner there conquers it for a point with no combat. Opponent's Viktor is exhausted at Rockfall Path, so there's no immediate threat to the move."
+T8 B| B moves Tideturner to Ravenbloom Conservatory
+T8 B| showdown at Ravenbloom Conservatory; B has focus
+T8     B Diana agent (showdown) -> Pass focus  "Ravenbloom has no enemy units, so Tideturner is already safe and the showdown needs no response. Retreat or Gust would only bounce my own unit for nothing, so I pass and keep my Energy."
+T8 B| B conquers Ravenbloom Conservatory: 2
+T8 B| the showdown at Ravenbloom Conservatory closes
+T8     B Diana agent (main) -> Pass (end the Main Phase)  "Ravenbloom is already mine and unopposed. Retreat or Gust on my own units only wastes tempo. Pass and keep Energy open for Gust or Retreat on the opponent's turn."
+T9 A| A holds Rockfall Path: 2
+T9     A Viktor agent (main) -> Play Wages of Pain targeting B's Tideturner (76)  "Wages of Pain kills Tideturner (2 Might) at Ravenbloom, clearing it so my base units can move in and conquer uncontested next."
+T9 A| A plays Wages of Pain targeting B's Tideturner (76)
+T9     A Viktor agent (chain) -> Pass priority  "Wages of Pain deals 3 to Tideturner (2 Might), which is lethal. Stupefy's -1 Might on Tideturner can't save it, and my own Stupefy would only weaken my units. Pass and let it resolve."
+T9     B Diana agent (chain) -> Play Retreat targeting B's Tideturner (76)  "Retreat saves Tideturner from Wages of Pain by returning it to hand, and I also channel a rune. This keeps Gust for a later target like Hunting Dog."
+T9 A| B plays Retreat targeting B's Tideturner (76) in response to Wages of Pain
+T9     B Diana agent (chain) -> Pass priority  "Retreat is already on the chain and saves Tideturner. Gust on my own unit would add nothing and spend Energy I need later, so I pass and let it resolve."
+T9     A Viktor agent (chain) -> Pass priority  "Retreat moves Tideturner to base before Wages resolves, so Wages fizzles anyway. Stupefy can't save it or change the outcome, so I'll keep the rune and pass."
+T9 A| Retreat resolves
+T9 A| Retreat returns Tideturner to hand
+T9 A| Retreat: B channels 1 exhausted
+T9     A Viktor agent (chain) -> Pass priority  "Wages of Pain's target already returned to hand, so nothing useful to save. Stupefy on my own units is pointless and Merchant is at base, so pass and keep runes."
+T9 A| Wages of Pain resolves
+T9 A| A plays a Gold token exhausted
+T9 A| Wages of Pain mistargets: ignored (§359.3.e.5)
+T9 A| Ravenbloom Conservatory is uncontrolled
+T9     A Viktor agent (main) -> Move Hunting Dog (19) to battlefield 1 (Ravenbloom Conservatory)  "Ravenbloom is empty of enemies, so Hunting Dog moving there conquers it for a third point. Viktor keeps Rockfall Path, and Captain and Recruit stay home for defense."
+T9 A| A moves Hunting Dog to Ravenbloom Conservatory
+T9 A| showdown at Ravenbloom Conservatory; A has focus
+T9     A Viktor agent (showdown) -> Pass focus  "Opponent has no units at Ravenbloom, so my Hunting Dog conquers it uncontested. Stupefy gains nothing here, so I pass and keep it as a Reaction."
+T9     B Diana agent (showdown) -> Play Gust targeting A's Hunting Dog (19)  "Gust the Hunting Dog (3 Might) before it conquers Ravenbloom. It's their only unit there and I have no defenders, so bouncing it stops their conquest and costs them tempo for 1 Energy."
+T9 A| B plays Gust targeting A's Hunting Dog (19)
+T9     A Viktor agent (chain) -> Pass priority  "Gust only trims Hunting Dog by 1 and the opponent has no units at Ravenbloom to fight it. Stupefy on my own unit would lower it further, and on their exhausted Merchant does nothing useful. Pass and keep runes."
+T9 A| Gust resolves
+T9 A| Gust returns Hunting Dog to hand
+T9     A Viktor agent (showdown) -> Pass focus  "No units of mine remain at Ravenbloom after Gust bounced Hunting Dog, so the showdown has no combat to affect. Stupefy would be wasted now; I'll hold it as a cheap Reaction for a close fight later."
+T9 A| the showdown at Ravenbloom Conservatory closes
+T9     A Viktor agent (main) -> Move Recruit token (104) to battlefield 1 (Ravenbloom Conservatory)  "Move the Recruit token to uncontested Ravenbloom to conquer it (3-2). Ravenbloom has no enemy units, and the token is the cheapest unit to expose. Keeping the Captain home as base defense."
+T9 A| A moves Recruit token to Ravenbloom Conservatory
+T9 A| showdown at Ravenbloom Conservatory; A has focus
+T9     A Viktor agent (showdown) -> Pass focus  "Every Stupefy option either hurts my own unit or targets a unit not in this showdown. Passing focus is the only sensible move, and it lets the Recruit conquer Ravenbloom uncontested."
+T9 A| A conquers Ravenbloom Conservatory: 3
+T9 A| the showdown at Ravenbloom Conservatory closes
+T9     A Viktor agent (main) -> Play Hunting Dog to your base  "Both battlefields already held and opponent has no units there. Adding a 3 Might Hunting Dog to base builds the board safely; its death leaves a Deflect bird, so it's resilient. Keeps Viktor and the Captain in place."
+T9 A| A plays Hunting Dog to base
+T9     A Viktor agent (main) -> Play Carrion Dredger to your base  "Both battlefields are already mine and the opponent has no units to contest them, so adding a body to base with Carrion Dredger spends my two ready runes and builds the board for future holds."
+T9 A| A plays Carrion Dredger to base
+T9     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields are already mine and scored this turn. Moving Captain would only exhaust it and leave it unable to defend base. Opponent has one card in hand, so passing keeps the holds safe."
+T10     B Diana agent (main) -> Move Traveling Merchant (78) to battlefield 1 (Ravenbloom Conservatory)  "Opponent has zero ready runes, so no tricks. Traveling Merchant (2 Might) beats the 1-Might Recruit token and survives, letting me conquer Ravenbloom Conservatory. Gust is saved for a better target."
+T10 B| B moves Traveling Merchant to Ravenbloom Conservatory
+T10 B| B's Traveling Merchant triggers
+T10     B Diana agent (chain) -> Pass priority  "Pass. Gust on a 1-Might Recruit token is a poor use of Energy, and bouncing my own Merchant makes no sense. Let the Merchant trigger resolve."
+T10 B| Traveling Merchant (trigger) resolves
+T10 B| B discards Tideturner
+T10 B| B draws 1
+T10 B| combat showdown at Ravenbloom Conservatory; B has focus
+T10 B| A's Ravenbloom Conservatory triggers
+T10     B Diana agent (chain) -> Play Gust targeting A's Recruit token (104) (using Scorn of the Moon)  "Gust the 1-Might Recruit token to clear their only defender, so Traveling Merchant conquers Ravenbloom. Paying with the legend's showdown-only Energy keeps rune Energy free."
+T10 B| B plays Gust targeting A's Recruit token (104) (using Scorn of the Moon) in response to Ravenbloom Conservatory
+T10 B| Gust resolves
+T10 B| Gust returns Recruit token to hand
+T10 B| Ravenbloom Conservatory (trigger) resolves
+T10 B| Ravenbloom Conservatory: A reveals Stupefy and draws it
+T10     B Diana agent (showdown) -> Pass focus  "Opponent has no units left at Ravenbloom after Gust returned their Recruit, so passing lets my Traveling Merchant conquer the battlefield for a point. Ride the Wind would only waste resources and pull the merchant away."
+T10 B| B conquers Ravenbloom Conservatory: 3
+T10 B| combat at Ravenbloom Conservatory ends: B wins
+T10     B Diana agent (main) -> Pass (end the Main Phase)  "Ride the Wind into Rockfall Path would send a 2-Might Merchant into Viktor (4 Might) and lose it. Moving it to base gains little and spends Energy I need for reactions. Passing keeps Energy open for Gust, Stupefy, or Eclipse on the opponent's turn."
+T11 A| A holds Rockfall Path: 4
+T11     A Viktor agent (main) -> Move Hunting Dog (114) to battlefield 1 (Ravenbloom Conservatory)  "Hunting Dog (3 Might) alone beats the exhausted 2-Might Merchant and survives its 2 damage, conquering Ravenbloom for the 5th point. Captain and Dredger stay home as defense; I can still add Captain next."
+T11 A| A moves Hunting Dog to Ravenbloom Conservatory
+T11 A| combat showdown at Ravenbloom Conservatory; A has focus
+T11 A| B's Ravenbloom Conservatory triggers
+T11     A Viktor agent (chain) -> Play Stupefy targeting B's Traveling Merchant (78)  "Stupefy on Traveling Merchant cuts it to 1 Might, guaranteeing the kill and conquest. It also draws a card, and my runes refresh next turn, so the energy cost is effectively free."
+T11 A| A plays Stupefy targeting B's Traveling Merchant (78) in response to Ravenbloom Conservatory
+T11     A Viktor agent (chain) -> Pass priority  "My Stupefy already on chain shrinks Traveling Merchant to 1 Might; Hunting Dog (3) survives and kills it, letting me conquer Ravenbloom. Extra Stupefies add nothing."
+T11 A| Stupefy resolves
+T11 A| Stupefy gives Traveling Merchant -1 Might
+T11 A| A draws 1
+T11     A Viktor agent (chain) -> Pass priority  "Hunting Dog (3 Might) already beats the Merchant (1 Might) and survives its 1 damage. Stupefy on my own units only hurts me, and on the Merchant it does nothing since it's already at the 1 Might minimum. Pass."
+T11 A| Ravenbloom Conservatory (trigger) resolves
+T11 A| Ravenbloom Conservatory: B reveals Ride the Wind and draws it
+T11     A Viktor agent (showdown) -> Pass focus  "Hunting Dog (3 Might) should kill the 1-Might Merchant and survive its 1 damage, conquering the battlefield. Stupefy on the Merchant does nothing since it's already at minimum Might, and Imperial Decree costs too much for no gain. Pass focus."
+T11     B Diana agent (showdown) -> Pass focus  "Opponent conquers either way since Hunting Dog stays. Traveling Merchant is a weak 0-Might unit, so keep both Ride the Wind cards for a later battlefield swing rather than spend one to save it."
+T11 A| combat at Ravenbloom Conservatory: A 3 Might against B 1
+T11 A| Traveling Merchant dies
+T11 A| A conquers Ravenbloom Conservatory: 5
+T11 A| combat at Ravenbloom Conservatory ends: A wins
+T11     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields already scored this turn and the opponent has no units. Holding both gives 2 points at my next turn start. Passing keeps runes open for Stupefy, and Thousand-Tailed Watcher is more valuable once the opponent has units to shrink."
+T12     B Diana agent (main) -> Pass (end the Main Phase)  "I have no units, so Ride the Wind can't be used. Eclipse is better held as a Reaction for the opponent's turn or a showdown, where it can kill a 3-Might unit or blank an attacker, than spent now on a Hunting Dog. Passing keeps my runes ready for that."
+T13 A| A holds Rockfall Path: 6
+T13 A| A holds Ravenbloom Conservatory: 7
+T13     A Viktor agent (main) -> Pass (end the Main Phase)  "Already at 7 with both battlefields held and scored this turn. Opponent has no units. Passing keeps 12 runes open for Stupefy as a Reaction, and holding either battlefield at my next turn start wins the game."
+T14     B Diana agent (main) -> Play Eclipse targeting A's Viktor, Leader (2)  "Opponent already holds both battlefields and will score a hold point at the start of their turn to reach 8. I can't conquer anything this turn, so no line stops it. Eclipse on Viktor (4 Might) is the strongest removal and the best long shot."
+T14 B| B plays Eclipse targeting A's Viktor, Leader (2)
+T14     A Viktor agent (chain) -> Play Stupefy targeting A's Viktor, Leader (2)  "Stupefy costs 1 energy, draws a card, and may blunt Eclipse's effect on Viktor. I have 12 runes, so spending one is cheap."
+T14 B| A plays Stupefy targeting A's Viktor, Leader (2) in response to Eclipse
+T14 B| Stupefy resolves
+T14 B| Stupefy gives Viktor, Leader -1 Might
+T14 B| A draws 1
+T14 B| Eclipse resolves
+T14 B| Eclipse gives Viktor, Leader -4 Might
+T14 B| B predicts: keeps the top card
+T14     B Diana agent (main) -> Play Gust Monk to your base  "Opponent is at 7 and holds both battlefields, so I need board presence. Gust Monk to base without the extra cost adds a body for 2 Energy. Paying 1 more gives no Assault value since I have no attackers, and it keeps Energy for showdown plays."
+T14 B| B plays Gust Monk to base
+T14     B Diana agent (main) -> Play Ride the Wind targeting B's Gust Monk (55) to Rockfall Path  "Viktor is debuffed to near zero Might this turn by Eclipse and Stupefy, so Gust Monk (2 Might) should kill him and survive. That conquers Rockfall Path for a point. Ravenbloom's Hunting Dog (3 Might) would kill the Monk."
+T14 B| B plays Ride the Wind targeting B's Gust Monk (55) to Rockfall Path
+T14 B| Ride the Wind resolves
+T14 B| Ride the Wind moves Gust Monk to Rockfall Path
+T14 B| combat showdown at Rockfall Path; B has focus
+T14     B Diana agent (showdown) -> Pass focus  "Viktor is at -1 Might and will die to Gust Monk's 2 damage while dealing no damage back. Moving Gust Monk with Ride the Wind would pull my attacker out of the fight and forfeit the conquest, so I pass focus."
+T14     A Viktor agent (showdown) -> Play Bellows Breath with Repeat (147 target choices; the referee picks the best targets)  "Repeated Bellows Breath deals 2 damage total, enough to kill the 2-Might Gust Monk before it damages Viktor, and the referee picks the targets."
+T14 B| A plays Bellows Breath with Repeat targeting A's Viktor, Leader (2), B's Gust Monk (55) and A's Viktor, Leader (2), B's Gust Monk (55)
+T14 B| Bellows Breath resolves
+T14 B| Bellows Breath deals 1 to Viktor, Leader
+T14 B| Bellows Breath deals 1 to Gust Monk
+T14 B| Bellows Breath deals 1 to Viktor, Leader
+T14 B| Bellows Breath deals 1 to Gust Monk
+T14 B| Viktor, Leader dies
+T14 B| Gust Monk dies
+T14     A Viktor agent (showdown) -> Pass focus  "Both attacking and defending units at Rockfall Path are already dead, so Imperial Decree would do nothing useful. Pass focus and save the 5 Energy and 2 Order."
+T14 B| combat at Rockfall Path ends: no result
+T15 A| A holds Ravenbloom Conservatory: 8
+T15 A| A wins 8-3
+  game 6, A agent: winner A 8-3 in 15 turns; 37 calls, 3.2 min in calls, tokens in 74 + cache read 60732 + cache write 77592, out 27701; est. $0.030; fallbacks {}; CLI turns 74 for 37 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T1 main: 2 turns, $0.000; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 showdown: 2 turns, $0.001; T5 showdown: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 showdown: 2 turns, $0.001; T7 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 showdown: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 showdown: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 showdown: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T11 main: 2 turns, $0.002; T11 chain: 2 turns, $0.001; T11 chain: 2 turns, $0.001; T11 chain: 2 turns, $0.001; T11 showdown: 2 turns, $0.001; T11 main: 2 turns, $0.001; T13 main: 2 turns, $0.001; T14 chain: 2 turns, $0.001; T14 showdown: 2 turns, $0.001; T14 showdown: 2 turns, $0.001)
+    flood: T14 showdown: 165 distinct of 226; by card {"Bellows Breath":161,"Pass focus":1,"Imperial Decree":1}; e.g. Play Imperial Decree (using Gold); grouped to 6
+  game 6, B agent: winner A 8-3 in 15 turns; 34 calls, 2.5 min in calls, tokens in 68 + cache read 54780 + cache write 56008, out 20044; est. $0.022; fallbacks {}; CLI turns 68 for 34 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T0 mulligan: 2 turns, $0.000; T2 main: 2 turns, $0.001; T3 showdown: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 chain: 2 turns, $0.001; T4 showdown: 2 turns, $0.001; T4 main: 2 turns, $0.001; T5 showdown: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 chain: 2 turns, $0.001; T8 showdown: 2 turns, $0.001; T8 chain: 2 turns, $0.001; T8 chain: 2 turns, $0.000; T8 showdown: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 showdown: 2 turns, $0.000; T8 main: 2 turns, $0.000; T9 chain: 2 turns, $0.001; T9 chain: 2 turns, $0.000; T9 showdown: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 chain: 2 turns, $0.001; T10 chain: 2 turns, $0.001; T10 showdown: 2 turns, $0.001; T10 main: 2 turns, $0.001; T11 showdown: 2 turns, $0.001; T12 main: 2 turns, $0.001; T14 main: 2 turns, $0.001; T14 main: 2 turns, $0.001; T14 main: 2 turns, $0.001; T14 showdown: 2 turns, $0.001)
+
+=== game 7: A Viktor (agent) vs B Diana (agent), B goes first ===
+T0     B Diana agent (mulligan) -> Keep the rest  "Keep the hand: Fizz gives an early board presence, Eclipse and Moonfall are useful reactive/action spells, and Hwei is a strong late-game body. Setting aside cards would weaken a reasonable opening."
+T0     A Viktor agent (mulligan) -> Keep the rest  "Keep the rest: the hand has removal (Wages of Pain), a solid 4-Might equipment, Xin Zhao, and Shadow's Call. Setting aside more cards would just gamble away playable cards."
+T2     A Viktor agent (main) -> Play Xin Zhao, Vigilant to your base  "Xin Zhao is a 4 Might body, the strongest board development available now. It uses my resources efficiently on turn 2, and Herald's 1-Energy Recruit can wait for spare Energy later."
+T2 A| A plays Xin Zhao, Vigilant to base
+T3     B Diana agent (main) -> Play Traveling Merchant to your base  "Cheapest board development: Traveling Merchant costs 2 Energy and gives me a base unit. Eclipse on a 4-Might Xin Zhao is poor value now, and Fizz has no spell in trash to recast yet."
+T3 B| B plays Traveling Merchant to base
+T4     A Viktor agent (main) -> Move Xin Zhao, Vigilant (40) to battlefield 0 (Rockfall Path)  "Opponent's only unit is exhausted, so Xin Zhao (4 Might) moves into Rockfall Path unopposed and conquers it for a point. I can spend my runes on Viktor or other plays afterward."
+T4 A| A moves Xin Zhao, Vigilant to Rockfall Path
+T4 A| showdown at Rockfall Path; A has focus
+T4     A Viktor agent (showdown) -> Pass focus  "Wages of Pain on my own 4-Might Xin Zhao deals only 3 and wouldn't kill the enemy, so it's pure waste. Passing focus keeps my cards; the opponent has no defender at Rockfall Path, so Xin Zhao should conquer uncontested."
+T4     B Diana agent (showdown) -> Play Eclipse targeting A's Xin Zhao, Vigilant (40) (using Scorn of the Moon)  "Eclipse drops Xin Zhao from 4 to 0 Might, killing it and stopping the opponent from taking Rockfall Path. My 2 ready runes plus the Scorn of the Moon showdown Energy cover the 3 cost. Star-Crossed needs Chaos Power I likely lack, and passing lets them conquer."
+T4 A| B plays Eclipse targeting A's Xin Zhao, Vigilant (40) (using Scorn of the Moon)
+T4 A| Eclipse resolves
+T4 A| Eclipse gives Xin Zhao, Vigilant -4 Might
+T4 A| B predicts: keeps the top card
+T4     A Viktor agent (showdown) -> Pass focus  "Wages of Pain on my own Xin Zhao would waste a card. It has 0 Might and isn't dying in this showdown, and the opponent has no units at Rockfall Path. Pass focus and keep the removal."
+T4 A| A conquers Rockfall Path: 1
+T4 A| the showdown at Rockfall Path closes
+T4     A Viktor agent (main) -> Play Viktor, Leader to your base  "Develop Viktor, Leader to base for board presence and the recruit engine; we already hold Rockfall Path and the opponent has no units there."
+T4 A| A plays Viktor, Leader to base
+T4     A Viktor agent (main) -> Hide Wages of Pain at battlefield 0 (Rockfall Path)  "Hiding Wages of Pain at Rockfall Path, which I control, sets up a free 3-damage Reaction against any unit that attacks there. I have three copies, so committing one now keeps my turn's resources flexible and adds interaction for the opponent's next move."
+T4 A| A hides a card at Rockfall Path
+T5     B Diana agent (main) -> Move Traveling Merchant (79) to battlefield 1 (Forbidding Waste)  "Moving Traveling Merchant to the empty Forbidding Waste conquers it for a free point and triggers its loot. Afterward I can still spend my runes on Hwei or Fizz."
+T5 B| B moves Traveling Merchant to Forbidding Waste
+T5 B| B's Traveling Merchant triggers
+T5     B Diana agent (chain) -> Pass priority  "Passing keeps my 6 runes for developing my board this turn. Star-Crossed would bounce my own Merchant and cost 4 runes for a tempo swing that is not clearly worth it yet. I can save it for a stronger moment."
+T5     A Viktor agent (chain) -> Pass priority  "Option 2 would deal 3 damage to my own 4-Might Xin Zhao, killing nothing and wasting the card. Passing keeps Wages of Pain hidden for a useful target later."
+T5 B| Traveling Merchant (trigger) resolves
+T5 B| B discards Hwei, Brooding Painter
+T5 B| B draws 1
+T5 B| showdown at Forbidding Waste; B has focus
+T5     B Diana agent (showdown) -> Pass focus  "Opponent has no units at Forbidding Waste, so passing lets my Traveling Merchant conquer it. Spending Energy on Moonfall, Star-Crossed, or Eclipse would waste resources."
+T5     A Viktor agent (showdown) -> Pass focus  "Wages of Pain's only legal target is my own Xin Zhao, which would deal 3 damage to my own unit for no gain. Passing keeps the card hidden for a better target later."
+T5 B| B conquers Forbidding Waste: 1
+T5 B| the showdown at Forbidding Waste closes
+T5     B Diana agent (main) -> Play Fizz, Trickster to battlefield 1 (Forbidding Waste)  "Add Fizz to Forbidding Waste to reinforce the battlefield I just conquered, and keep about 3 Energy open for Eclipse on the opponent's turn. Their runes are all exhausted, so they can't react this turn."
+T5 B| B plays Fizz, Trickster to Forbidding Waste
+T5 B| B's Fizz, Trickster triggers
+T5     B Diana agent (chain) -> Pass priority  "Every reaction here costs me a unit or wastes Eclipse on no real threat. I already hold Forbidding Waste, so I'll keep 3 Energy for the opponent's turn and let Fizz's trigger resolve."
+T5     A Viktor agent (chain) -> Pass priority  "Wages of Pain on my own 4-Might Xin Zhao would deal only 3 and kill nothing useful. Passing lets the opponent's Fizz trigger resolve, and I keep the hidden Wages for a better target at a battlefield."
+T5 B| Fizz, Trickster (trigger) resolves
+T5 B| B plays Eclipse from the trash (Fizz, Trickster)
+T5     B Diana agent (chain) -> Play Eclipse targeting A's Xin Zhao, Vigilant (40)  "Second Eclipse from hand (-4 Might) on Xin Zhao, a 4-Might defender on the contested Rockfall Path, kills him. If the chained Eclipse targets Viktor, that's a double kill; otherwise it still removes a key body. Uses my 3 ready runes."
+T5 B| B plays Eclipse targeting A's Xin Zhao, Vigilant (40) in response to Eclipse
+T5     A Viktor agent (chain) -> Pass priority  "Don't waste Wages of Pain on my own Xin Zhao; its 3 damage plus Eclipse could kill it. Pass and keep the hidden Wages for a better target at a battlefield."
+T5 B| Eclipse resolves
+T5 B| Eclipse gives Xin Zhao, Vigilant -4 Might
+T5 B| B predicts: keeps the top card
+T5     A Viktor agent (chain) -> Pass priority  "Wages of Pain on my own Xin Zhao would waste a card; Xin Zhao is already getting shrunk by Eclipse. Save Wages for an enemy unit later."
+T5 B| Eclipse resolves
+T5 B| Eclipse gives Xin Zhao, Vigilant -4 Might
+T5 B| B predicts: keeps the top card
+T6 A| A holds Rockfall Path: 2
+T6     A Viktor agent (main) -> Play Wages of Pain targeting B's Fizz, Trickster (47)  "Opponent has 0 ready runes, so no responses. Wages of Pain from hand kills Fizz (3 Might) at Forbidding Waste. Next I can send Viktor (4 Might) there to kill the 2 Might Merchant and conquer, while Xin Zhao holds Rockfall Path."
+T6 A| A plays Wages of Pain targeting B's Fizz, Trickster (47)
+T6     A Viktor agent (chain) -> Pass priority  "Wages of Pain deals 3 to Fizz, which has 3 Might, so it dies without a response. Stupefy would only reduce Fizz to 2 Might and wouldn't change the outcome, so I'll pass and save the card and energy."
+T6 A| Wages of Pain resolves
+T6 A| Wages of Pain deals 3 to Fizz, Trickster
+T6 A| A plays a Gold token exhausted
+T6 A| Fizz, Trickster dies
+T6     A Viktor agent (main) -> Move Viktor, Leader (2) to battlefield 1 (Forbidding Waste)  "Viktor (4 Might) attacks Forbidding Waste against the lone 2 Might Traveling Merchant. He should win the combat and conquer for a point. The opponent has 0 ready runes, so they cannot respond with a Reaction."
+T6 A| A moves Viktor, Leader to Forbidding Waste
+T6 A| combat showdown at Forbidding Waste; A has focus
+T6     A Viktor agent (showdown) -> Pass focus  "Opponent has 0 ready runes, so they can't respond. Viktor (4 Might) kills the 0-Might Merchant and conquers Forbidding Waste. Keep my ready rune for Stupefy on their turn. Stupefy and Wages here don't help."
+T6 A| combat at Forbidding Waste: A 4 Might against B 0
+T6 A| Traveling Merchant dies
+T6 A| A conquers Forbidding Waste: 3
+T6 A| combat at Forbidding Waste ends: A wins
+T6     A Viktor agent (main) -> Hide Wages of Pain at battlefield 1 (Forbidding Waste)  "Hide Wages of Pain facedown at Forbidding Waste for 1 rune. It sets up a free 3-damage Reaction for the opponent's turn, and the opponent has no units to target now. Playing it on my own Xin Zhao is pointless, and Stupefy has no target worth using."
+T6 A| A hides a card at Forbidding Waste
+T6     A Viktor agent (main) -> Use Herald of the Arcane  "Opponent has no units and I already hold both battlefields, so Wages of Pain on my own Xin Zhao and moving it gain nothing. Herald's ability adds a 1-Might body for spare energy, going wide per the playbook. Stupefy is low value with no enemy units to swing a fight."
+T6 A| A uses Herald of the Arcane
+T6     A Viktor agent (chain) -> Pass priority  "Wages of Pain would only hit my own Xin Zhao (4 Might, survives 3 damage) for no gain. Pass and let the Herald ability resolve; I already hold both battlefields."
+T6 A| Herald of the Arcane (ability) resolves
+T6 A| A plays a Recruit token to Forbidding Waste
+T6     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields are already mine and the opponent has no units. Wages of Pain on my own Xin Zhao is pointless, and moving him to base gives up the defense of Rockfall Path. Passing keeps Xin Zhao guarding and ends the turn."
+T7     B Diana agent (main) -> Play Diana, Lunari to your base  "Develop the board: Diana is my champion and the only real way to contest battlefields now. Stupefy's -1 Might does little against Viktor or Xin Zhao, so it's better saved as a reaction."
+T7 B| B plays Diana, Lunari to base
+T7     B Diana agent (main) -> Play Traveling Merchant to your base  "Opponent leads 3-1 with stronger boards. Traveling Merchant adds a body to my side for 2 Energy, leaving 2 ready runes for Stupefy on their turn. Star-Crossed would bounce my own Diana, and Moonfall has no battlefield unit to use it from."
+T7 B| B plays Traveling Merchant to base
+T7     B Diana agent (main) -> Pass (end the Main Phase)  "Stupefy now only shrinks a 4-Might unit by 1 and spends Energy I need for reactions. Passing keeps 2 ready runes for Stupefy or other Reactions on the opponent's turn."
+T8 A| A holds Rockfall Path: 4
+T8 A| A holds Forbidding Waste: 5
+T8     A Viktor agent (main) -> Use Herald of the Arcane  "Spend 1 energy on Herald's Recruit for another body, keeping 4 runes free for Stupefy reactions. Both battlefields stay held with units in place."
+T8 A| A uses Herald of the Arcane
+T8     A Viktor agent (chain) -> Pass priority  "Only my own Herald ability is on the chain, making a Recruit. Nothing threatens me, so I'll save Stupefy and Wages of Pain and let it resolve."
+T8     B Diana agent (chain) -> Pass priority  "Stupefy's targets gain little now: Xin Zhao 4 to 3 and Viktor 4 to 3 won't kill anything, and the Recruit is already at minimum 1. Passing keeps both ready runes open so I can Stupefy later in this turn during a combat, when the -1 Might matters more."
+T8 A| Herald of the Arcane (ability) resolves
+T8 A| A plays a Recruit token to Forbidding Waste
+T8     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields already held and units stay put. Passing keeps runes open for Stupefy and the hidden Wages of Pain to answer opponent attacks, and I'm 3 points from winning."
+T9     B Diana agent (main) -> Play Gust targeting A's Recruit token (100)  "Start clearing Forbidding Waste: Gust the Recruit tokens (1 Might, vanish on bounce), then Star-Crossed Viktor, leaving Diana to move in and conquer."
+T9 B| B plays Gust targeting A's Recruit token (100)
+T9     B Diana agent (chain) -> Pass priority  "My Gust on their Recruit token is already a clean removal. Star-Crossed would cost me one of my own units and Stupefy does nothing useful here, so I'll pass and let Gust resolve while keeping my Energy for later."
+T9     A Viktor agent (chain) -> Pass priority  "Gust on a 1 Might Recruit can't be saved by Stupefy (minimum 1 Might), and the Wages of Pain options don't help. Keep Stupefy for a close combat swing and pass."
+T9 B| Gust resolves
+T9 B| Gust returns Recruit token to hand
+T9     B Diana agent (main) -> Play Star-Crossed targeting B's Traveling Merchant (78) and A's Viktor, Leader (2)  "Bounce Viktor with cheap Merchant, then move Diana into the emptied Forbidding Waste to conquer it. Keeps Diana on the board and leaves Energy for Stupefy on their turn."
+T9 B| B plays Star-Crossed targeting B's Traveling Merchant (78) and A's Viktor, Leader (2)
+T9     B Diana agent (chain) -> Play Stupefy targeting B's Traveling Merchant (78)  "Merchant is bounced by Star-Crossed anyway, so the -1 Might costs nothing. Stupefy still draws a card for 1 Energy, and I keep 4 ready runes for Moonfall."
+T9 B| B plays Stupefy targeting B's Traveling Merchant (78) in response to Star-Crossed
+T9     A Viktor agent (chain) -> Play Stupefy targeting B's Diana, Lunari (43)  "Runes refresh on my turn, so spending 1 Energy now is nearly free. Stupefy on Diana (-1 Might) draws a card and avoids weakening my own Viktor or Xin Zhao while Star-Crossed is unclear."
+T9 B| A plays Stupefy targeting B's Diana, Lunari (43) in response to Stupefy
+T9     A Viktor agent (chain) -> Pass priority  "Stupefy on the opponent's Diana only shrinks a non-combat unit now. Passing keeps my Stupefy and runes for a later close fight, and avoids spending a card on a chain that doesn't threaten my units."
+T9 B| Stupefy resolves
+T9 B| Stupefy gives Diana, Lunari -1 Might
+T9 B| A draws 1
+T9     A Viktor agent (chain) -> Pass priority  "Pass. The remaining options only hit my own units or the opponent's Traveling Merchant, with no clear gain. I keep Stupefy and the facedown Wages of Pain for a later combat where they matter."
+T9 B| Stupefy resolves
+T9 B| Stupefy gives Traveling Merchant -1 Might
+T9 B| B draws 1
+T9     A Viktor agent (chain) -> Pass priority  "Star-Crossed's effect is unclear, and my Stupefy/Wages responses on my own units would only weaken them. I'll pass and let it resolve, keeping Wages of Pain facedown for a better target."
+T9 B| Star-Crossed resolves
+T9 B| Star-Crossed returns Traveling Merchant to hand
+T9 B| Star-Crossed returns Viktor, Leader to hand
+T9     B Diana agent (main) -> Play Traveling Merchant to your base  "Moving Diana (1 Might after Stupefy) into Xin Zhao's Rockfall Path or the facedown-guarded Forbidding Waste is too risky. Developing Traveling Merchant to base adds board presence and still leaves 2 ready runes for reactions on the opponent's turn."
+T9 B| B plays Traveling Merchant to base
+T9     B Diana agent (main) -> Move Diana, Lunari (43) to battlefield 1 (Forbidding Waste)  "Rockfall Path has Xin Zhao (4 Might), which would kill Diana (2 Might). Forbidding Waste only has a 1 Might Recruit token, so Diana can win that fight, survive, and conquer the battlefield for a point. The facedown card is a risk, but it's the best available line."
+T9 B| B moves Diana, Lunari to Forbidding Waste
+T9 B| combat showdown at Forbidding Waste; B has focus
+T9 B| B's Diana, Lunari triggers
+T9     A Viktor agent (chain) -> Play Wages of Pain from facedown at battlefield 1 (Forbidding Waste) targeting B's Diana, Lunari (43)  "Diana is already at 1 Might and would kill my 0-Might Recruit and survive to conquer Forbidding Waste. Hidden Wages of Pain at battlefield 1 deals 3 and kills Diana for free, which denies their point and the battlefield."
+T9 B| A plays Wages of Pain from facedown at battlefield 1 (Forbidding Waste) targeting B's Diana, Lunari (43) in response to Diana, Lunari
+T9     A Viktor agent (chain) -> Pass priority  "My Wages of Pain is already on the chain and resolves first, dealing 3 damage to Diana, which kills her. Stupefy adds nothing, so I'll pass and save the card."
+T9 B| Wages of Pain resolves
+T9 B| Wages of Pain deals 3 to Diana, Lunari
+T9 B| A plays a Gold token exhausted
+T9 B| Diana, Lunari dies
+T9     A Viktor agent (chain) -> Pass priority  "Diana already died to Wages of Pain. Her remaining trigger is harmless, and none of the Stupefy or Wages options improves my position. Passing keeps my runes and cards."
+T9 B| Diana, Lunari (trigger) resolves
+T9 B| B pays 1 Energy for Diana, Lunari
+T9 B| B predicts: keeps the top card
+T9 B| Diana, Lunari: B reveals Tideturner and leaves it on top
+T9     A Viktor agent (showdown) -> Pass focus  "Diana died, so no enemy units remain in the battlefield 1 showdown. Our Recruit holds it. Stupefy and Wages of Pain would only waste cards or hurt my own units."
+T9 B| combat at Forbidding Waste ends: A wins
+T10 A| A holds Rockfall Path: 6
+T10 A| A holds Forbidding Waste: 7
+T10     A Viktor agent (main) -> Play Viktor, Leader to your base (using Gold)  "Already hold both battlefields; Xin Zhao (4 Might) guards Rockfall Path so holding it through their turn scores the winning point. Viktor to base adds a defender, paying with Gold keeps runes free for Stupefy as a Reaction."
+T10 A| A plays Viktor, Leader to base
+T10     A Viktor agent (main) -> Play Cull the Weak (using Gold)  "Cull the Weak: sacrifice our 1-Might Recruit to kill their only unit, Traveling Merchant. This leaves them no units to contest either battlefield, so both holds should score at my next turn start for the win. Paying with Gold keeps runes ready for Stupefy."
+T10 A| A plays Cull the Weak (using Gold)
+T10     A Viktor agent (chain) -> Pass priority  "Pass. Cull the Weak resolves in my favor: I sacrifice the 1-Might Recruit token while the opponent loses its only unit, Traveling Merchant. Stupefy and Wages of Pain would only waste cards on my own units."
+T10 A| Cull the Weak resolves
+T10 A| Recruit token dies
+T10 A| Traveling Merchant dies
+T10 A| Forbidding Waste is uncontrolled
+T10     A Viktor agent (main) -> Use Herald of the Arcane  "Already at 7 with Rockfall Path held, so the next start-of-turn hold wins. Herald makes a 1 Might Recruit for 1 Energy, adding a body to defend Rockfall against the opponent's counterattack. Stupefy-as-Reaction is only a minor loss, and pointless targets are the alternatives."
+T10 A| A uses Herald of the Arcane
+T10     A Viktor agent (chain) -> Pass priority  "Wages of Pain would only hurt my own Xin Zhao, and the opponent has no units to target. Passing lets the Herald ability resolve. I'm up 7-1 and holding Rockfall Path, so I keep the card for a better target."
+T10 A| Herald of the Arcane (ability) resolves
+T10 A| A plays a Recruit token to base
+T10     A Viktor agent (main) -> Pass (end the Main Phase)  "Opponent has no units, so Rockfall Path stays mine with Xin Zhao defending. Wages of Pain on my own 4-Might unit is pointless, and moving Xin Zhao back gains nothing. Pass and keep the hidden card for later."
+T11     B Diana agent (main) -> Play Tideturner to your base  "Only useful play: puts a body on board. Can't reach Rockfall Path this turn, but passing gains nothing and I keep plenty of runes for later reactions."
+T11 B| B plays Tideturner to base
+T11 B| B's Tideturner triggers targeting no unit
+T11     A Viktor agent (chain) -> Pass priority  "Wages of Pain on my own Xin Zhao would be wasted damage on my own unit. Tideturner's trigger targets nothing, so pass and keep Wages for an enemy at a battlefield."
+T11 B| Tideturner (trigger) resolves
+T12 A| A holds Rockfall Path: 8
+T12 A| A wins 8-1
+  game 7, A agent: winner A 8-1 in 12 turns; 39 calls, 3.0 min in calls, tokens in 78 + cache read 65793 + cache write 71189, out 25617; est. $0.028; fallbacks {}; CLI turns 78 for 39 calls (multi-turn: T0 mulligan: 2 turns, $0.000; T2 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 showdown: 2 turns, $0.000; T4 showdown: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T5 chain: 2 turns, $0.000; T5 showdown: 2 turns, $0.001; T5 chain: 2 turns, $0.000; T5 chain: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 showdown: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 chain: 2 turns, $0.000; T6 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 chain: 2 turns, $0.001; T8 main: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 showdown: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 chain: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 chain: 2 turns, $0.000; T10 main: 2 turns, $0.001; T11 chain: 2 turns, $0.000)
+  game 7, B agent: winner A 8-1 in 12 turns; 20 calls, 1.8 min in calls, tokens in 40 + cache read 33200 + cache write 37308, out 16124; est. $0.016; fallbacks {}; CLI turns 40 for 20 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T3 main: 2 turns, $0.001; T4 showdown: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 showdown: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T8 chain: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T11 main: 2 turns, $0.001)
+Viktor (agent) vs Diana (agent): 2-0 in 8; 13.5 turns on average; plays on the other's turn 5 / 5; 0 bad answers; 0 crashes; 625.4s

@@ -46,3 +46,16 @@ was partly the heuristic (issue 3). Stopped by Jay and Claude to fix the floods 
   choices; the referee picks the best targets)"); the agent chooses the spell and when, the heuristic picks the targets from that spell's options. Test added. The
   agent can no longer pick Bellows' targets itself: that is the price, and it is small next to the heuristic choosing the whole turn.
 - Clean agent games so far: probe games 0-1 and batch 1's game 2: Viktor 3, Diana 0. Games 3, 4 and 5 get rerun with the fix.
+
+## 5 Dec: reruns of games 2-9 (Viktor-Diana) and the Ornn pairing (10 games)
+
+- **Issue 3 fixed in practice.** 0 fallbacks in all 36 agent calls' logs (18 games), 0 bad answers, 0 crashes, 0 "A is me" lines. Floods are all Bellows Breath (up to 5,754
+  options) and each is grouped to 3-29 lines and answered by the agent. Issue 4 goes away with it.
+- Viktor-Diana, 10 clean games: Viktor 8-2 (`viktor-diana-rerun-g2.txt`, `-g3-4`, `-g4-5`, `-g6-7`, `-g8-9` plus the two probe games). Between the bars: no verdict.
+  Diana's reactions per game ran 2 to 12 plays on Viktor's turn; her two wins were the games with the most.
+- Viktor-Ornn, 10 games: Viktor 6-4 (`viktor-ornn-g0-1.txt` to `-g8-9`). Ornn made about 1 play a game on Viktor's turn (3 in games 8-9): it plays as a gear deck that holds
+  objectives, so this pairing doesn't test reactive play.
+- Own-unit spells: all audited, all deliberate (Retreat, Flash, Ride the Wind, Star-Crossed, gear attaches, Shadow's Call on a token for the draw, Facebreaker's own-Recruit
+  second target). Weak spots, not bugs: Viktor's Veiled Temple picks give vague reasons ("effect's direction is unclear"); Ornn once re-equipped Sterak's Gage onto a unit
+  that already had Brutalizer; Diana's Stupefy on her own Vex (-1 Might for a draw).
+- `--games` is an exclusive end index (`g < N` in `play.mjs`); the 4 Dec handover command ran one game, not two.

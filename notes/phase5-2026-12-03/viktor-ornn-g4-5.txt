@@ -1,0 +1,597 @@
+
+=== game 4: A Viktor (agent) vs B Ornn (agent), A goes first ===
+T0     A Viktor agent (mulligan) -> Keep the rest  "Keep the hand: Trifarian Captain and Hunting Dog give early board presence and card advantage, and Stupefy is a cheap Reaction. Shadow's Call is a fine draw spell, so no need to mulligan."
+T0     B Ornn agent (mulligan) -> Keep the rest  "Keep the hand. Seal of Focus is a free-cost ramp piece for the gear plan, Brutalizer is a cheap gear play, and Sterak's Gage is a strong card worth keeping despite its cost. Charm is a playable interaction spell. Mulliganing would throw away the deck's core."
+T1     A Viktor agent (main) -> Play Trifarian Captain to your base  "Turn 1 with 2 energy: Trifarian Captain uses all mana, adds a body, and digs for a unit or gear card, which fits the go-wide plan better than a 1-energy Recruit."
+T1 A| A plays Trifarian Captain to base
+T1 A| A's Trifarian Captain triggers
+T1 A| Trifarian Captain (trigger) resolves
+T1 A| Trifarian Captain: A looks at the top 4
+T1 A| A recycles 4
+T2     B Ornn agent (main) -> Play Seal of Focus to your base (using Fire Below the Mountain)  "Seal of Focus via Fire Below the Mountain ramps Calm Power for gear next turn while preserving runes for other plays this turn."
+T2 B| B plays Seal of Focus
+T2     B Ornn agent (main) -> Play Brutalizer to your base  "No units yet, so Sterak's Gage has nothing to attach to; Brutalizer is a cheap gear that develops my board using 2 runes and keeps tempo for later equips."
+T2 B| B plays Brutalizer
+T2     B Ornn agent (main) -> Pass (end the Main Phase)  "Charming their 1-Might Captain to an empty battlefield only hands them a unit there and wastes my single ready rune. I have no unit to attack with, and Sterak's Gage is unaffordable this turn, so I pass and keep the rune for a possible Reaction."
+T3     A Viktor agent (main) -> Play Hunting Dog to your base  "Develop a 3 Might body with 3 of my 4 energy, keeping 1 for Herald's recruit. Next I can send the Captain to Treasure Hoard, which is empty, to conquer for a point."
+T3 A| A plays Hunting Dog to base
+T3     A Viktor agent (main) -> Move Trifarian Captain (36) to battlefield 0 (Treasure Hoard)  "Opponent has no units, so the ready Trifarian Captain can move to Treasure Hoard and conquer it uncontested for a point."
+T3 A| A moves Trifarian Captain to Treasure Hoard
+T3 A| showdown at Treasure Hoard; A has focus
+T3     A Viktor agent (showdown) -> Pass focus  "Opponent has no units to fight at Treasure Hoard, so the showdown is uncontested and Stupefy would be wasted. Pass and keep it as a cheap Reaction for a later close combat."
+T3 A| A conquers Treasure Hoard: 1
+T3 A| the showdown at Treasure Hoard closes
+T3 A| A's Treasure Hoard triggers
+T3     A Viktor agent (chain) -> Pass priority  "Stupefy has no useful target here: the Captain is already at 1 Might, and the Dog's -1 matters only in a combat I'm not starting. I'll keep Stupefy for the opponent's turn and pass."
+T3 A| Treasure Hoard (trigger) resolves
+T3 A| A pays 1 Energy for Treasure Hoard
+T3 A| A plays a Gold token exhausted
+T3     A Viktor agent (main) -> Hide Hidden Blade at battlefield 0 (Treasure Hoard)  "Hide Hidden Blade at Treasure Hoard, my controlled battlefield. It sets up a free reaction kill later, and I have no other spare use for the mana this turn."
+T3 A| A hides a card at Treasure Hoard
+T4     B Ornn agent (main) -> Play Pit Crew to your base  "Play Pit Crew now (3 energy), then Brutalizer with the remaining 2 runes to ready it. Pit Crew can then attack Treasure Hoard, where the opponent's exhausted 1-Might Captain is the only defender, to contest the battlefield."
+T4 B| B plays Pit Crew to base
+T4     B Ornn agent (main) -> Play Brutalizer to your base  "Playing Brutalizer readies Pit Crew (gear trigger). Then Pit Crew (3 Might) can attack Treasure Hoard, where the exhausted 1-Might Captain can't stop it, to conquer for a point. Risk: the facedown card there."
+T4 B| B plays Brutalizer
+T4 B| B's Pit Crew triggers
+T4     A Viktor agent (chain) -> Pass priority  "Hidden Blade would kill my own Trifarian Captain and the opponent draws 2. Passing lets Pit Crew's trigger resolve without giving them value."
+T4 B| Pit Crew (trigger) resolves
+T4     B Ornn agent (main) -> Use Brutalizer targeting B's Pit Crew (64) (using Seal of Focus)  "Equip Brutalizer to Pit Crew using Seal of Focus (no rune cost) to boost its Might before attacking Treasure Hoard, where the enemy has only a 1-Might exhausted Captain."
+T4 B| B uses Brutalizer targeting B's Pit Crew (64) (using Seal of Focus)
+T4     A Viktor agent (chain) -> Pass priority  "Hidden Blade on my own Trifarian Captain would kill my unit and give the opponent 2 cards. Passing lets the Brutalizer ability resolve without losing anything."
+T4 B| Brutalizer (ability) resolves
+T4 B| Brutalizer is attached to Pit Crew
+T4     B Ornn agent (main) -> Move Pit Crew (64) to battlefield 0 (Treasure Hoard)  "Pit Crew at 6 Might attacks Treasure Hoard, where the only defender is a 1-Might Captain. That should win the combat, kill it, and conquer the battlefield for a point. The opponent has no ready runes, so the hidden card is the only risk."
+T4 B| B moves Pit Crew to Treasure Hoard
+T4 B| combat showdown at Treasure Hoard; B has focus
+T4     A Viktor agent (showdown) -> Play Hidden Blade from facedown at battlefield 0 (Treasure Hoard) targeting B's Pit Crew (64)  "Hidden Blade kills the 6 Might Pit Crew outright, removing the main attacker. The opponent draws 2, but that's worth it versus losing my Captain or taking the fight."
+T4 B| A plays Hidden Blade from facedown at battlefield 0 (Treasure Hoard) targeting B's Pit Crew (64)
+T4 B| Hidden Blade resolves
+T4 B| Pit Crew dies
+T4 B| Hidden Blade: B draws 2
+T4 B| Brutalizer is recalled
+T4 B| combat at Treasure Hoard ends: A wins
+T5 A| A holds Treasure Hoard: 2
+T5     A Viktor agent (main) -> Move Hunting Dog (18) to battlefield 1 (Veiled Temple)  "Veiled Temple is empty and uncontested, so moving the ready 3 Might Hunting Dog there conquers it for a point now. Later I can still spend spare Energy on Herald or other plays."
+T5 A| A moves Hunting Dog to Veiled Temple
+T5 A| showdown at Veiled Temple; A has focus
+T5     A Viktor agent (showdown) -> Pass focus  "No enemy units at Veiled Temple, so the showdown needs no spells. Passing focus keeps my runes and cards for later turns and lets me conquer the empty battlefield."
+T5 A| A conquers Veiled Temple: 3
+T5 A| the showdown at Veiled Temple closes
+T5 A| A's Veiled Temple triggers targeting A's Gold (92)
+T5     A Viktor agent (chain) -> Pass priority  "No combat is pending and the Veiled Temple trigger is harmless. Stupefy is better saved as a combat swing, and passing keeps energy for Hunting Dog."
+T5 A| Veiled Temple (trigger) resolves
+T5     A Viktor agent (main) -> Play Hunting Dog to your base  "Opponent has no units and I already hold both battlefields, so add a body to base for flexible next-turn moves and keep 2 energy for Stupefy or Herald."
+T5 A| A plays Hunting Dog to base
+T5     A Viktor agent (main) -> Use Herald of the Arcane  "Both battlefields are already ours and the opponent has no units, so there's nothing to attack. Spend 1 spare Energy on Herald's Recruit and keep the other ready rune for Stupefy as a Reaction on their turn."
+T5 A| A uses Herald of the Arcane
+T5     A Viktor agent (chain) -> Pass priority  "Stupefy has no useful target now: the opponent has no units, and my units aren't in a fight. Pass and keep the rune for a later Reaction or the Recruit ability."
+T5 A| Herald of the Arcane (ability) resolves
+T5 A| A plays a Recruit token to Treasure Hoard
+T5     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields are already mine and the opponent has no units, so nothing needs spending. Passing keeps my ready rune open for Stupefy as a Reaction on their turn, and I still score the hold at the start of my next turn."
+T6     B Ornn agent (main) -> Play Ornn, Blacksmith to your base  "Ornn digs for gear on play and is my strongest engine; playing him without Seal of Focus keeps the Seal for gear next turn."
+T6 B| B plays Ornn, Blacksmith to base
+T6 B| B's Ornn, Blacksmith triggers
+T6     A Viktor agent (chain) -> Pass priority  "Stupefy on Ornn's trigger adds little; keep the ready rune for a later combat swing or a better Reaction."
+T6 B| Ornn, Blacksmith (trigger) resolves
+T6 B| Ornn, Blacksmith: B looks at the top 4
+T6 B| B reveals Poro Snax and draws it
+T6 B| B recycles 3
+T6     B Ornn agent (main) -> Play Patched Porobot to your base  "Porobot is a 2-Might body that draws a card, since I already control 3 other gear. It costs 2 energy, which uses my ready runes efficiently."
+T6 B| B plays Patched Porobot to base
+T6 B| B's Patched Porobot triggers
+T6     A Viktor agent (chain) -> Pass priority  "Stupefy can't kill anything here (Ornn has 5 Might), and I'd rather save it for a close combat swing. Passing lets the Porobot trigger resolve without spending a card."
+T6 B| Patched Porobot (trigger) resolves
+T6 B| B draws 1
+T6     B Ornn agent (main) -> Use Brutalizer targeting B's Ornn, Blacksmith (43)  "Develop gear each turn per the playbook; equip Brutalizer on the 5-Might Ornn to build a big threat, paying with the default source rather than spending Seal or the legend's ability."
+T6 B| B uses Brutalizer targeting B's Ornn, Blacksmith (43)
+T6     A Viktor agent (chain) -> Pass priority  "Opponent's Brutalizer ability on their own Ornn at base has no combat yet. Save Stupefy for a close fight; passing keeps my runes and card flexible."
+T6 B| Brutalizer (ability) resolves
+T6 B| Brutalizer is attached to Ornn, Blacksmith
+T6     B Ornn agent (main) -> Pass (end the Main Phase)  "Ornn already carries Brutalizer and my runes are all tapped, so moving gear only costs tempo. Ending the turn keeps the board as is."
+T7 A| A holds Treasure Hoard: 4
+T7 A| A holds Veiled Temple: 5
+T7     A Viktor agent (main) -> Play Viktor, Leader to your base  "Develop Viktor to base, safer than the battlefield against Ornn. Keeps Gold and spare runes for Stupefy as a Reaction."
+T7 A| A plays Viktor, Leader to base
+T7     A Viktor agent (main) -> Use Herald of the Arcane  "Opponent has 0 ready runes, so no reactions this turn. Both battlefields are already scored and held. Use Herald for a free-body Recruit with one Energy, keeping the other ready rune for Stupefy on their turn to swing any combat."
+T7 A| A uses Herald of the Arcane
+T7     A Viktor agent (chain) -> Pass priority  "Herald ability has no threat to answer. Stupefy here only trims a Might value with no combat pending, so I keep my 1 ready rune for later."
+T7 A| Herald of the Arcane (ability) resolves
+T7 A| A plays a Recruit token to Treasure Hoard
+T7     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields already scored and held. Passing keeps my one ready rune open for a Stupefy reaction on the opponent's turn, and avoids exposing units to Ornn's 6 Might."
+T8     B Ornn agent (main) -> Move Ornn, Blacksmith (43) to battlefield 0 (Treasure Hoard)  "Ornn (6 Might) attacks Treasure Hoard; its defenders total only 2 Might, so Ornn survives and conquers for a point. Porobot stays home since Veiled Temple's Hunting Dog would kill it."
+T8 B| B moves Ornn, Blacksmith to Treasure Hoard
+T8 B| combat showdown at Treasure Hoard; B has focus
+T8     B Ornn agent (showdown) -> Pass focus  "Ornn with Brutalizer (6 Might) outclasses the defenders' total 3 Might, so the attack wins without spending runes. Passing keeps my 7 runes free for the main phase, such as Poro Snax or Charm."
+T8     A Viktor agent (showdown) -> Play Stupefy targeting B's Ornn, Blacksmith (43)  "Ornn's 6 Might kills all three of my defenders regardless, and I can't kill it. Stupefy on Ornn costs only my spare ready rune and draws a card, so it's free value."
+T8 B| A plays Stupefy targeting B's Ornn, Blacksmith (43)
+T8     B Ornn agent (chain) -> Play Sterak's Gage to your base  "Play Sterak's Gage in response; its Quick-Draw attaches to Ornn for a Might boost that can save him from Stupefy and win the Treasure Hoard combat. Paying from runes alone keeps Fire Below the Mountain and Seal of Focus free for later."
+T8 B| B plays Sterak's Gage
+T8     B Ornn agent (trigger-target) -> Sterak's Gage targeting B's Ornn, Blacksmith (43)  "Ornn is the unit in the open combat at Treasure Hoard, so the Gage's Might bonus goes where it matters most for the attack."
+T8 B| B's Sterak's Gage triggers targeting B's Ornn, Blacksmith (43)
+T8 B| Sterak's Gage (trigger) resolves
+T8 B| Sterak's Gage is attached to Ornn, Blacksmith
+T8 B| Stupefy resolves
+T8 B| Stupefy gives Ornn, Blacksmith -1 Might
+T8 B| A draws 1
+T8 B| combat at Treasure Hoard: B 8 Might against A 3
+T8 B| Trifarian Captain dies
+T8 B| Recruit token dies
+T8 B| Recruit token dies
+T8 B| B conquers Treasure Hoard: 1
+T8 B| combat at Treasure Hoard ends: B wins
+T8 B| A's Viktor, Leader triggers
+T8 B| B's Treasure Hoard triggers
+T8 B| Treasure Hoard (trigger) resolves
+T8 B| B pays 1 Energy for Treasure Hoard
+T8 B| B plays a Gold token exhausted
+T8 B| Viktor, Leader (trigger) resolves
+T8 B| A plays a Recruit token to base
+T8     B Ornn agent (main) -> Play Poro Snax to your base (using Fire Below the Mountain)  "Develop gear and draw a card. Poro Snax paid via Fire Below the Mountain keeps Seal of Focus free for another gear play. Ornn is exhausted, so no attack this turn."
+T8 B| B plays Poro Snax
+T8 B| B's Poro Snax triggers
+T8 B| Poro Snax (trigger) resolves
+T8 B| B draws 1
+T8     B Ornn agent (main) -> Use Brutalizer targeting B's Patched Porobot (63) (using Seal of Focus)  "No runes left, so use the free Seal of Focus to equip the second Brutalizer on Patched Porobot. That builds a bigger body to threaten Veiled Temple later, and Porobot should not attack into the 3-Might Hunting Dog now."
+T8 B| B uses Brutalizer targeting B's Patched Porobot (63) (using Seal of Focus)
+T8 B| Brutalizer (ability) resolves
+T8 B| Brutalizer is attached to Patched Porobot
+T8     B Ornn agent (main) -> Move Patched Porobot (63) to battlefield 1 (Veiled Temple)  "Porobot (5 Might) attacks Veiled Temple, where the only defender is Hunting Dog (3 Might). It kills the dog, survives, and conquers for a point. The opponent has no ready runes to respond."
+T8 B| B moves Patched Porobot to Veiled Temple
+T8 B| combat showdown at Veiled Temple; B has focus
+T8 B| combat at Veiled Temple: B 5 Might against A 3
+T8 B| Hunting Dog dies
+T8 B| B conquers Veiled Temple: 2
+T8 B| combat at Veiled Temple ends: B wins
+T8 B| A's Hunting Dog triggers
+T8 B| A's Viktor, Leader triggers
+T8     B Ornn agent (trigger-target) -> Veiled Temple targeting B's Poro Snax (67)  "Poro Snax is the least costly to lose: if it's a kill effect, I can sacrifice it in response to draw a card. Avoids losing Brutalizer/Gage stats or the Seal's resource."
+T8 B| B's Veiled Temple triggers targeting B's Poro Snax (67)
+T8 B| Veiled Temple (trigger) resolves
+T8 B| Viktor, Leader (trigger) resolves
+T8 B| A plays a Recruit token to base
+T8 B| Hunting Dog (trigger) resolves
+T8 B| A plays a Bird token to base
+T9     A Viktor agent (main) -> Move Viktor, Leader (2) to battlefield 1 (Veiled Temple)  "Viktor (4 Might) alone attacks Veiled Temple. Porobot has 3 Might, so it dies and Viktor survives. The opponent has no ready runes to respond, so this conquers the battlefield for a point at no unit loss."
+T9 A| A moves Viktor, Leader to Veiled Temple
+T9 A| combat showdown at Veiled Temple; A has focus
+T9     A Viktor agent (showdown) -> Pass focus  "Viktor (4 Might) already beats Patched Porobot (3 Might) and survives 3 damage. Opponent has 0 ready runes, so they can't respond. No spell needed; save resources and conquer."
+T9 A| combat at Veiled Temple: A 4 Might against B 3
+T9 A| Patched Porobot dies
+T9 A| A conquers Veiled Temple: 6
+T9 A| combat at Veiled Temple ends: A wins
+T9 A| Brutalizer is recalled
+T9 A| A's Veiled Temple triggers targeting A's Gold (92)
+T9 A| Veiled Temple (trigger) resolves
+T9     A Viktor agent (main) -> Play Xin Zhao, Vigilant to battlefield 1 (Veiled Temple)  "Xin Zhao enters ready (4 others in base) at Veiled Temple, a 4 Might guard to hold my point. Herald's Recruit can follow with spare energy."
+T9 A| A plays Xin Zhao, Vigilant to Veiled Temple
+T9     A Viktor agent (main) -> Move Recruit token (117) to battlefield 0 (Treasure Hoard)  "Send a cheap 1-Might Recruit to Treasure Hoard to test for an unblocked conquer (Ornn is exhausted). If Ornn defends, I only lose a token, and Viktor doesn't trigger off a Recruit death."
+T9 A| A moves Recruit token to Treasure Hoard
+T9 A| combat showdown at Treasure Hoard; A has focus
+T9     A Viktor agent (showdown) -> Pass focus  "Opponent has 0 ready runes, so no response is possible. Bellows Breath can't kill Ornn (9 Might) and would only waste resources. Passing keeps my options open."
+T9 A| combat at Treasure Hoard: A 1 Might against B 9
+T9 A| Recruit token dies
+T9 A| combat at Treasure Hoard ends: B wins
+T9     A Viktor agent (main) -> Use Herald of the Arcane  "Already hold Veiled Temple for a hold point next turn. Ornn (9 Might) makes Treasure Hoard a bad attack. Herald makes a free-body Recruit with spare energy, and my remaining cards are mostly sorcery-speed or costly."
+T9 A| A uses Herald of the Arcane
+T9 A| Herald of the Arcane (ability) resolves
+T9 A| A plays a Recruit token to Veiled Temple
+T9     A Viktor agent (main) -> Play Cull the Weak  "Cull the Weak kills the opponent's only unit, Ornn, since they have no other units. Opponent has 0 ready runes, so they can't respond. That clears Treasure Hoard so Hunting Dog can move in unopposed and conquer it for the 7th point. I'd kill my own Recruit token to pay the cost."
+T9 A| A plays Cull the Weak
+T9 A| Cull the Weak resolves
+T9 A| Recruit token dies
+T9 A| Ornn, Blacksmith dies
+T9 A| Brutalizer is recalled
+T9 A| Sterak's Gage is recalled
+T9 A| Treasure Hoard is uncontrolled
+T9     A Viktor agent (main) -> Move Hunting Dog (19) to battlefield 0 (Treasure Hoard)  "Opponent has no units on board or at base, so Hunting Dog moving to the uncontested Treasure Hoard conquers it for a point (6 to 7), and holding Veiled Temple next turn could reach 8."
+T9 A| A moves Hunting Dog to Treasure Hoard
+T9 A| showdown at Treasure Hoard; A has focus
+T9     A Viktor agent (showdown) -> Pass focus  "Every Bellows Breath option damages my own units, and the opponent has no units at Treasure Hoard to contest it. Passing focus keeps my Hunting Dog there."
+T9 A| A conquers Treasure Hoard: 7
+T9 A| the showdown at Treasure Hoard closes
+T9 A| A's Treasure Hoard triggers
+T9 A| Treasure Hoard (trigger) resolves
+T9 A| A pays 1 Energy for Treasure Hoard
+T9 A| A plays a Gold token exhausted
+T9     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields are already mine and scored this turn; opponent has no units. Units they play now enter exhausted, so they can't attack next turn. Passing keeps the Bird at base and holds both battlefields for a likely win at my next turn start."
+T10     B Ornn agent (main) -> Play Charm targeting A's Hunting Dog (19) to base (using Gold)  "Opponent wins at their next start-of-turn hold if they keep Treasure Hoard. Charm Hunting Dog off Treasure Hoard (paying with Gold to save runes), then Sprite Fountain makes a ready 3-Might token to move in and conquer the empty Hoard."
+T10 B| B plays Charm targeting A's Hunting Dog (19) to base (using Gold)
+T10     B Ornn agent (chain) -> Pass priority  "Cloth Armor's Quick-Draw needs a unit to attach to, and I have none. The opponent has no ready runes to answer Charm, so passing lets it resolve."
+T10 B| Charm resolves
+T10 B| Charm moves Hunting Dog to base
+T10 B| Treasure Hoard is uncontrolled
+T10     B Ornn agent (main) -> Play Sprite Fountain to your base (using Fire Below the Mountain)  "Opponent holds Veiled Temple and reaches 8 at their turn start; I can't conquer it this turn. Best remaining play is developing a ready 3-Might Sprite at base via Fire Below the Mountain for resources."
+T10 B| B plays Sprite Fountain
+T10 B| B's Sprite Fountain triggers
+T10     B Ornn agent (chain) -> Pass priority  "Cloth Armor's Quick-Draw attaches only to a unit I control, and I have no units, so playing it now wastes it. Pass and let Sprite Fountain resolve."
+T10 B| Sprite Fountain (trigger) resolves
+T10 B| B plays a Sprite token to base ready
+T10     B Ornn agent (main) -> Play Charm targeting A's Viktor, Leader (2) to base (using Seal of Focus)  "Opponent wins at their next turn start by holding Veiled Temple, so I must take it now. Charm moves Viktor out, paid with Seal of Focus to save a rune. Then I can gear the Sprite and attack Veiled Temple against the remaining Xin Zhao and Recruit. The opponent has no ready runes, so they cannot respond."
+T10 B| B plays Charm targeting A's Viktor, Leader (2) to base (using Seal of Focus)
+T10     B Ornn agent (chain) -> Pass priority  "Charm bouncing Viktor is already good. Cloth Armor adds nothing to the chain, and I'd rather save energy for Scuttle Crab and keep the gear for a later combat trick."
+T10 B| Charm resolves
+T10 B| Charm moves Viktor, Leader to base
+T10     B Ornn agent (main) -> Move Sprite token (135) to battlefield 0 (Treasure Hoard)  "Treasure Hoard is empty and uncontrolled, so the ready 3-Might Sprite conquers it for a point (3-7). Opponent is one point from winning, so I take the free point now and keep my runes for more plays afterward."
+T10 B| B moves Sprite token to Treasure Hoard
+T10 B| showdown at Treasure Hoard; B has focus
+T10     B Ornn agent (showdown) -> Play Cloth Armor to your base  "Opponent has no units at Treasure Hoard, so my Sprite conquers anyway. Cloth Armor as Quick-Draw uses mana I'd otherwise spend and follows the gear-every-turn plan, and can attach to the Sprite."
+T10 B| B plays Cloth Armor
+T10 B| B's Cloth Armor triggers targeting B's Sprite token (135)
+T10 B| Cloth Armor (trigger) resolves
+T10 B| Cloth Armor is attached to Sprite token
+T10 B| B conquers Treasure Hoard: 3
+T10 B| the showdown at Treasure Hoard closes
+T10 B| B's Treasure Hoard triggers
+T10 B| Treasure Hoard (trigger) resolves
+T10 B| B pays 1 Energy for Treasure Hoard
+T10 B| B plays a Gold token exhausted
+T10     B Ornn agent (main) -> Play Poro Snax to your base  "Opponent holds Veiled Temple and will score the 8th point at the start of their turn; my only unit is exhausted and I have no base units, so I cannot conquer it this turn. Playing Poro Snax at least draws a card in case something helps."
+T10 B| B plays Poro Snax
+T10 B| B's Poro Snax triggers
+T10 B| Poro Snax (trigger) resolves
+T10 B| B draws 1
+T10     B Ornn agent (main) -> Use Brutalizer targeting B's Sprite token (135)  "Equip Brutalizer on Sprite to add Might so the lone unit can better hold Treasure Hoard against Xin Zhao; keep Sterak's Gage in hand as a Quick-Draw reaction for the opponent's turn."
+T10 B| B uses Brutalizer targeting B's Sprite token (135)
+T10 B| Brutalizer (ability) resolves
+T10 B| Brutalizer is attached to Sprite token
+T10     B Ornn agent (main) -> Use Sterak's Gage targeting B's Sprite token (135)  "Brutalizer is already on the Sprite, so re-equipping adds nothing. Playing Sterak's Gage now stacks more Might onto the Sprite, which holds Treasure Hoard. Passing leaves no ready runes for a Reaction anyway."
+T10 B| B uses Sterak's Gage targeting B's Sprite token (135)
+T10 B| Sterak's Gage (ability) resolves
+T10 B| Sterak's Gage is attached to Sprite token
+T10     B Ornn agent (main) -> Pass (end the Main Phase)  "All my runes are already spent (0 ready), so re-using Brutalizer on the Sprite it's already attached to adds nothing. Ending the turn keeps the Sprite holding Treasure Hoard."
+T11 A| A holds Veiled Temple: 8
+T11 A| A wins 8-3
+  game 4, A agent: winner A 8-3 in 11 turns; 35 calls, 3.0 min in calls, tokens in 70 + cache read 59045 + cache write 71407, out 26598; est. $0.028; fallbacks {}; CLI turns 70 for 35 calls (multi-turn: T0 mulligan: 2 turns, $0.000; T1 main: 2 turns, $0.000; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 showdown: 2 turns, $0.000; T3 chain: 2 turns, $0.001; T3 main: 2 turns, $0.001; T4 chain: 2 turns, $0.000; T4 chain: 2 turns, $0.000; T4 showdown: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 showdown: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 chain: 2 turns, $0.000; T5 main: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T6 chain: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 main: 2 turns, $0.001; T8 showdown: 2 turns, $0.002; T9 main: 2 turns, $0.002; T9 showdown: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 showdown: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.002; T9 main: 2 turns, $0.001; T9 showdown: 2 turns, $0.001; T9 main: 2 turns, $0.001)
+    flood: T7 main: 169 distinct of 169; by card {"Bellows Breath":144,"Stupefy":6,"Viktor, Leader":6}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 27
+    flood: T7 main: 239 distinct of 239; by card {"Bellows Breath":220,"Stupefy":7,"Shadow's Call":5}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 15
+    flood: T9 main: 1016 distinct of 1016; by card {"Bellows Breath":994,"Shadow's Call":4,"Xin Zhao, Vigilant":2}; e.g. Play Shadow's Call targeting A's Viktor, Leader (2); grouped to 24
+    flood: T9 showdown: 479 distinct of 479; by card {"Bellows Breath":476,"Pass focus":1,"Imperial Decree":1}; e.g. Play Bellows Breath targeting A's Hunting Dog (19) (using Gold); grouped to 5
+    flood: T9 main: 390 distinct of 390; by card {"Bellows Breath":368,"Shadow's Call":4,"Xin Zhao, Vigilant":4}; e.g. Play Shadow's Call targeting A's Viktor, Leader (2); grouped to 24
+    flood: T9 main: 494 distinct of 494; by card {"Bellows Breath":476,"Shadow's Call":5,"Hunting Dog (19)":2}; e.g. Play Shadow's Call targeting A's Viktor, Leader (2); grouped to 20
+    flood: T9 showdown: 365 distinct of 365; by card {"Bellows Breath":364,"Pass focus":1}; e.g. Play Bellows Breath targeting A's Hunting Dog (19) (using Gold); grouped to 3
+    flood: T9 main: 280 distinct of 280; by card {"Bellows Breath":264,"Shadow's Call":5,"Hunting Dog (19)":2}; e.g. Play Shadow's Call targeting A's Viktor, Leader (2); grouped to 18
+    flood: T9 main: 496 distinct of 496; by card {"Bellows Breath":480,"Shadow's Call":6,"Hunting Dog (19)":2}; e.g. Play Shadow's Call targeting A's Viktor, Leader (2); grouped to 18
+  game 4, B agent: winner A 8-3 in 11 turns; 32 calls, 3.6 min in calls, tokens in 68 + cache read 54519 + cache write 67088, out 35430; est. $0.032; fallbacks {}; CLI turns 65 for 32 calls (multi-turn: T0 mulligan: 2 turns, $0.000; T2 main: 2 turns, $0.001; T2 main: 2 turns, $0.001; T2 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.002; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 3 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T8 main: 2 turns, $0.002; T8 showdown: 2 turns, $0.001; T8 chain: 2 turns, $0.001; T8 trigger-target: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 trigger-target: 2 turns, $0.001; T10 main: 2 turns, $0.002; T10 chain: 2 turns, $0.001; T10 main: 2 turns, $0.002; T10 chain: 2 turns, $0.001; T10 main: 2 turns, $0.002; T10 chain: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 showdown: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001)
+
+=== game 5: A Viktor (agent) vs B Ornn (agent), B goes first ===
+T0     B Ornn agent (mulligan) -> Keep the rest  "Keep the hand: Seal of Focus ramps for gear, and the curve (2-drop Porobot, 3-drop Pit Crew, Brutalizer) works with the deck's plan. Redrawing would risk losing that."
+T0     A Viktor agent (mulligan) -> Set aside Cull the Weak  "Set aside one Cull the Weak. Both copies are weak with no units on board, and it is a dead card early. Keeps Trifarian Captain as the turn-2 play and Xin Zhao for later, and the redraw may find a cheap unit."
+T0     A Viktor agent (mulligan) -> Set aside Cull the Weak  "Hand has no early plays and two Cull the Weak need units to be useful. Swapping one Cull for a fresh draw gives a better chance at cheap bodies for the go-wide plan, while keeping Captain and Xin Zhao."
+T1     B Ornn agent (main) -> Play Seal of Focus to your base (using Fire Below the Mountain)  "Play Seal of Focus using Fire Below the Mountain to pay its power cost, conserving my runes. The Seal then ramps resources for gear next turn, per the playbook."
+T1 B| B plays Seal of Focus
+T1     B Ornn agent (main) -> Play Brutalizer to your base  "Playbook says develop gear every turn; Brutalizer adds to gear count for Porobot's draw and Ornn. Porobot would enter exhausted anyway, so turn 2 can add a unit."
+T1 B| B plays Brutalizer
+T2     A Viktor agent (main) -> Play Trifarian Captain to your base  "Trifarian Captain uses 2 of my 3 runes and draws a card on entry, adding a body and card advantage. Xin Zhao needs Order Power I likely lack, and Herald's recruit is weaker than a card-drawing unit."
+T2 A| A plays Trifarian Captain to base
+T2 A| A's Trifarian Captain triggers
+T2 A| Trifarian Captain (trigger) resolves
+T2 A| Trifarian Captain: A looks at the top 4
+T2 A| A reveals Hunting Dog and draws it
+T2 A| A recycles 3
+T2     A Viktor agent (main) -> Use Herald of the Arcane  "Only 1 ready rune, so I can't cast anything meaningful. Herald's ability makes a free-body Recruit for 1 Energy, which fits the go-wide plan. Bellows Breath would just kill my own Captain."
+T2 A| A uses Herald of the Arcane
+T2 A| Herald of the Arcane (ability) resolves
+T2 A| A plays a Recruit token to base
+T3     B Ornn agent (main) -> Play Clockwork Keeper to your base paying the additional cost (using Seal of Focus)  "Clockwork Keeper paid with Seal of Focus draws a card and leaves 2 runes free for Patched Porobot next. Pit Crew would use 3 of 4 runes with no gear to ready it."
+T3 B| B plays Clockwork Keeper to base
+T3 B| B's Clockwork Keeper triggers
+T3 B| Clockwork Keeper (trigger) resolves
+T3 B| B draws 1
+T3     B Ornn agent (main) -> Play Sprite Fountain to your base  "Sprite Fountain gives an immediate ready 3-Might token for the defense, and it's gear that builds toward Pit Crew and Porobot. Option 4 spends Fire Below the Mountain for the same card, so I'm keeping it for later."
+T3 B| B plays Sprite Fountain
+T3 B| B's Sprite Fountain triggers
+T3 B| Sprite Fountain (trigger) resolves
+T3 B| B plays a Sprite token to base ready
+T3     B Ornn agent (main) -> Move Sprite token (95) to battlefield 1 (Ornn's Forge)  "Opponent's units are both exhausted at base, so the ready 3-Might Sprite token can move to the empty Ornn's Forge and conquer it for a point. Brutalizer equips look unaffordable with runes already spent. Ornn's Forge also suits the gear plan."
+T3 B| B moves Sprite token to Ornn's Forge
+T3 B| showdown at Ornn's Forge; B has focus
+T3 B| B conquers Ornn's Forge: 1
+T3 B| the showdown at Ornn's Forge closes
+T3     B Ornn agent (main) -> Use Brutalizer targeting B's Sprite token (95)  "Equip Brutalizer on the 3-Might Sprite holding Ornn's Forge for a stronger defender, without spending the Fire Below the Mountain resource (option 5)."
+T3 B| B uses Brutalizer targeting B's Sprite token (95)
+T3 B| Brutalizer (ability) resolves
+T3 B| Brutalizer is attached to Sprite token
+T4     A Viktor agent (main) -> Move Recruit token (90) to battlefield 0 (Treasure Hoard)  "Recruit moves to empty Treasure Hoard and conquers it for a free point now, with no combat. Developing Hunting Dog can wait for a later action."
+T4 A| A moves Recruit token to Treasure Hoard
+T4 A| showdown at Treasure Hoard; A has focus
+T4     A Viktor agent (showdown) -> Pass focus  "Treasure Hoard has no enemy units, so the showdown is uncontested. The opponent has no ready runes to respond. Bellows Breath would only waste cards, so pass focus and conquer."
+T4 A| A conquers Treasure Hoard: 1
+T4 A| the showdown at Treasure Hoard closes
+T4 A| A's Treasure Hoard triggers
+T4 A| Treasure Hoard (trigger) resolves
+T4 A| A pays 1 Energy for Treasure Hoard
+T4 A| A plays a Gold token exhausted
+T4     A Viktor agent (main) -> Play Hunting Dog to your base  "Develop a body at base with Hunting Dog; it leaves a Bird with Deflect if it dies, and the opponent has no ready runes to respond."
+T4 A| A plays Hunting Dog to base
+T4     A Viktor agent (main) -> Use Herald of the Arcane  "Spare Energy makes a free 1 Might Recruit via Herald; adds a body to go wide and keeps Treasure Hoard covered without spending cards."
+T4 A| A uses Herald of the Arcane
+T4 A| Herald of the Arcane (ability) resolves
+T4 A| A plays a Recruit token to Treasure Hoard
+T4     A Viktor agent (main) -> Hide Facebreaker at battlefield 0 (Treasure Hoard)  "Attacking Ornn's Forge with a 1 Might Captain into a 4 Might Sprite just loses it. Hiding Facebreaker at my held Treasure Hoard uses a spare rune and sets up a free later Reaction."
+T4 A| A hides a card at Treasure Hoard
+T4     A Viktor agent (main) -> Pass (end the Main Phase)  "Moving the 1 Might Captain into Ornn's Forge would just feed it to the 4 Might Sprite (with Brutalizer). Holding the Hoard and passing keeps my units safe."
+T5 B| Sprite Fountain dies
+T5 B| Sprite token (Temporary) dies
+T5 B| Brutalizer is recalled
+T5 B| Ornn's Forge is uncontrolled
+T5 B| B's Sprite Fountain triggers
+T5 B| Sprite Fountain (trigger) resolves
+T5 B| B plays a Sprite token to base ready
+T5     B Ornn agent (main) -> Move Clockwork Keeper (52) to battlefield 1 (Ornn's Forge)  "Ornn's Forge is empty and uncontrolled, so moving Clockwork Keeper there conquers it for a point with no combat. Sprite token stays home to guard base."
+T5 B| B moves Clockwork Keeper to Ornn's Forge
+T5 B| showdown at Ornn's Forge; B has focus
+T5 B| B conquers Ornn's Forge: 2
+T5 B| the showdown at Ornn's Forge closes
+T5     B Ornn agent (main) -> Play Pit Crew to battlefield 1 (Ornn's Forge)  "Pit Crew (3 Might) to Ornn's Forge adds a sturdy body to hold the battlefield I just conquered, since the opponent's Hunting Dog (3 Might) could threaten it. Porobot would not draw yet, as I control only 2 gear."
+T5 B| B plays Pit Crew to Ornn's Forge
+T5     B Ornn agent (main) -> Move Sprite token (106) to battlefield 0 (Treasure Hoard)  "Sprite token (3 Might) can attack Treasure Hoard, where the opponent's Recruit tokens are exhausted and can't block. Conquering it gains a point. The hidden card is a risk, but the token is low value, and the move costs nothing."
+T5 B| B moves Sprite token to Treasure Hoard
+T5 B| combat showdown at Treasure Hoard; B has focus
+T5     A Viktor agent (showdown) -> Play Facebreaker from facedown at battlefield 0 (Treasure Hoard) targeting A's Recruit token (90) and B's Sprite token (106)  "Passing lets the 3 Might Sprite kill both my Recruits and take Treasure Hoard. Facebreaker from facedown uses the hidden card for value and can kill or badly damage the attacking Sprite, so I can keep the battlefield and the point."
+T5 B| A plays Facebreaker from facedown at battlefield 0 (Treasure Hoard) targeting A's Recruit token (90) and B's Sprite token (106)
+T5     B Ornn agent (chain) -> Play Defy targeting A's Facebreaker  "Defy saves my 3-Might Sprite from Facebreaker for one card, and paying with runes keeps Seal of Focus free for gear ramp."
+T5 B| B plays Defy targeting A's Facebreaker in response to Facebreaker
+T5 B| Defy resolves
+T5 B| Defy counters Facebreaker
+T5 B| combat at Treasure Hoard: B 3 Might against A 2
+T5 B| Recruit token dies
+T5 B| Recruit token dies
+T5 B| B conquers Treasure Hoard: 3
+T5 B| combat at Treasure Hoard ends: B wins
+T5 B| B's Treasure Hoard triggers
+T5 B| Treasure Hoard (trigger) resolves
+T5     B Ornn agent (main) -> Use Brutalizer targeting B's Pit Crew (64) (using Seal of Focus)  "Equip Brutalizer to Pit Crew (3 to 4+ Might) to beat Hunting Dog next turn; pay with Seal of Focus, keeping the legend ready."
+T5 B| B uses Brutalizer targeting B's Pit Crew (64) (using Seal of Focus)
+T5 B| Brutalizer (ability) resolves
+T5 B| Brutalizer is attached to Pit Crew
+T6     A Viktor agent (main) -> Play Xin Zhao, Vigilant to your base (using Gold)  "Xin Zhao enters ready with two other units at base, adding a 4 Might tank. Paying with Gold saves runes for more plays this turn. Opponent is ahead 3-1, so I need board presence."
+T6 A| A plays Xin Zhao, Vigilant to base
+T6     A Viktor agent (main) -> Move Hunting Dog (18) to battlefield 1 (Ornn's Forge)  "Move Hunting Dog to Ornn's Forge: opponent's units there are exhausted and they have no ready runes, so it likely conquers for a point or trades favorably (Dog's death leaves a Bird)."
+T6 A| A moves Hunting Dog to Ornn's Forge
+T6 A| combat showdown at Ornn's Forge; A has focus
+T6     A Viktor agent (showdown) -> Pass focus  "Passing keeps my runes. Dog's 3 damage kills Clockwork Keeper, Dog dies to Deathknell for a Bird. Bellows Breath can't kill Pit Crew (4) and costs two turns of energy for little gain."
+T6 A| combat at Ornn's Forge: A 3 Might against B 6
+T6 A| Hunting Dog dies
+T6 A| Clockwork Keeper dies
+T6 A| combat at Ornn's Forge ends: B wins
+T6 A| A's Hunting Dog triggers
+T6 A| Hunting Dog (trigger) resolves
+T6 A| A plays a Bird token to base
+T6     A Viktor agent (main) -> Play Kennen, Keeper of Balance to your base  "Attacking Ornn's Forge loses Xin Zhao to the 6-Might Pit Crew. Spending my 3 ready runes on Kennen adds a 2-Might body to build the go-wide board without a bad trade."
+T6 A| A plays Kennen, Keeper of Balance to base
+T6     A Viktor agent (trigger-target) -> Kennen, Keeper of Balance targeting A's Kennen, Keeper of Balance (23)  "Kennen's trigger text is unclear to me. Targeting my own Kennen (2 Might) avoids hurting my 1-Might units or helping the opponent, and it survives a 1-damage effect."
+T6 A| A's Kennen, Keeper of Balance triggers targeting A's Kennen, Keeper of Balance (23)
+T6 A| Kennen, Keeper of Balance (trigger) resolves
+T6     A Viktor agent (main) -> Move Xin Zhao, Vigilant (41) to battlefield 0 (Treasure Hoard)  "Xin Zhao (4 Might) attacks Treasure Hoard against the 3 Might Sprite. He should survive and kill it, which conquers the battlefield for a point. Sending the 1 Might Captain to Ornn's Forge would just die to Pit Crew."
+T6 A| A moves Xin Zhao, Vigilant to Treasure Hoard
+T6 A| combat showdown at Treasure Hoard; A has focus
+T6 A| combat at Treasure Hoard: A 4 Might against B 3
+T6 A| Sprite token dies
+T6 A| A conquers Treasure Hoard: 2
+T6 A| combat at Treasure Hoard ends: A wins
+T6 A| A's Treasure Hoard triggers
+T6 A| Treasure Hoard (trigger) resolves
+T6     A Viktor agent (main) -> Pass (end the Main Phase)  "No energy available to cast anything. Moving Trifarian Captain (1 Might) into Ornn's Forge would just die to the 4 Might Pit Crew. Moving it to Treasure Hoard adds little. Passing keeps it safe at base."
+T7 B| B holds Ornn's Forge: 4
+T7     B Ornn agent (main) -> Play Ornn, Blacksmith to battlefield 1 (Ornn's Forge) (using Seal of Focus)  "Ornn to Ornn's Forge using Seal of Focus adds a strong defender to hold the battlefield I already control, and Ornn digs for gear. The Seal gives extra resources without spending a rune."
+T7 B| B plays Ornn, Blacksmith to Ornn's Forge
+T7 B| B's Ornn, Blacksmith triggers
+T7 B| Ornn, Blacksmith (trigger) resolves
+T7 B| Ornn, Blacksmith: B looks at the top 4
+T7 B| B reveals Cloth Armor and draws it
+T7 B| B recycles 3
+T7     B Ornn agent (main) -> Play Cloth Armor to your base  "Playing gear follows the playbook and readies Pit Crew. Cloth Armor can later be attached as a Reaction trick. Moving Pit Crew off my Forge would weaken my held battlefield."
+T7 B| B plays Cloth Armor
+T7     B Ornn agent (trigger-target) -> Cloth Armor targeting B's Pit Crew (64)  "Pit Crew is ready and at 4 Might would die to Xin Zhao's 4 damage; Cloth Armor makes it 5 and it survives. Ornn already survives at 5 Might."
+T7 B| B's Cloth Armor triggers targeting B's Pit Crew (64)
+T7 B| B's Pit Crew triggers
+T7 B| Pit Crew (trigger) resolves
+T7 B| Cloth Armor (trigger) resolves
+T7 B| Cloth Armor is attached to Pit Crew
+T7     B Ornn agent (main) -> Pass (end the Main Phase)  "Keep Pit Crew at Ornn's Forge as a ready defender. Moving it to base would exhaust it and leave the battlefield weaker. I have no other useful play this turn."
+T8 A| A holds Treasure Hoard: 3
+T8     A Viktor agent (main) -> Play Hunting Dog to battlefield 0 (Treasure Hoard)  "Opponent has no ready runes, so no tricks this turn. Hunting Dog at Treasure Hoard adds a 3 Might defender beside Xin Zhao to protect my point. Attacking Ornn's Forge into Pit Crew and Ornn loses units."
+T8 A| A plays Hunting Dog to Treasure Hoard
+T8     A Viktor agent (main) -> Play Viktor, Leader to your base  "Add Viktor to base for another body without exposing him; Ornn's Forge attack into Pit Crew and Ornn is too costly now, and Treasure Hoard stays mine."
+T8 A| A plays Viktor, Leader to base
+T8     A Viktor agent (main) -> Use Herald of the Arcane  "Attacking Ornn's Forge loses units to Pit Crew and Ornn with no conquest. Bellows Breath cannot kill anything there. Herald's Recruit uses my spare Energy and adds a body for the go-wide plan."
+T8 A| A uses Herald of the Arcane
+T8 A| Herald of the Arcane (ability) resolves
+T8 A| A plays a Recruit token to Treasure Hoard
+T8     A Viktor agent (main) -> Move Trifarian Captain (34) to battlefield 1 (Ornn's Forge)  "Opponent has no ready runes for reactions. Attacking Ornn's Forge with Captain, Bird, and Kennen (4 total Might) should kill the ready Pit Crew (4 Might). Viktor makes Recruits when my units die, so the trade is acceptable. Starting by moving Captain in."
+T8 A| A moves Trifarian Captain to Ornn's Forge
+T8 A| combat showdown at Ornn's Forge; A has focus
+T8 A| combat at Ornn's Forge: A 1 Might against B 11
+T8 A| Trifarian Captain dies
+T8 A| combat at Ornn's Forge ends: B wins
+T8 A| A's Viktor, Leader triggers
+T8 A| Viktor, Leader (trigger) resolves
+T8 A| A plays a Recruit token to base
+T8     A Viktor agent (main) -> Pass (end the Main Phase)  "No ready runes, so no spells. Moving Bird or Kennen into Ornn's Forge meets a ready 4 Might Pit Crew and dies for nothing. Treasure Hoard is already mine. Passing keeps Xin Zhao defending it."
+T9 B| B holds Ornn's Forge: 5
+T9 B| B's Ornn, Blacksmith triggers
+T9 B| Ornn, Blacksmith (trigger) resolves
+T9 B| Ornn, Blacksmith: B looks at the top 4
+T9 B| B reveals Poro Snax and draws it
+T9 B| B recycles 3
+T9     B Ornn agent (main) -> Play Poro Snax to your base (using Fire Below the Mountain)  "Poro Snax via Fire Below the Mountain uses the legend's extra gear resources, draws a card, and triggers Pit Crew while I keep Ornn's Forge held."
+T9 B| B plays Poro Snax
+T9 B| B's Poro Snax triggers
+T9 B| B's Pit Crew triggers
+T9 B| Pit Crew (trigger) resolves
+T9 B| Poro Snax (trigger) resolves
+T9 B| B draws 1
+T9     B Ornn agent (main) -> Play Brutalizer to your base  "Playing gear readies Pit Crew and sets up Porobot's draw (4 other gear). Opponent has 0 ready runes, so they can't respond. Develops board while keeping Forge."
+T9 B| B plays Brutalizer
+T9 B| B's Pit Crew triggers
+T9 B| Pit Crew (trigger) resolves
+T9     B Ornn agent (main) -> Play Scuttle Crab to battlefield 1 (Ornn's Forge)  "Play Scuttle Crab to Ornn's Forge to reinforce the held battlefield and draw a card. Porobot to base can follow next with 5 gear in play, which draws too. Saves Pit Crew and Charm for later."
+T9 B| B plays Scuttle Crab to Ornn's Forge
+T9 B| B's Scuttle Crab triggers
+T9 B| Scuttle Crab (trigger) resolves
+T9 B| B draws 1
+T9     B Ornn agent (main) -> Play Patched Porobot to your base  "Patched Porobot costs 2 Energy and draws a card since I control 5 other gear. Playing it to base keeps it safe and leaves one rune ready."
+T9 B| B plays Patched Porobot to base
+T9 B| B's Patched Porobot triggers
+T9 B| Patched Porobot (trigger) resolves
+T9 B| B draws 1
+T9     B Ornn agent (main) -> Play Charm targeting A's Xin Zhao, Vigilant (41) to Ornn's Forge (using Seal of Focus)  "Charm Xin Zhao (their 4-Might best unit) into Ornn's Forge, where my 5-Might Ornn and 4-Might Pit Crew can kill it. Paying with Seal of Focus keeps my last ready rune free for a Reaction."
+T9 B| B plays Charm targeting A's Xin Zhao, Vigilant (41) to Ornn's Forge (using Seal of Focus)
+T9 B| Charm resolves
+T9 B| Charm moves Xin Zhao, Vigilant to Ornn's Forge
+T9 B| combat showdown at Ornn's Forge; A has focus
+T9 B| combat at Ornn's Forge: A 4 Might against B 11
+T9 B| Xin Zhao, Vigilant dies
+T9 B| Scuttle Crab dies
+T9 B| combat at Ornn's Forge ends: B wins
+T9 B| A's Viktor, Leader triggers
+T9 B| B's Scuttle Crab triggers
+T9 B| Scuttle Crab (trigger) resolves
+T9 B| Scuttle Crab: A reveals their hand
+T9 B| Scuttle Crab: B gains 1 XP
+T9 B| Viktor, Leader (trigger) resolves
+T9 B| A plays a Recruit token to base
+T9     B Ornn agent (main) -> Use Brutalizer targeting B's Ornn, Blacksmith (43)  "Ornn holds Ornn's Forge alone with no enemy there, so moving units out only weakens it. Equipping the spare Brutalizer to Ornn, my strongest unit, adds Might for future combats and uses resources that would otherwise go unused."
+T9 B| B uses Brutalizer targeting B's Ornn, Blacksmith (43)
+T9 B| Brutalizer (ability) resolves
+T9 B| Brutalizer is attached to Ornn, Blacksmith
+T9     B Ornn agent (main) -> Pass (end the Main Phase)  "No ready runes, so I can't cast anything. Ornn's Forge stays under my control with no enemy units there, and I'd score the hold next turn. Moving units off the battlefield gains nothing, so pass."
+T10 A| A holds Treasure Hoard: 4
+T10     A Viktor agent (main) -> Use Herald of the Arcane  "Spare energy makes a free-body Recruit via Herald; I'm holding no reactions worth keeping runes for, and Treasure Hoard is already held. Bellows and Cull have poor targets, and attacking Ornn's Forge into 6 and 4 Might is bad."
+T10 A| A uses Herald of the Arcane
+T10 A| Herald of the Arcane (ability) resolves
+T10 A| A plays a Recruit token to Treasure Hoard
+T10     A Viktor agent (main) -> Pass (end the Main Phase)  "Ornn's Forge holds 10 Might against my small units, so attacking loses bodies. Treasure Hoard is already mine and scores on hold. Herald's recruit was made this turn, and no spell here gains value, so I pass and keep runes up."
+T11 B| B holds Ornn's Forge: 6
+T11 B| B's Ornn, Blacksmith triggers
+T11     B Ornn agent (chain) -> Pass priority  "Ornn's trigger is just digging for gear. I can play Sterak's Gage in my main phase instead, which readies Pit Crew, and keep my runes flexible for later."
+T11 B| Ornn, Blacksmith (trigger) resolves
+T11 B| Ornn, Blacksmith: B looks at the top 4
+T11 B| B reveals Mask of Foresight and draws it
+T11 B| B recycles 3
+T11     B Ornn agent (main) -> Play Seal of Focus to your base (using Fire Below the Mountain)  "Play Seal of Focus using Fire Below the Mountain: it's a gear play that readies Pit Crew, and the Seal then adds calm power to enable Sterak's Gage or Clockwork Keeper next."
+T11 B| B plays Seal of Focus
+T11 B| B's Pit Crew triggers
+T11     B Ornn agent (chain) -> Pass priority  "Pass. Ornn's Forge is already mine and held, so no urgent need to spend runes now. Keep Sterak's Gage as a Quick-Draw trick for combat or the opponent's turn, and use Mask or Clockwork Keeper in the main phase."
+T11 B| Pit Crew (trigger) resolves
+T11     B Ornn agent (main) -> Play Mask of Foresight to your base  "Mask of Foresight develops gear for 2 Energy and readies Pit Crew. Moving Porobot into Treasure Hoard would lose it to 4 defending Might, and Ornn can only go back to base. Keeping Sterak's Gage for a Quick-Draw Reaction later."
+T11 B| B plays Mask of Foresight
+T11 B| B's Pit Crew triggers
+T11     B Ornn agent (chain) -> Play Sterak's Gage to your base (using Seal of Focus)  "Playbook says develop gear every turn. Sterak's Gage via one Seal of Focus adds a Quick-Draw attachment for a strong board, readies Pit Crew, and keeps a rune in reserve versus spending both Seals."
+T11 B| B plays Sterak's Gage
+T11     B Ornn agent (trigger-target) -> Sterak's Gage targeting B's Pit Crew (64)  "Gage on Pit Crew (4 Might) makes a strong second attacker and spreads threats, instead of stacking more onto Ornn, who already carries gear and is a removal target. Porobot is too weak to be worth it."
+T11 B| B's Sterak's Gage triggers targeting B's Pit Crew (64)
+T11 B| B's Pit Crew triggers
+T11 B| Pit Crew (trigger) resolves
+T11 B| Sterak's Gage (trigger) resolves
+T11 B| Sterak's Gage is attached to Pit Crew
+T11 B| Pit Crew (trigger) resolves
+T11     B Ornn agent (main) -> Play Pit Crew to battlefield 1 (Ornn's Forge)  "Reinforce held Ornn's Forge with a 3-Might unit using all 3 ready runes; it adds board presence to defend the 6-point race lead while Pit Crew stays strong with gear."
+T11 B| B plays Pit Crew to Ornn's Forge
+T11     B Ornn agent (main) -> Pass (end the Main Phase)  "Porobot (2 Might) would die attacking Treasure Hoard into Hunting Dog and Recruit. Moving Ornn or Pit Crew out of Ornn's Forge gives up defense. Passing keeps my 6 and 7 Might units home to hold the battlefield I already control, and I have no runes left to spend."
+T12 A| A holds Treasure Hoard: 5
+T12     A Viktor agent (main) -> Use Herald of the Arcane  "Opponent's Ornn's Forge force (16 Might) is too strong to attack into. Herald makes a free-ish 1 Might Recruit from spare Energy, adding a body without risking my units, and I still have plenty of runes for later actions."
+T12 A| A uses Herald of the Arcane
+T12 A| Herald of the Arcane (ability) resolves
+T12 A| A plays a Recruit token to Treasure Hoard
+T12     A Viktor agent (main) -> Play Carrion Dredger to your base  "Opponent's Ornn's Forge army (7, 6, 3 Might) outclasses attacks, so don't attack. Add a body to base with Carrion Dredger: it defends Treasure Hoard and leaves a Bird on death. Energy remains for Shadow's Call or Bellows Breath later."
+T12 A| A plays Carrion Dredger to base
+T12     A Viktor agent (main) -> Play Shadow's Call (8 target choices; the referee picks the best targets)  "Shadow's Call on Carrion Dredger: draw 2 now, and when it dies at my next Beginning Phase it leaves a Bird with Deflect and Viktor makes a Recruit. Ornn's Forge is too strong to attack into (7, 6 Might), so I keep the Treasure Hoard hold and build bodies."
+T12 A| A plays Shadow's Call targeting A's Bird token (112)
+T12 A| Shadow's Call resolves
+T12 A| Shadow's Call gives Bird token Temporary
+T12 A| A draws 2
+T12     A Viktor agent (main) -> Play Wages of Pain targeting B's Pit Crew (64)  "Wages of Pain deals 3, enough to kill the 3-Might Pit Crew at Ornn's Forge and cut their board. Ornn and the 7-Might Pit Crew survive it, so this is the only clean kill available. Target ID is a guess between the two Pit Crews."
+T12 A| A plays Wages of Pain targeting B's Pit Crew (64)
+T12     A Viktor agent (chain) -> Pass priority  "Stupefy can't change the Wages of Pain outcome: 3 damage won't kill the 7 Might Pit Crew, and -1 Might on a 3 Might Pit Crew doesn't matter. Pass and keep Energy for Cull the Weak or Bellows Breath."
+T12 A| Wages of Pain resolves
+T12 A| Wages of Pain deals 3 to Pit Crew
+T12 A| A plays a Gold token exhausted
+T12     A Viktor agent (main) -> Pass (end the Main Phase)  "Ornn's Forge holds far more Might than my units can beat, so attacking loses bodies. I already scored Treasure Hoard this turn. Passing keeps 3 ready runes for a Stupefy or Bellows Breath reaction on the opponent's turn."
+T13 B| B holds Ornn's Forge: 7
+T13 B| B's Ornn, Blacksmith triggers
+T13     A Viktor agent (chain) -> Pass priority  "Ornn's trigger is unclear and none of the Stupefy targets gain a decisive swing. Passing keeps Energy for Bellows Breath or Cull the Weak later."
+T13 B| Ornn, Blacksmith (trigger) resolves
+T13 B| Ornn, Blacksmith: B looks at the top 4
+T13 B| B reveals Guardian Angel and draws it
+T13 B| B recycles 3
+T13     B Ornn agent (main) -> Play Seal of Focus to your base (using Fire Below the Mountain)  "Develops gear every turn, as the playbook says. Seal of Focus paid with Fire Below the Mountain keeps my units and runes free for Guardian Angel or Keeper next. Attacking Treasure Hoard into a 3-Might Hunting Dog with a 2-Might Porobot is bad, and I already hold Ornn's Forge."
+T13 B| B plays Seal of Focus
+T13 B| B's Pit Crew triggers
+T13 B| B's Pit Crew triggers
+T13     A Viktor agent (chain) -> Pass priority  "Pit Crew triggers are unclear and Stupefy's -1 Might doesn't clearly swing anything. Keep the Energy for Bellows Breath or Cull the Weak on my turn."
+T13 B| Pit Crew (trigger) resolves
+T13     A Viktor agent (chain) -> Pass priority  "Stupefy on my own units only hurts me, and the opponent's targets gain little from -1 Might now. Pass and save Stupefy for a close combat."
+T13 B| Pit Crew (trigger) resolves
+T13     B Ornn agent (main) -> Play Clockwork Keeper to battlefield 1 (Ornn's Forge) paying the additional cost (using Seal of Focus)  "Play Clockwork Keeper to Ornn's Forge using Seal of Focus for the extra cost: it draws a card, adds a body to hold the Forge, and saves my rune Power for Guardian Angel or Poro Snax."
+T13 B| B plays Clockwork Keeper to Ornn's Forge
+T13 B| B's Clockwork Keeper triggers
+T13     A Viktor agent (chain) -> Pass priority  "Stupefy's -1 Might doesn't change the outcome of any board unit here, and the Clockwork Keeper trigger is unclear. Passing keeps 3 ready runes for a better Reaction or my own turn's plays."
+T13 B| Clockwork Keeper (trigger) resolves
+T13 B| B draws 1
+T13     B Ornn agent (main) -> Play Guardian Angel to your base  "Units at Ornn's Forge can't move straight to Treasure Hoard, so no real attack is possible this turn. Porobot alone would die to their defenders. Playing Guardian Angel develops gear, as the playbook advises, while keeping Charm for a later key fight."
+T13 B| B plays Guardian Angel
+T13 B| B's Pit Crew triggers
+T13 B| B's Pit Crew triggers
+T13     A Viktor agent (chain) -> Pass priority  "Stupefy here only shaves 1 Might off units that won't die, and my own units gain nothing. Passing keeps 3 ready runes and Stupefy for a close combat that matters more."
+T13 B| Pit Crew (trigger) resolves
+T13     A Viktor agent (chain) -> Play Stupefy targeting B's Clockwork Keeper (51)  "Runes refresh on my turn, so Stupefy costs nothing real now. It has no lethal target here, but it draws a card. Targeting the opponent's exhausted Clockwork Keeper is harmless."
+T13 B| A plays Stupefy targeting B's Clockwork Keeper (51) in response to Pit Crew
+T13 B| Stupefy resolves
+T13 B| Stupefy gives Clockwork Keeper -1 Might
+T13 B| A draws 1
+T13 B| Pit Crew (trigger) resolves
+T13     B Ornn agent (main) -> Use Guardian Angel targeting B's Ornn, Blacksmith (43)  "I hold Ornn's Forge, so I score at the start of my next turn and win at 8. Equipping Guardian Angel to Ornn makes my key defender harder to kill, which protects that Forge hold. It keeps Seals and Charm for next turn."
+T13 B| B uses Guardian Angel targeting B's Ornn, Blacksmith (43)
+T13 B| Guardian Angel (ability) resolves
+T13 B| Guardian Angel is attached to Ornn, Blacksmith
+T13     B Ornn agent (main) -> Use Poro Snax  "Attacking Treasure Hoard with Porobot (2 Might) into Hunting Dog 3 loses it, and Ornn can't move battlefield-to-battlefield. Poro Snax draws a card with spare runes, keeping Charm for a better moment."
+T13 B| Poro Snax dies
+T13 B| B uses Poro Snax
+T13 B| Poro Snax (ability) resolves
+T13 B| B draws 1
+T13     B Ornn agent (main) -> Pass (end the Main Phase)  "Ornn's Forge is held with 7 and 3 Might on my side; keep it and hold Defy mana up. Holding it to my next turn start gives the 8th point. Ornn can't attack this turn from the battlefield anyway."
+T14 A| A holds Treasure Hoard: 6
+T14     A Viktor agent (main) -> Play Wages of Pain targeting B's Pit Crew (64)  "Opponent holds Ornn's Forge and wins at their next turn start unless I conquer it. Clearing their board starts with killing the 3-Might Pit Crew with Wages of Pain; this also yields a Gold token. I'll keep working toward clearing the rest."
+T14 A| A plays Wages of Pain targeting B's Pit Crew (64)
+T14     B Ornn agent (chain) -> Play Defy targeting A's Wages of Pain (using Seal of Focus)  "Defy counters Wages of Pain and protects Pit Crew, a key unit. Paying with Seal of Focus keeps my runes open for other Reactions this turn, and the Seal readies again on my turn."
+T14 A| B plays Defy targeting A's Wages of Pain (using Seal of Focus) in response to Wages of Pain
+T14 A| Defy resolves
+T14 A| Defy counters Wages of Pain
+T14     A Viktor agent (main) -> Play Wages of Pain targeting B's Pit Crew (64)  "Opponent holds Ornn's Forge and scores the 8th point at the start of their turn. Conquering the Forge this turn isn't feasible (19 enemy Might to clear vs. about 10 available), so this is a long shot. Wages of Pain on a Pit Crew is the most efficient removal available, and I can't tell which Pit Crew is the 3-Might one from the ids."
+T14 A| A plays Wages of Pain targeting B's Pit Crew (64)
+T14 A| Wages of Pain resolves
+T14 A| Wages of Pain deals 3 to Pit Crew
+T14 A| A plays a Gold token exhausted
+T14     A Viktor agent (main) -> Move Viktor, Leader (2) to battlefield 1 (Ornn's Forge)  "Opponent holding Ornn's Forge at their turn start wins at 8, and I can't clear its 7-Might Ornn and Pit Crews this turn. Attacking with Viktor is the only try to contest it."
+T14 A| A moves Viktor, Leader to Ornn's Forge
+T14 A| combat showdown at Ornn's Forge; A has focus
+T14     A Viktor agent (showdown) -> Pass focus  "Viktor (4 Might) is lost to the defenders regardless. Bellows Breath can't kill anything meaningful this showdown without spending extra runes, so I pass and save resources."
+T14 A| combat at Ornn's Forge: A 4 Might against B 21
+T14 A| Viktor, Leader dies
+T14 A| Pit Crew dies
+T14 A| combat at Ornn's Forge ends: B wins
+T14     A Viktor agent (main) -> Pass (end the Main Phase)  "Opponent holds Ornn's Forge at 7 points and scores at their turn start. Retaking it needs about 9 damage through Ornn (7 Might) and Keeper, but Ornn's 7 damage would wipe my attackers, so no survivor could conquer. No line wins, so I pass."
+T15 B| B holds Ornn's Forge: 8
+T15 B| B wins 6-8
+  game 5, A agent: winner B 6-8 in 15 turns; 42 calls, 5.4 min in calls, tokens in 84 + cache read 70854 + cache write 92007, out 56163; est. $0.047; fallbacks {}; CLI turns 84 for 42 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T0 mulligan: 2 turns, $0.000; T2 main: 2 turns, $0.001; T2 main: 2 turns, $0.001; T4 main: 2 turns, $0.002; T4 showdown: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T5 showdown: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 showdown: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 trigger-target: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.002; T8 main: 2 turns, $0.002; T8 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 chain: 2 turns, $0.001; T12 main: 2 turns, $0.001; T13 chain: 2 turns, $0.001; T13 chain: 2 turns, $0.001; T13 chain: 2 turns, $0.001; T13 chain: 2 turns, $0.001; T13 chain: 2 turns, $0.001; T13 chain: 2 turns, $0.001; T14 main: 2 turns, $0.002; T14 main: 2 turns, $0.003; T14 main: 2 turns, $0.002; T14 showdown: 2 turns, $0.001; T14 main: 2 turns, $0.004)
+    flood: T6 main: 126 distinct of 126; by card {"Bellows Breath":112,"Xin Zhao, Vigilant":2,"Shadow's Call":2}; e.g. Play Xin Zhao, Vigilant to your base (using Gold); grouped to 16
+    flood: T6 main: 145 distinct of 145; by card {"Bellows Breath":132,"Shadow's Call":3,"Trifarian Captain (34)":2}; e.g. Play Shadow's Call targeting A's Hunting Dog (18); grouped to 15
+    flood: T6 showdown: 133 distinct of 133; by card {"Bellows Breath":132,"Pass focus":1}; e.g. Play Bellows Breath targeting A's Trifarian Captain (34), A's Xin Zhao, Vigilant (41); grouped to 3
+    flood: T6 main: 101 distinct of 101; by card {"Bellows Breath":90,"Shadow's Call":3,"Trifarian Captain (34)":2}; e.g. Play Shadow's Call targeting A's Xin Zhao, Vigilant (41); grouped to 13
+    flood: T8 main: 149 distinct of 153; by card {"Bellows Breath":132,"Shadow's Call":4,"Hunting Dog":2}; e.g. Play Shadow's Call targeting A's Xin Zhao, Vigilant (41); grouped to 19
+    flood: T8 main: 198 distinct of 203; by card {"Bellows Breath":182,"Shadow's Call":5,"Viktor, Leader":2}; e.g. Play Shadow's Call targeting A's Xin Zhao, Vigilant (41); grouped to 18
+    flood: T10 main: 748 distinct of 754; by card {"Bellows Breath":727,"Shadow's Call":6,"Bird token (112)":2}; e.g. Play Shadow's Call targeting A's Kennen, Keeper of Balance (23); grouped to 23
+    flood: T10 main: 968 distinct of 975; by card {"Bellows Breath":947,"Shadow's Call":7,"Bird token (112)":2}; e.g. Play Shadow's Call targeting A's Kennen, Keeper of Balance (23); grouped to 17
+    flood: T12 main: 1101 distinct of 1107; by card {"Bellows Breath":1077,"Shadow's Call":6,"Carrion Dredger":2}; e.g. Play Shadow's Call targeting A's Kennen, Keeper of Balance (23); grouped to 26
+    flood: T12 main: 1461 distinct of 1468; by card {"Bellows Breath":1437,"Shadow's Call":7,"Carrion Dredger":2}; e.g. Play Shadow's Call targeting A's Kennen, Keeper of Balance (23); grouped to 20
+    flood: T12 main: 2579 distinct of 2587; by card {"Bellows Breath":2556,"Shadow's Call":8,"Bird token (112)":2}; e.g. Play Shadow's Call targeting A's Kennen, Keeper of Balance (23); grouped to 18
+    flood: T12 main: 2598 distinct of 2598; by card {"Bellows Breath":2556,"Stupefy":12,"Shadow's Call":8}; e.g. Play Bellows Breath targeting A's Bird token (112), A's Kennen, Keeper of Balance (23); grouped to 26
+    flood: T12 main: 2591 distinct of 2591; by card {"Bellows Breath":2556,"Stupefy":12,"Shadow's Call":8}; e.g. Play Bellows Breath targeting A's Bird token (112), A's Kennen, Keeper of Balance (23); grouped to 19
+    flood: T14 main: 5754 distinct of 5761; by card {"Bellows Breath":5720,"Shadow's Call":7,"Wages of Pain":7}; e.g. Play Bellows Breath targeting A's Bird token (112) (using Gold); grouped to 30
+    flood: T14 main: 5754 distinct of 5754; by card {"Bellows Breath":5720,"Shadow's Call":7,"Wages of Pain":7}; e.g. Play Bellows Breath targeting A's Bird token (112) (using Gold); grouped to 30
+    flood: T14 main: 5747 distinct of 5747; by card {"Bellows Breath":5720,"Shadow's Call":7,"Bird token (112)":2}; e.g. Play Bellows Breath targeting A's Bird token (112) (using Gold); grouped to 23
+    flood: T14 showdown: 5319 distinct of 5319; by card {"Bellows Breath":5318,"Pass focus":1}; e.g. Play Bellows Breath targeting A's Bird token (112) (using Gold); grouped to 3
+    flood: T14 main: 2354 distinct of 2354; by card {"Bellows Breath":2330,"Shadow's Call":6,"Bird token (112)":2}; e.g. Play Bellows Breath targeting A's Bird token (112) (using Gold); grouped to 26
+  game 5, B agent: winner B 6-8 in 15 turns; 38 calls, 4.0 min in calls, tokens in 76 + cache read 59660 + cache write 79629, out 39825; est. $0.036; fallbacks {}; CLI turns 76 for 38 calls (multi-turn: T0 mulligan: 2 turns, $0.000; T1 main: 2 turns, $0.000; T1 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 trigger-target: 2 turns, $0.001; T7 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T11 chain: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 chain: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 chain: 2 turns, $0.001; T11 trigger-target: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T13 main: 2 turns, $0.001; T13 main: 2 turns, $0.001; T13 main: 2 turns, $0.002; T13 main: 2 turns, $0.002; T13 main: 2 turns, $0.001; T13 main: 2 turns, $0.002; T14 chain: 2 turns, $0.001)
+Viktor (agent) vs Ornn (agent): 1-1 in 6; 13.0 turns on average; plays on the other's turn 8 / 1; 0 bad answers; 0 crashes; 961.8s

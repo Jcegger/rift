@@ -1,0 +1,642 @@
+
+=== game 6: A Viktor (agent) vs B Ornn (agent), A goes first ===
+T0     A Viktor agent (mulligan) -> Set aside Thousand-Tailed Watcher  "Watcher costs 7 Energy and is dead early. Set it aside for a cheaper replacement to fit a go-wide curve. Keeping Dredger, Salvage, and Sword for now."
+T0     A Viktor agent (mulligan) -> Keep the rest  "The option list isn't visible, so this is a best guess. Nothing in hand is castable with 0 runes, so option 1 is most likely the basic move that advances the turn (channel runes or pass)."
+T0     B Ornn agent (mulligan) -> Keep the rest  "Keep all four: Poro Snax draws, Clockwork Keeper is the only early unit, and Defy and Charm are useful cheap interaction. Replacing cards from a random 35-card deck risks a worse hand."
+T1     A Viktor agent (main) -> Play Carrion Dredger to your base  "Turn 1 development: Carrion Dredger uses both runes for a body that leaves a Deflect Bird when it dies, fitting the go-wide trade plan better than a 1-Might Recruit."
+T1 A| A plays Carrion Dredger to base
+T2     B Ornn agent (main) -> Play Poro Snax to your base (using Fire Below the Mountain)  "Play Poro Snax paying with Fire Below the Mountain to save runes for another play this turn; it's gear that draws 1, matching the gear-every-turn plan."
+T2 B| B plays Poro Snax
+T2 B| B's Poro Snax triggers
+T2 B| Poro Snax (trigger) resolves
+T2 B| B draws 1
+T2     B Ornn agent (main) -> Play Clockwork Keeper to your base  "Develop a 2-Might body to base with my 2 ready runes; Charm and Brutalizer can wait, and the Keeper's draw needs extra Calm Power I likely lack."
+T2 B| B plays Clockwork Keeper to base
+T3     A Viktor agent (main) -> Move Carrion Dredger (7) to battlefield 0 (Rockfall Path)  "Moving Dredger to empty Rockfall Path conquers it for an immediate point at no resource cost. Viktor and other plays can follow with remaining runes."
+T3 A| A moves Carrion Dredger to Rockfall Path
+T3 A| showdown at Rockfall Path; A has focus
+T3     A Viktor agent (showdown) -> Pass focus  "No enemy units at Rockfall Path, so passing lets my Dredger conquer it unopposed. Salvage on Poro Snax and Wages on my own Dredger would waste resources and cards."
+T3 A| A conquers Rockfall Path: 1
+T3 A| the showdown at Rockfall Path closes
+T3     A Viktor agent (main) -> Play Viktor, Leader to your base  "Deploy Viktor, Leader to base for board presence and Recruit generation; keep Dredger holding Rockfall Path. Leftover energy can go to Herald's Recruit later."
+T3 A| A plays Viktor, Leader to base
+T3     A Viktor agent (main) -> Hide Wages of Pain at battlefield 0 (Rockfall Path)  "Hiding Wages of Pain at Rockfall Path, which I control, sets up a free 3-damage Reaction against their incoming units. The referee offers it as legal, so it's a cheap way to keep removal ready."
+T3 A| A hides a card at Rockfall Path
+T4     B Ornn agent (main) -> Move Clockwork Keeper (52) to battlefield 0 (Rockfall Path)  "Attack Rockfall Path with Clockwork Keeper (2 Might) into the lone 1-Might Dredger. Opponent has no ready runes, so a win kills Dredger and conquers the battlefield for a point. Keeps Charm and my mana for later plays."
+T4 B| B moves Clockwork Keeper to Rockfall Path
+T4 B| combat showdown at Rockfall Path; B has focus
+T4     A Viktor agent (showdown) -> Play Wages of Pain from facedown at battlefield 0 (Rockfall Path) targeting B's Clockwork Keeper (52)  "Wages of Pain deals 3 to the attacking Clockwork Keeper (2 Might), killing it before damage. My Carrion Dredger survives and I keep Rockfall Path. Targeting my own Dredger would be a waste."
+T4 B| A plays Wages of Pain from facedown at battlefield 0 (Rockfall Path) targeting B's Clockwork Keeper (52)
+T4     B Ornn agent (chain) -> Play Defy targeting A's Wages of Pain  "Defy cheaply counters Wages of Pain, saving my Clockwork Keeper before the attack resolves; I have ready runes to pay for it."
+T4 B| B plays Defy targeting A's Wages of Pain in response to Wages of Pain
+T4 B| Defy resolves
+T4 B| Defy counters Wages of Pain
+T4 B| combat at Rockfall Path: B 2 Might against A 1
+T4 B| Carrion Dredger dies
+T4 B| B conquers Rockfall Path: 1
+T4 B| combat at Rockfall Path ends: B wins
+T4 B| A's Carrion Dredger triggers
+T4 B| A's Viktor, Leader triggers
+T4 B| Viktor, Leader (trigger) resolves
+T4 B| A plays a Recruit token to base
+T4 B| Carrion Dredger (trigger) resolves
+T4 B| A plays a Bird token to base
+T4     B Ornn agent (main) -> Play Sprite Fountain to your base (using Fire Below the Mountain)  "Sprite Fountain paid with Fire Below the Mountain adds a 3 Might token to base and a gear, and sets up Porobot's draw. Charm moves are weak since Viktor is 4 Might."
+T4 B| B plays Sprite Fountain
+T4 B| B's Sprite Fountain triggers
+T4 B| Sprite Fountain (trigger) resolves
+T4 B| B plays a Sprite token to base ready
+T4     B Ornn agent (main) -> Move Sprite token (98) to battlefield 1 (Seat of Power)  "Seat of Power is empty and uncontrolled, so moving the ready 3-Might Sprite there conquers it with no combat, taking me to 2 points. The opponent's units are exhausted at base and can't contest it this turn."
+T4 B| B moves Sprite token to Seat of Power
+T4 B| showdown at Seat of Power; B has focus
+T4 B| B conquers Seat of Power: 2
+T4 B| the showdown at Seat of Power closes
+T4 B| B's Seat of Power triggers
+T4 B| Seat of Power (trigger) resolves
+T4 B| Seat of Power: B draws 1
+T4     B Ornn agent (main) -> Use Poro Snax  "Only one ready rune, so I can't cast Brutalizer or Porobot. Charm on a 1-Might token just trades a card for a token, and moving Viktor into my 2 or 3 Might units loses a unit. Poro Snax uses the spare rune to draw."
+T4 B| Poro Snax dies
+T4 B| B uses Poro Snax
+T4 B| Poro Snax (ability) resolves
+T4 B| B draws 1
+T5     A Viktor agent (main) -> Move Viktor, Leader (2) to battlefield 1 (Seat of Power)  "Opponent's units are exhausted, so Viktor (4 Might) at Seat of Power should beat the 3 Might Sprite and conquer it. Then I can evaluate Rockfall Path with the tokens."
+T5 A| A moves Viktor, Leader to Seat of Power
+T5 A| combat showdown at Seat of Power; A has focus
+T5     A Viktor agent (showdown) -> Play Salvage targeting B's Sprite Fountain (78)  "Viktor (4 Might) already beats the 3 Might Sprite in combat. Salvage kills their Sprite Fountain, which stops a steady stream of 3 Might Sprites, and draws a card. The opponent has no ready runes to respond."
+T5 A| A plays Salvage targeting B's Sprite Fountain (78)
+T5 A| Salvage resolves
+T5 A| Sprite Fountain dies
+T5 A| A draws 1
+T5 A| B's Sprite Fountain triggers
+T5     A Viktor agent (chain) -> Pass priority  "Viktor (4 Might) already beats the 3 Might Sprite in this showdown. Stupefy won't change the outcome, and I can still respond after the new Sprite resolves."
+T5 A| Sprite Fountain (trigger) resolves
+T5 A| B plays a Sprite token to base ready
+T5     A Viktor agent (showdown) -> Pass focus  "Viktor (4 Might) beats the 3 Might Sprite at Seat of Power and survives. Opponent has no ready runes to respond, so Stupefy isn't needed. Keep energy for later."
+T5 A| combat at Seat of Power: A 4 Might against B 3
+T5 A| Sprite token dies
+T5 A| A conquers Seat of Power: 2
+T5 A| combat at Seat of Power ends: A wins
+T5 A| A's Seat of Power triggers
+T5     A Viktor agent (chain) -> Pass priority  "Seat of Power trigger is harmless; Stupefy has no useful target now, so save runes and energy for a Recruit or a better Reaction later."
+T5 A| Seat of Power (trigger) resolves
+T5     A Viktor agent (main) -> Play Trifarian Captain to your base  "Spend 2 Energy on Trifarian Captain at base to add a body and dig for a card. Opponent's runes are all exhausted, so they can't react, and I keep Seat of Power under Viktor's control."
+T5 A| A plays Trifarian Captain to base
+T5 A| A's Trifarian Captain triggers
+T5 A| Trifarian Captain (trigger) resolves
+T5 A| Trifarian Captain: A looks at the top 4
+T5 A| A reveals Hunting Dog and draws it
+T5 A| A recycles 3
+T5     A Viktor agent (main) -> Pass (end the Main Phase)  "Recruit to Rockfall Path would die to the 2 Might Clockwork Keeper. Moving tokens to Seat of Power adds little, and I have no ready runes for spells. Passing keeps my units safe at base."
+T6 B| Sprite token (Temporary) dies
+T6 B| B holds Rockfall Path: 3
+T6     B Ornn agent (main) -> Play Charm targeting A's Viktor, Leader (2) to base  "Charm Viktor back to base to empty Seat of Power; then Sprite Fountain's ready 3-Might token can move in and conquer it for a 4th point, using all 5 runes."
+T6 B| B plays Charm targeting A's Viktor, Leader (2) to base
+T6 B| Charm resolves
+T6 B| Charm moves Viktor, Leader to base
+T6 B| Seat of Power is uncontrolled
+T6     B Ornn agent (main) -> Play Sprite Fountain to your base (using Fire Below the Mountain)  "Sprite Fountain makes a ready 3-Might token I can send to empty Seat of Power to conquer, and its deathknell re-triggers. Option 5 uses the Fire Below the Mountain resource, so it should save runes for other plays."
+T6 B| B plays Sprite Fountain
+T6 B| B's Sprite Fountain triggers
+T6 B| Sprite Fountain (trigger) resolves
+T6 B| B plays a Sprite token to base ready
+T6     B Ornn agent (main) -> Move Sprite token (110) to battlefield 1 (Seat of Power)  "Sprite token (3 Might) is ready at base and Seat of Power is empty and uncontrolled, so moving it there conquers a second battlefield for a point without combat."
+T6 B| B moves Sprite token to Seat of Power
+T6 B| showdown at Seat of Power; B has focus
+T6 B| B conquers Seat of Power: 4
+T6 B| the showdown at Seat of Power closes
+T6 B| B's Seat of Power triggers
+T6 B| Seat of Power (trigger) resolves
+T6 B| Seat of Power: B draws 1
+T6     B Ornn agent (main) -> Play Cloth Armor to your base  "Uses my one ready rune to play gear, building toward equipped units while keeping Clockwork Keeper holding Rockfall Path; Charm and Brutalizer need more runes than I have ready."
+T6 B| B plays Cloth Armor
+T6     B Ornn agent (trigger-target) -> Cloth Armor targeting B's Clockwork Keeper (52)  "Attach Cloth Armor to Clockwork Keeper, a real card, so the gear sits on a more durable unit. Keeper becomes 3 Might and survives the opponent's 1-Might units. The Sprite token would be a weaker host."
+T6 B| B's Cloth Armor triggers targeting B's Clockwork Keeper (52)
+T6 B| Cloth Armor (trigger) resolves
+T6 B| Cloth Armor is attached to Clockwork Keeper
+T6     B Ornn agent (main) -> Pass (end the Main Phase)  "Already control both battlefields and the opponent has no units there. Moving Clockwork Keeper to base would exhaust it and remove its defense, so pass and keep it holding Rockfall Path."
+T7     A Viktor agent (main) -> Play Wages of Pain targeting B's Sprite token (110)  "Wages of Pain kills the 3 Might Sprite at Seat of Power, which empties it for a conquer. Opponent has no ready runes to respond. Next I can send Recruit to Seat and Viktor plus Captain to Rockfall to clear the Keeper and take both battlefields."
+T7 A| A plays Wages of Pain targeting B's Sprite token (110)
+T7     A Viktor agent (chain) -> Pass priority  "Wages of Pain deals 3 to the 3-Might Sprite, killing it anyway. Stupefy on the Sprite can't save it, and my own units don't need it. The opponent has no ready runes, so passing is safe and keeps Stupefy for a later close combat."
+T7 A| Wages of Pain resolves
+T7 A| Wages of Pain deals 3 to Sprite token
+T7 A| A plays a Gold token exhausted
+T7 A| Sprite token dies
+T7 A| Seat of Power is uncontrolled
+T7     A Viktor agent (main) -> Move Recruit token (95) to battlefield 1 (Seat of Power)  "Seat of Power is uncontrolled with no enemy units, so moving the 1 Might Recruit there conquers it for a point with minimal risk. Viktor stays home, and the opponent's Keeper can't reach Seat directly."
+T7 A| A moves Recruit token to Seat of Power
+T7 A| showdown at Seat of Power; A has focus
+T7     A Viktor agent (showdown) -> Pass focus  "Opponent has no units at Seat of Power, so I already hold the uncontested battlefield. Stupefy would only spend energy for a card draw, so I pass focus and keep my runes for later turns."
+T7 A| A conquers Seat of Power: 3
+T7 A| the showdown at Seat of Power closes
+T7 A| A's Seat of Power triggers
+T7     A Viktor agent (chain) -> Pass priority  "Stupefy on the Keeper doesn't kill anything. Passing keeps my 2 ready runes for Viktor's end-of-turn Recruit or a later Stupefy in a real combat."
+T7 A| Seat of Power (trigger) resolves
+T7     A Viktor agent (main) -> Move Viktor, Leader (2) to battlefield 0 (Rockfall Path)  "Viktor (4 Might) alone attacks Rockfall Path. Clockwork Keeper (2 Might) can't kill him, and the opponent has 0 ready runes so no tricks. Killing the Keeper and conquering gives me the point (4-4) and keeps Captain and Bird safe at base."
+T7 A| A moves Viktor, Leader to Rockfall Path
+T7 A| combat showdown at Rockfall Path; A has focus
+T7     A Viktor agent (showdown) -> Play Stupefy targeting B's Clockwork Keeper (52)  "Stupefy on Clockwork Keeper drops it to 3 Might. Viktor (4) then survives its 3 damage and kills the Keeper, so I win the Rockfall Path fight for 1 energy and draw a card."
+T7 A| A plays Stupefy targeting B's Clockwork Keeper (52)
+T7 A| Stupefy resolves
+T7 A| Stupefy gives Clockwork Keeper -1 Might
+T7 A| A draws 1
+T7     A Viktor agent (showdown) -> Pass focus  "Keeper is already at 2 Might from my Stupefy, and Viktor (4 Might) wins the fight and survives. The opponent has no ready runes to respond, so passing focus is safe and no more cards are needed."
+T7 A| combat at Rockfall Path: A 4 Might against B 3
+T7 A| Clockwork Keeper dies
+T7 A| A conquers Rockfall Path: 4
+T7 A| combat at Rockfall Path ends: A wins
+T7 A| Cloth Armor is recalled
+T7     A Viktor agent (main) -> Use Herald of the Arcane  "Opponent has no units, so I already hold both battlefields. Spend the spare ready rune on Herald's 1-Energy Recruit to add a body and keep going wide, per the playbook."
+T7 A| A uses Herald of the Arcane
+T7 A| Herald of the Arcane (ability) resolves
+T7 A| A plays a Recruit token to Seat of Power
+T7     A Viktor agent (main) -> Move Trifarian Captain (34) to battlefield 0 (Rockfall Path)  "Both battlefields already scored and held; opponent has no units. Moving Trifarian Captain to Rockfall Path adds a defender there, since Viktor is exhausted and the base is safe from direct attack."
+T7 A| A moves Trifarian Captain to Rockfall Path
+T7     A Viktor agent (main) -> Move Bird token (96) to battlefield 1 (Seat of Power)  "Both battlefields are already mine, so no new point here. Seat of Power is my weaker front (two 1-Might Recruits), so the Bird adds defense there against a sneak conquest. Rockfall Path already has Viktor and the Captain."
+T7 A| A moves Bird token to Seat of Power
+T8 B| Sprite Fountain dies
+T8 B| B's Sprite Fountain triggers
+T8 B| Sprite Fountain (trigger) resolves
+T8 B| B plays a Sprite token to base ready
+T8     B Ornn agent (main) -> Play Pit Crew to your base  "Play Pit Crew first so the following Brutalizer play readies it. That develops a 3-Might body and sets up gear tempo for the rest of the turn."
+T8 B| B plays Pit Crew to base
+T8     B Ornn agent (main) -> Move Sprite token (122) to battlefield 0 (Rockfall Path)  "Sprite is ready and the opponent's units at both battlefields are exhausted, so they can't defend. Moving it to Rockfall Path should conquer it for a point (5-4). Cheaper than spending runes on units, which don't score this turn."
+T8 B| B moves Sprite token to Rockfall Path
+T8 B| combat showdown at Rockfall Path; B has focus
+T8 B| combat at Rockfall Path: B 3 Might against A 5
+T8 B| Trifarian Captain dies
+T8 B| Sprite token dies
+T8 B| combat at Rockfall Path ends: A wins
+T8 B| A's Viktor, Leader triggers
+T8 B| Viktor, Leader (trigger) resolves
+T8 B| A plays a Recruit token to base
+T8     B Ornn agent (main) -> Play Brutalizer to your base  "Brutalizer is gear, which readies Pit Crew. Pit Crew can then move toward Rockfall Path, where Viktor is exhausted and cannot defend, aiming to conquer for a point."
+T8 B| B plays Brutalizer
+T8 B| B's Pit Crew triggers
+T8 B| Pit Crew (trigger) resolves
+T8     B Ornn agent (main) -> Move Pit Crew (64) to battlefield 1 (Seat of Power)  "Pit Crew with gear attacks Seat of Power: three 1-Might tokens deal only 3 combined, so Pit Crew should survive. Killing all of them conquers the battlefield for a point (4 to 5). Safer than attacking Viktor, whose 4 damage could kill Pit Crew if my Might is only 4."
+T8 B| B moves Pit Crew to Seat of Power
+T8 B| combat showdown at Seat of Power; B has focus
+T8 B| combat at Seat of Power: B 3 Might against A 3
+T8 B| Recruit token dies
+T8 B| Bird token dies
+T8 B| Recruit token dies
+T8 B| Pit Crew dies
+T8 B| combat at Seat of Power ends: no result
+T8 B| A's Viktor, Leader triggers
+T8 B| Viktor, Leader (trigger) resolves
+T8 B| A plays a Recruit token to base
+T8     B Ornn agent (main) -> Pass (end the Main Phase)  "Only one ready rune, so I can't cast my 2-Energy units. Charm just shuffles their 1-Might tokens or Viktor without gaining a battlefield, and it could hand them a point. Passing keeps resources for next turn."
+T9 A| A holds Rockfall Path: 5
+T9     A Viktor agent (main) -> Move Recruit token (124) to battlefield 1 (Seat of Power)  "Seat of Power is empty and the opponent has no units on board, so a 1 Might Recruit moving there conquers it for a point (6-4). Viktor holds Rockfall, and the other Recruit stays home for defense."
+T9 A| A moves Recruit token to Seat of Power
+T9 A| showdown at Seat of Power; A has focus
+T9     A Viktor agent (showdown) -> Pass focus  "Opponent has no units at Seat of Power, so the showdown is uncontested. Stupefy or Imperial Decree on my own units would only waste resources or cards. Passing lets the move resolve and I take the battlefield."
+T9 A| A conquers Seat of Power: 6
+T9 A| the showdown at Seat of Power closes
+T9 A| A's Seat of Power triggers
+T9     A Viktor agent (chain) -> Pass priority  "Only my own Seat of Power trigger is on the chain. No combat is pending, so Stupefy has no useful target. Save the card and let it resolve."
+T9 A| Seat of Power (trigger) resolves
+T9 A| Seat of Power: A draws 1
+T9     A Viktor agent (main) -> Play Hunting Dog to your base  "Opponent has no units, and I already hold both battlefields. Adding Hunting Dog to base builds board presence for defending and future attacks, while leaving energy for Herald and Stupefy."
+T9 A| A plays Hunting Dog to base
+T9     A Viktor agent (main) -> Use Herald of the Arcane  "Both battlefields are already mine and the opponent has no units. Herald's Recruit adds a body for spare Energy, and I keep 3 runes for Stupefy as a Reaction. Attacking gains nothing."
+T9 A| A uses Herald of the Arcane
+T9     A Viktor agent (chain) -> Pass priority  "Opponent has no units, so Stupefy's -1 Might has no combat value. Passing keeps my ready runes for the Herald recruit or a better play later."
+T9 A| Herald of the Arcane (ability) resolves
+T9 A| A plays a Recruit token to Seat of Power
+T9     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields already scored and held, and the opponent has no units to threaten them. Passing keeps 3 ready runes open for Stupefy as a Reaction. Cull the Weak and Shadow's Call would only cost my own bodies for little gain."
+T10     B Ornn agent (main) -> Play Ornn, Blacksmith to your base  "Ornn is my strongest engine and the only way to build a board with no units out; the referee lists it as affordable, and it digs gear for future turns."
+T10 B| B plays Ornn, Blacksmith to base
+T10 B| B's Ornn, Blacksmith triggers
+T10     A Viktor agent (chain) -> Pass priority  "Ornn's trigger doesn't threaten my units, and Stupefy on my own units or Ornn gains nothing. Pass and keep Energy for a later Reaction."
+T10 B| Ornn, Blacksmith (trigger) resolves
+T10 B| Ornn, Blacksmith: B looks at the top 4
+T10 B| B reveals Poro Snax and draws it
+T10 B| B recycles 3
+T10     B Ornn agent (main) -> Play Poro Snax to your base (using Fire Below the Mountain)  "Cheap gear that draws a card, grows gear count toward Patched Porobot's draw, and uses Fire Below the Mountain's extra resources. No unit can attack this turn, so developing card advantage is best."
+T10 B| B plays Poro Snax
+T10 B| B's Poro Snax triggers
+T10     A Viktor agent (chain) -> Pass priority  "Poro Snax trigger is low-impact. Stupefy on any unit won't kill anything or swing a fight this turn, so save the cheap Reaction and pass."
+T10 B| Poro Snax (trigger) resolves
+T10 B| B draws 1
+T10     B Ornn agent (main) -> Play Patched Porobot to your base  "Porobot uses 2 ready runes, adds a body, and draws a card since I control 3 other gear. Charm moves are low-impact against Viktor and the tokens, and the other options are weaker."
+T10 B| B plays Patched Porobot to base
+T10 B| B's Patched Porobot triggers
+T10     A Viktor agent (chain) -> Pass priority  "Porobot trigger has no threat to my units; no combat this turn. Keep 3 ready runes for Viktor's Recruit ability or a later Reaction."
+T10 B| Patched Porobot (trigger) resolves
+T10 B| B draws 1
+T10     B Ornn agent (main) -> Use Brutalizer targeting B's Patched Porobot (63)  "Equip Brutalizer on Patched Porobot to add Might and a second threat, spreading gear across units instead of risking all on Ornn. Passing would waste the chance to develop the board."
+T10 B| B uses Brutalizer targeting B's Patched Porobot (63)
+T10     A Viktor agent (chain) -> Play Stupefy targeting B's Patched Porobot (63)  "Runes refresh on my turn, so spending 1 Energy costs nothing. Stupefy weakens the targeted Porobot and draws a card, which is card-positive. The Brutalizer ability's effect is unclear, so I'm not leaning on a specific fight."
+T10 B| A plays Stupefy targeting B's Patched Porobot (63) in response to Brutalizer
+T10 B| Stupefy resolves
+T10 B| Stupefy gives Patched Porobot -1 Might
+T10 B| A draws 1
+T10 B| Brutalizer (ability) resolves
+T10 B| Brutalizer is attached to Patched Porobot
+T10     B Ornn agent (main) -> Use Cloth Armor targeting B's Ornn, Blacksmith (43)  "Ornn is my biggest threat and will lead attacks; moving Cloth Armor onto him uses this turn's spent resources for a bigger anchor, while Porobot already carries Brutalizer."
+T10 B| B uses Cloth Armor targeting B's Ornn, Blacksmith (43)
+T10 B| Cloth Armor (ability) resolves
+T10 B| Cloth Armor is attached to Ornn, Blacksmith
+T11 A| A holds Rockfall Path: 7
+T11 A| A holds Seat of Power: 8
+T11 A| A wins 8-4
+  game 6, A agent: winner A 8-4 in 11 turns; 37 calls, 2.9 min in calls, tokens in 74 + cache read 62419 + cache write 67099, out 24677; est. $0.026; fallbacks {}; CLI turns 74 for 37 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T0 mulligan: 2 turns, $0.000; T1 main: 2 turns, $0.000; T3 main: 2 turns, $0.001; T3 showdown: 2 turns, $0.001; T3 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T4 showdown: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 showdown: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 showdown: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 showdown: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 showdown: 2 turns, $0.001; T7 showdown: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 showdown: 2 turns, $0.001; T9 chain: 2 turns, $0.000; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 main: 2 turns, $0.001; T10 chain: 2 turns, $0.001; T10 chain: 2 turns, $0.001; T10 chain: 2 turns, $0.001; T10 chain: 2 turns, $0.001)
+  game 6, B agent: winner A 8-4 in 11 turns; 24 calls, 2.6 min in calls, tokens in 48 + cache read 37680 + cache write 43476, out 26093; est. $0.022; fallbacks {}; CLI turns 48 for 24 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T2 main: 2 turns, $0.001; T2 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 chain: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T6 main: 2 turns, $0.002; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 trigger-target: 2 turns, $0.001; T6 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001)
+
+=== game 7: A Viktor (agent) vs B Ornn (agent), B goes first ===
+T0     B Ornn agent (mulligan) -> Keep the rest  "Keep the hand: it has two gear and two units, fitting the gear plan. Setting aside any card would weaken a curve that already works."
+T0     A Viktor agent (mulligan) -> Set aside Shadow's Call  "Hand has no early plays; Shadow's Call is the weakest card here and needs a friendly unit. Swapping it for a random card improves my odds of a cheap curve for the go-wide plan."
+T0     A Viktor agent (mulligan) -> Keep the rest  "Hand has removal (Wages of Pain), a solid unit (Xin Zhao), a card-draw spell, and equipment. Keeping it all is better than redrawing into an unknown hand."
+T1     B Ornn agent (main) -> Play Poro Snax to your base  "Turn 1 with 2 runes: Poro Snax draws a card and adds gear for later Porobot draws, fitting the gear-every-turn plan. Option 6 would use Fire Below the Mountain's ability, which is unclear and not needed yet."
+T1 B| B plays Poro Snax
+T1 B| B's Poro Snax triggers
+T1 B| Poro Snax (trigger) resolves
+T1 B| B draws 1
+T1     B Ornn agent (main) -> Use Poro Snax (using Fire Below the Mountain)  "Nothing else is castable with 1 rune, so use Poro Snax to draw again, paying with the Fire domain rune."
+T1 B| Poro Snax dies
+T1 B| B uses Poro Snax (using Fire Below the Mountain)
+T1 B| Poro Snax (ability) resolves
+T1 B| B draws 1
+T2     A Viktor agent (main) -> Play Xin Zhao, Vigilant to your base  "Develop a 4 Might body now; it's the strongest board play available, and Herald's Recruit can wait for spare Energy."
+T2 A| A plays Xin Zhao, Vigilant to base
+T3     B Ornn agent (main) -> Play Patched Porobot to your base  "Porobot is a body on the board for 2 energy, so gear has a unit to equip next turn. Aspiring Engineer and Sterak's Gage are unaffordable with 3 runes, and Sprite Fountain needs Mind Power."
+T3 B| B plays Patched Porobot to base
+T3 B| B's Patched Porobot triggers
+T3 B| Patched Porobot (trigger) resolves
+T4     A Viktor agent (main) -> Play Viktor, Leader to your base  "Develop Viktor, Leader to base now while still affordable; Xin Zhao can then move to Rockfall Path to conquer the empty battlefield next."
+T4 A| A plays Viktor, Leader to base
+T4     A Viktor agent (main) -> Move Xin Zhao, Vigilant (40) to battlefield 0 (Rockfall Path)  "Xin Zhao (4 Might) moves to the empty Rockfall Path and conquers it for an immediate point. The opponent has only a 2 Might Porobot and no units at that battlefield, so the risk is low."
+T4 A| A moves Xin Zhao, Vigilant to Rockfall Path
+T4 A| showdown at Rockfall Path; A has focus
+T4 A| A conquers Rockfall Path: 1
+T4 A| the showdown at Rockfall Path closes
+T4     A Viktor agent (main) -> Hide Wages of Pain at battlefield 0 (Rockfall Path)  "Hiding Wages of Pain at Rockfall Path costs nothing extra now and sets up a free 3-damage Reaction at a battlefield I already control. Passing would waste the setup."
+T4 A| A hides a card at Rockfall Path
+T5     B Ornn agent (main) -> Play Sterak's Gage to your base (using Fire Below the Mountain)  "Play Sterak's Gage via Fire Below the Mountain. Its attach-on-play makes Patched Porobot 5 Might, which sets up a real threat on Rockfall Path. Xin Zhao is exhausted, so the board is open. Avoids sending the 2-Might Porobot in now, since the opponent has a facedown card."
+T5 B| B plays Sterak's Gage
+T5 B| B's Sterak's Gage triggers targeting B's Patched Porobot (61)
+T5     A Viktor agent (chain) -> Pass priority  "Wages of Pain would deal 3 damage to my own Xin Zhao (4 Might), which doesn't kill it and only wastes the card. Passing lets Sterak's Gage resolve and keeps the hidden Wages for a better target."
+T5 B| Sterak's Gage (trigger) resolves
+T5 B| Sterak's Gage is attached to Patched Porobot
+T5     B Ornn agent (main) -> Move Patched Porobot (61) to battlefield 1 (Veiled Temple)  "Veiled Temple is empty and uncontested, so Porobot conquers it for a point. Rockfall Path has a facedown card that could be a trick, so I avoid it for now."
+T5 B| B moves Patched Porobot to Veiled Temple
+T5 B| showdown at Veiled Temple; B has focus
+T5     A Viktor agent (showdown) -> Pass focus  "Wages of Pain would only hit my own Xin Zhao (4 Might, survives 3 damage) and gain nothing. Pass focus and keep the hidden Wages for a better target at a battlefield."
+T5 B| B conquers Veiled Temple: 1
+T5 B| the showdown at Veiled Temple closes
+T5 B| B's Veiled Temple triggers targeting B's Sterak's Gage (79)
+T5     A Viktor agent (chain) -> Pass priority  "Wages of Pain on my own Xin Zhao only deals 3 damage to my 4-Might unit for no gain. Nothing on the chain threatens me, so I pass and keep the hidden card for a better target."
+T5 B| Veiled Temple (trigger) resolves
+T5 B| Veiled Temple detaches Sterak's Gage
+T5 B| Sterak's Gage is recalled
+T5     B Ornn agent (main) -> Play Sprite Fountain to your base  "Sprite Fountain adds a ready 3-Might token now and repeats its effect on death, giving the best board presence with our 2 ready runes. Veiled Temple stays ours without a unit, so the Crab's draw is less urgent."
+T5 B| B plays Sprite Fountain
+T5 B| B's Sprite Fountain triggers
+T5     A Viktor agent (chain) -> Pass priority  "Wages of Pain would only hit my own Xin Zhao (4 Might), which would survive and gets no value. Passing lets the opponent's Sprite Fountain trigger resolve without wasting the hidden card."
+T5 B| Sprite Fountain (trigger) resolves
+T5 B| B plays a Sprite token to base ready
+T5     B Ornn agent (main) -> Use Sterak's Gage targeting B's Sprite token (100)  "Attach Sterak's Gage to the ready Sprite token at base to bolster base defense against Viktor. Moving it to Rockfall Path would face Xin Zhao and a facedown card, and I have no runes left to cast anything."
+T5 B| B uses Sterak's Gage targeting B's Sprite token (100)
+T5     A Viktor agent (chain) -> Pass priority  "Option 2 would deal 3 damage to my own 4 Might Xin Zhao, which doesn't kill it and wastes the card. Save the hidden Wages of Pain to hit an enemy unit later."
+T5 B| Sterak's Gage (ability) resolves
+T5 B| Sterak's Gage is attached to Sprite token
+T5     B Ornn agent (main) -> Move Sprite token (100) to battlefield 0 (Rockfall Path)  "Sprite token (6 Might with Gage) attacks Rockfall Path; their Xin Zhao is exhausted, so it can't meaningfully block. Conquering scores a point. Risk is the facedown card, but attacking beats passing."
+T5 B| B moves Sprite token to Rockfall Path
+T5 B| combat showdown at Rockfall Path; B has focus
+T5     A Viktor agent (showdown) -> Play Wages of Pain from facedown at battlefield 0 (Rockfall Path) targeting B's Sprite token (100)  "Wages on the 6-Might Sprite adds 3 damage; Xin Zhao's 4 damage then finishes it, so the attack fails and I keep Rockfall Path. Targeting my own Xin Zhao would be worse."
+T5 B| A plays Wages of Pain from facedown at battlefield 0 (Rockfall Path) targeting B's Sprite token (100)
+T5 B| Wages of Pain resolves
+T5 B| Wages of Pain deals 3 to Sprite token
+T5 B| A plays a Gold token exhausted
+T5 B| combat at Rockfall Path: B 6 Might against A 4
+T5 B| Xin Zhao, Vigilant dies
+T5 B| Sprite token dies
+T5 B| combat at Rockfall Path ends: no result
+T5 B| Sterak's Gage is recalled
+T5 B| A's Viktor, Leader triggers
+T5 B| Viktor, Leader (trigger) resolves
+T5 B| A plays a Recruit token to base
+T5     B Ornn agent (main) -> Use Sterak's Gage targeting B's Patched Porobot (61)  "Equipping Sterak's Gage to Patched Porobot raises its Might to hold Veiled Temple against Viktor (4 Might). Passing wastes mana and leaves the battlefield exposed."
+T5 B| B uses Sterak's Gage targeting B's Patched Porobot (61)
+T5 B| Sterak's Gage (ability) resolves
+T5 B| Sterak's Gage is attached to Patched Porobot
+T6     A Viktor agent (main) -> Move Recruit token (104) to battlefield 0 (Rockfall Path)  "Rockfall Path is empty and uncontrolled, so moving the Recruit there conquers it for a point at minimal cost. Viktor stays home, avoiding the 5-Might Porobot, and I keep runes for Stupefy as a Reaction."
+T6 A| A moves Recruit token to Rockfall Path
+T6 A| showdown at Rockfall Path; A has focus
+T6     A Viktor agent (showdown) -> Pass focus  "Opponent has no units at Rockfall Path and no ready runes, so my Recruit should conquer uncontested. Spending Wages or Stupefy on my own units would only waste cards."
+T6 A| A conquers Rockfall Path: 2
+T6 A| the showdown at Rockfall Path closes
+T6     A Viktor agent (main) -> Use Herald of the Arcane  "Spend spare Energy on Herald for a free-body Recruit, keeping Wages hidden next for a free Reaction later."
+T6 A| A uses Herald of the Arcane
+T6     A Viktor agent (chain) -> Pass priority  "Herald's ability is just my own Recruit-making effect; no combat is happening, so Stupefy gains nothing. Save the card and Energy."
+T6 A| Herald of the Arcane (ability) resolves
+T6 A| A plays a Recruit token to base
+T6     A Viktor agent (main) -> Hide Wages of Pain at battlefield 0 (Rockfall Path)  "Wages of Pain can't kill the 5-Might Porobot alone now. Hiding it at Rockfall Path sets up a free 3-damage reaction if the opponent attacks there, and keeps my held energy for Stupefy."
+T6 A| A hides a card at Rockfall Path
+T6     A Viktor agent (main) -> Pass (end the Main Phase)  "Porobot (5 Might) can't be killed by Wages (3) alone, and moving Viktor (4 Might) into Veiled Temple loses him. I already hold Rockfall Path, so I'll pass and keep 3 ready runes for Stupefy or the hidden Wages of Pain on the opponent's turn."
+T7 B| Sprite Fountain dies
+T7 B| B holds Veiled Temple: 2
+T7 B| B's Sprite Fountain triggers
+T7     A Viktor agent (chain) -> Pass priority  "Opponent's Sprite Fountain trigger isn't a threat to answer. No combat is pending, so Stupefy and Wages of Pain have no useful target. Wages on my own Recruit would just waste it. Pass and save the cards and runes."
+T7 B| Sprite Fountain (trigger) resolves
+T7 B| B plays a Sprite token to base ready
+T7     B Ornn agent (main) -> Play Scuttle Crab to your base  "Crab draws a card for 2 energy and is safer at base than on the contested battlefield. I already hold Veiled Temple, and Porobot guards it."
+T7 B| B plays Scuttle Crab to base
+T7 B| B's Scuttle Crab triggers
+T7     A Viktor agent (chain) -> Pass priority  "Scuttle Crab trigger has no threat to answer; my Stupefies and Wages would waste cards or kill my own Recruit. Save resources and pass."
+T7 B| Scuttle Crab (trigger) resolves
+T7 B| B draws 1
+T7     B Ornn agent (main) -> Move Sprite token (113) to battlefield 0 (Rockfall Path)  "Sprite (3 Might) attacking Rockfall Path should kill the 1-Might Recruit and conquer for a point; Veiled Temple is already held and safe with Porobot there."
+T7 B| B moves Sprite token to Rockfall Path
+T7 B| combat showdown at Rockfall Path; B has focus
+T7     A Viktor agent (showdown) -> Play Wages of Pain from facedown at battlefield 0 (Rockfall Path) targeting B's Sprite token (113)  "Flip the hidden Wages of Pain for free to deal 3 damage to the attacking 3-Might Sprite token, killing it and keeping Rockfall Path with my Recruit."
+T7 B| A plays Wages of Pain from facedown at battlefield 0 (Rockfall Path) targeting B's Sprite token (113)
+T7     A Viktor agent (chain) -> Pass priority  "Wages of Pain already kills the 3 Might Sprite token, which is the attacker. No Stupefy is needed, so I'll save the Stupefies and pass."
+T7 B| Wages of Pain resolves
+T7 B| Wages of Pain deals 3 to Sprite token
+T7 B| A plays a Gold token exhausted
+T7 B| Sprite token dies
+T7     A Viktor agent (showdown) -> Pass focus  "The opponent's attacking Sprite already died to my Wages of Pain, so no attacker remains. Extra spells would only waste cards and runes. Pass focus."
+T7 B| combat at Rockfall Path ends: A wins
+T7     B Ornn agent (main) -> Pass (end the Main Phase)  "Porobot holds Veiled Temple as a defender; moving it to base exhausts it and leaves the battlefield open to Viktor. Control persists without units, so passing keeps the position."
+T8 A| A holds Rockfall Path: 3
+T8     A Viktor agent (main) -> Play Xin Zhao, Vigilant to your base  "Xin Zhao enters ready with Viktor and Recruit in base, adding a 4 Might body. Paying with runes keeps Gold and leaves one rune for a Stupefy reaction."
+T8 A| A plays Xin Zhao, Vigilant to base
+T8     A Viktor agent (main) -> Play Stupefy targeting B's Patched Porobot (61)  "Stupefy the Porobot first: two Stupefies drop it to 3 Might, so my Viktor and Xin Zhao (8 combined) can take Veiled Temple without losing either unit."
+T8 A| A plays Stupefy targeting B's Patched Porobot (61)
+T8     A Viktor agent (chain) -> Pass priority  "Our Stupefy already targets their Porobot and draws a card. Adding another Reaction gains nothing, and I have no units to fight over Veiled Temple right now, so pass and let it resolve."
+T8 A| Stupefy resolves
+T8 A| Stupefy gives Patched Porobot -1 Might
+T8 A| A draws 1
+T8     A Viktor agent (main) -> Move Xin Zhao, Vigilant (41) to battlefield 1 (Veiled Temple)  "Porobot is down to 3 Might, so Xin Zhao (4 Might) kills it in combat and survives. Taking Veiled Temple gives a conquer point (4 to 8 race) while Viktor stays home to defend base."
+T8 A| A moves Xin Zhao, Vigilant to Veiled Temple
+T8 A| combat showdown at Veiled Temple; A has focus
+T8     A Viktor agent (showdown) -> Pass focus  "Xin Zhao (4 Might) already beats Patched Porobot (4 Might, -1 from Stupefy), and Scuttle Crab deals 0. Xin survives, so no extra spells are needed. Pass focus and save Stupefy and Wages."
+T8 A| combat at Veiled Temple: A 4 Might against B 4
+T8 A| Xin Zhao, Vigilant dies
+T8 A| Patched Porobot dies
+T8 A| combat at Veiled Temple ends: no result
+T8 A| Sterak's Gage is recalled
+T8 A| A's Viktor, Leader triggers
+T8     A Viktor agent (chain) -> Pass priority  "Viktor's trigger just makes a Recruit, so none of the Stupefy targets matter. Pass and keep Stupefy for a close combat where its -1 Might can swing the result."
+T8 A| Viktor, Leader (trigger) resolves
+T8 A| A plays a Recruit token to base
+T8     A Viktor agent (main) -> Move Viktor, Leader (2) to battlefield 1 (Veiled Temple)  "Veiled Temple is uncontested with no enemy units, so moving Viktor (4 Might) there conquers it for a point, reaching 4. Opponent's only unit is a 0-Might Crab, so Viktor is safe there."
+T8 A| A moves Viktor, Leader to Veiled Temple
+T8 A| showdown at Veiled Temple; A has focus
+T8     A Viktor agent (showdown) -> Hide Wages of Pain at battlefield 0 (Rockfall Path)  "Stupefy on my own units or the crab wastes cards. Hiding Wages of Pain at Rockfall Path sets up a free 3-damage Reaction later, and Viktor is already uncontested at Veiled Temple."
+T8 A| A hides a card at Rockfall Path
+T8     A Viktor agent (showdown) -> Play Stupefy targeting B's Scuttle Crab (71)  "Viktor is alone at Veiled Temple, so passing lets me conquer it. Spending my spare ready rune on Stupefy draws a card for free value, and the Crab target costs me nothing."
+T8 A| A plays Stupefy targeting B's Scuttle Crab (71)
+T8 A| Stupefy resolves
+T8 A| Stupefy gives Scuttle Crab +0 Might
+T8 A| A draws 1
+T8 A| A conquers Veiled Temple: 4
+T8 A| the showdown at Veiled Temple closes
+T8     A Viktor agent (trigger-target) -> Veiled Temple targeting A's Gold (102)  "Both options are identical Gold targets on Veiled Temple; no meaningful difference, so I pick the first."
+T8 A| A's Veiled Temple triggers targeting A's Gold (102)
+T8 A| Veiled Temple (trigger) resolves
+T8     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields are already mine and the opponent has no units on them. Moving a 1-Might Recruit out would only expose it, so I'll keep it at base and end the turn."
+T9     B Ornn agent (main) -> Play Ornn, Blacksmith to your base  "Ornn, Blacksmith digs 4 cards for gear on play and again when held, which fixes my weak board and hand of gear. Scuttle Crab can't profitably contest Viktor (4 Might), so developing the best engine now beats a small gear play."
+T9 B| B plays Ornn, Blacksmith to base
+T9 B| B's Ornn, Blacksmith triggers
+T9     A Viktor agent (chain) -> Pass priority  "Wages of Pain on my own Recruit just wastes a card and a token. Ornn's trigger isn't a threat to my units yet, so pass and keep Wages for an enemy unit."
+T9 B| Ornn, Blacksmith (trigger) resolves
+T9 B| Ornn, Blacksmith: B looks at the top 4
+T9 B| B reveals Seal of Focus and draws it
+T9 B| B recycles 3
+T9     B Ornn agent (main) -> Play Seal of Focus to your base (using Fire Below the Mountain)  "Play Seal of Focus using Fire Below the Mountain. It develops my gear and ramp for next turn. Attacking with the 0-Might Crab into a 1-Might blocker and a facedown card is bad, and Gage is better saved for a fight."
+T9 B| B plays Seal of Focus
+T9     B Ornn agent (main) -> Use Sterak's Gage targeting B's Ornn, Blacksmith (43) (using Seal of Focus)  "Attach Sterak's Gage to Ornn using Seal of Focus's power, since we have no ready runes. Ornn is my durable big body, and this builds an equipped threat for next turn without risking the 0-Might Crab into a possibly ready Recruit or the facedown card."
+T9 B| B uses Sterak's Gage targeting B's Ornn, Blacksmith (43) (using Seal of Focus)
+T9     A Viktor agent (chain) -> Pass priority  "Wages of Pain on my own Recruit token wastes the removal and loses a unit for nothing. Pass and keep the hidden card for a real enemy target."
+T9 B| Sterak's Gage (ability) resolves
+T9 B| Sterak's Gage is attached to Ornn, Blacksmith
+T9     B Ornn agent (main) -> Pass (end the Main Phase)  "Both battlefields have opposing units. Moving the 0-Might Scuttle Crab in would likely just die without conquering. Pass and develop next turn."
+T10 A| A holds Rockfall Path: 5
+T10 A| A holds Veiled Temple: 6
+T10     A Viktor agent (main) -> Play Trifarian Captain to battlefield 1 (Veiled Temple)  "Opponent has no ready runes for reactions. Adding Trifarian Captain to Veiled Temple gives another body to defend against Ornn and draws a card, while keeping 3 energy for Herald's Recruit ability."
+T10 A| A plays Trifarian Captain to Veiled Temple
+T10 A| A's Trifarian Captain triggers
+T10     A Viktor agent (chain) -> Pass priority  "Wages of Pain would only kill my own Recruit token at an empty battlefield, wasting the removal. Passing lets Trifarian Captain's trigger resolve and keeps Wages for a real enemy unit."
+T10 A| Trifarian Captain (trigger) resolves
+T10 A| Trifarian Captain: A looks at the top 4
+T10 A| A reveals Trifarian Captain and draws it
+T10 A| A recycles 3
+T10     A Viktor agent (main) -> Play Trifarian Captain to your base  "Spend 2 of 3 ready runes on a second Trifarian Captain to base; its ETB draws another card, and I can use the remaining energy on Herald for a Recruit. Adds bodies without risking a Cull trade."
+T10 A| A plays Trifarian Captain to base
+T10 A| A's Trifarian Captain triggers
+T10     A Viktor agent (chain) -> Pass priority  "Wages of Pain on my own Recruit just throws away a unit and a card for nothing; the opponent has no units at Rockfall Path. Pass and keep the card for a real target."
+T10 A| Trifarian Captain (trigger) resolves
+T10 A| Trifarian Captain: A looks at the top 4
+T10 A| A reveals Sprite Fountain and draws it
+T10 A| A recycles 3
+T10     A Viktor agent (main) -> Use Herald of the Arcane  "Spend spare Energy on Herald's 1-Might Recruit for more bodies. Opponent has no ready runes, so no reactions this turn. Wages stays hidden at Rockfall for free later."
+T10 A| A uses Herald of the Arcane
+T10     A Viktor agent (chain) -> Pass priority  "Wages of Pain on my own Recruit only wastes a unit. Passing lets the Herald ability resolve, and I keep both battlefields."
+T10 A| Herald of the Arcane (ability) resolves
+T10 A| A plays a Recruit token to Veiled Temple
+T10     A Viktor agent (main) -> Pass (end the Main Phase)  "Both battlefields are already scored this turn, and I have no ready runes. Wages of Pain would only kill my own Recruit. Moving units gains nothing now, so I pass and keep my tokens holding both battlefields."
+T11     B Ornn agent (main) -> Move Ornn, Blacksmith (43) to battlefield 0 (Rockfall Path)  "Ornn (8 Might) attacks Rockfall Path, which only has a 1-Might Recruit token. Ornn should kill it and conquer for a point. The opponent has 0 ready runes, so they can't respond with a paid reaction. Veiled Temple is a worse target because Viktor's 4 Might and the exhausted units still count as blockers there."
+T11 B| B moves Ornn, Blacksmith to Rockfall Path
+T11 B| combat showdown at Rockfall Path; B has focus
+T11     A Viktor agent (showdown) -> Pass focus  "Ornn has 8 Might, so Wages (3) plus my Recruit's 1 damage can't kill it. Casting Wages now wastes the card. Keep it for a later kill and pass."
+T11 B| combat at Rockfall Path: B 8 Might against A 1
+T11 B| Recruit token dies
+T11 B| B conquers Rockfall Path: 3
+T11 B| combat at Rockfall Path ends: B wins
+T11 B| a facedown card at Rockfall Path is removed
+T11     B Ornn agent (main) -> Play Brutalizer to your base  "Develop gear now: Brutalizer for 2 Energy keeps Ornn's board growing and sets up equips and Porobot's gear count while Ornn holds Rockfall Path."
+T11 B| B plays Brutalizer
+T11     B Ornn agent (main) -> Play Sprite Fountain to your base (using Fire Below the Mountain)  "Sprite Fountain via Fire Below the Mountain adds a ready 3-Might sprite to base for defense, saving runes for more plays. I'm behind 3-6, so building board presence beats attacking into Viktor now."
+T11 B| B plays Sprite Fountain
+T11 B| B's Sprite Fountain triggers
+T11 B| Sprite Fountain (trigger) resolves
+T11 B| B plays a Sprite token to base ready
+T11     B Ornn agent (main) -> Play Charm targeting A's Viktor, Leader (2) to Rockfall Path (using Seal of Focus)  "Charm (paid with Seal of Focus, keeping runes) moves Viktor, Leader into Ornn at Rockfall Path. Ornn's 8 Might kills the 4-Might Viktor. The opponent has no ready runes, so they can't respond."
+T11 B| B plays Charm targeting A's Viktor, Leader (2) to Rockfall Path (using Seal of Focus)
+T11 B| Charm resolves
+T11 B| Charm moves Viktor, Leader to Rockfall Path
+T11 B| combat showdown at Rockfall Path; A has focus
+T11 B| combat at Rockfall Path: A 4 Might against B 8
+T11 B| Viktor, Leader dies
+T11 B| combat at Rockfall Path ends: B wins
+T11     B Ornn agent (main) -> Move Sprite token (134) to battlefield 1 (Veiled Temple)  "Sprite token (3 Might) attacks Veiled Temple. Opponent has no ready runes for reactions, and their two 1-Might units can't stop it. Killing both and conquering gets me a point (3 to 4) with my Rockfall Path hold intact."
+T11 B| B moves Sprite token to Veiled Temple
+T11 B| combat showdown at Veiled Temple; B has focus
+T11 B| combat at Veiled Temple: B 3 Might against A 2
+T11 B| Trifarian Captain dies
+T11 B| Recruit token dies
+T11 B| B conquers Veiled Temple: 4
+T11 B| combat at Veiled Temple ends: B wins
+T11     B Ornn agent (trigger-target) -> Veiled Temple targeting B's Brutalizer (47)  "Brutalizer is unattached, so it costs me the least, and it is cheap to replay. Keeps Sterak's Gage on Ornn and Seal of Focus, which fuel my gear plan."
+T11 B| B's Veiled Temple triggers targeting B's Brutalizer (47)
+T11 B| Veiled Temple (trigger) resolves
+T11     B Ornn agent (main) -> Use Brutalizer targeting B's Sprite token (134)  "Both battlefields are already scored this turn, so moving the 0-Might Crab adds nothing. Equipping Brutalizer to the Sprite token at Veiled Temple raises it to 5 Might, making my held battlefield harder for the opponent to take. Holding both battlefields next turn is worth 2 points toward 8."
+T11 B| B uses Brutalizer targeting B's Sprite token (134)
+T11 B| Brutalizer (ability) resolves
+T11 B| Brutalizer is attached to Sprite token
+T11     B Ornn agent (main) -> Pass (end the Main Phase)  "Both battlefields are already mine and scored this turn, so moving Scuttle Crab gains no point. Control persists without units, and a 0-Might Crab would just die to any attack. Passing keeps it safe in base."
+T12     A Viktor agent (main) -> Play Sprite Fountain to your base  "Opponent holds both battlefields with 8- and 4-Might units, so attacking with 1-Might units loses. Sprite Fountain adds a ready 3-Might Sprite to base for a stronger attack next turn, and I can still use Herald's recruit ability with leftover Energy."
+T12 A| A plays Sprite Fountain
+T12 A| A's Sprite Fountain triggers
+T12 A| Sprite Fountain (trigger) resolves
+T12 A| A plays a Sprite token to base ready
+T12     A Viktor agent (main) -> Move Sprite token (140) to battlefield 1 (Veiled Temple)  "Start an all-in attack on Veiled Temple: enemy Sprite (4+ Might) is exhausted and they have only 1 ready rune. My 6 total Might should kill it and conquer for the 7th point. Sending the Sprite first, then the Recruits and Captain."
+T12 A| A moves Sprite token to Veiled Temple
+T12 A| combat showdown at Veiled Temple; A has focus
+T12     A Viktor agent (showdown) -> Pass focus  "Facebreaker would only save a temporary Sprite that dies next turn anyway, and it would also stop my 3 Might from hurting their 4 Might. Keep the card and pass."
+T12 A| combat at Veiled Temple: A 3 Might against B 4
+T12 A| Sprite token dies
+T12 A| combat at Veiled Temple ends: B wins
+T12     A Viktor agent (main) -> Play B.F. Sword to your base  "Attacking into exhausted 8 and 4 Might units loses bodies for nothing. Playing B.F. Sword to base builds a permanent Might threat for next turn's equip and fight."
+T12 A| A plays B.F. Sword
+T12     A Viktor agent (main) -> Use B.F. Sword targeting A's Trifarian Captain (35)  "Equip B.F. Sword on Trifarian Captain first, so the Captain can carry enough Might to beat the 4-Might Sprite at Veiled Temple. Moving the 1-Might units in without it would lose to the Sprite."
+T12 A| A uses B.F. Sword targeting A's Trifarian Captain (35)
+T12 A| B.F. Sword (ability) resolves
+T12 A| B.F. Sword is attached to Trifarian Captain
+T12     A Viktor agent (main) -> Move Trifarian Captain (35) to battlefield 1 (Veiled Temple)  "No mana this turn, so only moves. Captain (4) trades with the 4-Might Sprite at Veiled Temple, clearing the defender. That removes their hold on the battlefield and leaves it empty for my recruits to conquer later. Rockfall's Ornn (8) would just kill the captain."
+T12 A| A moves Trifarian Captain to Veiled Temple
+T12 A| combat showdown at Veiled Temple; A has focus
+T12 A| combat at Veiled Temple: A 4 Might against B 4
+T12 A| Trifarian Captain dies
+T12 A| Sprite token dies
+T12 A| combat at Veiled Temple ends: no result
+T12 A| B.F. Sword is recalled
+T12 A| Brutalizer is recalled
+T12     A Viktor agent (main) -> Move Recruit token (109) to battlefield 1 (Veiled Temple)  "Recruit 109 to empty Veiled Temple conquers it for a point with no combat, since the opponent's only other unit is at base. Sending 119 to Rockfall Path would walk into the exhausted 8-Might Ornn, so I keep it home."
+T12 A| A moves Recruit token to Veiled Temple
+T12 A| showdown at Veiled Temple; A has focus
+T12 A| A conquers Veiled Temple: 7
+T12 A| the showdown at Veiled Temple closes
+T12     A Viktor agent (trigger-target) -> Veiled Temple targeting A's Gold (102)  "Effect's direction is unclear, but all targets are mine. Gold is the cheapest to lose, and it keeps the B.F. Sword and Sprite Fountain safe."
+T12 A| A's Veiled Temple triggers targeting A's Gold (102)
+T12 A| Veiled Temple (trigger) resolves
+T12     A Viktor agent (main) -> Use B.F. Sword targeting A's Recruit token (119) (using Gold)  "No ready runes, so pay with Gold to equip B.F. Sword on the Recruit at Veiled Temple. This makes the holding unit sturdier and I have no other use for the Gold now."
+T12 A| A uses B.F. Sword targeting A's Recruit token (119) (using Gold)
+T12 A| B.F. Sword (ability) resolves
+T12 A| B.F. Sword is attached to Recruit token
+T12     A Viktor agent (main) -> Hide Facebreaker at battlefield 1 (Veiled Temple)  "Recruit attacking Ornn (8 Might) would just die, so no attack. Veiled Temple is already mine and holds at my next turn start. Hiding Facebreaker there uses spare rune value and gives a free Reaction/stun later for a close fight."
+T12 A| A hides a card at Veiled Temple
+T12     A Viktor agent (main) -> Pass (end the Main Phase)  "Moving the 1-Might Recruit to Rockfall Path would just feed it to Ornn (8 Might). Veiled Temple is already mine and I'm holding it, so passing keeps the point and the Recruit in place."
+T13 B| Sprite Fountain dies
+T13 B| B holds Rockfall Path: 5
+T13 B| B's Sprite Fountain triggers
+T13 B| B's Ornn, Blacksmith triggers
+T13 B| Ornn, Blacksmith (trigger) resolves
+T13 B| Ornn, Blacksmith: B looks at the top 4
+T13 B| B reveals Brutalizer and draws it
+T13 B| B recycles 3
+T13 B| Sprite Fountain (trigger) resolves
+T13 B| B plays a Sprite token to base ready
+T13     B Ornn agent (main) -> Move Sprite token (148) to battlefield 1 (Veiled Temple)  "Sprite (3 Might) should beat the 1-Might exhausted Recruit at Veiled Temple, so this conquers for a point (5 to 6). The opponent has 0 ready runes, which limits their reaction options."
+T13 B| B moves Sprite token to Veiled Temple
+T13 B| combat showdown at Veiled Temple; B has focus
+T13     A Viktor agent (showdown) -> Play Facebreaker from facedown at battlefield 1 (Veiled Temple) targeting A's Recruit token (109) and B's Sprite token (148)  "Passing lets the 3 Might Sprite kill my 1 Might Recruit and take Veiled Temple. Facebreaker removes the attacking Sprite, keeping my battlefield and a point."
+T13 B| A plays Facebreaker from facedown at battlefield 1 (Veiled Temple) targeting A's Recruit token (109) and B's Sprite token (148)
+T13     B Ornn agent (chain) -> Play Defy targeting A's Facebreaker (using Seal of Focus)  "Defy the opponent's Facebreaker to protect my Sprite token and win the showdown. Paying with Seal of Focus saves ready runes for gear and other plays this turn."
+T13 B| B plays Defy targeting A's Facebreaker (using Seal of Focus) in response to Facebreaker
+T13 B| Defy resolves
+T13 B| Defy counters Facebreaker
+T13 B| combat at Veiled Temple: B 3 Might against A 1
+T13 B| Recruit token dies
+T13 B| B conquers Veiled Temple: 6
+T13 B| combat at Veiled Temple ends: B wins
+T13     B Ornn agent (trigger-target) -> Veiled Temple targeting B's Seal of Focus (73)  "Seal of Focus is the gear that feeds resources for gear plays and supports Defy, so a Veiled Temple trigger on it gives the most tempo for the rest of this turn."
+T13 B| B's Veiled Temple triggers targeting B's Seal of Focus (73)
+T13 B| Veiled Temple (trigger) resolves
+T13     B Ornn agent (main) -> Play Aspiring Engineer to battlefield 1 (Veiled Temple)  "Opponent is at 7 and one point from winning, so I need to hold both battlefields. Aspiring Engineer (3 Might) at Veiled Temple adds a real defender there, and it is the strongest body available."
+T13 B| B plays Aspiring Engineer to Veiled Temple
+T13 B| B's Aspiring Engineer triggers
+T13 B| Aspiring Engineer (trigger) resolves
+T13 B| Aspiring Engineer: B returns Poro Snax to hand
+T13     B Ornn agent (main) -> Play Patched Porobot to battlefield 1 (Veiled Temple)  "Porobot draws a card (I already control 3 other gear) and adds a body to hold Veiled Temple, which keeps the opponent from scoring while they need one more point."
+T13 B| B plays Patched Porobot to Veiled Temple
+T13 B| B's Patched Porobot triggers
+T13 B| Patched Porobot (trigger) resolves
+T13 B| B draws 1
+T13     B Ornn agent (main) -> Play Poro Snax to your base (using Fire Below the Mountain)  "Opponent is at 7 and needs one point, so I want a stronger board. Playing Poro Snax to base with Fire Below the Mountain adds gear and draws a card while keeping Seal of Focus for later."
+T13 B| B plays Poro Snax
+T13 B| B's Poro Snax triggers
+T13 B| Poro Snax (trigger) resolves
+T13 B| B draws 1
+T13     B Ornn agent (main) -> Use Brutalizer targeting B's Ornn, Blacksmith (43) (using Seal of Focus)  "Opponent needs just 1 point but has no units on either battlefield, so they can't score easily. Equip Brutalizer to Ornn using Seal of Focus. That keeps my runes for next turn's energy and firms up the Rockfall Path anchor."
+T13 B| B uses Brutalizer targeting B's Ornn, Blacksmith (43) (using Seal of Focus)
+T13 B| Brutalizer (ability) resolves
+T13 B| Brutalizer is attached to Ornn, Blacksmith
+T13     B Ornn agent (main) -> Pass (end the Main Phase)  "All runes are exhausted, so nothing more can be cast. Both battlefields are already scored and held this turn. Moving Scuttle Crab gains nothing, and moving Ornn off Rockfall Path would only weaken the hold. Passing keeps both battlefields secure for the hold point next turn."
+T14 A| Sprite Fountain dies
+T14 A| A's Sprite Fountain triggers
+T14 A| Sprite Fountain (trigger) resolves
+T14 A| A plays a Sprite token to base ready
+T14     A Viktor agent (main) -> Play Bellows Breath with Repeat (288 target choices; the referee picks the best targets)  "Bellows Breath with Repeat can deal 2-3 damage across Veiled Temple's Sprite, Engineer, and Porobot, clearing the battlefield. Then I can move my Recruit and Sprite in to conquer for the 8th point."
+T14 A| A plays Bellows Breath with Repeat targeting B's Sprite token (148), B's Aspiring Engineer (45), B's Patched Porobot (63) and B's Sprite token (148), B's Aspiring Engineer (45), B's Patched Porobot (63)
+T14 A| Bellows Breath resolves
+T14 A| Bellows Breath deals 1 to Sprite token
+T14 A| Bellows Breath deals 1 to Aspiring Engineer
+T14 A| Bellows Breath deals 1 to Patched Porobot
+T14 A| Bellows Breath deals 1 to Sprite token
+T14 A| Bellows Breath deals 1 to Aspiring Engineer
+T14 A| Bellows Breath deals 1 to Patched Porobot
+T14 A| Patched Porobot dies
+T14     A Viktor agent (main) -> Move Sprite token (158) to battlefield 1 (Veiled Temple)  "Sprite 158 is ready and expendable (it dies next turn). Veiled Temple's defenders are exhausted with 2 damage each, so the Sprite should conquer or at least kill both. Conquering gives me the 8th point to win."
+T14 A| A moves Sprite token to Veiled Temple
+T14 A| combat showdown at Veiled Temple; A has focus
+T14 A| combat at Veiled Temple: A 3 Might against B 6
+T14 A| Sprite token dies
+T14 A| Sprite token dies
+T14 A| Aspiring Engineer dies
+T14 A| combat at Veiled Temple ends: no result
+T14     A Viktor agent (main) -> Move Recruit token (119) to battlefield 1 (Veiled Temple)  "Veiled Temple is empty and uncontrolled, so moving the 4 Might Recruit there conquers it for a point, taking me from 7 to 8 and winning. Rockfall Path has Ornn at 9 Might, so it's a bad target."
+T14 A| A moves Recruit token to Veiled Temple
+T14 A| showdown at Veiled Temple; A has focus
+T14 A| A conquers Veiled Temple at 7: the gate is shut, draws a card
+T14 A| the showdown at Veiled Temple closes
+T14     A Viktor agent (trigger-target) -> Veiled Temple targeting A's Gold (115)  "Gold is the least valuable of my gear; B.F. Sword is a stronger attached buff and I have no units now. Ability text is unclear, so I'm guessing the lower-value target."
+T14 A| A's Veiled Temple triggers targeting A's Gold (115)
+T14 A| Veiled Temple (trigger) resolves
+T14     A Viktor agent (main) -> Play Hidden Blade targeting B's Ornn, Blacksmith (43) (using Gold)  "Kill the 9-Might Ornn with Hidden Blade, paying the Power with Gold. It removes their biggest threat and keeps my two ready runes for the Energy cost. The opponent draws 2, but Ornn is worth far more."
+T14 A| A plays Hidden Blade targeting B's Ornn, Blacksmith (43) (using Gold)
+T14 A| Hidden Blade resolves
+T14 A| Ornn, Blacksmith dies
+T14 A| Hidden Blade: B draws 2
+T14 A| Sterak's Gage is recalled
+T14 A| Brutalizer is recalled
+T14 A| Rockfall Path is uncontrolled
+T15     B Ornn agent (main) -> Play Sterak's Gage to your base (using Fire Below the Mountain and Seal of Focus)  "Opponent has no ready runes, so no responses. Taking Veiled Temple stops their hold point. Plan: Gage (3 Might) on Crab now, then Brutalizer and Twilight Shroud, making Crab about 5 Might to kill the 4-Might token and survive the attack."
+T15 B| B plays Sterak's Gage
+T15 B| B's Sterak's Gage triggers targeting B's Scuttle Crab (71)
+T15 B| Sterak's Gage (trigger) resolves
+T15 B| Sterak's Gage is attached to Scuttle Crab
+T15     B Ornn agent (main) -> Play Mask of Foresight to your base  "Opponent holds Veiled Temple at 7 points and would win at their turn start, so I must take it now. Mask of Foresight (+1 when attacking alone), then Twilight Shroud (+1), makes Crab 5 Might to beat the 4-Might Recruit and survive. Opponent has no ready runes, so no responses."
+T15 B| B plays Mask of Foresight
+T15     B Ornn agent (main) -> Use Brutalizer targeting B's Scuttle Crab (71)  "Equip Brutalizer to Crab first to raise its Might before attacking Veiled Temple. Opponent has 0 ready runes, so they can't respond now. Then attack with Crab alone for Mask of Foresight's +1, aiming to beat the 4-Might Recruit and conquer for a point."
+T15 B| B uses Brutalizer targeting B's Scuttle Crab (71)
+T15 B| Brutalizer (ability) resolves
+T15 B| Brutalizer is attached to Scuttle Crab
+T15     B Ornn agent (main) -> Play Patched Porobot to your base  "Opponent is at 7 and would score the winning hold point next turn if they keep Veiled Temple. Play Patched Porobot first to draw a card, then move Crab (6 Might, +1 from Mask alone) to attack Veiled Temple. Recruit (4 Might) dies and Crab survives, so I conquer it. Opponent has no ready runes, so they can't respond."
+T15 B| B plays Patched Porobot to base
+T15 B| B's Patched Porobot triggers
+T15 B| Patched Porobot (trigger) resolves
+T15 B| B draws 1
+T15     B Ornn agent (main) -> Move Scuttle Crab (71) to battlefield 0 (Rockfall Path)  "Rockfall Path is empty and uncontrolled, so moving the 6-Might Crab there conquers it with no combat. That scores the point to tie at 7, and the opponent has no ready runes to respond."
+T15 B| B moves Scuttle Crab to Rockfall Path
+T15 B| showdown at Rockfall Path; B has focus
+T15 B| B conquers Rockfall Path: 7
+T15 B| the showdown at Rockfall Path closes
+T15     B Ornn agent (main) -> Use Poro Snax  "Spend the one ready rune on Poro Snax to draw. Hand is 7, so it stays at 8 or under. Shroud is better saved for a key fight, and the Gage equip costs more than I have."
+T15 B| Poro Snax dies
+T15 B| B uses Poro Snax
+T15 B| Poro Snax (ability) resolves
+T15 B| B draws 1
+T15     B Ornn agent (main) -> Use Sterak's Gage targeting B's Scuttle Crab (71)  "Move Sterak's Gage onto Scuttle Crab to bulk up the Rockfall Path holder against the opponent's 4-Might Recruit. Holding that battlefield is worth a point each turn, and the Crab is the unit that matters there."
+T15 B| B uses Sterak's Gage targeting B's Scuttle Crab (71)
+T15 B| Sterak's Gage (ability) resolves
+T15 B| Sterak's Gage is attached to Scuttle Crab
+T16 A| A holds Veiled Temple: 8
+T16 A| A wins 8-7
+  game 7, A agent: winner A 8-7 in 16 turns; 61 calls, 5.7 min in calls, tokens in 122 + cache read 102907 + cache write 108384, out 52697; est. $0.049; fallbacks {}; CLI turns 122 for 61 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T0 mulligan: 2 turns, $0.000; T2 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T5 chain: 2 turns, $0.000; T5 showdown: 2 turns, $0.001; T5 chain: 2 turns, $0.001; T5 chain: 2 turns, $0.000; T5 chain: 2 turns, $0.001; T5 showdown: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 showdown: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 chain: 2 turns, $0.000; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 showdown: 2 turns, $0.001; T7 chain: 2 turns, $0.001; T7 showdown: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.002; T8 chain: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 showdown: 2 turns, $0.001; T8 chain: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 showdown: 2 turns, $0.001; T8 showdown: 2 turns, $0.001; T8 trigger-target: 2 turns, $0.000; T8 main: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T9 chain: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 chain: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 chain: 2 turns, $0.000; T10 main: 2 turns, $0.001; T10 chain: 2 turns, $0.000; T10 main: 2 turns, $0.001; T11 showdown: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 showdown: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.002; T12 main: 2 turns, $0.002; T12 main: 2 turns, $0.001; T12 trigger-target: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.001; T13 showdown: 2 turns, $0.001; T14 main: 2 turns, $0.001; T14 main: 2 turns, $0.002; T14 main: 2 turns, $0.001; T14 trigger-target: 2 turns, $0.001; T14 main: 2 turns, $0.001)
+    flood: T14 main: 322 distinct of 322; by card {"Bellows Breath":312,"Recruit token (119)":2,"Sprite token (158)":2}; e.g. Play Cull the Weak (using Gold); grouped to 12
+  game 7, B agent: winner A 8-7 in 16 turns; 40 calls, 5.2 min in calls, tokens in 84 + cache read 66764 + cache write 84713, out 52166; est. $0.044; fallbacks {}; CLI turns 81 for 40 calls (multi-turn: T0 mulligan: 2 turns, $0.000; T1 main: 2 turns, $0.001; T1 main: 2 turns, $0.001; T3 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 trigger-target: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T13 main: 3 turns, $0.002; T13 chain: 2 turns, $0.001; T13 trigger-target: 2 turns, $0.001; T13 main: 2 turns, $0.001; T13 main: 2 turns, $0.001; T13 main: 2 turns, $0.001; T13 main: 2 turns, $0.002; T13 main: 2 turns, $0.001; T15 main: 2 turns, $0.003; T15 main: 2 turns, $0.002; T15 main: 2 turns, $0.001; T15 main: 2 turns, $0.001; T15 main: 2 turns, $0.001; T15 main: 2 turns, $0.001; T15 main: 2 turns, $0.001)
+Viktor (agent) vs Ornn (agent): 2-0 in 8; 13.5 turns on average; plays on the other's turn 12 / 1; 0 bad answers; 0 crashes; 982.0s

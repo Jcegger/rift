@@ -13,7 +13,7 @@ end of `decklab/sivir-ready.md`. The guide (`guides/sivir-one-army.md`) is curre
 
 ## Status
 
-- **Locked for testing** (Jay, 1 Nov). Change the list only from game results, never from new theory.
+- **Not locked since 5 Dec** (Jay: "we want to try to fix it with the model"; was "locked for testing" from 1 Nov). Change the list only from game results, never from new theory.
 - **Record so far: 1–1.**
   - W vs Pyke, Bloodharbor Ripper (went first; Sigil vs Void Gate; held both battlefields, 5 → 7, they conceded turn 13).
   - L 7–8 vs Lillia, Bashful Bloom (Jay went for both battlefields with Rengar + Boots: "too aggressive with resources").
@@ -69,7 +69,7 @@ going for both battlefields is right only when the terminal scan says it wins th
 
 **After Nexus Night, 3 Nov (2–1 in matches; games 5–4):** Jay's two takeaways: **don't spend too much Power early**, and
 **Innovator is better as Gold early, draw later.** Over-committing has cost three games (Lillia, Evelynn, Draven game 2).
-Jay is happy with the list; it stays locked.
+Jay is happy with the list. It is not locked since 5 Dec: he wants to try improving it through the model.
 
 1. **Card draw (the big one):** any turn with no useful card, which turn, and whether Innovator survived.
 2. **Units by turn 3,** after a proper mulligan (≤1 unit in the opening 4 → send back two spells).
