@@ -20,6 +20,7 @@
 "Nexus Night"  journal:match-night             title="Match sheets"            write
 "Nexus Night"  journal:trouble-list            title="Trouble list"            write
 "Nexus Night"  journal:review                  title="Review"                  write
+"Nexus Night"  guides/sivir-nexus-night-sheet.md  title="Locals sheet (Sivir)"
 "Nexus Night"  guides/sivir-one-army-sheet.md  title="Table sheet (Sivir)"
 "Nexus Night"  journal:card                    title="Matchup card (Sivir)"
 "Nexus Night"  guides/sivir-build-sheet.md     title="Build sheet (Sivir)"
