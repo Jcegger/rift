@@ -4,7 +4,7 @@ Where the last session stopped. Rewrite it at the end of a session; git is the l
 what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross-project list is one line per thread in
 `~/projects/dotclaude/HUB.md`.
 
-**Updated:** 2026-12-05 (phase 5 finished for two pairings: Viktor-Diana 8-2 over 10 clean games, between the bars, no verdict; Viktor-Ornn 6-4 over 10; Diana on Sonnet 6-4 over 10 (bar met); Sivir list is not locked, Jay wants to fix it through the model; earlier 2026-12-04: prompt and flood fixes; 2026-12-03: phase 4 done, engine plan stages 1 and 2; git has the commits; `node scripts/check.mjs` green at the last push)
+**Updated:** 2026-12-05 (goal moved to Sivir at Nexus Night: main deck unchanged for Tue 8 Dec, local sheet `guides/sivir-nexus-night-sheet.md`, sideboard swap proposed; engine next: Sivir test bench with heuristic players; phase 5 parked: Sonnet/Sonnet Viktor 10-0, heuristic 56-44 matches real, so agents skew; `node scripts/check.mjs` green at the last push)
 
 ## State
 
@@ -67,6 +67,11 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
   `deck-write` skills. rift commits and pushes finished work once `scripts/check.mjs` passes.
 
 ## Next
+
+**Goal (Jay, 5 Dec): a Sivir deck that goes 3-0, or 2-1 consistently, at Sip & Play's Nexus Night; Claude makes the calls ("make decisions on your own").** Plan: `~/.claude/plans/` copy not kept; summary here.
+- **Horizon 1, Tue 8 Dec (Bo3):** main deck **unchanged** (Sivir Is Trying Her Best). Tested 5 Dec: Kinkou Initiate for Existential Dread is neutral in the model against all six S/A locals (LeBlanc +0.40, -0.05 to +0.85) with a weak real lift under Evelynn (+0.31, -0.02 to +0.63), and Dread is the closing turn's backup, so it stays; Hold 'Em for Switcheroo cost -1.17 margin against Evelynn (-1.92 to -0.41) because Switcheroo's Power turns Sivir, Mercenary on. Real Sivir data: 9 lists post-ban, no good finish; Evelynn (Body/Chaos, the most played legend post-ban) is the nearest real evidence for card choices (`rift lifts --legend Evelynn --deck ...`: no lift clears 0). Deliverable: **`guides/sivir-nexus-night-sheet.md`** (PDF built, 3 e-ink pages): plan, battlefields, mulligan, and per-local plan and sideboard in/out for Evelynn, Vex, Diana, LeBlanc, Rengar, Master Yi, Kai'Sa (Jay's locals since the bans). **Proposed, not written to the app:** sideboard -Ravenbloom Prefect +Existential Dread (Jay to confirm; `deck-write`). After Tuesday: log every game and read it with `play-advice`.
+- **Horizon 2, from 9 Dec:** turn the engine into a Sivir test bench with heuristic players (realistic in the one pairing checked: Viktor-Diana 56-44 against real 9-9; agents skew to the proactive side, Sonnet/Sonnet Viktor 10-0). Retarget `engine/target.mjs` to Sivir plus the locals: Jay's list first (14 cards missing: Battle Mistress, Amateur Recital, Sigil of the Storm, Faefolk, Nidalee, Rengar, Rampage, Ember Monk, Edge of Night, Sivir, Ezreal, Existential Dread, Evelynn, Innovator), then Evelynn and Vex lists, then LeBlanc, Rengar, Yi, Kai'Sa (about 100 cards in all); a realism gate per pairing against real results; then an A/B harness (two versions of Jay's list, same seeds, hundreds of heuristic games).
+- The Viktor work is parked: `notes/phase5-2026-12-03/viktor-lean-trace.md`.
 
 1. **Rebuild the model in `engine/`** (`engine/README.md`; **the plan for the rest is `engine/plan-tail.md`**). Until it passes its bar the notes
    below describe the old engine, which stays the baseline. State: phases 1–2 and phase 3 slices 1–2 done; a game refuses a list with a card it

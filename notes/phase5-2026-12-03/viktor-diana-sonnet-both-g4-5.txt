@@ -1,0 +1,574 @@
+
+=== game 4: A Viktor (agent) vs B Diana (agent), A goes first ===
+T0     A Viktor agent (mulligan) -> Keep the rest  "Keep a reasonable curve hand"
+T0     B Diana agent (mulligan) -> Set aside Frigid Jewel  "Frigid Jewel is weakest; replace it for a better card."
+T0     B Diana agent (mulligan) -> Keep the rest  "Keep hand; reasonable curve of cheap cards."
+T1     A Viktor agent (main) -> Play Trifarian Captain to your base  "Play Trifarian Captain with both energy to dig for a unit and develop the board."
+T1 A| A plays Trifarian Captain to base
+T1 A| A's Trifarian Captain triggers
+T1 A| Trifarian Captain (trigger) resolves
+T1 A| Trifarian Captain: A looks at the top 4
+T1 A| A recycles 4
+T2     B Diana agent (main) -> Play Traveling Merchant to your base  "Develop a 2-Might body and keep 1 Energy for Retreat."
+T2 B| B plays Traveling Merchant to base
+T2     B Diana agent (main) -> Pass (end the Main Phase)  "Retreat on my own Merchant is pointless; pass and keep the rune."
+T3     A Viktor agent (main) -> Move Trifarian Captain (36) to battlefield 0 (Treasure Hoard)  "Conquer an empty battlefield for a point, then play Hunting Dog."
+T3 A| A moves Trifarian Captain to Treasure Hoard
+T3 A| showdown at Treasure Hoard; A has focus
+T3     A Viktor agent (showdown) -> Pass focus  "No enemy at the battlefield, so pass and conquer it."
+T3     B Diana agent (showdown) -> Pass focus  "Merchant isn't in the fight; no reason to retreat it. Pass."
+T3 A| A conquers Treasure Hoard: 1
+T3 A| the showdown at Treasure Hoard closes
+T3 A| A's Treasure Hoard triggers
+T3     A Viktor agent (chain) -> Pass priority  "Pass; let the Treasure Hoard trigger resolve and save the Stupefy and runes."
+T3     B Diana agent (chain) -> Pass priority  "Nothing worth reacting to; keep Merchant on board."
+T3 A| Treasure Hoard (trigger) resolves
+T3 A| A pays 1 Energy for Treasure Hoard
+T3 A| A plays a Gold token exhausted
+T3     A Viktor agent (main) -> Play Hunting Dog to battlefield 0 (Treasure Hoard)  "Deploy 3 Might Dog to held battlefield using all energy"
+T3 A| A plays Hunting Dog to Treasure Hoard
+T3     A Viktor agent (main) -> Hide Hidden Blade at battlefield 0 (Treasure Hoard)  "Hide Hidden Blade at my battlefield for a free reaction later."
+T3 A| A hides a card at Treasure Hoard
+T4     B Diana agent (main) -> Move Traveling Merchant (80) to battlefield 1 (Forbidding Waste)  "Conquer empty battlefield for a point"
+T4 B| B moves Traveling Merchant to Forbidding Waste
+T4 B| B's Traveling Merchant triggers
+T4     B Diana agent (chain) -> Pass priority  "Pass; the Merchant trigger is harmless and no reaction is worth casting."
+T4     A Viktor agent (chain) -> Pass priority  "Pass; Hidden Blade only targets my own units here."
+T4 B| Traveling Merchant (trigger) resolves
+T4 B| B discards Eclipse
+T4 B| B draws 1
+T4 B| showdown at Forbidding Waste; B has focus
+T4     B Diana agent (showdown) -> Pass focus  "No enemies at Forbidding Waste; pass and conquer it."
+T4     A Viktor agent (showdown) -> Pass focus  "Hidden Blade would only hit my own units, so I'm passing."
+T4 B| B conquers Forbidding Waste: 1
+T4 B| the showdown at Forbidding Waste closes
+T4     B Diana agent (main) -> Play Fizz, Trickster to battlefield 1 (Forbidding Waste)  "Add a 3 Might body to defend the battlefield I hold and keep 1-2 energy open for reactions."
+T4 B| B plays Fizz, Trickster to Forbidding Waste
+T4 B| B's Fizz, Trickster triggers
+T4     B Diana agent (chain) -> Pass priority  "Let Fizz trigger resolve; nothing worth reacting to."
+T4     A Viktor agent (chain) -> Pass priority  "Hidden Blade would only target my own units, so I pass."
+T4 B| Fizz, Trickster (trigger) resolves
+T4 B| B plays Eclipse from the trash (Fizz, Trickster)
+T4     B Diana agent (chain) -> Pass priority  "Let Eclipse resolve; save energy"
+T4     A Viktor agent (chain) -> Pass priority  "Pass; Hidden Blade only targets my own units here, so don't cast it."
+T4 B| Eclipse resolves
+T4 B| Eclipse gives Trifarian Captain -4 Might
+T4 B| B predicts: keeps the top card
+T4     B Diana agent (main) -> Pass (end the Main Phase)  "Pass and hold 2 energy for Retreat or Stupefy on the opponent's turn."
+T5 A| A holds Treasure Hoard: 2
+T5     A Viktor agent (main) -> Play Hunting Dog to battlefield 0 (Treasure Hoard)  "Add a 3 Might body to the battlefield I hold."
+T5 A| A plays Hunting Dog to Treasure Hoard
+T5     A Viktor agent (main) -> Use Herald of the Arcane  "Make a Recruit with 1 Energy, keep 1 rune for Stupefy."
+T5 A| A uses Herald of the Arcane
+T5     A Viktor agent (chain) -> Pass priority  "Pass; the Herald ability just makes a Recruit, so no response is needed."
+T5     B Diana agent (chain) -> Pass priority  "Unknown Herald ability; hold energy and pass"
+T5 A| Herald of the Arcane (ability) resolves
+T5 A| A plays a Recruit token to Treasure Hoard
+T5     A Viktor agent (main) -> Pass (end the Main Phase)  "Hold the one ready rune for a Stupefy reaction on their turn."
+T6 B| B holds Forbidding Waste: 2
+T6     B Diana agent (main) -> Play Diana, Lunari to battlefield 1 (Forbidding Waste)  "Develop Diana to the battlefield I hold; opponent has few ready runes."
+T6 B| B plays Diana, Lunari to Forbidding Waste
+T6     B Diana agent (main) -> Hide Tideturner at battlefield 1 (Forbidding Waste)  "Hide Tideturner cheaply, keep energy open for reactions."
+T6 B| B hides a card at Forbidding Waste
+T6     B Diana agent (main) -> Pass (end the Main Phase)  "Hold energy for reactions; no good attack available."
+T7 A| A holds Treasure Hoard: 3
+T7     A Viktor agent (main) -> Play Viktor, Leader to your base  "Deploy Viktor to base to add a body and start generating Recruits from trades."
+T7 A| A plays Viktor, Leader to base
+T7     A Viktor agent (main) -> Use Herald of the Arcane  "Make a Recruit with 1 Energy, keep 1 rune for Stupefy."
+T7 A| A uses Herald of the Arcane
+T7     A Viktor agent (chain) -> Pass priority  "Own Recruit ability on chain; nothing worth responding to."
+T7     B Diana agent (chain) -> Pass priority  "Nothing worth reacting to; save cards and runes."
+T7 A| Herald of the Arcane (ability) resolves
+T7 A| A plays a Recruit token to Treasure Hoard
+T7     A Viktor agent (main) -> Pass (end the Main Phase)  "Only 1 ready rune; hold it for a Stupefy reaction on the opponent's turn."
+T8 B| B holds Forbidding Waste: 3
+T8     B Diana agent (main) -> Pass (end the Main Phase)  "Hold the battlefield and keep runes for reactions. Attacking the opponent's 9 Might stack isn't worth it."
+T9 A| A holds Treasure Hoard: 4
+T9     A Viktor agent (main) -> Play Xin Zhao, Vigilant to your base  "Develop Xin Zhao to base, then make a Recruit."
+T9 A| A plays Xin Zhao, Vigilant to base
+T9     A Viktor agent (main) -> Use Herald of the Arcane  "Make a Recruit, keep holding the battlefield and leave runes for Stupefy."
+T9 A| A uses Herald of the Arcane
+T9     A Viktor agent (chain) -> Pass priority  "Own Herald ability on chain; no reaction needed"
+T9     B Diana agent (chain) -> Pass priority  "Herald ability is harmless; no good reaction now."
+T9 A| Herald of the Arcane (ability) resolves
+T9 A| A plays a Recruit token to Treasure Hoard
+T9     A Viktor agent (main) -> Play Shadow's Call targeting A's Recruit token (112)  "Shadow's Call on exhausted Recruit to draw 2 cheaply, keeping 1 rune for Stupefy."
+T9 A| A plays Shadow's Call targeting A's Recruit token (112)
+T9     A Viktor agent (chain) -> Pass priority  "Let my own Shadow's Call resolve"
+T9     B Diana agent (chain) -> Pass priority  "Pass; nothing worth reacting to now"
+T9 A| Shadow's Call resolves
+T9 A| Shadow's Call gives Recruit token Temporary
+T9 A| A draws 2
+T9     A Viktor agent (main) -> Pass (end the Main Phase)  "Only 1 rune ready; attacking into 3 enemy units and a facedown card is bad. Hold Treasure Hoard and pass."
+T10 B| B holds Forbidding Waste: 4
+T10     B Diana agent (main) -> Play Gust Monk to battlefield 1 (Forbidding Waste)  "Add a defender to the held battlefield, keep energy for reactions."
+T10 B| B plays Gust Monk to Forbidding Waste
+T10     B Diana agent (main) -> Pass (end the Main Phase)  "Hold the battlefield and keep runes ready for reactions."
+T11 A| A holds Treasure Hoard: 5
+T11     A Viktor agent (main) -> Play Carrion Dredger to battlefield 0 (Treasure Hoard)  "Build board, keep holding Treasure Hoard"
+T11 A| A plays Carrion Dredger to Treasure Hoard
+T11     A Viktor agent (main) -> Use Herald of the Arcane  "Make a Recruit with spare Energy; keep holding Treasure Hoard rather than attacking into a stronger enemy stack."
+T11 A| A uses Herald of the Arcane
+T11     A Viktor agent (chain) -> Pass priority  "Let the Recruit ability resolve; no reaction needed."
+T11     B Diana agent (chain) -> Pass priority  "Herald ability is minor; save energy for reactions during combat."
+T11 A| Herald of the Arcane (ability) resolves
+T11 A| A plays a Recruit token to Treasure Hoard
+T11     A Viktor agent (main) -> Pass (end the Main Phase)  "Hold BF0 for points; attacking into 10 Might is bad. Keep runes for Stupefy."
+T12 B| B holds Forbidding Waste: 5
+T12     B Diana agent (main) -> Pass (end the Main Phase)  "Hold the battlefield and keep runes for reactions."
+T13 A| A holds Treasure Hoard: 6
+T13     A Viktor agent (main) -> Move Xin Zhao, Vigilant (41) to battlefield 1 (Forbidding Waste)  "Attack with Xin, then Decree plus Bellows Repeat in the showdown to kill all four defenders and conquer."
+T13 A| A moves Xin Zhao, Vigilant to Forbidding Waste
+T13 A| combat showdown at Forbidding Waste; A has focus
+T13 A| B's Diana, Lunari triggers
+T13     B Diana agent (chain) -> Pass priority  "My 10 Might outclasses Xin Zhao's 4, so I pass and let the trigger resolve."
+T13     A Viktor agent (chain) -> Pass priority  "Let Diana's trigger resolve; no good reaction."
+T13 A| Diana, Lunari (trigger) resolves
+T13 A| B pays 1 Energy for Diana, Lunari
+T13 A| B predicts: keeps the top card
+T13 A| Diana, Lunari: B reveals Frigid Jewel and leaves it on top
+T13     A Viktor agent (showdown) -> Play Imperial Decree (using Gold)  "Imperial Decree, then Bellows Breath with Repeat kills all four defenders so Xin conquers the battlefield. Using Gold keeps extra runes spare."
+T13 A| A plays Imperial Decree (using Gold)
+T13     A Viktor agent (chain) -> Pass priority  "Let my Imperial Decree resolve."
+T13     B Diana agent (chain) -> Pass priority  "Our board is much stronger than Xin Zhao, so I'm passing and saving resources."
+T13 A| Imperial Decree resolves
+T13 A| Imperial Decree: any unit that takes damage this turn is killed
+T13     B Diana agent (showdown) -> Play Moonfall targeting Forbidding Waste and no unit  "Moonfall shrinks Xin Zhao by 2 so Decree kills fewer of my units; Stupefy can follow."
+T13 A| B plays Moonfall targeting Forbidding Waste and no unit
+T13     B Diana agent (chain) -> Pass priority  "Let Moonfall resolve; Xin shrinks and dies to our larger force."
+T13     A Viktor agent (chain) -> Pass priority  "Pass; use Bellows Breath after, since Imperial Decree makes any damage lethal."
+T13 A| Moonfall resolves
+T13 A| Moonfall gives Xin Zhao, Vigilant -2 Might
+T13     A Viktor agent (showdown) -> Play Bellows Breath with Repeat (2793 target choices; the referee picks the best targets)  "Imperial Decree makes any damage lethal, so repeated Bellows Breath kills all four enemy units here."
+T13 A| A plays Bellows Breath with Repeat targeting B's Fizz, Trickster (48), B's Diana, Lunari (43), B's Gust Monk (55) and B's Fizz, Trickster (48), B's Diana, Lunari (43), B's Gust Monk (55)
+T13     A Viktor agent (chain) -> Pass priority  "Bellows Breath with Imperial Decree kills the three targeted enemy units, so I'll let it resolve."
+T13     B Diana agent (chain) -> Play Retreat targeting B's Diana, Lunari (43) (using Scorn of the Moon)  "Save Diana from the Decree and Bellows Breath kill, using the legend's showdown energy."
+T13 A| B plays Retreat targeting B's Diana, Lunari (43) (using Scorn of the Moon) in response to Bellows Breath
+T13     B Diana agent (chain) -> Play Tideturner from facedown at battlefield 1 (Forbidding Waste)  "Play Tideturner free from facedown in response; it may save a unit from Bellows Breath and Imperial Decree."
+T13 A| B plays Tideturner to Forbidding Waste
+T13 A| B's Tideturner triggers targeting no unit
+T13     B Diana agent (chain) -> Pass priority  "Stupefy doesn't help here, since Imperial Decree kills any damaged unit. I'll pass and keep my energy."
+T13     A Viktor agent (chain) -> Pass priority  "Let Bellows Breath resolve; Imperial Decree makes the damage lethal."
+T13 A| Tideturner (trigger) resolves
+T13     B Diana agent (chain) -> Pass priority  "Stupefy can't save anything here; pass and keep energy."
+T13     A Viktor agent (chain) -> Pass priority  "Imperial Decree makes Bellows Breath's damage lethal, so I'll let the chain resolve."
+T13 A| Retreat resolves
+T13 A| Retreat returns Diana, Lunari to hand
+T13 A| Retreat: B channels 1 exhausted
+T13     A Viktor agent (chain) -> Pass priority  "Bellows Breath plus Imperial Decree kills the targeted units, so I'm passing to let it resolve."
+T13     B Diana agent (chain) -> Pass priority  "Stupefy doesn't help here, so I'm passing."
+T13 A| Bellows Breath resolves
+T13 A| Bellows Breath deals 1 to Fizz, Trickster
+T13 A| Bellows Breath deals 1 to Gust Monk
+T13 A| Bellows Breath deals 1 to Fizz, Trickster
+T13 A| Bellows Breath deals 1 to Gust Monk
+T13 A| Gust Monk dies
+T13 A| A's Imperial Decree triggers
+T13 A| A's Imperial Decree triggers
+T13 A| A's Imperial Decree triggers
+T13 A| A's Imperial Decree triggers
+T13     A Viktor agent (chain) -> Pass priority  "Let triggers resolve"
+T13     B Diana agent (chain) -> Pass priority  "Pass; keep energy for the showdown."
+T13 A| Imperial Decree (trigger) resolves
+T13     A Viktor agent (chain) -> Pass priority  "Let triggers resolve; keep Stupefy for the showdown."
+T13     B Diana agent (chain) -> Pass priority  "Let the triggers resolve and save Energy for the showdown."
+T13 A| Imperial Decree (trigger) resolves
+T13 A| Fizz, Trickster dies
+T13     A Viktor agent (chain) -> Pass priority  "Pass; Stupefy wouldn't change the combat outcome."
+T13     B Diana agent (chain) -> Pass priority  "Stupefy doesn't help here, so I'm passing and keeping my energy."
+T13 A| Imperial Decree (trigger) resolves
+T13     A Viktor agent (chain) -> Pass priority  "Let the trigger resolve; keep resources."
+T13     B Diana agent (chain) -> Play Stupefy targeting A's Xin Zhao, Vigilant (41)  "Stupefy Xin Zhao: weaker attacker, so my units survive, and I draw a card."
+T13 A| B plays Stupefy targeting A's Xin Zhao, Vigilant (41) in response to Imperial Decree
+T13     A Viktor agent (chain) -> Pass priority  "Pass; save energy"
+T13 A| Stupefy resolves
+T13 A| Stupefy gives Xin Zhao, Vigilant -1 Might
+T13 A| B draws 1
+T13     A Viktor agent (chain) -> Play Stupefy targeting B's Traveling Merchant (80)  "Stupefy Merchant to 1 Might so Xin can kill it, and draw a card."
+T13 A| A plays Stupefy targeting B's Traveling Merchant (80) in response to Imperial Decree
+T13     A Viktor agent (chain) -> Pass priority  "Hidden Blade can only hit my own units, so I'll pass and let Stupefy resolve."
+T13 A| Stupefy resolves
+T13 A| Stupefy gives Traveling Merchant -1 Might
+T13 A| A draws 1
+T13     A Viktor agent (chain) -> Pass priority  "Hidden Blade can only target my own units here, so I'll pass."
+T13 A| Imperial Decree (trigger) resolves
+T13     B Diana agent (showdown) -> Pass focus  "Our 3 Might beats their lone 1 Might Xin Zhao; save resources."
+T13     A Viktor agent (showdown) -> Play Bellows Breath (31 target choices; the referee picks the best targets)  "Bellows Breath kills Merchant and softens Tideturner so Xin can finish it and conquer."
+T13 A| A plays Bellows Breath targeting B's Traveling Merchant (80), B's Tideturner (77)
+T13     A Viktor agent (chain) -> Pass priority  "Let Bellows Breath resolve; Hidden Blade only targets my own units."
+T13 A| Bellows Breath resolves
+T13 A| Bellows Breath deals 1 to Traveling Merchant
+T13 A| Bellows Breath deals 1 to Tideturner
+T13 A| Traveling Merchant dies
+T13 A| Tideturner dies
+T13 A| A's Imperial Decree triggers
+T13 A| A's Imperial Decree triggers
+T13     A Viktor agent (chain) -> Pass priority  "Pass; the enemy has no units, so I don't need Hidden Blade."
+T13 A| Imperial Decree (trigger) resolves
+T13     A Viktor agent (chain) -> Pass priority  "Pass; Hidden Blade only targets my own units here, so don't use it."
+T13 A| Imperial Decree (trigger) resolves
+T13     A Viktor agent (showdown) -> Pass focus  "No enemy units; pass to conquer. Hidden Blade would only hit my own units."
+T13 A| A conquers Forbidding Waste: 7
+T13 A| combat at Forbidding Waste ends: A wins
+T13     A Viktor agent (main) -> Pass (end the Main Phase)  "Hold both battlefields; holds score next turn for the win."
+T14     B Diana agent (main) -> Play Diana, Lunari to your base  "Play Diana, then Ride the Wind and Moonfall to take Forbidding Waste."
+T14 B| B plays Diana, Lunari to base
+T14     B Diana agent (main) -> Play Ride the Wind targeting B's Diana, Lunari (125) to Forbidding Waste  "Attack weaker battlefield with Diana, then Moonfall to kill Xin and conquer."
+T14 B| B plays Ride the Wind targeting B's Diana, Lunari (125) to Forbidding Waste
+T14     A Viktor agent (chain) -> Pass priority  "Hidden Blade only targets my own units here, so I pass. Xin Zhao can defend."
+T14 B| Ride the Wind resolves
+T14 B| Ride the Wind moves Diana, Lunari to Forbidding Waste
+T14 B| combat showdown at Forbidding Waste; B has focus
+T14 B| B's Diana, Lunari triggers
+T14     B Diana agent (chain) -> Pass priority  "Diana (3 Might) can beat Xin Zhao (2 Might); pass and let the trigger resolve."
+T14     A Viktor agent (chain) -> Pass priority  "Hidden Blade only targets my own units here; pass."
+T14 B| Diana, Lunari (trigger) resolves
+T14 B| B pays 1 Energy for Diana, Lunari
+T14 B| B predicts: keeps the top card
+T14 B| Diana, Lunari: B reveals Star-Crossed and draws it
+T14     B Diana agent (showdown) -> Pass focus  "Diana (3 Might) beats Xin Zhao (2 Might) and survives, so I conquer without spending cards."
+T14     A Viktor agent (showdown) -> Pass focus  "Hidden Blade can only target my own units here, so I'll pass."
+T14 B| combat at Forbidding Waste: B 3 Might against A 2
+T14 B| Xin Zhao, Vigilant dies
+T14 B| B conquers Forbidding Waste: 6
+T14 B| combat at Forbidding Waste ends: B wins
+T14 B| A's Viktor, Leader triggers
+T14     A Viktor agent (chain) -> Pass priority  "Hidden Blade only targets my own units here; pass."
+T14     B Diana agent (chain) -> Pass priority  "No useful reaction; pass and let the trigger resolve."
+T14 B| Viktor, Leader (trigger) resolves
+T14 B| A plays a Recruit token to base
+T14     B Diana agent (main) -> Pass (end the Main Phase)  "Pass, keeping runes up for Star-Crossed, Flash or Moonfall to stop a conquering attack."
+T15 A| A holds Treasure Hoard: 8
+T15 A| A wins 8-6
+  game 4, A agent: winner A 8-6 in 15 turns; 57 calls, 3.0 min in calls, tokens in 114 + cache read 96159 + cache write 123022, out 14178; est. $0.644; fallbacks {}; CLI turns 114 for 57 calls (multi-turn: T0 mulligan: 2 turns, $0.006; T1 main: 2 turns, $0.007; T3 main: 2 turns, $0.010; T3 showdown: 2 turns, $0.008; T3 chain: 2 turns, $0.008; T3 main: 2 turns, $0.010; T3 main: 2 turns, $0.010; T4 chain: 2 turns, $0.008; T4 showdown: 2 turns, $0.008; T4 chain: 2 turns, $0.008; T4 chain: 2 turns, $0.008; T5 main: 2 turns, $0.013; T5 main: 2 turns, $0.011; T5 chain: 2 turns, $0.009; T5 main: 2 turns, $0.016; T7 main: 2 turns, $0.012; T7 main: 2 turns, $0.011; T7 chain: 2 turns, $0.010; T7 main: 2 turns, $0.020; T9 main: 2 turns, $0.013; T9 main: 2 turns, $0.012; T9 chain: 2 turns, $0.010; T9 main: 2 turns, $0.014; T9 chain: 2 turns, $0.009; T9 main: 2 turns, $0.011; T11 main: 2 turns, $0.014; T11 main: 2 turns, $0.014; T11 chain: 2 turns, $0.010; T11 main: 2 turns, $0.014; T13 main: 2 turns, $0.022; T13 chain: 2 turns, $0.012; T13 showdown: 2 turns, $0.018; T13 chain: 2 turns, $0.011; T13 chain: 2 turns, $0.013; T13 showdown: 2 turns, $0.013; T13 chain: 2 turns, $0.012; T13 chain: 2 turns, $0.013; T13 chain: 2 turns, $0.013; T13 chain: 2 turns, $0.012; T13 chain: 2 turns, $0.011; T13 chain: 2 turns, $0.012; T13 chain: 2 turns, $0.012; T13 chain: 2 turns, $0.010; T13 chain: 2 turns, $0.013; T13 chain: 2 turns, $0.014; T13 chain: 2 turns, $0.009; T13 chain: 2 turns, $0.010; T13 showdown: 2 turns, $0.014; T13 chain: 2 turns, $0.010; T13 chain: 2 turns, $0.009; T13 chain: 2 turns, $0.009; T13 showdown: 2 turns, $0.009; T13 main: 2 turns, $0.011; T14 chain: 2 turns, $0.010; T14 chain: 2 turns, $0.010; T14 showdown: 2 turns, $0.010; T14 chain: 2 turns, $0.009)
+    flood: T5 main: 102 distinct of 102; by card {"Bellows Breath":84,"Stupefy":4,"Viktor, Leader":4}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 20
+    flood: T5 main: 235 distinct of 235; by card {"Bellows Breath":220,"Stupefy":5,"Shadow's Call":3}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 17
+    flood: T7 main: 692 distinct of 692; by card {"Bellows Breath":668,"Stupefy":6,"Viktor, Leader":4}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 26
+    flood: T7 main: 760 distinct of 760; by card {"Bellows Breath":740,"Stupefy":7,"Shadow's Call":4}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 16
+    flood: T9 main: 1129 distinct of 1129; by card {"Bellows Breath":1100,"Stupefy":7,"Shadow's Call":4}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 25
+    flood: T9 main: 1305 distinct of 1305; by card {"Bellows Breath":1280,"Stupefy":8,"Shadow's Call":5}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 20
+    flood: T9 main: 2553 distinct of 2553; by card {"Bellows Breath":2526,"Stupefy":9,"Shadow's Call":6}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 21
+    flood: T9 main: 85 distinct of 85; by card {"Bellows Breath":64,"Stupefy":9,"Hidden Blade from facedown":4}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 14
+    flood: T11 main: 2334 distinct of 2334; by card {"Bellows Breath":2302,"Stupefy":9,"Hidden Blade from facedown":3}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 26
+    flood: T11 main: 3984 distinct of 3984; by card {"Bellows Breath":3952,"Stupefy":10,"Hidden Blade from facedown":4}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 25
+    flood: T11 main: 7051 distinct of 7051; by card {"Bellows Breath":7018,"Stupefy":11,"Hidden Blade from facedown":5}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 25
+    flood: T13 main: 4100 distinct of 4100; by card {"Bellows Breath":4064,"Stupefy":10,"Hidden Blade from facedown":4}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 29
+    flood: T13 showdown: 5701 distinct of 5701; by card {"Bellows Breath":5684,"Stupefy":10,"Hidden Blade from facedown":4}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 10
+    flood: T13 showdown: 2857 distinct of 2857; by card {"Bellows Breath":2842,"Stupefy":10,"Hidden Blade from facedown":4}; e.g. Play Stupefy targeting A's Hunting Dog (18); grouped to 8
+    flood: T13 showdown: 1389 distinct of 1389; by card {"Bellows Breath":1384,"Hidden Blade from facedown":4,"Pass focus":1}; e.g. Play Bellows Breath targeting A's Trifarian Captain (36), A's Hunting Dog (18); grouped to 7
+  game 4, B agent: winner A 8-6 in 15 turns; 45 calls, 2.6 min in calls, tokens in 90 + cache read 74700 + cache write 97051, out 12930; est. $0.525; fallbacks {}; CLI turns 90 for 45 calls (multi-turn: T0 mulligan: 2 turns, $0.006; T0 mulligan: 2 turns, $0.006; T2 main: 2 turns, $0.009; T2 main: 2 turns, $0.007; T3 showdown: 2 turns, $0.007; T3 chain: 2 turns, $0.007; T4 main: 2 turns, $0.010; T4 chain: 2 turns, $0.009; T4 showdown: 2 turns, $0.011; T4 main: 2 turns, $0.012; T4 chain: 2 turns, $0.008; T4 chain: 2 turns, $0.008; T4 main: 2 turns, $0.010; T5 chain: 2 turns, $0.008; T6 main: 2 turns, $0.011; T6 main: 2 turns, $0.012; T6 main: 2 turns, $0.011; T7 chain: 2 turns, $0.010; T8 main: 2 turns, $0.013; T9 chain: 2 turns, $0.009; T9 chain: 2 turns, $0.010; T10 main: 2 turns, $0.015; T10 main: 2 turns, $0.015; T11 chain: 2 turns, $0.010; T12 main: 2 turns, $0.014; T13 chain: 2 turns, $0.014; T13 chain: 2 turns, $0.015; T13 showdown: 2 turns, $0.025; T13 chain: 2 turns, $0.015; T13 chain: 2 turns, $0.019; T13 chain: 2 turns, $0.014; T13 chain: 2 turns, $0.013; T13 chain: 2 turns, $0.012; T13 chain: 2 turns, $0.013; T13 chain: 2 turns, $0.012; T13 chain: 2 turns, $0.011; T13 chain: 2 turns, $0.010; T13 chain: 2 turns, $0.013; T13 showdown: 2 turns, $0.011; T14 main: 2 turns, $0.015; T14 main: 2 turns, $0.013; T14 chain: 2 turns, $0.009; T14 showdown: 2 turns, $0.015; T14 chain: 2 turns, $0.012; T14 main: 2 turns, $0.016)
+
+=== game 5: A Viktor (agent) vs B Diana (agent), B goes first ===
+T0     B Diana agent (mulligan) -> Keep the rest  "Keep the hand. It has a good curve and reactive spells."
+T0     A Viktor agent (mulligan) -> Set aside Cull the Weak  "Set aside one clunky Cull the Weak to find cheaper units."
+T0     A Viktor agent (mulligan) -> Set aside Cull the Weak  "Swap one of two situational Cull the Weak copies for a cheaper unit."
+T2     A Viktor agent (main) -> Play Trifarian Captain to your base  "Play Captain to dig for a card, then use the last Energy on a Recruit."
+T2 A| A plays Trifarian Captain to base
+T2 A| A's Trifarian Captain triggers
+T2     B Diana agent (chain) -> Pass priority  "Pass; Stupefy on a 1-Might unit does nothing (minimum 1 Might)."
+T2 A| Trifarian Captain (trigger) resolves
+T2 A| Trifarian Captain: A looks at the top 4
+T2 A| A reveals Hunting Dog and draws it
+T2 A| A recycles 3
+T2     A Viktor agent (main) -> Use Herald of the Arcane  "Spend the 1 ready rune on a Recruit."
+T2 A| A uses Herald of the Arcane
+T2     B Diana agent (chain) -> Pass priority  "Nothing worth reacting to; save runes."
+T2 A| Herald of the Arcane (ability) resolves
+T2 A| A plays a Recruit token to base
+T3     B Diana agent (main) -> Play Fizz, Trickster to your base  "Develop a 3 Might body"
+T3 B| B plays Fizz, Trickster to base
+T3 B| B's Fizz, Trickster triggers
+T3     B Diana agent (chain) -> Pass priority  "Pass; let Fizz trigger resolve"
+T3 B| Fizz, Trickster (trigger) resolves
+T3     B Diana agent (main) -> Pass (end the Main Phase)  "Nothing useful to do with 1 ready rune; pass and keep it for a reaction."
+T4     A Viktor agent (main) -> Play Xin Zhao, Vigilant to your base  "Play Xin ready now, then move units to take both battlefields."
+T4 A| A plays Xin Zhao, Vigilant to base
+T4     A Viktor agent (main) -> Move Trifarian Captain (34) to battlefield 0 (Treasure Hoard)  "Take an empty battlefield with Captain to score; Recruit takes the other next."
+T4 A| A moves Trifarian Captain to Treasure Hoard
+T4 A| showdown at Treasure Hoard; A has focus
+T4     A Viktor agent (showdown) -> Pass focus  "No enemies at the battlefield; pass and conquer"
+T4     B Diana agent (showdown) -> Play Gust targeting A's Trifarian Captain (34) (using Scorn of the Moon)  "Gust the lone Captain to deny the conquer point, paying with the legend's showdown energy so my ready rune stays open."
+T4 A| B plays Gust targeting A's Trifarian Captain (34) (using Scorn of the Moon)
+T4     B Diana agent (chain) -> Pass priority  "Let Gust resolve and keep my last rune."
+T4 A| Gust resolves
+T4 A| Gust returns Trifarian Captain to hand
+T4     A Viktor agent (showdown) -> Pass focus  "Nothing useful to do in showdown; Bellows Breath is wasted here."
+T4     B Diana agent (showdown) -> Pass focus  "Gust already removed the attacker, so I'm passing and keeping my energy."
+T4 A| the showdown at Treasure Hoard closes
+T4     A Viktor agent (main) -> Move Recruit token (90) to battlefield 1 (Targon's Peak)  "Recruit takes the empty Targon's Peak to conquer and score a point. I'll still have 2 runes left for the Captain."
+T4 A| A moves Recruit token to Targon's Peak
+T4 A| showdown at Targon's Peak; A has focus
+T4     A Viktor agent (showdown) -> Pass focus  "No enemies at the Peak, so I pass and conquer with the Recruit."
+T4     B Diana agent (showdown) -> Pass focus  "No units there; save energy."
+T4 A| A conquers Targon's Peak: 1
+T4 A| the showdown at Targon's Peak closes
+T4 A| A's Targon's Peak triggers
+T4     B Diana agent (chain) -> Pass priority  "Nothing worth reacting to; the trigger is just a hold point. I'll save my energy."
+T4 A| Targon's Peak (trigger) resolves
+T4     A Viktor agent (main) -> Move Xin Zhao, Vigilant (41) to battlefield 0 (Treasure Hoard)  "Xin takes the empty Treasure Hoard for a point. I'll play Captain after."
+T4 A| A moves Xin Zhao, Vigilant to Treasure Hoard
+T4 A| showdown at Treasure Hoard; A has focus
+T4     A Viktor agent (showdown) -> Pass focus  "No enemies at Treasure Hoard; pass focus to conquer it."
+T4     B Diana agent (showdown) -> Pass focus  "No units of mine here; nothing worthwhile to do, keep cards."
+T4 A| A conquers Treasure Hoard: 2
+T4 A| the showdown at Treasure Hoard closes
+T4 A| A's Treasure Hoard triggers
+T4     B Diana agent (chain) -> Pass priority  "Nothing worth reacting to; the trigger is harmless, so I'll save my energy."
+T4 A| Treasure Hoard (trigger) resolves
+T4 A| A pays 1 Energy for Treasure Hoard
+T4 A| A plays a Gold token exhausted
+T4     A Viktor agent (main) -> Hide Facebreaker at battlefield 1 (Targon's Peak)  "Hide Facebreaker at the weaker battlefield, Targon's Peak, for a free defensive Reaction."
+T4 A| A hides a card at Targon's Peak
+T4     A Viktor agent (main) -> Use Herald of the Arcane  "Spend last ready rune on a Recruit to add a body."
+T4 A| A uses Herald of the Arcane
+T4     B Diana agent (chain) -> Pass priority  "Nothing worth reacting to; keep the single ready rune."
+T4 A| Herald of the Arcane (ability) resolves
+T4 A| A plays a Recruit token to Treasure Hoard
+T4 A| A's Targon's Peak triggers
+T4     B Diana agent (chain) -> Pass priority  "Nothing worth reacting to; pass and save resources."
+T4 A| Targon's Peak (trigger) resolves
+T4 A| Targon's Peak: A readies runes
+T5     B Diana agent (main) -> Move Fizz, Trickster (48) to battlefield 1 (Targon's Peak)  "Attack Targon's Peak with Fizz to kill the Recruit and take the battlefield. I'll keep energy for Retreat or Stupefy in case the hidden card matters."
+T5 B| B moves Fizz, Trickster to Targon's Peak
+T5 B| combat showdown at Targon's Peak; B has focus
+T5     B Diana agent (showdown) -> Pass focus  "Fizz (3 Might) beats the lone 1-Might Recruit. Pass and keep Energy for reactions."
+T5     A Viktor agent (showdown) -> Play Facebreaker from facedown at battlefield 1 (Targon's Peak) targeting A's Recruit token (90) and B's Fizz, Trickster (48)  "Play the hidden Facebreaker for free to swing the combat against Fizz."
+T5 B| A plays Facebreaker from facedown at battlefield 1 (Targon's Peak) targeting A's Recruit token (90) and B's Fizz, Trickster (48)
+T5     B Diana agent (chain) -> Play Hard Bargain with Repeat targeting A's Facebreaker and A's Facebreaker (using Scorn of the Moon)  "Repeat Hard Bargain guarantees the counter, since they have only 2 ready runes. It uses the legend's Energy and keeps Fizz in the fight."
+T5 B| B plays Hard Bargain with Repeat targeting A's Facebreaker and A's Facebreaker (using Scorn of the Moon) in response to Facebreaker
+T5     B Diana agent (chain) -> Pass priority  "Hard Bargain is already on the chain, so I'll pass and let it resolve."
+T5 B| Hard Bargain resolves
+T5 B| A pays 2 Energy: Facebreaker isn't countered
+T5 B| Hard Bargain counters Facebreaker
+T5     B Diana agent (showdown) -> Pass focus  "Fizz (3 Might) beats the 1 Might Recruit and survives, so I'll pass and conquer."
+T5 B| combat at Targon's Peak: B 3 Might against A 1
+T5 B| Recruit token dies
+T5 B| B conquers Targon's Peak: 1
+T5 B| combat at Targon's Peak ends: B wins
+T5 B| B's Targon's Peak triggers
+T5     B Diana agent (chain) -> Pass priority  "Nothing worth reacting to; save energy"
+T5 B| Targon's Peak (trigger) resolves
+T5     B Diana agent (main) -> Hide Tideturner at battlefield 1 (Targon's Peak)  "Hide Tideturner at Peak, keep a rune ready for a reaction."
+T5 B| B hides a card at Targon's Peak
+T5     B Diana agent (main) -> Pass (end the Main Phase)  "Pass and hold runes for Retreat or Stupefy on the opponent's turn."
+T5 B| B's Targon's Peak triggers
+T5     B Diana agent (chain) -> Pass priority  "Only my own trigger is on the chain, so nothing needs a reaction."
+T5 B| Targon's Peak (trigger) resolves
+T5 B| Targon's Peak: B readies runes
+T6 A| A holds Treasure Hoard: 3
+T6     A Viktor agent (main) -> Play Hunting Dog to battlefield 0 (Treasure Hoard)  "Develop board: Hunting Dog to held battlefield, then Captain with remaining energy."
+T6 A| A plays Hunting Dog to Treasure Hoard
+T6     A Viktor agent (main) -> Play Trifarian Captain to your base  "Develop a body and dig for a card with Trifarian Captain."
+T6 A| A plays Trifarian Captain to base
+T6 A| A's Trifarian Captain triggers
+T6     B Diana agent (chain) -> Pass priority  "No worthwhile response to the Captain trigger; keep runes and cards."
+T6 A| Trifarian Captain (trigger) resolves
+T6 A| Trifarian Captain: A looks at the top 4
+T6 A| A reveals Carrion Dredger and draws it
+T6 A| A recycles 3
+T6     A Viktor agent (main) -> Hide Kennen, Keeper of Balance at battlefield 0 (Treasure Hoard)  "Hide Kennen to play free later as a Reaction."
+T6 A| A hides a card at Treasure Hoard
+T6     A Viktor agent (main) -> Pass (end the Main Phase)  "No ready runes; keep the units on the battlefield and pass."
+T7 B| B holds Targon's Peak: 2
+T7     B Diana agent (main) -> Play Diana, Lunari to battlefield 1 (Targon's Peak)  "Add Diana to the battlefield I hold while the opponent has no ready runes."
+T7 B| B plays Diana, Lunari to Targon's Peak
+T7     B Diana agent (main) -> Pass (end the Main Phase)  "Hold the lead at Targon's Peak. The enemy has 8 Might at Treasure Hoard, so attacking isn't worth it. I'll keep runes ready for reactions."
+T8 A| A holds Treasure Hoard: 4
+T8     A Viktor agent (main) -> Play Hunting Dog to your base  "Develop board: Hunting Dog, then Dredger and Recruit with remaining energy."
+T8 A| A plays Hunting Dog to base
+T8     A Viktor agent (main) -> Play Wages of Pain targeting B's Diana, Lunari (43)  "Wages of Pain kills Diana (3 damage vs 3 Might) and gives me a Gold token."
+T8 A| A plays Wages of Pain targeting B's Diana, Lunari (43)
+T8     A Viktor agent (chain) -> Pass priority  "Pass; let Wages of Pain resolve, keep Kennen hidden"
+T8     B Diana agent (chain) -> Play Retreat targeting B's Diana, Lunari (43)  "Retreat Diana to save her from Wages of Pain and keep the card."
+T8 A| B plays Retreat targeting B's Diana, Lunari (43) in response to Wages of Pain
+T8     B Diana agent (chain) -> Pass priority  "Retreat already saves Diana; Wages of Pain will fizzle. Keep energy."
+T8     A Viktor agent (chain) -> Pass priority  "Pass; Retreat will fizzle Wages of Pain anyway, and Kennen isn't needed now."
+T8 A| Retreat resolves
+T8 A| Retreat returns Diana, Lunari to hand
+T8 A| Retreat: B channels 1 exhausted
+T8     A Viktor agent (chain) -> Pass priority  "Wages of Pain's target is already gone, so Kennen wouldn't help. I'll pass and keep Kennen hidden."
+T8     B Diana agent (chain) -> Pass priority  "Wages of Pain's target is already back in hand, so it should fizzle. I'm saving my runes."
+T8 A| Wages of Pain resolves
+T8 A| A plays a Gold token exhausted
+T8 A| Wages of Pain mistargets: ignored (§359.3.e.5)
+T8     A Viktor agent (main) -> Pass (end the Main Phase)  "No ready runes; no good attacks. Hold Battlefield 0 and pass."
+T9 B| B holds Targon's Peak: 3
+T9     B Diana agent (main) -> Play Diana, Lunari to battlefield 1 (Targon's Peak)  "Develop Diana at held battlefield; opponent has no ready runes."
+T9 B| B plays Diana, Lunari to Targon's Peak
+T9     B Diana agent (main) -> Pass (end the Main Phase)  "Hold runes for reactions; attacking the stacked battlefield is bad."
+T10 A| A holds Treasure Hoard: 5
+T10     A Viktor agent (main) -> Play Wages of Pain targeting B's Fizz, Trickster (48)  "Kill Fizz with Wages of Pain, then attack Targon's Peak with base units."
+T10 A| A plays Wages of Pain targeting B's Fizz, Trickster (48)
+T10     A Viktor agent (chain) -> Pass priority  "Let Wages of Pain resolve; Kennen not needed now"
+T10     B Diana agent (chain) -> Play Tideturner from facedown at battlefield 1 (Targon's Peak)  "Free Tideturner may save Fizz and adds a body."
+T10 A| B plays Tideturner to Targon's Peak
+T10 A| B's Tideturner triggers targeting no unit
+T10     B Diana agent (chain) -> Pass priority  "Stupefy can't save Fizz; hold energy and pass."
+T10     A Viktor agent (chain) -> Pass priority  "Pass; keep Kennen hidden for now."
+T10 A| Tideturner (trigger) resolves
+T10     A Viktor agent (chain) -> Pass priority  "Let Wages of Pain kill Fizz; keep Kennen hidden."
+T10     B Diana agent (chain) -> Pass priority  "Stupefy can't help Fizz here; save it."
+T10 A| Wages of Pain resolves
+T10 A| Wages of Pain deals 3 to Fizz, Trickster
+T10 A| A plays a Gold token exhausted
+T10 A| Fizz, Trickster dies
+T10     A Viktor agent (main) -> Move Hunting Dog (19) to battlefield 1 (Targon's Peak)  "Attack Targon's Peak with the Dog. I'll add the Captain and Bellows Breath in the showdown to kill the exhausted defenders."
+T10 A| A moves Hunting Dog to Targon's Peak
+T10 A| combat showdown at Targon's Peak; A has focus
+T10 A| B's Diana, Lunari triggers
+T10     B Diana agent (chain) -> Pass priority  "Let Diana's trigger resolve; keep Stupefy for the showdown."
+T10     A Viktor agent (chain) -> Pass priority  "Kennen is at the other battlefield, so it doesn't help this fight. I'm passing."
+T10 A| Diana, Lunari (trigger) resolves
+T10 A| B pays 1 Energy for Diana, Lunari
+T10 A| B predicts: keeps the top card
+T10 A| Diana, Lunari: B reveals Gust and draws it
+T10     A Viktor agent (showdown) -> Play Bellows Breath with Repeat (675 target choices; the referee picks the best targets)  "Repeat Bellows kills Tideturner and softens Diana so the Dog can kill both."
+T10 A| A plays Bellows Breath with Repeat targeting A's Xin Zhao, Vigilant (41) and A's Hunting Dog (19), B's Diana, Lunari (114), B's Tideturner (76)
+T10     A Viktor agent (chain) -> Pass priority  "Let Bellows Breath resolve; keep Kennen hidden."
+T10     B Diana agent (chain) -> Pass priority  "Defending with 5 Might vs a 3 Might dog; save cards and energy."
+T10 A| Bellows Breath resolves
+T10 A| Bellows Breath deals 1 to Xin Zhao, Vigilant
+T10 A| Bellows Breath deals 1 to Hunting Dog
+T10 A| Bellows Breath deals 1 to Diana, Lunari
+T10 A| Bellows Breath deals 1 to Tideturner
+T10     B Diana agent (showdown) -> Play Gust targeting A's Hunting Dog (19)  "Gust the attacking Hunting Dog to avoid losing a unit and keep Targon's Peak."
+T10 A| B plays Gust targeting A's Hunting Dog (19)
+T10     B Diana agent (chain) -> Pass priority  "Let Gust resolve and remove the attacking Dog; keep Stupefy."
+T10     A Viktor agent (chain) -> Pass priority  "Kennen at the other battlefield won't help this fight, so I'm passing."
+T10 A| Gust resolves
+T10 A| Gust returns Hunting Dog to hand
+T10     A Viktor agent (showdown) -> Pass focus  "Kennen can't help this fight, so I'm passing focus."
+T10     B Diana agent (showdown) -> Pass focus  "The attacker was bounced and no enemy units are at the Peak, so I'm passing to save resources."
+T10 A| combat at Targon's Peak ends: B wins
+T10     A Viktor agent (main) -> Use Herald of the Arcane  "Use the one ready rune to make a Recruit."
+T10 A| A uses Herald of the Arcane
+T10     A Viktor agent (chain) -> Pass priority  "No need to use Kennen now; let the ability resolve."
+T10     B Diana agent (chain) -> Pass priority  "Hold Stupefy; nothing worth responding to."
+T10 A| Herald of the Arcane (ability) resolves
+T10 A| A plays a Recruit token to Treasure Hoard
+T10     A Viktor agent (main) -> Pass (end the Main Phase)  "No ready runes; hold the lead and pass."
+T11 B| B holds Targon's Peak: 4
+T11     B Diana agent (main) -> Play Frigid Jewel to your base  "Develop Frigid Jewel, keep plenty of energy for reactions while holding the Peak."
+T11 B| B plays Frigid Jewel
+T11     B Diana agent (main) -> Pass (end the Main Phase)  "Hold Targon's Peak and keep energy up for reactions on the opponent's turn."
+T12 A| A holds Treasure Hoard: 6
+T12     A Viktor agent (main) -> Play Wages of Pain targeting B's Diana, Lunari (114)  "Kill Diana with Wages of Pain, then develop units to base for next turn's attack."
+T12 A| A plays Wages of Pain targeting B's Diana, Lunari (114)
+T12     A Viktor agent (chain) -> Pass priority  "Let Wages of Pain resolve and kill Diana; Kennen isn't needed."
+T12     B Diana agent (chain) -> Play Star-Crossed targeting B's Diana, Lunari (114) and A's Xin Zhao, Vigilant (41)  "Save Diana, fizzle Wages of Pain, and bounce Xin Zhao."
+T12 A| B plays Star-Crossed targeting B's Diana, Lunari (114) and A's Xin Zhao, Vigilant (41) in response to Wages of Pain
+T12     B Diana agent (chain) -> Pass priority  "Star-Crossed resolves first, removing Diana so Wages of Pain fizzles. Keep energy."
+T12     A Viktor agent (chain) -> Pass priority  "Xin Zhao survives; save Kennen."
+T12 A| Star-Crossed resolves
+T12 A| Star-Crossed returns Diana, Lunari to hand
+T12 A| Star-Crossed returns Xin Zhao, Vigilant to hand
+T12     A Viktor agent (chain) -> Pass priority  "Wages target is gone; save Kennen."
+T12     B Diana agent (chain) -> Pass priority  "Wages of Pain's target left, so it should fizzle. I'll save Stupefy."
+T12 A| Wages of Pain resolves
+T12 A| A plays a Gold token exhausted
+T12 A| Wages of Pain mistargets: ignored (§359.3.e.5)
+T12     A Viktor agent (main) -> Play Xin Zhao, Vigilant to your base  "Develop the strongest body, Xin Zhao, to base."
+T12 A| A plays Xin Zhao, Vigilant to base
+T12     A Viktor agent (main) -> Play Carrion Dredger to your base  "Use the 2 ready runes to add a Carrion Dredger body at base."
+T12 A| A plays Carrion Dredger to base
+T12     A Viktor agent (main) -> Pass (end the Main Phase)  "No ready runes; attacking with a 1 Might Captain into a 2 Might Tideturner is bad. Pass."
+T13 B| B holds Targon's Peak: 5
+T13     B Diana agent (main) -> Play Diana, Lunari to battlefield 1 (Targon's Peak)  "Add Diana to the Peak to hold it, keeping runes open for reactions."
+T13 B| B plays Diana, Lunari to Targon's Peak
+T13     B Diana agent (main) -> Play Ride the Wind targeting B's Diana, Lunari (131) to Treasure Hoard  "Ride Diana to Treasure Hoard, then Moonfall in the showdown to wipe the defenders and conquer."
+T13 B| B plays Ride the Wind targeting B's Diana, Lunari (131) to Treasure Hoard
+T13     B Diana agent (chain) -> Pass priority  "Let Ride the Wind resolve; keep Stupefy and Moonfall for the showdown."
+T13     A Viktor agent (chain) -> Pass priority  "My defenders at Treasure Hoard are enough for now. I'm saving Kennen to play free in the showdown."
+T13 B| Ride the Wind resolves
+T13 B| Ride the Wind moves Diana, Lunari to Treasure Hoard
+T13 B| combat showdown at Treasure Hoard; B has focus
+T13 B| B's Diana, Lunari triggers
+T13     B Diana agent (chain) -> Pass priority  "Let Diana's trigger resolve, then use Moonfall in the showdown."
+T13     A Viktor agent (chain) -> Pass priority  "Let the trigger resolve and keep Kennen for the showdown."
+T13 B| Diana, Lunari (trigger) resolves
+T13 B| B pays 1 Energy for Diana, Lunari
+T13 B| B predicts: keeps the top card
+T13 B| Diana, Lunari: B reveals Vex, Apathetic and leaves it on top
+T13     B Diana agent (showdown) -> Play Moonfall targeting Treasure Hoard and no unit (using Scorn of the Moon)  "Moonfall shrinks the defenders to 3 total Might, so Diana can clear them. Using the legend's showdown Energy saves a rune."
+T13 B| B plays Moonfall targeting Treasure Hoard and no unit (using Scorn of the Moon)
+T13     B Diana agent (chain) -> Pass priority  "Let Moonfall resolve; Stupefy wouldn't reduce damage since Might floors at 1."
+T13     A Viktor agent (chain) -> Pass priority  "Moonfall has no unit target; we outmight Diana 5 to 3, so keep Kennen hidden."
+T13 B| Moonfall resolves
+T13 B| Moonfall gives Recruit token -2 Might
+T13 B| Moonfall gives Hunting Dog -2 Might
+T13 B| Moonfall gives Recruit token -2 Might
+T13     A Viktor agent (showdown) -> Play Kennen, Keeper of Balance from facedown at battlefield 0 (Treasure Hoard)  "Play Kennen free to add a body and help defend the battlefield."
+T13 B| A plays Kennen, Keeper of Balance to Treasure Hoard
+T13     A Viktor agent (trigger-target) -> Kennen, Keeper of Balance targeting A's Kennen, Keeper of Balance (23)  "Assuming Kennen's trigger is a Might buff, putting it on Kennen helps us kill Diana and keep our best unit alive."
+T13 B| A's Kennen, Keeper of Balance triggers targeting A's Kennen, Keeper of Balance (23)
+T13     B Diana agent (chain) -> Play Stupefy targeting A's Kennen, Keeper of Balance (23)  "Stupefy Kennen so Diana survives and kills more, draw a card"
+T13 B| B plays Stupefy targeting A's Kennen, Keeper of Balance (23) in response to Kennen, Keeper of Balance
+T13 B| Stupefy resolves
+T13 B| Stupefy gives Kennen, Keeper of Balance -1 Might
+T13 B| B draws 1
+T13     B Diana agent (trigger-target) -> Frigid Jewel targeting B's Diana, Lunari (131)  "Diana is in the active combat, so the buff helps there."
+T13 B| B's Frigid Jewel triggers targeting B's Diana, Lunari (131)
+T13 B| Frigid Jewel (trigger) resolves
+T13 B| Frigid Jewel gives Diana, Lunari +2 Might
+T13 B| Kennen, Keeper of Balance (trigger) resolves
+T13     B Diana agent (showdown) -> Pass focus  "Enemy units at Treasure Hoard are already reduced to 0 or less Might. Diana wins the combat without a second Moonfall, so I'll pass."
+T13 B| combat at Treasure Hoard: B 5 Might against A 0
+T13 B| Recruit token dies
+T13 B| Hunting Dog dies
+T13 B| Recruit token dies
+T13 B| Kennen, Keeper of Balance dies
+T13 B| B conquers Treasure Hoard: 6
+T13 B| combat at Treasure Hoard ends: B wins
+T13 B| A's Hunting Dog triggers
+T13 B| B's Treasure Hoard triggers
+T13 B| Treasure Hoard (trigger) resolves
+T13 B| B pays 1 Energy for Treasure Hoard
+T13 B| B plays a Gold token exhausted
+T13 B| Hunting Dog (trigger) resolves
+T13 B| A plays a Bird token to base
+T13     B Diana agent (main) -> Pass (end the Main Phase)  "Can't afford my cards with 2 ready runes. Units should stay on the battlefields I hold."
+T14     A Viktor agent (main) -> Move Xin Zhao, Vigilant (132) to battlefield 0 (Treasure Hoard)  "Xin kills Diana and conquers; then swarm Tideturner for the win."
+T14 A| A moves Xin Zhao, Vigilant to Treasure Hoard
+T14 A| combat showdown at Treasure Hoard; A has focus
+T14 A| B's Diana, Lunari triggers
+T14 A| Diana, Lunari (trigger) resolves
+T14 A| B pays 1 Energy for Diana, Lunari
+T14 A| B predicts: keeps the top card
+T14 A| Diana, Lunari: B reveals Eclipse and draws it
+T14     A Viktor agent (showdown) -> Pass focus  "Xin (4 Might) already beats Diana (3); Decree would also kill my own damaged Xin."
+T14 A| combat at Treasure Hoard: A 4 Might against B 3
+T14 A| Diana, Lunari dies
+T14 A| A conquers Treasure Hoard: 7
+T14 A| combat at Treasure Hoard ends: A wins
+T14 A| A's Treasure Hoard triggers
+T14 A| Treasure Hoard (trigger) resolves
+T14 A| A pays 1 Energy for Treasure Hoard
+T14 A| A plays a Gold token exhausted
+T14     A Viktor agent (main) -> Play Hunting Dog to your base  "Holding Treasure Hoard next turn wins; add a defender."
+T14 A| A plays Hunting Dog to base
+T14     A Viktor agent (main) -> Move Trifarian Captain (96) to battlefield 1 (Targon's Peak)  "Attack Targon's Peak with three 1-Might units to kill Tideturner and conquer for the win."
+T14 A| A moves Trifarian Captain to Targon's Peak
+T14 A| combat showdown at Targon's Peak; A has focus
+T14     A Viktor agent (showdown) -> Pass focus  "Decree is too costly and would kill my own units too; pass."
+T14 A| combat at Targon's Peak: A 1 Might against B 2
+T14 A| Trifarian Captain dies
+T14 A| combat at Targon's Peak ends: B wins
+T14     A Viktor agent (main) -> Pass (end the Main Phase)  "Hold Treasure Hoard with Xin Zhao; the hold point next turn gives 8. Attacking risks a mutual wipe."
+T15 B| B holds Targon's Peak: 7
+T15     B Diana agent (main) -> Play Vex, Apathetic to battlefield 1 (Targon's Peak)  "No way to take Treasure Hoard this turn; reinforce Targon's Peak with Vex."
+T15 B| B plays Vex, Apathetic to Targon's Peak
+T15     B Diana agent (main) -> Move Tideturner (76) to your base  "Only line that might open a route to Treasure Hoard; opponent otherwise holds it for 8."
+T15 B| B moves Tideturner to base
+T15     B Diana agent (main) -> Pass (end the Main Phase)  "No way to take Treasure Hoard this turn; keep runes for reactions."
+T16 A| A holds Treasure Hoard: 8
+T16 A| A wins 8-7
+  game 5, A agent: winner A 8-7 in 16 turns; 56 calls, 3.3 min in calls, tokens in 112 + cache read 94472 + cache write 116548, out 17355; est. $0.649; fallbacks {}; CLI turns 112 for 56 calls (multi-turn: T0 mulligan: 2 turns, $0.006; T0 mulligan: 2 turns, $0.007; T2 main: 2 turns, $0.008; T2 main: 2 turns, $0.008; T4 main: 2 turns, $0.016; T4 main: 2 turns, $0.011; T4 showdown: 2 turns, $0.015; T4 showdown: 2 turns, $0.014; T4 main: 2 turns, $0.016; T4 showdown: 2 turns, $0.012; T4 main: 2 turns, $0.014; T4 showdown: 2 turns, $0.012; T4 main: 2 turns, $0.012; T4 main: 2 turns, $0.010; T5 showdown: 2 turns, $0.021; T6 main: 2 turns, $0.021; T6 main: 2 turns, $0.011; T6 main: 2 turns, $0.011; T6 main: 2 turns, $0.009; T8 main: 2 turns, $0.013; T8 main: 2 turns, $0.013; T8 chain: 2 turns, $0.008; T8 chain: 2 turns, $0.008; T8 chain: 2 turns, $0.008; T8 main: 2 turns, $0.009; T10 main: 2 turns, $0.016; T10 chain: 2 turns, $0.008; T10 chain: 2 turns, $0.008; T10 chain: 2 turns, $0.009; T10 main: 2 turns, $0.016; T10 chain: 2 turns, $0.009; T10 showdown: 2 turns, $0.013; T10 chain: 2 turns, $0.011; T10 chain: 2 turns, $0.010; T10 showdown: 2 turns, $0.011; T10 main: 2 turns, $0.010; T10 chain: 2 turns, $0.009; T10 main: 2 turns, $0.010; T12 main: 2 turns, $0.017; T12 chain: 2 turns, $0.009; T12 chain: 2 turns, $0.010; T12 chain: 2 turns, $0.009; T12 main: 2 turns, $0.014; T12 main: 2 turns, $0.010; T12 main: 2 turns, $0.010; T13 chain: 2 turns, $0.011; T13 chain: 2 turns, $0.011; T13 chain: 2 turns, $0.012; T13 showdown: 2 turns, $0.010; T13 trigger-target: 2 turns, $0.014; T14 main: 2 turns, $0.016; T14 showdown: 2 turns, $0.010; T14 main: 2 turns, $0.017; T14 main: 2 turns, $0.011; T14 showdown: 2 turns, $0.010; T14 main: 2 turns, $0.016)
+    flood: T4 main: 83 distinct of 83; by card {"Bellows Breath":72,"Shadow's Call":3,"Trifarian Captain (34)":2}; e.g. Play Shadow's Call targeting A's Recruit token (90); grouped to 13
+    flood: T6 main: 154 distinct of 154; by card {"Bellows Breath":144,"Shadow's Call":3,"Trifarian Captain":2}; e.g. Play Shadow's Call targeting A's Recruit token (101); grouped to 12
+    flood: T8 main: 289 distinct of 289; by card {"Bellows Breath":264,"Wages of Pain":5,"Shadow's Call":4}; e.g. Play Shadow's Call targeting A's Recruit token (101); grouped to 27
+    flood: T8 main: 384 distinct of 384; by card {"Bellows Breath":364,"Shadow's Call":5,"Wages of Pain":5}; e.g. Play Shadow's Call targeting A's Recruit token (101); grouped to 22
+    flood: T10 main: 559 distinct of 743; by card {"Bellows Breath":533,"Shadow's Call":5,"Wages of Pain":5}; e.g. Play Shadow's Call targeting A's Recruit token (101); grouped to 28
+    flood: T10 main: 554 distinct of 738; by card {"Bellows Breath":533,"Shadow's Call":5,"Viktor, Leader":4}; e.g. Play Shadow's Call targeting A's Recruit token (101); grouped to 23
+    flood: T10 showdown: 707 distinct of 947; by card {"Bellows Breath":705,"Pass focus":1,"Kennen, Keeper of Balance from facedown":1}; e.g. Play Bellows Breath targeting A's Xin Zhao, Vigilant (41) (using Gold); grouped to 4
+  game 5, B agent: winner A 8-7 in 16 turns; 59 calls, 3.4 min in calls, tokens in 118 + cache read 97940 + cache write 120788, out 17773; est. $0.671; fallbacks {}; CLI turns 118 for 59 calls (multi-turn: T0 mulligan: 2 turns, $0.006; T2 chain: 2 turns, $0.007; T2 chain: 2 turns, $0.007; T3 main: 2 turns, $0.009; T3 chain: 2 turns, $0.008; T3 main: 2 turns, $0.008; T4 showdown: 2 turns, $0.012; T4 chain: 2 turns, $0.009; T4 showdown: 2 turns, $0.009; T4 showdown: 2 turns, $0.009; T4 chain: 2 turns, $0.008; T4 showdown: 2 turns, $0.011; T4 chain: 2 turns, $0.008; T4 chain: 2 turns, $0.008; T4 chain: 2 turns, $0.008; T5 main: 2 turns, $0.013; T5 showdown: 2 turns, $0.014; T5 chain: 2 turns, $0.015; T5 chain: 2 turns, $0.010; T5 showdown: 2 turns, $0.010; T5 chain: 2 turns, $0.009; T5 main: 2 turns, $0.010; T5 main: 2 turns, $0.009; T5 chain: 2 turns, $0.009; T6 chain: 2 turns, $0.009; T7 main: 2 turns, $0.011; T7 main: 2 turns, $0.012; T8 chain: 2 turns, $0.012; T8 chain: 2 turns, $0.010; T8 chain: 2 turns, $0.009; T9 main: 2 turns, $0.013; T9 main: 2 turns, $0.013; T10 chain: 2 turns, $0.013; T10 chain: 2 turns, $0.011; T10 chain: 2 turns, $0.010; T10 chain: 2 turns, $0.012; T10 chain: 2 turns, $0.016; T10 showdown: 2 turns, $0.020; T10 chain: 2 turns, $0.011; T10 showdown: 2 turns, $0.015; T10 chain: 2 turns, $0.009; T11 main: 2 turns, $0.015; T11 main: 2 turns, $0.013; T12 chain: 2 turns, $0.014; T12 chain: 2 turns, $0.010; T12 chain: 2 turns, $0.009; T13 main: 2 turns, $0.012; T13 main: 2 turns, $0.017; T13 chain: 2 turns, $0.009; T13 chain: 2 turns, $0.011; T13 showdown: 2 turns, $0.019; T13 chain: 2 turns, $0.014; T13 chain: 2 turns, $0.013; T13 trigger-target: 2 turns, $0.009; T13 showdown: 2 turns, $0.014; T13 main: 2 turns, $0.008; T15 main: 2 turns, $0.018; T15 main: 2 turns, $0.018; T15 main: 2 turns, $0.015)
+Viktor (agent) vs Diana (agent): 2-0 in 6; 15.5 turns on average; plays on the other's turn 4 / 9; 0 bad answers; 0 crashes; 737.8s
