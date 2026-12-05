@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04",
+ "generatedAt": "2026-12-05",
  "source": "api.dotgg.gg/cgfw/gettournaments (riftbound.gg), paginated and accumulated",
  "note": "Player counts weight a deck's credibility. Coverage records how many events the deck snapshot actually has lists for, which is well short of all of them. Upstream's archive is North American and online only: claimedEvents counts events that decks name and this file has never heard of, and none of them have ever matched.",
  "coverage": {
@@ -14,9 +14,9 @@
    "16k€ Grand Summoner Skirmish": "Summoner Skirmish"
   },
   "claimedDecksByRegion": {
+   "Asia": 114,
    "unknown": 190,
-   "Europe": 69,
-   "Asia": 113,
+   "Europe": 68,
    "North America": 2,
    "Oceania": 5
   },
