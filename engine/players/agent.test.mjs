@@ -57,6 +57,13 @@ await t("each call has no tools, no settings, no MCP, no saved session, Haiku, a
   assert.ok(args.includes("--strict-mcp-config") && args.includes("--no-session-persistence") && args.includes("--max-budget-usd"));
   assert.match(input, /Your Main Phase/); assert.match(input, /^1\. Pass/m); assert.equal(key, false);
 });
+await t("a model passed to the player reaches the call (--model-a / --model-b in play.mjs)", async () => {
+  process.env.STUB_MODE = "ok";
+  const s = state(), a = player({ model: "sonnet" });
+  await a.choose(q(s));
+  const { args } = JSON.parse(readFileSync(logf, "utf8"));
+  assert.equal(args[args.indexOf("--model") + 1], "sonnet");
+});
 await t("mechanical decisions (damage assignment and the like) go to the heuristic, uncounted", async () => {
   const s = state(), a = player();
   const id = await a.choose({ view: viewFor(s, 0), kind: "assign", options: [{ id: "hit:1", label: "Assign 1 to X (1, 1 Might, 0 damage)" }, { id: "hit:2", label: "Assign 1 to Y (2, 1 Might, 0 damage)" }] });

@@ -59,3 +59,4 @@ was partly the heuristic (issue 3). Stopped by Jay and Claude to fix the floods 
   second target). Weak spots, not bugs: Viktor's Veiled Temple picks give vague reasons ("effect's direction is unclear"); Ornn once re-equipped Sterak's Gage onto a unit
   that already had Brutalizer; Diana's Stupefy on her own Vex (-1 Might for a draw).
 - `--games` is an exclusive end index (`g < N` in `play.mjs`); the 4 Dec handover command ran one game, not two.
+- **Bar check (5 Dec):** the bar is 6 or fewer of 10 in each pairing. Viktor-Ornn 6-4 meets it (with the caveat above: Ornn rarely reacts); Viktor-Diana 8-2 does not. Phase 5 is half passed.

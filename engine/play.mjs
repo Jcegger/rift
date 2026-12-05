@@ -5,6 +5,7 @@
 //   node engine/play.mjs --pair Viktor-Diana --a agent [--max-calls 120]   a Claude agent (subscription only; 1 game unless --games)
 //   --watch prints every event as it happens, with each agent pick and its reason (tail -f the output to follow a game);
 //   --start N begins at game N (same seeds), to resume a batch
+//   --model-a / --model-b <haiku|sonnet|opus> picks each agent's model (default haiku)
 // Sides alternate who goes first. Not a verdict on the decks: it checks the players and the engine (crashes, bad answers,
 // game length, how often each side reacts on the other's turn). The verdict is phase 5, with agent players.
 import { loadCatalog } from "../scripts/state.mjs";
@@ -19,7 +20,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ?
 const cat = await loadCatalog(), { lists } = await targetLists(cat);
 const WATCH = process.argv.includes("--watch");
 const pickLine = (side, legend) => ({ view, kind, label, why }) => console.log(`T${view.turn}     ${"AB"[side]} ${legend} agent (${kind}) -> ${label}${why ? `  "${why}"` : ""}`);
-const make = (kind, seed, legend, side) => (kind === "random" ? randomPlayer(seed) : kind === "agent" ? agentPlayer({ cat, legend, maxCalls: +arg("max-calls", 120), onPick: WATCH ? pickLine(side, legend) : null }) : heuristicPlayer({ cat }));
+const make = (kind, seed, legend, side) => (kind === "random" ? randomPlayer(seed) : kind === "agent" ? agentPlayer({ cat, legend, model: arg(side === 0 ? "model-a" : "model-b", "haiku"), maxCalls: +arg("max-calls", 120), onPick: WATCH ? pickLine(side, legend) : null }) : heuristicPlayer({ cat }));
 const A = arg("a", "heuristic"), B = arg("b", "heuristic"), N = +arg("games", A === "agent" || B === "agent" ? 1 : 20);
 const pairs = arg("pair") ? [arg("pair").split("-")] : TARGET_LEGENDS.flatMap((x, i) => TARGET_LEGENDS.slice(i + 1).map((y) => [x, y]));
 
