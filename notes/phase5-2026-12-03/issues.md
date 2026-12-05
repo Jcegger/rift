@@ -60,3 +60,12 @@ was partly the heuristic (issue 3). Stopped by Jay and Claude to fix the floods 
   that already had Brutalizer; Diana's Stupefy on her own Vex (-1 Might for a draw).
 - `--games` is an exclusive end index (`g < N` in `play.mjs`); the 4 Dec handover command ran one game, not two.
 - **Bar check (5 Dec):** the bar is 6 or fewer of 10 in each pairing. Viktor-Ornn 6-4 meets it (with the caveat above: Ornn rarely reacts); Viktor-Diana 8-2 does not. Phase 5 is half passed.
+
+## 5 Dec: Diana on Sonnet, Viktor on Haiku (`viktor-diana-sonnet-diana-g0-1.txt` to `-g8-9`, same seeds and lists)
+
+- **Viktor 6-4 over 10** (Viktor 8-6, 9-5, 9-4, 8-4, 8-5, 8-5; Diana 8-5, 9-7, 8-5, 8-7). Haiku Diana: Viktor 8-2. Meets the bar (6 or fewer), at the threshold.
+- Audit of all five batches: 0 fallbacks, 0 bad answers, 0 crashes, 0 "A is me" lines; floods up to 2,819 options, all handled; own-unit spells all deliberate (Retreat, Flash, Gust,
+  Ride the Wind, Star-Crossed, Frigid Jewel on her own units; Viktor's Shadow's Call, Kennen, Facebreaker's own-Recruit target).
+- Diana's plays on Viktor's turn per batch: 12, 8, 10, 10, 8 (Haiku Diana: 2 to 12), against Viktor's 2 to 8: Sonnet reacts steadily where Haiku was patchy.
+- **Cost:** Diana's side about $5.10 for the 10 games (meter estimate, subscription, not billed), $0.32 to $0.83 a game; Viktor's Haiku side about $0.33 for all 10.
+- **Reading:** the Haiku agent was likely part of the limit. Not settled: 6 of 10 is at the threshold, the real rate is about 50% (the interval around 6 of 10 is wide), and Viktor is still Haiku.

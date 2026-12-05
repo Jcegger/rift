@@ -1,0 +1,536 @@
+
+=== game 8: A Viktor (agent) vs B Diana (agent), A goes first ===
+T0     A Viktor agent (mulligan) -> Keep the rest  "Keep the hand: Carrion Dredger is a solid 2-drop for the go-wide plan, Facebreaker is useful removal, and B.F. Sword gives a late-game threat. Shadow's Call is the weakest card, but swapping it is not worth the risk of a worse replacement."
+T0     B Diana agent (mulligan) -> Keep the rest  "Hand is reasonable with cheap units and reactions; keep."
+T1     A Viktor agent (main) -> Play Carrion Dredger to your base  "Uses both runes to develop a body on turn 1; Dredger's death trigger fits the go-wide, trade-freely plan. Herald's 1-Energy Recruit would leave a spare rune unused."
+T1 A| A plays Carrion Dredger to base
+T2     B Diana agent (main) -> Play Diana, Lunari to your base  "Diana's cost is unknown, but she's a champion unit and I have 3 energy. Playing her develops the board."
+T2 B| B plays Diana, Lunari to base
+T3     A Viktor agent (main) -> Move Carrion Dredger (9) to battlefield 0 (Treasure Hoard)  "Opponent has no units at either battlefield, so moving Carrion Dredger to Treasure Hoard conquers it uncontested for an immediate point. I can still spend remaining Energy on other plays afterward."
+T3 A| A moves Carrion Dredger to Treasure Hoard
+T3 A| showdown at Treasure Hoard; A has focus
+T3     A Viktor agent (showdown) -> Play Bellows Breath with Repeat targeting B's Diana, Lunari (43) and B's Diana, Lunari (43)  "Two Bellows casts put 2 damage on Diana; my Dredger's 1 combat damage then finishes her (3 Might). Opponent has no ready runes to respond. Dredger's death leaves a Bird and triggers Viktor for a Recruit."
+T3 A| A plays Bellows Breath with Repeat targeting B's Diana, Lunari (43) and B's Diana, Lunari (43)
+T3 A| Bellows Breath resolves
+T3 A| Bellows Breath deals 1 to Diana, Lunari
+T3 A| Bellows Breath deals 1 to Diana, Lunari
+T3 A| A conquers Treasure Hoard: 1
+T3 A| the showdown at Treasure Hoard closes
+T3 A| A's Treasure Hoard triggers
+T3 A| Treasure Hoard (trigger) resolves
+T3 A| A pays 1 Energy for Treasure Hoard
+T3 A| A plays a Gold token exhausted
+T3     A Viktor agent (main) -> Hide Facebreaker at battlefield 0 (Treasure Hoard)  "Hiding Facebreaker at Treasure Hoard, which I control, sets up a free Reaction later. The option is offered, so I can pay for it, and passing would waste the card's tempo."
+T3 A| A hides a card at Treasure Hoard
+T4     B Diana agent (main) -> Move Diana, Lunari (43) to battlefield 1 (Ravenbloom Conservatory)  "Conquer empty battlefield for a point, then develop units."
+T4 B| B moves Diana, Lunari to Ravenbloom Conservatory
+T4 B| showdown at Ravenbloom Conservatory; B has focus
+T4 B| B's Diana, Lunari triggers
+T4     B Diana agent (chain) -> Pass priority  "Pass; let Diana's trigger resolve, no need for Star-Crossed now"
+T4 B| Diana, Lunari (trigger) resolves
+T4 B| B pays 1 Energy for Diana, Lunari
+T4 B| B predicts: keeps the top card
+T4 B| Diana, Lunari: B reveals Traveling Merchant and leaves it on top
+T4     B Diana agent (showdown) -> Pass focus  "Pass; the battlefield is empty, so Diana conquers it and I score."
+T4 B| B conquers Ravenbloom Conservatory: 1
+T4 B| the showdown at Ravenbloom Conservatory closes
+T4     B Diana agent (main) -> Play Traveling Merchant to battlefield 1 (Ravenbloom Conservatory)  "Develop a unit at the battlefield I hold"
+T4 B| B plays Traveling Merchant to Ravenbloom Conservatory
+T4     B Diana agent (main) -> Play Tideturner to battlefield 1 (Ravenbloom Conservatory)  "Add a body to the battlefield I hold. The opponent has no ready runes."
+T4 B| B plays Tideturner to Ravenbloom Conservatory
+T4 B| B's Tideturner triggers targeting no unit
+T4 B| Tideturner (trigger) resolves
+T5 A| A holds Treasure Hoard: 2
+T5     A Viktor agent (main) -> Play Trifarian Captain to battlefield 0 (Treasure Hoard)  "Trifarian Captain to Treasure Hoard adds a body and card advantage while keeping the battlefield we already hold. Opponent's units are exhausted, so no attack is possible this turn. Leaves 1 Energy for Herald later."
+T5 A| A plays Trifarian Captain to Treasure Hoard
+T5 A| A's Trifarian Captain triggers
+T5 A| Trifarian Captain (trigger) resolves
+T5 A| Trifarian Captain: A looks at the top 4
+T5 A| A reveals Hunting Dog and draws it
+T5 A| A recycles 3
+T5     A Viktor agent (main) -> Use Herald of the Arcane  "Spare energy and no useful 1-cost reaction to hold, so Herald makes a 1 Might Recruit to add a body. Moving Dredger back to base only exhausts it for no gain."
+T5 A| A uses Herald of the Arcane
+T5 A| Herald of the Arcane (ability) resolves
+T5 A| A plays a Recruit token to Treasure Hoard
+T5     A Viktor agent (main) -> Pass (end the Main Phase)  "Moving Dredger to base gains nothing and exhausts it. We have no ready runes to cast anything, and Treasure Hoard stays ours with no enemy units there. Pass."
+T6 B| B holds Ravenbloom Conservatory: 2
+T6     B Diana agent (main) -> Play Hwei, Brooding Painter to battlefield 1 (Ravenbloom Conservatory)  "Develop Hwei to the held battlefield."
+T6 B| B plays Hwei, Brooding Painter to Ravenbloom Conservatory
+T6     B Diana agent (main) -> Play Traveling Merchant to battlefield 1 (Ravenbloom Conservatory)  "Develop board at held battlefield"
+T6 B| B plays Traveling Merchant to Ravenbloom Conservatory
+T6     B Diana agent (main) -> Pass (end the Main Phase)  "No runes ready, so I can't cast anything. Moving units to base gains nothing, so I pass."
+T7 A| A holds Treasure Hoard: 3
+T7     A Viktor agent (main) -> Play Hunting Dog to battlefield 0 (Treasure Hoard)  "Add a 3 Might body to Treasure Hoard to hold it against the opponent's board next turn, and Hunting Dog leaves a Bird when it dies. Herald's Recruit can follow with the leftover Energy."
+T7 A| A plays Hunting Dog to Treasure Hoard
+T7     A Viktor agent (main) -> Use Herald of the Arcane  "Opponent's Ravenbloom force is far stronger, so no attack or Cull yet. Spend spare Energy on Herald's 1 Might Recruit to build bodies, per the playbook, and keep Treasure Hoard."
+T7 A| A uses Herald of the Arcane
+T7 A| Herald of the Arcane (ability) resolves
+T7 A| A plays a Recruit token to Treasure Hoard
+T7     A Viktor agent (main) -> Pass (end the Main Phase)  "Already scored Treasure Hoard this turn; moving units out would only exhaust defenders there. Keep the ready 1-Might units and Hunting Dog holding the battlefield, and end the turn."
+T8 B| B holds Ravenbloom Conservatory: 3
+T8     B Diana agent (main) -> Pass (end the Main Phase)  "Hold the battlefield I control and keep energy open for reactions on the opponent's turn."
+T9 A| A holds Treasure Hoard: 4
+T9     A Viktor agent (main) -> Play Viktor, Leader to battlefield 0 (Treasure Hoard)  "Opponent has 14 total Might at Ravenbloom and can hit Treasure Hoard next turn. Viktor to the battlefield adds a body to defend it and keeps the Gold unspent. Herald can use leftover energy afterward."
+T9 A| A plays Viktor, Leader to Treasure Hoard
+T9     A Viktor agent (main) -> Use Herald of the Arcane  "Opponent has six units at Ravenbloom, so attacking isn't viable. Spend spare Energy on Herald's Recruit to add a body at Treasure Hoard and keep the hold; I hold nothing to react with."
+T9 A| A uses Herald of the Arcane
+T9     B Diana agent (chain) -> Pass priority  "Herald ability is minor; save energy"
+T9 A| Herald of the Arcane (ability) resolves
+T9 A| A plays a Recruit token to Treasure Hoard
+T9     A Viktor agent (main) -> Play Sprite Fountain to your base (using Gold)  "Opponent's 14-Might force at Battlefield 1 makes attacking bad. Sprite Fountain adds a ready 3-Might body to base for defense and going wide, and paying with Gold saves runes."
+T9 A| A plays Sprite Fountain
+T9 A| A's Sprite Fountain triggers
+T9     B Diana agent (chain) -> Pass priority  "Minor trigger; save Energy for reactions"
+T9 A| Sprite Fountain (trigger) resolves
+T9 A| A plays a Sprite token to base ready
+T9     A Viktor agent (main) -> Pass (end the Main Phase)  "Already scored Treasure Hoard this turn and have no ready runes. Sending the 3 Might Sprite into Ravenbloom's six enemy units would just lose it, and moving my units between my own locations gains nothing. Pass."
+T10 B| B holds Ravenbloom Conservatory: 4
+T10     B Diana agent (main) -> Play Vex, Apathetic to battlefield 1 (Ravenbloom Conservatory)  "Add Vex to the battlefield I hold, and keep energy open for reactions."
+T10 B| B plays Vex, Apathetic to Ravenbloom Conservatory
+T10     B Diana agent (main) -> Pass (end the Main Phase)  "Hold the battlefield and keep runes up for reactions. The opponent's stack at Treasure Hoard is too big to attack profitably."
+T11 A| Sprite Fountain dies
+T11 A| Sprite token (Temporary) dies
+T11 A| A holds Treasure Hoard: 5
+T11 A| A's Sprite Fountain triggers
+T11     B Diana agent (chain) -> Pass priority  "Sprite Fountain trigger is minor; save energy and pass."
+T11 A| Sprite Fountain (trigger) resolves
+T11 A| A plays a Sprite token to base ready
+T11     A Viktor agent (main) -> Play Carrion Dredger to your base  "Battlefield 1 holds about 18 Might of enemy units, so attacking there is bad. Cast Carrion Dredger to base for a cheap body that adds to the board and leaves energy for Herald's Recruit at end of turn. Treasure Hoard stays mine until they bring units through base."
+T11 A| A plays Carrion Dredger to base
+T11 A| B's Vex, Apathetic triggers
+T11     B Diana agent (chain) -> Pass priority  "Only my own Vex trigger is on the chain; save runes for later reactions."
+T11 A| Vex, Apathetic (trigger) resolves
+T11 A| Vex, Apathetic stuns Carrion Dredger
+T11 A| Vex, Apathetic: Carrion Dredger can't be moved this turn
+T11     A Viktor agent (main) -> Use Herald of the Arcane  "Hold Treasure Hoard and score it next turn; attacking Ravenbloom's crowd would only trade badly. I have no reaction in hand, so spend spare Energy on a 1 Might Recruit via Herald for more bodies."
+T11 A| A uses Herald of the Arcane
+T11     B Diana agent (chain) -> Pass priority  "Herald ability is minor; save runes and cards. Pass."
+T11 A| Herald of the Arcane (ability) resolves
+T11 A| A plays a Recruit token to Treasure Hoard
+T11     A Viktor agent (main) -> Pass (end the Main Phase)  "Opponent has six strong units at Ravenbloom and an empty base, so attacking there loses units. Treasure Hoard is mine and uncontested, so it should score at my next turn's start. Pass and hold runes for Facebreaker."
+T12 B| B holds Ravenbloom Conservatory: 5
+T12     B Diana agent (main) -> Move Hwei, Brooding Painter (59) to your base  "Move Hwei to base to prepare an attack on Treasure Hoard next turn."
+T12 B| B moves Hwei, Brooding Painter to base
+T12 B| B's Hwei, Brooding Painter triggers
+T12     B Diana agent (chain) -> Pass priority  "Hwei's trigger on the chain isn't a threat, so I'm passing. I'm holding my runes and cards."
+T12 B| Hwei, Brooding Painter (trigger) resolves
+T12 B| B draws 1
+T12 B| B discards Star-Crossed
+T12 B| B draws 1
+T12 B| Hwei, Brooding Painter: B readies runes
+T12     B Diana agent (main) -> Play Gust Monk to battlefield 1 (Ravenbloom Conservatory)  "Add a body to the held battlefield and keep energy for reactions."
+T12 B| B plays Gust Monk to Ravenbloom Conservatory
+T12     B Diana agent (main) -> Play Hwei, Brooding Painter to battlefield 1 (Ravenbloom Conservatory)  "Add a 5-Might body to defend the held battlefield, keeping 5 energy for Hard Bargain and Stupefy."
+T12 B| B plays Hwei, Brooding Painter to Ravenbloom Conservatory
+T12     B Diana agent (main) -> Play Frigid Jewel to your base  "Play Frigid Jewel and keep 3 energy open for reactions. My board holds the Conservatory."
+T12 B| B plays Frigid Jewel
+T12     B Diana agent (main) -> Pass (end the Main Phase)  "Hold the battlefield I control and keep 3 runes ready for Hard Bargain or Stupefy on the opponent's turn. Attacking into their large stack is too risky."
+T13 A| Sprite token (Temporary) dies
+T13 A| A holds Treasure Hoard: 6
+T13     A Viktor agent (main) -> Use Herald of the Arcane  "Ravenbloom has 9 enemy units, so attacking there is suicidal. Herald's Recruit costs only 1 Energy and adds a body while I hold Treasure Hoard. Keep Facebreaker hidden and runes open."
+T13 A| A uses Herald of the Arcane
+T13     B Diana agent (chain) -> Pass priority  "Pass; don't know the ability's effect, save energy for reactions."
+T13 A| Herald of the Arcane (ability) resolves
+T13 A| A plays a Recruit token to Treasure Hoard
+T13     A Viktor agent (main) -> Play Sprite Fountain to your base  "Sprite Fountain adds a ready 3 Might body to base for spare energy without attacking into their large board at Ravenbloom. We already hold Treasure Hoard, so keep it and build up bodies."
+T13 A| A plays Sprite Fountain
+T13 A| A's Sprite Fountain triggers
+T13     B Diana agent (chain) -> Pass priority  "Sprite Fountain trigger is minor; save Energy and cards."
+T13 A| Sprite Fountain (trigger) resolves
+T13 A| A plays a Sprite token to base ready
+T13     A Viktor agent (main) -> Play B.F. Sword to your base  "Attacking Ravenbloom into about 20 enemy Might is bad. B.F. Sword to base adds lasting Might for spare Energy and keeps 2 runes up for a reaction."
+T13 A| A plays B.F. Sword
+T13     A Viktor agent (main) -> Pass (end the Main Phase)  "Already scored Treasure Hoard this turn. Battlefield 1 holds 8 enemy units with big total Might, so attacking there with 1-3 Might units just loses bodies. Passing keeps Treasure Hoard for a hold point next turn and preserves my board."
+T14 B| B holds Ravenbloom Conservatory: 6
+T14     B Diana agent (main) -> Play Vex, Apathetic to battlefield 1 (Ravenbloom Conservatory)  "Add Vex to the held battlefield and keep runes for reactions."
+T14 B| B plays Vex, Apathetic to Ravenbloom Conservatory
+T14     B Diana agent (main) -> Pass (end the Main Phase)  "Hold the battlefield and keep runes up for reactions. The opponent's stack at Treasure Hoard is too big to attack into."
+T15 A| Sprite Fountain dies
+T15 A| Sprite token (Temporary) dies
+T15 A| A holds Treasure Hoard: 7
+T15 A| A's Sprite Fountain triggers
+T15     B Diana agent (chain) -> Pass priority  "Sprite Fountain trigger is minor; save Stupefy and energy."
+T15 A| Sprite Fountain (trigger) resolves
+T15 A| A plays a Sprite token to base ready
+T15     A Viktor agent (main) -> Pass (end the Main Phase)  "I already hold Treasure Hoard with a large board there. Passing lets me score the hold at the start of my next turn for the 8th point. The opponent's only unit that can reach it is Hwei from base, which would die against my board."
+T16 B| B holds Ravenbloom Conservatory: 7
+T16     B Diana agent (main) -> Move Hwei, Brooding Painter (59) to battlefield 0 (Treasure Hoard)  "Opponent holds Treasure Hoard and wins next turn, so I must attack it. Start with the Hwei in my base."
+T16 B| B moves Hwei, Brooding Painter to Treasure Hoard
+T16 B| B's Hwei, Brooding Painter triggers
+T16     B Diana agent (chain) -> Pass priority  "Pass and let the Hwei trigger resolve."
+T16     A Viktor agent (chain) -> Pass priority  "Facebreaker can't clearly kill the 5 Might Hwei with any of my units, so I'm holding it for a better target. Passing lets the trigger resolve and keeps my hidden card and runes."
+T16 B| Hwei, Brooding Painter (trigger) resolves
+T16 B| B draws 1
+T16 B| B discards Moonfall
+T16 B| B draws 1
+T16 B| Hwei, Brooding Painter: B readies runes
+T16     B Diana agent (trigger-target) -> Frigid Jewel targeting B's Hwei, Brooding Painter (59)  "Target a Hwei, likely the one fighting at Treasure Hoard."
+T16 B| B's Frigid Jewel triggers targeting B's Hwei, Brooding Painter (59)
+T16     B Diana agent (chain) -> Pass priority  "Let the trigger resolve; keep reactions."
+T16     A Viktor agent (chain) -> Play Facebreaker from facedown at battlefield 0 (Treasure Hoard) targeting A's Viktor, Leader (2) and B's Hwei, Brooding Painter (59)  "Hwei (5 Might) is the opponent's biggest threat at my battlefield. Facebreaker sourced from Viktor (4 Might) is my highest-damage option, and it may finish Hwei with the Frigid Jewel trigger's effect. Killing it before combat protects my board."
+T16 B| A plays Facebreaker from facedown at battlefield 0 (Treasure Hoard) targeting A's Viktor, Leader (2) and B's Hwei, Brooding Painter (59) in response to Frigid Jewel
+T16     B Diana agent (chain) -> Play Retreat targeting B's Hwei, Brooding Painter (59)  "Hwei is alone against a huge enemy stack and would die; Retreat saves it and fizzles Facebreaker."
+T16 B| B plays Retreat targeting B's Hwei, Brooding Painter (59) in response to Facebreaker
+T16     B Diana agent (chain) -> Pass priority  "Let Retreat resolve and save Hwei."
+T16 B| Retreat resolves
+T16 B| Retreat returns Hwei, Brooding Painter to hand
+T16 B| Retreat: B channels 1 exhausted
+T16     B Diana agent (chain) -> Pass priority  "Hwei already returned to hand; save energy, pass."
+T16 B| Facebreaker resolves
+T16 B| Facebreaker stuns Viktor, Leader
+T16 B| Facebreaker mistargets: ignored (§359.3.e.5)
+T16     B Diana agent (chain) -> Pass priority  "Facebreaker only stuns their own Viktor, so no response needed."
+T16 B| Frigid Jewel (trigger) resolves
+T16 B| Frigid Jewel mistargets: ignored (§359.3.e.5)
+T16     B Diana agent (main) -> Play Ride the Wind targeting B's Hwei, Brooding Painter (58) to Treasure Hoard  "Opponent holds Treasure Hoard and will score the 8th point next turn. I have to attack it now. Ride the Wind on Hwei is the only real chance."
+T16 B| B plays Ride the Wind targeting B's Hwei, Brooding Painter (58) to Treasure Hoard
+T16     B Diana agent (chain) -> Pass priority  "Let my own Ride the Wind resolve."
+T16 B| Ride the Wind resolves
+T16 B| Ride the Wind moves Hwei, Brooding Painter to Treasure Hoard
+T16 B| B's Hwei, Brooding Painter triggers
+T16     B Diana agent (chain) -> Pass priority  "Let Hwei's trigger resolve; keep Stupefy for the combat."
+T16 B| Hwei, Brooding Painter (trigger) resolves
+T16 B| B draws 1
+T16 B| B discards Hwei, Brooding Painter
+T16 B| Hwei, Brooding Painter: B readies runes
+T16 B| Hwei, Brooding Painter gives Hwei, Brooding Painter +3 Might
+T16 B| combat showdown at Treasure Hoard; B has focus
+T16     B Diana agent (showdown) -> Play Moonfall targeting Treasure Hoard and no unit (using Scorn of the Moon)  "Moonfall shrinks enemy damage so Hwei survives and kills many units; uses legend energy."
+T16 B| B plays Moonfall targeting Treasure Hoard and no unit (using Scorn of the Moon)
+T16     B Diana agent (chain) -> Pass priority  "Let my Moonfall resolve"
+T16 B| Moonfall resolves
+T16 B| Moonfall gives Carrion Dredger -2 Might
+T16 B| Moonfall gives Trifarian Captain -2 Might
+T16 B| Moonfall gives Recruit token -2 Might
+T16 B| Moonfall gives Hunting Dog -2 Might
+T16 B| Moonfall gives Recruit token -2 Might
+T16 B| Moonfall gives Viktor, Leader -2 Might
+T16 B| Moonfall gives Recruit token -2 Might
+T16 B| Moonfall gives Recruit token -2 Might
+T16 B| Moonfall gives Recruit token -2 Might
+T16     A Viktor agent (showdown) -> Pass focus  "Wages can't kill Hwei (8 Might; 3 from Wages plus my 3 damage is short). Using it on my own units only shrinks my defender count. Passing keeps 9 defenders, so Hwei's 8 damage likely can't wipe them all and I keep Treasure Hoard."
+T16     B Diana agent (showdown) -> Play Stupefy targeting A's Viktor, Leader (2)  "Stupefy Viktor to cut damage needed, draw a card; Gust the dog next to clear the battlefield."
+T16 B| B plays Stupefy targeting A's Viktor, Leader (2)
+T16     B Diana agent (chain) -> Pass priority  "Let Stupefy resolve; Hwei far outclasses the weakened defenders."
+T16 B| Stupefy resolves
+T16 B| Stupefy gives Viktor, Leader -1 Might
+T16 B| B draws 1
+T16     A Viktor agent (showdown) -> Play Wages of Pain targeting B's Diana, Lunari (43)  "Moonfall zeroed my units at Treasure Hoard, so the showdown is lost anyway. Wages of Pain on Diana, Lunari (3 Might) kills their strongest unit at battlefield 1 for value."
+T16 B| A plays Wages of Pain targeting B's Diana, Lunari (43)
+T16     B Diana agent (chain) -> Play Hard Bargain targeting A's Wages of Pain  "Counter Wages of Pain; plenty of energy left to win combat."
+T16 B| B plays Hard Bargain targeting A's Wages of Pain in response to Wages of Pain
+T16     B Diana agent (chain) -> Pass priority  "Hard Bargain is already pending against Wages of Pain. I'm passing to let it resolve and keeping Gust and Energy."
+T16 B| Hard Bargain resolves
+T16 B| A pays 2 Energy: Wages of Pain isn't countered
+T16     B Diana agent (chain) -> Pass priority  "Combat is nearly won; Hwei should conquer for the 8th point. Save Gust."
+T16 B| Wages of Pain resolves
+T16 B| Wages of Pain deals 3 to Diana, Lunari
+T16 B| A plays a Gold token exhausted
+T16 B| Diana, Lunari dies
+T16     B Diana agent (showdown) -> Pass focus  "Hwei (8 Might) outclasses the weakened defenders, so I pass and let combat resolve."
+T16 B| combat at Treasure Hoard: B 8 Might against A -6
+T16 B| Carrion Dredger dies
+T16 B| Trifarian Captain dies
+T16 B| Recruit token dies
+T16 B| Hunting Dog dies
+T16 B| Recruit token dies
+T16 B| Viktor, Leader dies
+T16 B| Recruit token dies
+T16 B| Recruit token dies
+T16 B| Hwei, Brooding Painter is recalled
+T16 B| combat at Treasure Hoard ends: no result
+T16 B| A's Carrion Dredger triggers
+T16 B| A's Hunting Dog triggers
+T16     B Diana agent (chain) -> Pass priority  "Gust has no valuable target; save it."
+T16 B| Hunting Dog (trigger) resolves
+T16 B| A plays a Bird token to base
+T16     B Diana agent (chain) -> Pass priority  "Pass; then attack Treasure Hoard to score the winning point"
+T16 B| Carrion Dredger (trigger) resolves
+T16 B| A plays a Bird token to base
+T16     B Diana agent (main) -> Move Hwei, Brooding Painter (58) to battlefield 0 (Treasure Hoard)  "Hwei (8 Might) attacks Treasure Hoard, which only has a Recruit token. Winning that combat conquers it for the 8th point."
+T16 B| B moves Hwei, Brooding Painter to Treasure Hoard
+T16 B| B's Hwei, Brooding Painter triggers
+T16     B Diana agent (chain) -> Pass priority  "Hwei (8 Might) beats the Recruit token in combat, so I can conquer and reach 8 points. I don't need to spend Gust."
+T16 B| Hwei, Brooding Painter (trigger) resolves
+T16 B| B draws 1
+T16 B| B discards Fizz, Trickster
+T16 B| Hwei, Brooding Painter: B readies runes
+T16 B| Hwei, Brooding Painter gives Hwei, Brooding Painter +3 Might
+T16 B| combat showdown at Treasure Hoard; B has focus
+T16     B Diana agent (showdown) -> Pass focus  "Hwei has 11 Might against a -1 Might Recruit, so combat wins and conquers for the 8th point. I'm saving cards."
+T16 B| combat at Treasure Hoard: B 11 Might against A -1
+T16 B| Recruit token dies
+T16 B| B conquers Treasure Hoard: 8
+T16 B| combat at Treasure Hoard ends: B wins
+T16 B| B wins 7-8
+  game 8, A agent: winner B 7-8 in 16 turns; 27 calls, 2.9 min in calls, tokens in 54 + cache read 45549 + cache write 54082, out 27733; est. $0.025; fallbacks {}; CLI turns 54 for 27 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T1 main: 2 turns, $0.000; T3 main: 2 turns, $0.001; T3 showdown: 2 turns, $0.001; T3 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T5 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T7 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T9 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T11 main: 2 turns, $0.001; T13 main: 2 turns, $0.001; T13 main: 2 turns, $0.001; T13 main: 2 turns, $0.001; T13 main: 2 turns, $0.001; T15 main: 2 turns, $0.002; T16 chain: 2 turns, $0.001; T16 chain: 2 turns, $0.001; T16 showdown: 2 turns, $0.003; T16 showdown: 2 turns, $0.001)
+  game 8, B agent: winner B 7-8 in 16 turns; 53 calls, 3.5 min in calls, tokens in 106 + cache read 87980 + cache write 134311, out 17190; est. $0.718; fallbacks {}; CLI turns 106 for 53 calls (multi-turn: T0 mulligan: 2 turns, $0.006; T2 main: 2 turns, $0.007; T4 main: 2 turns, $0.011; T4 chain: 2 turns, $0.009; T4 showdown: 2 turns, $0.010; T4 main: 2 turns, $0.010; T4 main: 2 turns, $0.011; T6 main: 2 turns, $0.015; T6 main: 2 turns, $0.011; T6 main: 2 turns, $0.008; T8 main: 2 turns, $0.016; T9 chain: 2 turns, $0.013; T9 chain: 2 turns, $0.014; T10 main: 2 turns, $0.019; T10 main: 2 turns, $0.020; T11 chain: 2 turns, $0.014; T11 chain: 2 turns, $0.016; T11 chain: 2 turns, $0.016; T12 main: 2 turns, $0.028; T12 chain: 2 turns, $0.017; T12 main: 2 turns, $0.016; T12 main: 2 turns, $0.016; T12 main: 2 turns, $0.015; T12 main: 2 turns, $0.013; T13 chain: 2 turns, $0.009; T13 chain: 2 turns, $0.010; T14 main: 2 turns, $0.015; T14 main: 2 turns, $0.014; T15 chain: 2 turns, $0.010; T16 main: 2 turns, $0.026; T16 chain: 2 turns, $0.010; T16 trigger-target: 2 turns, $0.012; T16 chain: 2 turns, $0.011; T16 chain: 2 turns, $0.017; T16 chain: 2 turns, $0.013; T16 chain: 2 turns, $0.012; T16 chain: 2 turns, $0.011; T16 main: 2 turns, $0.031; T16 chain: 2 turns, $0.012; T16 chain: 2 turns, $0.013; T16 showdown: 2 turns, $0.024; T16 chain: 2 turns, $0.011; T16 showdown: 2 turns, $0.017; T16 chain: 2 turns, $0.010; T16 chain: 2 turns, $0.013; T16 chain: 2 turns, $0.010; T16 chain: 2 turns, $0.011; T16 showdown: 2 turns, $0.012; T16 chain: 2 turns, $0.008; T16 chain: 2 turns, $0.010; T16 main: 2 turns, $0.012; T16 chain: 2 turns, $0.009; T16 showdown: 2 turns, $0.010)
+
+=== game 9: A Viktor (agent) vs B Diana (agent), B goes first ===
+T0     B Diana agent (mulligan) -> Set aside Hwei, Brooding Painter  "Hwei costs 5, too expensive early; redraw for cheaper curve"
+T0     B Diana agent (mulligan) -> Keep the rest  "Keep a reasonable curve hand"
+T0     A Viktor agent (mulligan) -> Keep the rest  "Keep the hand: two 3-drops, a 2-drop, and Viktor give a playable curve. Cull the Weak needs a unit, so it stays useful. Redrawing would trade known playable cards for random ones."
+T1     B Diana agent (main) -> Play Traveling Merchant to your base  "Develop board with Traveling Merchant using both energy"
+T1 B| B plays Traveling Merchant to base
+T2     A Viktor agent (main) -> Play Carrion Dredger to your base  "Carrion Dredger uses 2 of my 3 runes for a body now; the remaining rune can then pay for Herald's Recruit. Going wide early matches the plan, and its death leaves a Bird."
+T2 A| A plays Carrion Dredger to base
+T2     A Viktor agent (main) -> Use Herald of the Arcane  "Spare Energy goes to Herald's 1 Might Recruit, per the playbook. It adds a body to go wide early, and my hand's 3-cost Hunting Dogs can't be cast yet anyway."
+T2 A| A uses Herald of the Arcane
+T2 A| Herald of the Arcane (ability) resolves
+T2 A| A plays a Recruit token to base
+T3     B Diana agent (main) -> Move Traveling Merchant (80) to battlefield 0 (Treasure Hoard)  "Merchant takes an empty battlefield for a point. Then I can play Vex."
+T3 B| B moves Traveling Merchant to Treasure Hoard
+T3 B| B's Traveling Merchant triggers
+T3     B Diana agent (chain) -> Pass priority  "Pass; let the Merchant trigger resolve"
+T3 B| Traveling Merchant (trigger) resolves
+T3 B| B discards Vex, Apathetic
+T3 B| B draws 1
+T3 B| showdown at Treasure Hoard; B has focus
+T3     B Diana agent (showdown) -> Pass focus  "Pass; no enemies at the battlefield, so the Merchant conquers it."
+T3 B| B conquers Treasure Hoard: 1
+T3 B| the showdown at Treasure Hoard closes
+T3 B| B's Treasure Hoard triggers
+T3     B Diana agent (chain) -> Pass priority  "Pass; let the Treasure Hoard trigger resolve."
+T3 B| Treasure Hoard (trigger) resolves
+T3 B| B pays 1 Energy for Treasure Hoard
+T3 B| B plays a Gold token exhausted
+T3     B Diana agent (main) -> Play Diana, Lunari to battlefield 0 (Treasure Hoard)  "Add a body to defend the held battlefield; save Fizz for value later."
+T3 B| B plays Diana, Lunari to Treasure Hoard
+T3     B Diana agent (main) -> Hide Tideturner at battlefield 0 (Treasure Hoard)  "Hide Tideturner now for a free reaction later, since I have no ready runes."
+T3 B| B hides a card at Treasure Hoard
+T4     A Viktor agent (main) -> Play Hunting Dog to your base  "Spend 3 energy on Hunting Dog for a body that leaves a Bird on death. Ravenbloom is empty, so I can move the Recruit there next to conquer it."
+T4 A| A plays Hunting Dog to base
+T4     A Viktor agent (main) -> Move Recruit token (89) to battlefield 1 (Ravenbloom Conservatory)  "Ravenbloom Conservatory is empty and uncontrolled, so the 1-Might Recruit can walk in and conquer it for a point without a fight. Keeps Carrion Dredger home as a defender."
+T4 A| A moves Recruit token to Ravenbloom Conservatory
+T4 A| showdown at Ravenbloom Conservatory; A has focus
+T4     B Diana agent (showdown) -> Play Gust targeting A's Recruit token (89) (using Scorn of the Moon)  "Gust the Recruit token to deny their conquer; it vanishes. Uses the legend's showdown Energy."
+T4 A| B plays Gust targeting A's Recruit token (89) (using Scorn of the Moon)
+T4     B Diana agent (chain) -> Pass priority  "Let Gust resolve; no need to respond."
+T4 A| Gust resolves
+T4 A| Gust returns Recruit token to hand
+T4     B Diana agent (showdown) -> Pass focus  "Recruit was already bounced; no need to spend Tideturner now."
+T4 A| the showdown at Ravenbloom Conservatory closes
+T4     A Viktor agent (main) -> Move Carrion Dredger (8) to battlefield 1 (Ravenbloom Conservatory)  "Ravenbloom Conservatory is empty of enemy units, so moving Carrion Dredger there should conquer it for a point. Sending it into Treasure Hoard would only lose it to Diana or Traveling Merchant."
+T4 A| A moves Carrion Dredger to Ravenbloom Conservatory
+T4 A| showdown at Ravenbloom Conservatory; A has focus
+T4     B Diana agent (showdown) -> Pass focus  "No enemy fight to affect; save the Tideturner and pass."
+T4 A| A conquers Ravenbloom Conservatory: 1
+T4 A| the showdown at Ravenbloom Conservatory closes
+T4     A Viktor agent (main) -> Play Trifarian Captain to your base  "Spend both ready runes on Trifarian Captain to base for card selection and a body, keeping it safe from their Diana/Merchant attacks on Ravenbloom while I hold it."
+T4 A| A plays Trifarian Captain to base
+T4 A| A's Trifarian Captain triggers
+T4     B Diana agent (chain) -> Pass priority  "Nothing worth reacting to; keep Tideturner hidden."
+T4 A| Trifarian Captain (trigger) resolves
+T4 A| Trifarian Captain: A looks at the top 4
+T4 A| A reveals Sprite Fountain and draws it
+T4 A| A recycles 3
+T5 B| B holds Treasure Hoard: 2
+T5     B Diana agent (main) -> Play Fizz, Trickster to your base (using Gold)  "Develop Fizz to base, keep 2 energy for Gust on opponent's turn."
+T5 B| B plays Fizz, Trickster to base
+T5 B| B's Fizz, Trickster triggers
+T5     B Diana agent (chain) -> Pass priority  "Let Fizz trigger resolve; save resources"
+T5 B| Fizz, Trickster (trigger) resolves
+T5 B| B plays Gust from the trash (Fizz, Trickster)
+T5     B Diana agent (chain) -> Pass priority  "Let my Gust resolve."
+T5 B| Gust resolves
+T5 B| Gust returns Carrion Dredger to hand
+T5 B| Ravenbloom Conservatory is uncontrolled
+T5     B Diana agent (main) -> Play Traveling Merchant to your base  "Develop board with the second Merchant using my 2 ready runes."
+T5 B| B plays Traveling Merchant to base
+T5     B Diana agent (main) -> Pass (end the Main Phase)  "All runes are exhausted and nothing useful is left to do, so I'm passing. I'm keeping Tideturner facedown."
+T6     A Viktor agent (main) -> Move Trifarian Captain (35) to battlefield 1 (Ravenbloom Conservatory)  "Ravenbloom Conservatory is empty and uncontrolled, and the opponent's units are exhausted, so Trifarian Captain conquers it uncontested for a point. I can still spend runes on units afterward."
+T6 A| A moves Trifarian Captain to Ravenbloom Conservatory
+T6 A| showdown at Ravenbloom Conservatory; A has focus
+T6     B Diana agent (showdown) -> Play Gust targeting A's Trifarian Captain (35) (using Scorn of the Moon)  "Gust the Captain with legend energy to deny their conquer point."
+T6 A| B plays Gust targeting A's Trifarian Captain (35) (using Scorn of the Moon)
+T6     B Diana agent (chain) -> Pass priority  "Let Gust resolve; keep Tideturner hidden."
+T6 A| Gust resolves
+T6 A| Gust returns Trifarian Captain to hand
+T6     B Diana agent (showdown) -> Pass focus  "Threat already bounced; no need to spend Tideturner."
+T6 A| the showdown at Ravenbloom Conservatory closes
+T6     A Viktor agent (main) -> Move Hunting Dog (18) to battlefield 1 (Ravenbloom Conservatory)  "Ravenbloom Conservatory is empty and uncontrolled, so moving Hunting Dog there conquers it for a free point (2-2). Attacking Treasure Hoard would just lose the Dog to Diana and Traveling Merchant."
+T6 A| A moves Hunting Dog to Ravenbloom Conservatory
+T6 A| showdown at Ravenbloom Conservatory; A has focus
+T6     B Diana agent (showdown) -> Pass focus  "No units at BF1 to fight for; keep Tideturner hidden."
+T6 A| A conquers Ravenbloom Conservatory: 2
+T6 A| the showdown at Ravenbloom Conservatory closes
+T6     A Viktor agent (main) -> Play Viktor, Leader to battlefield 1 (Ravenbloom Conservatory)  "Ravenbloom is already mine at 2-2, so adding Viktor to that battlefield reinforces the hold with a body and recruit engine while keeping Energy for later turns."
+T6 A| A plays Viktor, Leader to Ravenbloom Conservatory
+T6     A Viktor agent (main) -> Play Trifarian Captain to battlefield 1 (Ravenbloom Conservatory)  "Trifarian Captain to Ravenbloom adds a body to hold the battlefield I just conquered, and its ETB digs for a card. Costs only 2 Energy, leaving the stronger plays for later turns."
+T6 A| A plays Trifarian Captain to Ravenbloom Conservatory
+T6 A| A's Trifarian Captain triggers
+T6     B Diana agent (chain) -> Play Tideturner from facedown at battlefield 0 (Treasure Hoard)  "Free play of the hidden card, since my runes are all exhausted."
+T6 A| B plays Tideturner to Treasure Hoard
+T6 A| B's Tideturner triggers targeting no unit
+T6 A| Tideturner (trigger) resolves
+T6 A| Trifarian Captain (trigger) resolves
+T6 A| Trifarian Captain: A looks at the top 4
+T6 A| A recycles 4
+T7 B| B holds Treasure Hoard: 3
+T7     B Diana agent (main) -> Play The Syren to your base  "Attacking isn't good: their 8 Might beats my units. I'll play The Syren and keep mana for Stupefy."
+T7 B| B plays The Syren
+T7     B Diana agent (main) -> Pass (end the Main Phase)  "Attack too weak vs 8 Might; hold Stupefy and runes for reaction."
+T8 A| A holds Ravenbloom Conservatory: 3
+T8     A Viktor agent (main) -> Play Sprite Fountain to your base  "Sprite Fountain gives a ready 3 Might sprite now, adding a body to base for pressure or defense. It also recurs each turn. I keep Ravenbloom and build the board while holding a 1-energy Herald recruit for later."
+T8 A| A plays Sprite Fountain
+T8 A| A's Sprite Fountain triggers
+T8     B Diana agent (chain) -> Pass priority  "Sprite Fountain trigger is minor; save Stupefy for combat."
+T8 A| Sprite Fountain (trigger) resolves
+T8 A| A plays a Sprite token to base ready
+T8     A Viktor agent (main) -> Play Hunting Dog to your base  "Develop board with 3-energy Hunting Dog to base (bird token on death); keeps Ravenbloom held and builds bodies. Cull and attacks look poor into their 7 Might at Treasure Hoard."
+T8 A| A plays Hunting Dog to base
+T8     A Viktor agent (main) -> Move Sprite token (112) to battlefield 0 (Treasure Hoard)  "The Sprite token dies next turn anyway, so attacking Treasure Hoard uses it for value. Its 3 Might can kill Diana or Tideturner in the combat against their three units there."
+T8 A| A moves Sprite token to Treasure Hoard
+T8 A| combat showdown at Treasure Hoard; A has focus
+T8 A| B's Diana, Lunari triggers
+T8     B Diana agent (chain) -> Pass priority  "Our 7 Might at the battlefield easily beats a lone 3 Might Sprite, so I'm saving Stupefy."
+T8 A| Diana, Lunari (trigger) resolves
+T8 A| B pays 1 Energy for Diana, Lunari
+T8 A| B predicts: keeps the top card
+T8 A| Diana, Lunari: B reveals Ride the Wind and draws it
+T8     B Diana agent (showdown) -> Play Stupefy targeting A's Sprite token (112) (using Scorn of the Moon)  "Stupefy the Sprite using the showdown-only energy. This cuts its damage and draws a card."
+T8 A| B plays Stupefy targeting A's Sprite token (112) (using Scorn of the Moon)
+T8 A| Stupefy resolves
+T8 A| Stupefy gives Sprite token -1 Might
+T8 A| B draws 1
+T8     B Diana agent (showdown) -> Pass focus  "My 7 Might beats the 1 Might Sprite, so I'll pass and keep my runes."
+T8 A| combat at Treasure Hoard: A 2 Might against B 7
+T8 A| Sprite token dies
+T8 A| Traveling Merchant dies
+T8 A| combat at Treasure Hoard ends: B wins
+T8 A| A's Viktor, Leader triggers
+T8 A| Viktor, Leader (trigger) resolves
+T8 A| A plays a Recruit token to base
+T8     A Viktor agent (main) -> Play Trifarian Captain to your base  "Only 2 ready runes, so one 2-Energy unit this turn. Trifarian Captain to base gives a card-advantage ETB and stays safe from the opponent's 3-Might Fizz and Diana, while Battlefield 1 is held for now."
+T8 A| A plays Trifarian Captain to base
+T8 A| A's Trifarian Captain triggers
+T8 A| Trifarian Captain (trigger) resolves
+T8 A| Trifarian Captain: A looks at the top 4
+T8 A| A reveals Hunting Dog and draws it
+T8 A| A recycles 3
+T8     A Viktor agent (main) -> Pass (end the Main Phase)  "No ready runes left to cast anything, and the move options only pull units back to base. I already scored this turn, so passing ends the turn while holding Ravenbloom."
+T9 B| B holds Treasure Hoard: 4
+T9     B Diana agent (main) -> Pass (end the Main Phase)  "Hold the Hoard, keep runes up for Eclipse; the enemy stack is too strong to attack."
+T10 A| Sprite Fountain dies
+T10 A| A holds Ravenbloom Conservatory: 4
+T10 A| A's Sprite Fountain triggers
+T10     B Diana agent (chain) -> Pass priority  "Sprite Fountain trigger is minor; save Eclipse and runes."
+T10 A| Sprite Fountain (trigger) resolves
+T10 A| A plays a Sprite token to base ready
+T10     A Viktor agent (main) -> Play Wages of Pain targeting B's Diana, Lunari (43)  "Wages of Pain kills Diana (3 Might) at Treasure Hoard, leaving only Tideturner (2 Might). Then I can attack Treasure Hoard with Sprite, Hunting Dog, and the 1-Mights to conquer it for a point and take both battlefields."
+T10 A| A plays Wages of Pain targeting B's Diana, Lunari (43)
+T10     B Diana agent (chain) -> Pass priority  "Eclipse can't save Diana; keep energy."
+T10 A| Wages of Pain resolves
+T10 A| Wages of Pain deals 3 to Diana, Lunari
+T10 A| A plays a Gold token exhausted
+T10 A| Diana, Lunari dies
+T10     A Viktor agent (main) -> Move Sprite token (122) to battlefield 0 (Treasure Hoard)  "Sprite (3 Might) attacks Treasure Hoard, beats Tideturner (2 Might) and survives, conquering it for a point. The Sprite dies next turn anyway, so it's the expendable unit to send, and Hunting Dog stays home."
+T10 A| A moves Sprite token to Treasure Hoard
+T10 A| combat showdown at Treasure Hoard; A has focus
+T10     B Diana agent (showdown) -> Play Eclipse targeting A's Sprite token (122) (using Scorn of the Moon)  "Eclipse kills the attacking Sprite (-4 Might), holding Treasure Hoard; uses the legend's showdown energy."
+T10 A| B plays Eclipse targeting A's Sprite token (122) (using Scorn of the Moon)
+T10 A| Eclipse resolves
+T10 A| Eclipse gives Sprite token -4 Might
+T10 A| B predicts: keeps the top card
+T10     B Diana agent (showdown) -> Pass focus  "Sprite is at -5 Might; Tideturner wins the combat alone, so save the Ride the Winds."
+T10 A| combat at Treasure Hoard: A -1 Might against B 2
+T10 A| Sprite token dies
+T10 A| combat at Treasure Hoard ends: B wins
+T10 A| A's Viktor, Leader triggers
+T10 A| Viktor, Leader (trigger) resolves
+T10 A| A plays a Recruit token to base
+T10     A Viktor agent (main) -> Move Hunting Dog (19) to battlefield 0 (Treasure Hoard)  "Hunting Dog (3 Might) attacks Treasure Hoard, where only Tideturner (2 Might) defends. The Dog kills it and survives, so I conquer the battlefield for a point, 5-4."
+T10 A| A moves Hunting Dog to Treasure Hoard
+T10 A| combat showdown at Treasure Hoard; A has focus
+T10     B Diana agent (showdown) -> Play Ride the Wind targeting B's Fizz, Trickster (48) to Treasure Hoard  "Add Fizz to defend Treasure Hoard: 5 Might kills the Hunting Dog and keeps the battlefield."
+T10 A| B plays Ride the Wind targeting B's Fizz, Trickster (48) to Treasure Hoard
+T10 A| Ride the Wind resolves
+T10 A| Ride the Wind moves Fizz, Trickster to Treasure Hoard
+T10     B Diana agent (showdown) -> Pass focus  "We already outweigh the lone Hunting Dog (5 Might vs 3) at Treasure Hoard. I'm saving Ride the Wind."
+T10 A| combat at Treasure Hoard: A 3 Might against B 5
+T10 A| Hunting Dog dies
+T10 A| Fizz, Trickster dies
+T10 A| combat at Treasure Hoard ends: B wins
+T10 A| A's Hunting Dog triggers
+T10 A| A's Viktor, Leader triggers
+T10 A| Viktor, Leader (trigger) resolves
+T10 A| A plays a Recruit token to base
+T10 A| Hunting Dog (trigger) resolves
+T10 A| A plays a Bird token to base
+T10     A Viktor agent (main) -> Play Xin Zhao, Vigilant to your base  "Xin Zhao enters ready at base (5 other units there), so it can then attack Treasure Hoard and beat Tideturner (2 Might) with its 4 Might to contest the battlefield."
+T10 A| A plays Xin Zhao, Vigilant to base
+T10     A Viktor agent (main) -> Move Xin Zhao, Vigilant (41) to battlefield 0 (Treasure Hoard)  "Xin Zhao (4 Might) attacks Treasure Hoard, kills Tideturner (2 Might) and survives, conquering it for a point. Ravenbloom stays held by Viktor, Hunting Dog, and Captain."
+T10 A| A moves Xin Zhao, Vigilant to Treasure Hoard
+T10 A| combat showdown at Treasure Hoard; A has focus
+T10     B Diana agent (showdown) -> Play Ride the Wind targeting B's Traveling Merchant (79) to Treasure Hoard  "Merchant joins, 4 Might kills Xin Zhao and holds the battlefield."
+T10 A| B plays Ride the Wind targeting B's Traveling Merchant (79) to Treasure Hoard
+T10 A| Ride the Wind resolves
+T10 A| Ride the Wind moves Traveling Merchant to Treasure Hoard
+T10 A| B's Traveling Merchant triggers
+T10 A| Traveling Merchant (trigger) resolves
+T10 A| B draws 1
+T10     B Diana agent (showdown) -> Play Star-Crossed targeting B's Traveling Merchant (79) and A's Xin Zhao, Vigilant (41)  "Bounce Xin Zhao to save both my units and hold the battlefield; replay Merchant later for value."
+T10 A| B plays Star-Crossed targeting B's Traveling Merchant (79) and A's Xin Zhao, Vigilant (41)
+T10 A| Star-Crossed resolves
+T10 A| Star-Crossed returns Traveling Merchant to hand
+T10 A| Star-Crossed returns Xin Zhao, Vigilant to hand
+T10 A| combat at Treasure Hoard ends: B wins
+T10     A Viktor agent (main) -> Use Herald of the Arcane  "Use Herald for a free-ish Recruit body with spare Energy, keeping the go-wide plan and holding Ravenbloom. Attacking Tideturner at Treasure Hoard with 1-Might units just loses them."
+T10 A| A uses Herald of the Arcane
+T10 A| Herald of the Arcane (ability) resolves
+T10 A| A plays a Recruit token to Ravenbloom Conservatory
+T10     A Viktor agent (main) -> Play Carrion Dredger to battlefield 1 (Ravenbloom Conservatory)  "Attacking Treasure Hoard with 1-Might units into Tideturner (2 Might) just loses bodies without conquering. Ravenbloom is already mine, so I add a Carrion Dredger there to hold it and build board presence for later pushes."
+T10 A| A plays Carrion Dredger to Ravenbloom Conservatory
+T10     A Viktor agent (main) -> Pass (end the Main Phase)  "Attacking Treasure Hoard with a single 1-Might unit into Tideturner (2 Might) just loses it. Ravenbloom is already held with no enemy units there, so I keep the board and pass."
+T11 B| B holds Treasure Hoard: 5
+T11     B Diana agent (main) -> Play Traveling Merchant to battlefield 0 (Treasure Hoard)  "Add Merchant to the battlefield I hold. That leaves 6 Energy for Hard Bargain."
+T11 B| B plays Traveling Merchant to Treasure Hoard
+T11     B Diana agent (main) -> Pass (end the Main Phase)  "Hold the ready runes for Hard Bargain on the opponent's turn. I'm keeping my lead."
+T12 A| A holds Ravenbloom Conservatory: 5
+T12     A Viktor agent (main) -> Use Herald of the Arcane  "Use Herald for a free-ish Recruit token with spare Energy before committing attackers; keeps Ravenbloom held and sets up a push on Treasure Hoard."
+T12 A| A uses Herald of the Arcane
+T12 A| Herald of the Arcane (ability) resolves
+T12 A| A plays a Recruit token to Ravenbloom Conservatory
+T12     A Viktor agent (main) -> Play Thousand-Tailed Watcher to your base  "Watcher cuts Tideturner and Merchant to 1 Might, so my 1-Might tokens can attack Treasure Hoard and likely kill both defenders and conquer it. Playing it to base keeps it safe."
+T12 A| A plays Thousand-Tailed Watcher to base
+T12 A| A's Thousand-Tailed Watcher triggers
+T12 A| Thousand-Tailed Watcher (trigger) resolves
+T12 A| Thousand-Tailed Watcher gives Tideturner -1 Might
+T12 A| Thousand-Tailed Watcher gives Traveling Merchant -1 Might
+T12     A Viktor agent (main) -> Move Recruit token (115) to battlefield 0 (Treasure Hoard)  "Send a ready Recruit from base to Treasure Hoard. Opponent's units there are at 0 Might after the Watcher debuff, so the attack should win the combat and conquer for a point, with no card spent."
+T12 A| A moves Recruit token to Treasure Hoard
+T12 A| combat showdown at Treasure Hoard; A has focus
+T12 A| combat at Treasure Hoard: A 1 Might against B 2
+T12 A| Recruit token dies
+T12 A| Tideturner dies
+T12 A| combat at Treasure Hoard ends: B wins
+T12     A Viktor agent (main) -> Move Trifarian Captain (36) to battlefield 0 (Treasure Hoard)  "Attack Treasure Hoard: Merchant is their only defender at 1 Might, so my ready 1-Might units can kill it and conquer for a 6th point. Start by moving Trifarian Captain there, then add Recruits and Bird."
+T12 A| A moves Trifarian Captain to Treasure Hoard
+T12 A| combat showdown at Treasure Hoard; A has focus
+T12 A| combat at Treasure Hoard: A 1 Might against B 1
+T12 A| Trifarian Captain dies
+T12 A| Traveling Merchant dies
+T12 A| combat at Treasure Hoard ends: no result
+T12 A| A's Viktor, Leader triggers
+T12 A| Viktor, Leader (trigger) resolves
+T12 A| A plays a Recruit token to base
+T12     A Viktor agent (main) -> Move Recruit token (125) to battlefield 0 (Treasure Hoard)  "Opponent has no units on the board, so a ready Recruit moving to the empty Treasure Hoard conquers it for a point (5 to 6) with no combat risk."
+T12 A| A moves Recruit token to Treasure Hoard
+T12 A| showdown at Treasure Hoard; A has focus
+T12 A| A conquers Treasure Hoard: 6
+T12 A| the showdown at Treasure Hoard closes
+T12 A| A's Treasure Hoard triggers
+T12 A| Treasure Hoard (trigger) resolves
+T12 A| A pays 1 Energy for Treasure Hoard
+T12 A| A plays a Gold token exhausted
+T12     A Viktor agent (main) -> Pass (end the Main Phase)  "We hold both battlefields and the opponent has no units, so no attacks can reach us this turn. Only one rune is ready, which isn't enough for useful plays. Passing keeps the holds and banks points at the start of my next turn."
+T13     B Diana agent (main) -> Play Tideturner to your base  "Add a body; keep plenty of runes for Hard Bargain."
+T13 B| B plays Tideturner to base
+T13 B| B's Tideturner triggers targeting no unit
+T13 B| Tideturner (trigger) resolves
+T14 A| A holds Treasure Hoard: 7
+T14 A| A holds Ravenbloom Conservatory: 8
+T14 A| A wins 8-5
+  game 9, A agent: winner A 8-5 in 14 turns; 30 calls, 3.7 min in calls, tokens in 60 + cache read 50610 + cache write 65207, out 34157; est. $0.031; fallbacks {}; CLI turns 60 for 30 calls (multi-turn: T0 mulligan: 2 turns, $0.001; T2 main: 2 turns, $0.001; T2 main: 2 turns, $0.000; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T4 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T6 main: 2 turns, $0.001; T8 main: 2 turns, $0.002; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T8 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.001; T10 main: 2 turns, $0.002; T10 main: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.002; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.001; T12 main: 2 turns, $0.001)
+  game 9, B agent: winner A 8-5 in 14 turns; 42 calls, 2.5 min in calls, tokens in 84 + cache read 69720 + cache write 73032, out 9871; est. $0.398; fallbacks {}; CLI turns 84 for 42 calls (multi-turn: T0 mulligan: 2 turns, $0.007; T0 mulligan: 2 turns, $0.006; T1 main: 2 turns, $0.006; T3 main: 2 turns, $0.009; T3 chain: 2 turns, $0.007; T3 showdown: 2 turns, $0.008; T3 chain: 2 turns, $0.008; T3 main: 2 turns, $0.012; T3 main: 2 turns, $0.010; T4 showdown: 2 turns, $0.010; T4 chain: 2 turns, $0.008; T4 showdown: 2 turns, $0.007; T4 showdown: 2 turns, $0.008; T4 chain: 2 turns, $0.009; T5 main: 2 turns, $0.013; T5 chain: 2 turns, $0.008; T5 chain: 2 turns, $0.008; T5 main: 2 turns, $0.010; T5 main: 2 turns, $0.007; T6 showdown: 2 turns, $0.010; T6 chain: 2 turns, $0.008; T6 showdown: 2 turns, $0.008; T6 showdown: 2 turns, $0.009; T6 chain: 2 turns, $0.009; T7 main: 2 turns, $0.011; T7 main: 2 turns, $0.010; T8 chain: 2 turns, $0.008; T8 chain: 2 turns, $0.011; T8 showdown: 2 turns, $0.016; T8 showdown: 2 turns, $0.009; T9 main: 2 turns, $0.012; T10 chain: 2 turns, $0.009; T10 chain: 2 turns, $0.010; T10 showdown: 2 turns, $0.016; T10 showdown: 2 turns, $0.009; T10 showdown: 2 turns, $0.011; T10 showdown: 2 turns, $0.010; T10 showdown: 2 turns, $0.011; T10 showdown: 2 turns, $0.015; T11 main: 2 turns, $0.009; T11 main: 2 turns, $0.008; T13 main: 2 turns, $0.010)
+Viktor (agent) vs Diana (agent): 1-1 in 10; 15.0 turns on average; plays on the other's turn 5 / 8; 0 bad answers; 0 crashes; 757.9s

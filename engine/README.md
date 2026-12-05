@@ -30,7 +30,7 @@ forth. This engine has one state and gives both players priority wherever the ru
 | 2 | chain, priority, showdowns, combat (§330–348, §461–468): reactions on the opponent's turn and holding runes become real choices | done 2 Dec |
 | 3 | card effects: an executor over `compile()`; a game refuses to start when a card in either list has an op it can't run | in three slices, below |
 | 4 | players: heuristic and a `claude -p` agent (capped), with a shared playbook per legend | heuristic and agent done 3 Dec |
-| 5 | the deciding test: agent Viktor against Diana and Ornn, 10 games each | Viktor–Diana 10–0 (3 Dec), then 8–2 over 10 clean games under the fixed code (5 Dec; between the bars, no verdict). Viktor–Ornn 6–4 over 10 (5 Dec): meets the bar, but Ornn made about 1 play a game on Viktor's turn, so it says little about reactive play |
+| 5 | the deciding test: agent Viktor against Diana and Ornn, 10 games each | Viktor–Diana 10–0 (3 Dec), then 8–2 over 10 clean games under the fixed code (5 Dec; between the bars, no verdict). Viktor–Ornn 6–4 over 10 (5 Dec): meets the bar, but Ornn made about 1 play a game on Viktor's turn, so it says little about reactive play. **Viktor–Diana with Diana on Sonnet (Viktor still Haiku): 6–4 over 10 (5 Dec): meets the bar**, at the threshold; Diana's side cost about $5.10 for 10 games (Haiku: about $0.03 a game) |
 
 Phase 5's bar: agent Viktor wins 6 of 10 or fewer in each pairing (real play: about 50% and 36%; the old model: 96%).
 If the agents also give him 9 or more, missing reactive play isn't the cause.
@@ -175,7 +175,8 @@ Tests: `engine/players/agent.test.mjs` with a stand-in `claude` (no real calls).
 - **Phase 5, first pairing (3 Dec): agent Viktor 10, agent Diana 0**; details and full logs in `notes/phase5-2026-12-03/`. Planned: 10 games each of agent Viktor against agent Diana and agent Ornn, so about 40 agents' games' worth of
   calls (both sides are agents).
   Both pairings are run (5 Dec, Haiku both sides): Viktor 8-2 against Diana (fails the bar), 6-4 against Ornn (meets it); `notes/phase5-2026-12-03/issues.md` has the audits.
-  Next: Diana on Sonnet, to see whether the Haiku agent is the limit.
+  Diana on Sonnet (`--model-b sonnet`, 5 Dec): Viktor 6-4, so the bar is met in both pairings; the Haiku agent was likely part of why Viktor won 8 of 10. Still open: 6 of 10 is at the
+  threshold and above real play's 50%, and the Ornn pass is with a Haiku Ornn that rarely reacts.
 
 ## Limits so far (so the next slice knows where to start)
 
