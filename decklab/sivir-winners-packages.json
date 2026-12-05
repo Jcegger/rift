@@ -1,0 +1,8 @@
+[
+  { "label": "P1 Nidalee x3 -> Pyke x3", "changes": ["-3 Nidalee, Cat Form", "+3 Pyke, Returned"] },
+  { "label": "P2 Nidalee x3 -> Gutter Guardian x3", "changes": ["-3 Nidalee, Cat Form", "+3 Gutter Guardian"] },
+  { "label": "P3 Nidalee x2 -> Pyke x2, Tideturner x2 -> Gutter Guardian x2", "changes": ["-2 Nidalee, Cat Form", "+2 Pyke, Returned", "-2 Tideturner", "+2 Gutter Guardian"] },
+  { "label": "P4 Nidalee x3 -> Pyke x3, Dread -> Ember Monk", "changes": ["-3 Nidalee, Cat Form", "+3 Pyke, Returned", "-1 Existential Dread", "+1 Ember Monk"] },
+  { "label": "P5 Nidalee x3 -> Pyke x3, Tideturner x2 -> Gutter Guardian x2, Dread -> Ember Monk", "changes": ["-3 Nidalee, Cat Form", "+3 Pyke, Returned", "-2 Tideturner", "+2 Gutter Guardian", "-1 Existential Dread", "+1 Ember Monk"] },
+  { "label": "P6 Nidalee x3 -> Gutter Guardian x2 + Pyke x1, Dread -> Ember Monk", "changes": ["-3 Nidalee, Cat Form", "+2 Gutter Guardian", "+1 Pyke, Returned", "-1 Existential Dread", "+1 Ember Monk"] }
+]

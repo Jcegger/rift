@@ -1,0 +1,18 @@
+[
+  { "label": "Tideturner -> Gutter Guardian", "changes": ["-2 Tideturner", "+2 Gutter Guardian"] },
+  { "label": "Tideturner -> Pyke", "changes": ["-2 Tideturner", "+2 Pyke, Returned"] },
+  { "label": "Tideturner -> Hold 'Em", "changes": ["-2 Tideturner", "+2 Hold 'Em"] },
+  { "label": "Rebuke -> The Good Stuff", "changes": ["-2 Rebuke", "+2 The Good Stuff"] },
+  { "label": "Rebuke -> K'Sante", "changes": ["-2 Rebuke", "+2 K'Sante, Courageous"] },
+  { "label": "Rebuke -> Pyke", "changes": ["-2 Rebuke", "+2 Pyke, Returned"] },
+  { "label": "Rebuke -> Sabotage", "changes": ["-1 Rebuke", "+1 Sabotage"] },
+  { "label": "Dread -> The Good Stuff", "changes": ["-1 Existential Dread", "+1 The Good Stuff"] },
+  { "label": "Dread -> Kinkou", "changes": ["-1 Existential Dread", "+1 Kinkou Initiate"] },
+  { "label": "Nidalee -> K'Sante", "changes": ["-2 Nidalee, Cat Form", "+2 K'Sante, Courageous"] },
+  { "label": "Nidalee -> Pyke", "changes": ["-2 Nidalee, Cat Form", "+2 Pyke, Returned"] },
+  { "label": "Nidalee -> Gutter Guardian", "changes": ["-2 Nidalee, Cat Form", "+2 Gutter Guardian"] },
+  { "label": "Ezreal -> The Good Stuff", "changes": ["-1 Ezreal, Prodigy", "+1 The Good Stuff"] },
+  { "label": "Ember Monk +1 for Dread", "changes": ["-1 Existential Dread", "+1 Ember Monk"] },
+  { "label": "Rengar +1 for Rebuke", "changes": ["-1 Rebuke", "+1 Rengar, Trophy Hunter"] },
+  { "label": "Vex +1 for Rebuke", "changes": ["-1 Rebuke", "+1 Vex, Apathetic"] }
+]

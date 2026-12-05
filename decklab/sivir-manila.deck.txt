@@ -1,0 +1,36 @@
+# Sivir, Manila core: the Body/Chaos list that won Riftbound Showdown Manila 2026 (1st of 513, 30 Nov; Andre Ryan See, Evelynn), ported to Sivir.
+# Changes from that list: Evelynn, Entrancing (champion) -> Sivir, Mercenary; Momentary Companion -> Reckless Innovator; Packed Amphitheater -> Sigil of the Storm. Reasons: decklab/sivir-manila.md
+Legend:
+1 Sivir, Battle Mistress
+
+Champion:
+1 Sivir, Mercenary
+
+MainDeck:
+3 Hold 'Em
+3 Gutter Guardian
+3 Rengar, Trophy Hunter
+3 Pyke, Returned
+3 Vex, Apathetic
+2 Ember Monk
+2 Gust
+2 K'Sante, Courageous
+2 The Good Stuff
+2 Bedeviling Stranger
+2 Punch First
+2 Boots of Swiftness
+2 Edge of Night
+2 Switcheroo
+2 Star-Crossed
+2 Rampage
+1 Ezreal, Prodigy
+1 Reckless Innovator
+
+Battlefields:
+1 Bandle Scouts' Academy
+1 Startipped Peak
+1 Sigil of the Storm
+
+Runes:
+6 Body Rune
+6 Chaos Rune

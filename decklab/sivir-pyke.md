@@ -1,0 +1,31 @@
+# Sivir Is Trying Her Best (Pyke): the 5 Dec fix
+
+Jay, 5 Dec: "I just want you to actually fix it. Think harder." Goal: 3-0, or 2-1 consistently, at Sip & Play's Nexus Night (next: Tue 8 Dec, Bo3).
+In the app as a new deck, **Sivir Is Trying Her Best (Pyke)** (id dshh40ld2a); the old list stays as the benchmark. Backup: `backups/state-pre-sivir-pyke-2026-12-05.json`.
+
+## Anchor and evidence
+- Sivir has 9 post-ban lists and no good finish, so card evidence comes from her colours' winners. **Evelynn (Agony's Embrace) is Body/Chaos like Sivir** and the most played legend post-ban; her lists won Riftbound Showdown Manila (1st and 2nd of 513, 30 Nov) and placed 3rd of 406 at Bologna (28 Nov).
+- **Rejected: porting the Manila winner to Sivir** (`decklab/sivir-manila.deck.txt`, 18 card changes from Trying Her Best). Same deals in the model: units by turn 5 6.3 → 4.9, extra cards drawn 4.5 → 3.6, Sivir switched on (2+ Power, turns 4-8) 36% → 25%, Gold 4.1 → 3.1; against Evelynn 77% → 50% (margin −2.13, −3.23 to −1.04). That list's engine is Evelynn's legend (a draw for each face-down play), which Sivir doesn't have.
+- So: keep Jay's engine, import only the winners' cards that don't lean on Evelynn's legend.
+
+## Search (old model, `rift search`, paired games; a ranking inside the model, r about 0.3 against good finishes)
+Single swaps, field (`decklab/sivir-winners-cands.json`, 240 games): nothing clears noise; best Nidalee → Gutter Guardian +0.40, Nidalee → Pyke +0.33, Dread → Ember Monk +0.32, Rebuke → Pyke +0.28; **Tideturner → Hold 'Em out early (−1.77)**, Rebuke → The Good Stuff out.
+Packages (`decklab/sivir-winners-packages.json`): every one of the six leaned positive in all three runs.
+
+| package | field (480 games) | Evelynn (240) | Vex (240) |
+|---|---|---|---|
+| **P5: −3 Nidalee +3 Pyke, −2 Tideturner +2 Gutter Guardian, −1 Dread +1 Ember Monk** | **+0.42 (−0.06 to +0.90)** | +0.33 (−0.42 to +1.07) | +0.56 (−0.15 to +1.27) |
+| P6: −3 Nidalee +2 Gutter Guardian +1 Pyke, −1 Dread +1 Ember Monk | +0.33 (−0.14 to +0.79) | +0.39 (−0.30 to +1.09) | +0.56 (−0.21 to +1.33) |
+| P1-P4 | +0.17 to +0.31 | −0.26 to +0.20 | +0.44 to +0.64 |
+
+P5's mechanisms against Evelynn hold: units by turn 5 6.3 → 6.2, extra cards 4.5 → 4.5, Sivir on 36% → 32%, Gold 4.09 → 3.75 (slightly down: Pyke's Gold needs an enemy death at his battlefield).
+
+## The changes (6, within the tuning budget)
+| role | out | in | reason |
+|---|---|---|---|
+| 3-drop body | Nidalee, Cat Form ×3 | Pyke, Returned ×3 | Pyke is in 93% of Evelynn lists, lift +0.17 (−0.09 to +0.42); Nidalee 18%, +0.00. Hidden (hides at A), Backline, a Gold when an enemy dies at his battlefield: Gold is Rainbow Power for Sivir |
+| Hidden 2-3 drop | Tideturner ×2 | Gutter Guardian ×2 | 85% of Evelynn lists, +0.18 (−0.13 to +0.49); Tideturner under 15%. Shows off a Hidden card to add a Power of any domain |
+| combat / kill zone | Existential Dread | Ember Monk (2nd) | 2nd Monk for the kill zone; Dread to the sideboard for Rengar and Yi |
+| sideboard | Ravenbloom Prefect | Existential Dread | Prefect's target (Ziggs) doesn't come to Sip & Play |
+
+Confidence: moderate-low. The sign is the same in 18 of 18 package runs and the real data agrees, but no single interval clears 0. What would reverse it: Pyke and Gutter Guardian sitting dead in hand early (both 3E), or real games showing the trap closes less often without Tideturner's swap. Watch: log each game's turn-3 board and whether Sivir was switched on the closing turn.
