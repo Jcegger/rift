@@ -1,13 +1,13 @@
 ---
 title: Sivir at Nexus Night — the seven locals
-subtitle: Tue 8 Dec 2026, Sip & Play, Bo3. Deck: Sivir Is Trying Her Best (Pyke). Full chapters in sivir-one-army-matchups.md
+subtitle: Tue 8 Dec 2026, Sip & Play, Bo3. Deck: Sivir Is Trying Her Best (8 Dec). Full chapters in sivir-one-army-matchups.md
 author: rift toolchain
 date: 2026-12-05
 ---
 
 **Every game.** Hold **A** with two units and a face-down card. Make them spend first. Keep a Faefolk in base from turn 4. From 5 points, ask every turn: can either of us reach 8 before the other acts again? **Power is fuel, not waste:** Sivir needs 2 Power spent in the turn for +2 Might and Ganking, so spend it on the turn she goes in, not on turn 2.
 
-**What changed (5–6 Dec):** −2 Nidalee, −1 Existential Dread; **+2 Pyke, Returned, +1 Ember Monk.** Only one face-down card per battlefield (§811.1.b), so the last Nidalee stays: she ambushes onto A on top of the face-down card. Pyke is Hidden: hide him at A like Stranger. He makes a Gold once a turn when an enemy unit dies while he's at a battlefield (Backline, §826: he's assigned lethal damage only after your other units there). He's here as a 3-Might body first; the Gold is a bonus. Dread moved to the sideboard, so the closing turn's 1-on-1 backup is now Switcheroo or a Gust.
+**What changed (6 Dec):** one card: −1 Existential Dread, **+1 Ember Monk** (now 2, for the kill zone). Dread moved to the sideboard, so the closing turn's 1-on-1 backup is now Switcheroo or a Gust; side Dread back in against Rengar and Yi.
 
 **Battlefields** (you see their legend first): game 1 **Sigil of the Storm** (Forbidding Waste against Yi and Kai'Sa) · after a loss **Amateur Recital** (you pick the seat: go first) · after a win **Forbidding Waste**.
 
