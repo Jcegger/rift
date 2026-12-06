@@ -3,10 +3,10 @@
  "source": "api.dotgg.gg/cgfw/gettournaments (riftbound.gg), paginated and accumulated",
  "note": "Player counts weight a deck's credibility. Coverage records how many events the deck snapshot actually has lists for, which is well short of all of them. Upstream's archive is North American and online only: claimedEvents counts events that decks name and this file has never heard of, and none of them have ever matched.",
  "coverage": {
-  "events": 2569,
-  "eventsWithDecks": 101,
-  "players": 82067,
-  "playersWithDecks": 16281,
+  "events": 2570,
+  "eventsWithDecks": 102,
+  "players": 82087,
+  "playersWithDecks": 16301,
   "unresolvedDeckEvents": [],
   "claimedEvents": 72,
   "claimedEventsUnmatched": 67,
@@ -14,14 +14,14 @@
    "16k€ Grand Summoner Skirmish": "Summoner Skirmish"
   },
   "claimedDecksByRegion": {
+   "Europe": 70,
+   "unknown": 184,
    "Asia": 115,
-   "Europe": 69,
-   "unknown": 183,
    "North America": 2,
    "Oceania": 5
   },
   "registryEventsByRegion": {
-   "unknown": 2527,
+   "unknown": 2528,
    "Asia": 42
   },
   "unresolvedClaimEvents": [
@@ -159,6 +159,7 @@
    "S5 City League: Changsha - Unicorn Cards": 24,
    "Haikou Serialized Card Tour - Star Wish Cards [Post-Ban Meta]": 23,
    "Radiance Skirmish November [Post-Ban meta]": 22,
+   "The Magma Chamber Presents: Duo Queue 2": 20,
    "Saikou Riftbound Weekly Cup": 20,
    "CoolStuffCon Orlando 2026- Riftbound Showdown Series $25k": 20,
    "Monday Clash #1": 17,
@@ -198,6 +199,16 @@
   }
  },
  "events": [
+  {
+   "name": "The Magma Chamber Presents: Duo Queue 2",
+   "dt": "2026-12-05",
+   "players": 20,
+   "format": "2v2",
+   "winner": "Lukas Stäbler",
+   "country": null,
+   "slug": "the-magma-chamber-presents-duo-queue-2",
+   "top": []
+  },
   {
    "name": "Riftbanding Challenge #2 — Édition \"One of\"",
    "dt": "2026-11-30",
