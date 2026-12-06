@@ -1,0 +1,9 @@
+[
+  { "label": "Fizz -> Kinkou", "changes": ["-1 Fizz, Trickster", "+1 Kinkou Initiate"] },
+  { "label": "Ezreal -> Kinkou", "changes": ["-1 Ezreal, Prodigy", "+1 Kinkou Initiate"] },
+  { "label": "Companion x2 -> Kinkou x2", "changes": ["-2 Momentary Companion", "+2 Kinkou Initiate"] },
+  { "label": "Companion x2 -> Ember Monk x2 (Manila #1)", "changes": ["-2 Momentary Companion", "+2 Ember Monk"] },
+  { "label": "Fizz -> Vex 3rd (Manila #1)", "changes": ["-1 Fizz, Trickster", "+1 Vex, Apathetic"] },
+  { "label": "Fizz -> Tail-Cloaked Matriarch", "changes": ["-1 Fizz, Trickster", "+1 Tail-Cloaked Matriarch"] },
+  { "label": "Innovator x2 -> Kinkou x2", "changes": ["-2 Reckless Innovator", "+2 Kinkou Initiate"] }
+]

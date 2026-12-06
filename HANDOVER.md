@@ -4,7 +4,7 @@ Where the last session stopped. Rewrite it at the end of a session; git is the l
 what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross-project list is one line per thread in
 `~/projects/dotclaude/HUB.md`.
 
-**Updated:** 2026-12-05 (Sivir fixed for Nexus Night Tue 8 Dec: deck Sivir Is Trying Her Best (8 Dec), one change (Dread → Ember Monk) after a full audit, `decklab/sivir-pyke.md`; sheet updated; engine next: Sivir test bench; phase 5 parked; `node scripts/check.mjs` green at the last push)
+**Updated:** 2026-12-06 (Evelynn net deck for Tue 8 Dec, Sivir the fallback; Sivir fixed for Nexus Night Tue 8 Dec: deck Sivir Is Trying Her Best (8 Dec), one change (Dread → Ember Monk) after a full audit, `decklab/sivir-pyke.md`; sheet updated; engine next: Sivir test bench; phase 5 parked; `node scripts/check.mjs` green at the last push)
 
 ## State
 
@@ -69,6 +69,7 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 ## Next
 
 **Goal (Jay, 5 Dec): a Sivir deck that goes 3-0, or 2-1 consistently, at Sip & Play's Nexus Night; Claude makes the calls ("make decisions on your own").** Plan: `~/.claude/plans/` copy not kept; summary here.
+- **Tue 8 Dec: Jay plays Evelynn (6 Dec, his call: "she's popular enough i can just net deck her").** Deck **Evelynn — Manila net deck (Elijah)** (Manila 2nd of 513, card for card; flex test found nothing, `decklab/evelynn-net.md`), sheet `guides/evelynn-nexus-night-sheet.md` (reMarkable/Kobo). Needs a 3rd Rengar, Trophy Hunter (owns 2). Sivir (8 Dec) is the fallback; the Sivir goal (unpopular legend) is paused, not dropped.
 - **Horizon 1, Tue 8 Dec (Bo3): the fix (Jay: "actually fix it. think harder").** Deck in the app, **Sivir Is Trying Her Best (8 Dec)**: the original with −1 Existential Dread +1 Ember Monk (Pyke and Gutter Guardian tried 5–6 Dec and dropped: within noise, Jay prefers Nidalee; full audit found nothing that holds at 480 games); sideboard −Ravenbloom Prefect +Existential Dread. The old list stays as the benchmark. Why and the numbers: `decklab/sivir-pyke.md` (the Manila-port rebuild was tested and rejected: it loses Evelynn's draw engine). Sheet `guides/sivir-nexus-night-sheet.md` updated (PDF built). Not yet updated for the new deck: `guides/sivir-one-army.md` and its build sheet (they describe the old list). After Tuesday: log every game (turn-3 board, Sivir on at the close) and read it with `play-advice`.
 - **Horizon 2, from 9 Dec:** turn the engine into a Sivir test bench with heuristic players (realistic in the one pairing checked: Viktor-Diana 56-44 against real 9-9; agents skew to the proactive side, Sonnet/Sonnet Viktor 10-0). Retarget `engine/target.mjs` to Sivir plus the locals: Jay's list first (14 cards missing: Battle Mistress, Amateur Recital, Sigil of the Storm, Faefolk, Nidalee, Rengar, Rampage, Ember Monk, Edge of Night, Sivir, Ezreal, Existential Dread, Evelynn, Innovator), then Evelynn and Vex lists, then LeBlanc, Rengar, Yi, Kai'Sa (about 100 cards in all); a realism gate per pairing against real results; then an A/B harness (two versions of Jay's list, same seeds, hundreds of heuristic games).
 - The Viktor work is parked: `notes/phase5-2026-12-03/viktor-lean-trace.md`.
