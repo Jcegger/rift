@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05",
+ "generatedAt": "2026-12-06",
  "source": "https://www.riftlite.com/community/matrix",
  "note": "RiftLite community matchup matrix: online matches (TCGA, RiftAtlas) logged by RiftLite users, not paper events. wr = row legend's win % vs the column legend over n games (pooled, either side's log). Small n is noise.",
  "filters": {
@@ -9,12 +9,12 @@
  },
  "legends": [
   {
-   "legend": "Vex",
-   "games": 770
+   "legend": "Nasus",
+   "games": 781
   },
   {
-   "legend": "Nasus",
-   "games": 752
+   "legend": "Vex",
+   "games": 781
   },
   {
    "legend": "Ornn",
@@ -22,54 +22,54 @@
   },
   {
    "legend": "Kai'Sa",
-   "games": 605
-  },
-  {
-   "legend": "Lillia",
-   "games": 589
+   "games": 612
   },
   {
    "legend": "Irelia",
-   "games": 581
+   "games": 600
   },
   {
-   "legend": "Evelynn",
-   "games": 517
+   "legend": "Lillia",
+   "games": 598
   },
   {
    "legend": "Rek'Sai",
-   "games": 511
+   "games": 504
+  },
+  {
+   "legend": "Evelynn",
+   "games": 503
   },
   {
    "legend": "Mordekaiser",
-   "games": 451
-  },
-  {
-   "legend": "Riven",
    "games": 446
   },
   {
+   "legend": "Riven",
+   "games": 442
+  },
+  {
    "legend": "Diana",
-   "games": 434
+   "games": 438
   },
   {
    "legend": "Kennen",
-   "games": 433
+   "games": 438
   },
   {
    "legend": "Fiora",
-   "games": 404
-  },
-  {
-   "legend": "Pyke",
-   "games": 368
+   "games": 409
   },
   {
    "legend": "Master Yi, Wuju Bladesman",
-   "games": 357
+   "games": 370
   },
   {
    "legend": "Viktor",
+   "games": 354
+  },
+  {
+   "legend": "Pyke",
    "games": 353
   },
   {
@@ -77,100 +77,100 @@
    "games": 342
   },
   {
-   "legend": "Sett",
-   "games": 317
-  },
-  {
    "legend": "Rengar",
-   "games": 311
+   "games": 309
   },
   {
-   "legend": "Ezreal",
-   "games": 247
+   "legend": "Sett",
+   "games": 309
   },
   {
    "legend": "Orianna",
    "games": 245
   },
   {
+   "legend": "Ezreal",
+   "games": 238
+  },
+  {
    "legend": "LeBlanc",
-   "games": 235
+   "games": 236
   },
   {
    "legend": "Draven",
-   "games": 216
+   "games": 221
   },
   {
    "legend": "Akali",
-   "games": 204
-  },
-  {
-   "legend": "Ekko",
-   "games": 181
+   "games": 205
   },
   {
    "legend": "Volibear",
-   "games": 181
+   "games": 180
+  },
+  {
+   "legend": "Ekko",
+   "games": 169
   },
   {
    "legend": "Kha'Zix",
-   "games": 166
+   "games": 160
   },
   {
    "legend": "Ivern",
    "games": 147
   },
   {
-   "legend": "Jayce",
-   "games": 131
+   "legend": "Mel",
+   "games": 136
   },
   {
-   "legend": "Mel",
-   "games": 131
+   "legend": "Jayce",
+   "games": 130
   },
   {
    "legend": "Seraphine",
-   "games": 117
+   "games": 112
   },
   {
    "legend": "Jhin",
-   "games": 89
+   "games": 87
   },
   {
    "legend": "Jarvan IV",
-   "games": 70
+   "games": 72
   },
   {
    "legend": "K'Sante",
-   "games": 67
+   "games": 65
   },
   {
    "legend": "Vi",
-   "games": 66
-  },
-  {
-   "legend": "Teemo",
-   "games": 61
-  },
-  {
-   "legend": "Zed",
-   "games": 61
-  },
-  {
-   "legend": "Lucian",
-   "games": 58
+   "games": 64
   },
   {
    "legend": "Ahri",
-   "games": 55
+   "games": 62
+  },
+  {
+   "legend": "Teemo",
+   "games": 60
+  },
+  {
+   "legend": "Lucian",
+   "games": 57
+  },
+  {
+   "legend": "Zed",
+   "games": 54
   },
   {
    "legend": "Shen",
-   "games": 53
+   "games": 52
   },
   {
    "legend": "Leona",
-   "games": 50
+   "games": 49
   },
   {
    "legend": "Poppy",
@@ -182,31 +182,27 @@
   },
   {
    "legend": "Jax",
-   "games": 46
+   "games": 44
   },
   {
    "legend": "Ziggs",
    "games": 40
   },
   {
-   "legend": "Annie",
-   "games": 37
-  },
-  {
-   "legend": "Ambessa",
-   "games": 36
+   "legend": "Yasuo",
+   "games": 39
   },
   {
    "legend": "Miss Fortune",
-   "games": 36
+   "games": 37
   },
   {
-   "legend": "Yasuo",
+   "legend": "Annie",
+   "games": 35
+  },
+  {
+   "legend": "Ambessa",
    "games": 34
-  },
-  {
-   "legend": "Lee Sin",
-   "games": 32
   },
   {
    "legend": "Renata Glasc",
@@ -217,16 +213,20 @@
    "games": 31
   },
   {
+   "legend": "Lee Sin",
+   "games": 31
+  },
+  {
    "legend": "Rumble",
    "games": 30
   },
   {
    "legend": "Darius",
-   "games": 26
+   "games": 25
   },
   {
    "legend": "Renekton",
-   "games": 26
+   "games": 25
   },
   {
    "legend": "Lux",
@@ -238,7 +238,7 @@
   },
   {
    "legend": "Garen",
-   "games": 3
+   "games": 4
   },
   {
    "legend": "Master Yi",
@@ -321,14 +321,14 @@
   {
    "a": "Ahri",
    "b": "Kai'Sa",
-   "wr": 100,
-   "n": 1
+   "wr": 66.7,
+   "n": 3
   },
   {
    "a": "Ahri",
    "b": "Kennen",
-   "wr": 33.3,
-   "n": 3
+   "wr": 66.7,
+   "n": 6
   },
   {
    "a": "Ahri",
@@ -345,8 +345,8 @@
   {
    "a": "Ahri",
    "b": "Lucian",
-   "wr": 0,
-   "n": 1
+   "wr": 50,
+   "n": 2
   },
   {
    "a": "Ahri",
@@ -381,14 +381,8 @@
   {
    "a": "Ahri",
    "b": "Ornn",
-   "wr": 100,
-   "n": 1
-  },
-  {
-   "a": "Ahri",
-   "b": "Pyke",
-   "wr": 0,
-   "n": 1
+   "wr": 50,
+   "n": 2
   },
   {
    "a": "Ahri",
@@ -406,7 +400,7 @@
    "a": "Ahri",
    "b": "Riven",
    "wr": 0,
-   "n": 3
+   "n": 4
   },
   {
    "a": "Ahri",
@@ -423,14 +417,20 @@
   {
    "a": "Ahri",
    "b": "Vex",
-   "wr": 50,
-   "n": 4
+   "wr": 66.7,
+   "n": 3
   },
   {
    "a": "Ahri",
    "b": "Viktor",
    "wr": 25,
    "n": 4
+  },
+  {
+   "a": "Ahri",
+   "b": "Volibear",
+   "wr": 0,
+   "n": 1
   },
   {
    "a": "Ahri",
@@ -465,8 +465,8 @@
   {
    "a": "Akali",
    "b": "Draven",
-   "wr": 50,
-   "n": 7
+   "wr": 40,
+   "n": 6
   },
   {
    "a": "Akali",
@@ -489,8 +489,14 @@
   {
    "a": "Akali",
    "b": "Fiora",
+   "wr": 75,
+   "n": 4
+  },
+  {
+   "a": "Akali",
+   "b": "Garen",
    "wr": 100,
-   "n": 3
+   "n": 1
   },
   {
    "a": "Akali",
@@ -525,8 +531,8 @@
   {
    "a": "Akali",
    "b": "Kai'Sa",
-   "wr": 27.3,
-   "n": 12
+   "wr": 30,
+   "n": 11
   },
   {
    "a": "Akali",
@@ -573,14 +579,14 @@
   {
    "a": "Akali",
    "b": "Mordekaiser",
-   "wr": 50,
-   "n": 7
+   "wr": 40,
+   "n": 8
   },
   {
    "a": "Akali",
    "b": "Nasus",
-   "wr": 40,
-   "n": 12
+   "wr": 45.5,
+   "n": 13
   },
   {
    "a": "Akali",
@@ -592,19 +598,25 @@
    "a": "Akali",
    "b": "Ornn",
    "wr": 0,
-   "n": 9
+   "n": 8
   },
   {
    "a": "Akali",
    "b": "Pyke",
-   "wr": 80,
-   "n": 5
+   "wr": 75,
+   "n": 4
   },
   {
    "a": "Akali",
    "b": "Rek'Sai",
-   "wr": 37.5,
-   "n": 9
+   "wr": 42.9,
+   "n": 8
+  },
+  {
+   "a": "Akali",
+   "b": "Renata Glasc",
+   "wr": 100,
+   "n": 1
   },
   {
    "a": "Akali",
@@ -639,8 +651,8 @@
   {
    "a": "Akali",
    "b": "Vex",
-   "wr": 45.5,
-   "n": 11
+   "wr": 41.7,
+   "n": 12
   },
   {
    "a": "Akali",
@@ -717,8 +729,8 @@
   {
    "a": "Ambessa",
    "b": "Kennen",
-   "wr": 100,
-   "n": 1
+   "wr": 50,
+   "n": 2
   },
   {
    "a": "Ambessa",
@@ -742,7 +754,7 @@
    "a": "Ambessa",
    "b": "Nasus",
    "wr": 0,
-   "n": 4
+   "n": 3
   },
   {
    "a": "Ambessa",
@@ -754,7 +766,7 @@
    "a": "Ambessa",
    "b": "Pyke",
    "wr": 50,
-   "n": 6
+   "n": 4
   },
   {
    "a": "Ambessa",
@@ -813,8 +825,8 @@
   {
    "a": "Annie",
    "b": "Jayce",
-   "wr": 50,
-   "n": 2
+   "wr": 0,
+   "n": 1
   },
   {
    "a": "Annie",
@@ -845,12 +857,6 @@
    "b": "Master Yi, Wuju Bladesman",
    "wr": 0,
    "n": 4
-  },
-  {
-   "a": "Annie",
-   "b": "Mel",
-   "wr": 100,
-   "n": 1
   },
   {
    "a": "Annie",
@@ -897,8 +903,8 @@
   {
    "a": "Annie",
    "b": "Riven",
-   "wr": 33.3,
-   "n": 3
+   "wr": 0,
+   "n": 2
   },
   {
    "a": "Annie",
@@ -909,8 +915,8 @@
   {
    "a": "Annie",
    "b": "Viktor",
-   "wr": 0,
-   "n": 1
+   "wr": 50,
+   "n": 2
   },
   {
    "a": "Azir",
@@ -945,8 +951,8 @@
   {
    "a": "Azir",
    "b": "Ekko",
-   "wr": 75,
-   "n": 4
+   "wr": 60,
+   "n": 5
   },
   {
    "a": "Azir",
@@ -1011,14 +1017,14 @@
   {
    "a": "Azir",
    "b": "Kai'Sa",
-   "wr": 33.3,
-   "n": 13
+   "wr": 38.5,
+   "n": 14
   },
   {
    "a": "Azir",
    "b": "Kennen",
-   "wr": 58.3,
-   "n": 14
+   "wr": 54.5,
+   "n": 13
   },
   {
    "a": "Azir",
@@ -1066,19 +1072,19 @@
    "a": "Azir",
    "b": "Master Yi, Wuju Master",
    "wr": 0,
-   "n": 1
+   "n": 2
   },
   {
    "a": "Azir",
    "b": "Mordekaiser",
-   "wr": 66.7,
-   "n": 8
+   "wr": 71.4,
+   "n": 9
   },
   {
    "a": "Azir",
    "b": "Nasus",
-   "wr": 57.9,
-   "n": 20
+   "wr": 61.9,
+   "n": 22
   },
   {
    "a": "Azir",
@@ -1101,8 +1107,8 @@
   {
    "a": "Azir",
    "b": "Pyke",
-   "wr": 42.9,
-   "n": 10
+   "wr": 50,
+   "n": 8
   },
   {
    "a": "Azir",
@@ -1119,14 +1125,14 @@
   {
    "a": "Azir",
    "b": "Rengar",
-   "wr": 54.5,
-   "n": 14
+   "wr": 44.4,
+   "n": 11
   },
   {
    "a": "Azir",
    "b": "Riven",
-   "wr": 57.1,
-   "n": 15
+   "wr": 61.5,
+   "n": 14
   },
   {
    "a": "Azir",
@@ -1143,8 +1149,8 @@
   {
    "a": "Azir",
    "b": "Sett",
-   "wr": 25,
-   "n": 6
+   "wr": 33.3,
+   "n": 5
   },
   {
    "a": "Azir",
@@ -1155,8 +1161,8 @@
   {
    "a": "Azir",
    "b": "Vex",
-   "wr": 66.7,
-   "n": 20
+   "wr": 65,
+   "n": 22
   },
   {
    "a": "Azir",
@@ -1210,7 +1216,7 @@
    "a": "Darius",
    "b": "Nasus",
    "wr": 0,
-   "n": 5
+   "n": 4
   },
   {
    "a": "Darius",
@@ -1299,14 +1305,14 @@
   {
    "a": "Diana",
    "b": "Fiora",
-   "wr": 70,
-   "n": 22
+   "wr": 68.4,
+   "n": 21
   },
   {
    "a": "Diana",
    "b": "Irelia",
-   "wr": 57.1,
-   "n": 23
+   "wr": 54.5,
+   "n": 24
   },
   {
    "a": "Diana",
@@ -1353,8 +1359,8 @@
   {
    "a": "Diana",
    "b": "Kennen",
-   "wr": 76.5,
-   "n": 21
+   "wr": 77.8,
+   "n": 22
   },
   {
    "a": "Diana",
@@ -1372,13 +1378,13 @@
    "a": "Diana",
    "b": "Lillia",
    "wr": 46.7,
-   "n": 33
+   "n": 32
   },
   {
    "a": "Diana",
    "b": "Lucian",
    "wr": 100,
-   "n": 2
+   "n": 1
   },
   {
    "a": "Diana",
@@ -1389,8 +1395,8 @@
   {
    "a": "Diana",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 71.4,
-   "n": 7
+   "wr": 62.5,
+   "n": 8
   },
   {
    "a": "Diana",
@@ -1419,14 +1425,14 @@
   {
    "a": "Diana",
    "b": "Nasus",
-   "wr": 53.8,
-   "n": 32
+   "wr": 51.9,
+   "n": 33
   },
   {
    "a": "Diana",
    "b": "Orianna",
-   "wr": 50,
-   "n": 9
+   "wr": 42.9,
+   "n": 10
   },
   {
    "a": "Diana",
@@ -1467,8 +1473,8 @@
   {
    "a": "Diana",
    "b": "Seraphine",
-   "wr": 66.7,
-   "n": 4
+   "wr": 50,
+   "n": 3
   },
   {
    "a": "Diana",
@@ -1486,7 +1492,7 @@
    "a": "Diana",
    "b": "Vex",
    "wr": 47.1,
-   "n": 22
+   "n": 24
   },
   {
    "a": "Diana",
@@ -1497,8 +1503,8 @@
   {
    "a": "Diana",
    "b": "Viktor",
-   "wr": 53.3,
-   "n": 18
+   "wr": 56.3,
+   "n": 19
   },
   {
    "a": "Diana",
@@ -1509,8 +1515,8 @@
   {
    "a": "Draven",
    "b": "Akali",
-   "wr": 50,
-   "n": 7
+   "wr": 60,
+   "n": 6
   },
   {
    "a": "Draven",
@@ -1527,8 +1533,8 @@
   {
    "a": "Draven",
    "b": "Ekko",
-   "wr": 50,
-   "n": 6
+   "wr": 66.7,
+   "n": 5
   },
   {
    "a": "Draven",
@@ -1545,8 +1551,8 @@
   {
    "a": "Draven",
    "b": "Fiora",
-   "wr": 16.7,
-   "n": 6
+   "wr": 28.6,
+   "n": 7
   },
   {
    "a": "Draven",
@@ -1563,8 +1569,8 @@
   {
    "a": "Draven",
    "b": "Jarvan IV",
-   "wr": 66.7,
-   "n": 3
+   "wr": 75,
+   "n": 4
   },
   {
    "a": "Draven",
@@ -1629,8 +1635,8 @@
   {
    "a": "Draven",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 33.3,
-   "n": 4
+   "wr": 25,
+   "n": 5
   },
   {
    "a": "Draven",
@@ -1653,8 +1659,8 @@
   {
    "a": "Draven",
    "b": "Nasus",
-   "wr": 53.3,
-   "n": 16
+   "wr": 52.9,
+   "n": 18
   },
   {
    "a": "Draven",
@@ -1743,14 +1749,14 @@
   {
    "a": "Draven",
    "b": "Yasuo",
-   "wr": 33.3,
-   "n": 4
+   "wr": 50,
+   "n": 7
   },
   {
    "a": "Draven",
    "b": "Zed",
    "wr": 100,
-   "n": 2
+   "n": 1
   },
   {
    "a": "Ekko",
@@ -1779,8 +1785,8 @@
   {
    "a": "Ekko",
    "b": "Azir",
-   "wr": 25,
-   "n": 4
+   "wr": 40,
+   "n": 5
   },
   {
    "a": "Ekko",
@@ -1791,8 +1797,8 @@
   {
    "a": "Ekko",
    "b": "Draven",
-   "wr": 50,
-   "n": 6
+   "wr": 33.3,
+   "n": 5
   },
   {
    "a": "Ekko",
@@ -1839,8 +1845,8 @@
   {
    "a": "Ekko",
    "b": "Jhin",
-   "wr": 50,
-   "n": 2
+   "wr": 0,
+   "n": 1
   },
   {
    "a": "Ekko",
@@ -1858,7 +1864,7 @@
    "a": "Ekko",
    "b": "Kennen",
    "wr": 0,
-   "n": 7
+   "n": 6
   },
   {
    "a": "Ekko",
@@ -1882,7 +1888,7 @@
    "a": "Ekko",
    "b": "Lillia",
    "wr": 0,
-   "n": 6
+   "n": 5
   },
   {
    "a": "Ekko",
@@ -1893,14 +1899,8 @@
   {
    "a": "Ekko",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 42.9,
-   "n": 7
-  },
-  {
-   "a": "Ekko",
-   "b": "Master Yi, Wuju Master",
-   "wr": 100,
-   "n": 1
+   "wr": 37.5,
+   "n": 8
   },
   {
    "a": "Ekko",
@@ -1941,20 +1941,14 @@
   {
    "a": "Ekko",
    "b": "Pyke",
-   "wr": 42.9,
-   "n": 7
+   "wr": 50,
+   "n": 6
   },
   {
    "a": "Ekko",
    "b": "Rek'Sai",
-   "wr": 69.2,
-   "n": 15
-  },
-  {
-   "a": "Ekko",
-   "b": "Renekton",
-   "wr": 100,
-   "n": 1
+   "wr": 70,
+   "n": 12
   },
   {
    "a": "Ekko",
@@ -1965,20 +1959,14 @@
   {
    "a": "Ekko",
    "b": "Riven",
-   "wr": 50,
-   "n": 8
+   "wr": 42.9,
+   "n": 9
   },
   {
    "a": "Ekko",
    "b": "Seraphine",
    "wr": 100,
    "n": 4
-  },
-  {
-   "a": "Ekko",
-   "b": "Shen",
-   "wr": 100,
-   "n": 1
   },
   {
    "a": "Ekko",
@@ -1989,8 +1977,8 @@
   {
    "a": "Ekko",
    "b": "Vex",
-   "wr": 57.1,
-   "n": 7
+   "wr": 66.7,
+   "n": 6
   },
   {
    "a": "Ekko",
@@ -2001,8 +1989,8 @@
   {
    "a": "Ekko",
    "b": "Viktor",
-   "wr": 66.7,
-   "n": 3
+   "wr": 50,
+   "n": 2
   },
   {
    "a": "Ekko",
@@ -2013,8 +2001,8 @@
   {
    "a": "Ekko",
    "b": "Zed",
-   "wr": 66.7,
-   "n": 3
+   "wr": 100,
+   "n": 1
   },
   {
    "a": "Ekko",
@@ -2073,8 +2061,8 @@
   {
    "a": "Evelynn",
    "b": "Ezreal",
-   "wr": 69.2,
-   "n": 15
+   "wr": 63.6,
+   "n": 12
   },
   {
    "a": "Evelynn",
@@ -2133,8 +2121,8 @@
   {
    "a": "Evelynn",
    "b": "Kennen",
-   "wr": 38.5,
-   "n": 15
+   "wr": 41.7,
+   "n": 14
   },
   {
    "a": "Evelynn",
@@ -2163,8 +2151,8 @@
   {
    "a": "Evelynn",
    "b": "Lillia",
-   "wr": 66.7,
-   "n": 20
+   "wr": 64.7,
+   "n": 19
   },
   {
    "a": "Evelynn",
@@ -2181,8 +2169,8 @@
   {
    "a": "Evelynn",
    "b": "Master Yi, Wuju Master",
-   "wr": 50,
-   "n": 4
+   "wr": 60,
+   "n": 5
   },
   {
    "a": "Evelynn",
@@ -2193,26 +2181,26 @@
   {
    "a": "Evelynn",
    "b": "Mordekaiser",
-   "wr": 63.2,
-   "n": 22
+   "wr": 61.1,
+   "n": 21
   },
   {
    "a": "Evelynn",
    "b": "Nasus",
-   "wr": 43.2,
-   "n": 42
+   "wr": 45.7,
+   "n": 40
   },
   {
    "a": "Evelynn",
    "b": "Orianna",
-   "wr": 80,
-   "n": 12
+   "wr": 88.9,
+   "n": 11
   },
   {
    "a": "Evelynn",
    "b": "Ornn",
-   "wr": 57.7,
-   "n": 28
+   "wr": 60,
+   "n": 27
   },
   {
    "a": "Evelynn",
@@ -2229,8 +2217,8 @@
   {
    "a": "Evelynn",
    "b": "Rek'Sai",
-   "wr": 23.5,
-   "n": 25
+   "wr": 25,
+   "n": 23
   },
   {
    "a": "Evelynn",
@@ -2259,14 +2247,14 @@
   {
    "a": "Evelynn",
    "b": "Sett",
-   "wr": 41.7,
-   "n": 14
+   "wr": 36.4,
+   "n": 13
   },
   {
    "a": "Evelynn",
    "b": "Vex",
-   "wr": 27.8,
-   "n": 24
+   "wr": 29.4,
+   "n": 23
   },
   {
    "a": "Evelynn",
@@ -2283,8 +2271,8 @@
   {
    "a": "Evelynn",
    "b": "Volibear",
-   "wr": 33.3,
-   "n": 6
+   "wr": 20,
+   "n": 5
   },
   {
    "a": "Evelynn",
@@ -2343,8 +2331,8 @@
   {
    "a": "Ezreal",
    "b": "Evelynn",
-   "wr": 30.8,
-   "n": 15
+   "wr": 36.4,
+   "n": 12
   },
   {
    "a": "Ezreal",
@@ -2355,8 +2343,8 @@
   {
    "a": "Ezreal",
    "b": "Irelia",
-   "wr": 16.7,
-   "n": 12
+   "wr": 18.2,
+   "n": 11
   },
   {
    "a": "Ezreal",
@@ -2379,8 +2367,8 @@
   {
    "a": "Ezreal",
    "b": "Kai'Sa",
-   "wr": 20,
-   "n": 13
+   "wr": 22.2,
+   "n": 12
   },
   {
    "a": "Ezreal",
@@ -2397,8 +2385,8 @@
   {
    "a": "Ezreal",
    "b": "LeBlanc",
-   "wr": 25,
-   "n": 4
+   "wr": 33.3,
+   "n": 3
   },
   {
    "a": "Ezreal",
@@ -2434,7 +2422,7 @@
    "a": "Ezreal",
    "b": "Nasus",
    "wr": 12.5,
-   "n": 10
+   "n": 9
   },
   {
    "a": "Ezreal",
@@ -2493,14 +2481,14 @@
   {
    "a": "Ezreal",
    "b": "Vex",
-   "wr": 5.6,
+   "wr": 5.9,
    "n": 18
   },
   {
    "a": "Ezreal",
    "b": "Viktor",
-   "wr": 14.3,
-   "n": 7
+   "wr": 20,
+   "n": 5
   },
   {
    "a": "Ezreal",
@@ -2529,8 +2517,8 @@
   {
    "a": "Fiora",
    "b": "Akali",
-   "wr": 0,
-   "n": 3
+   "wr": 25,
+   "n": 4
   },
   {
    "a": "Fiora",
@@ -2541,14 +2529,14 @@
   {
    "a": "Fiora",
    "b": "Diana",
-   "wr": 30,
-   "n": 22
+   "wr": 31.6,
+   "n": 21
   },
   {
    "a": "Fiora",
    "b": "Draven",
-   "wr": 83.3,
-   "n": 6
+   "wr": 71.4,
+   "n": 7
   },
   {
    "a": "Fiora",
@@ -2613,20 +2601,20 @@
   {
    "a": "Fiora",
    "b": "K'Sante",
-   "wr": 0,
-   "n": 1
+   "wr": 50,
+   "n": 2
   },
   {
    "a": "Fiora",
    "b": "Kai'Sa",
-   "wr": 64.3,
-   "n": 16
+   "wr": 60,
+   "n": 17
   },
   {
    "a": "Fiora",
    "b": "Kennen",
-   "wr": 75,
-   "n": 8
+   "wr": 77.8,
+   "n": 9
   },
   {
    "a": "Fiora",
@@ -2661,8 +2649,8 @@
   {
    "a": "Fiora",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 61.5,
-   "n": 16
+   "wr": 57.1,
+   "n": 17
   },
   {
    "a": "Fiora",
@@ -2673,8 +2661,8 @@
   {
    "a": "Fiora",
    "b": "Mel",
-   "wr": 40,
-   "n": 5
+   "wr": 50,
+   "n": 6
   },
   {
    "a": "Fiora",
@@ -2685,8 +2673,8 @@
   {
    "a": "Fiora",
    "b": "Nasus",
-   "wr": 46.4,
-   "n": 32
+   "wr": 46.7,
+   "n": 34
   },
   {
    "a": "Fiora",
@@ -2739,8 +2727,8 @@
   {
    "a": "Fiora",
    "b": "Riven",
-   "wr": 46.7,
-   "n": 20
+   "wr": 50,
+   "n": 19
   },
   {
    "a": "Fiora",
@@ -2775,8 +2763,8 @@
   {
    "a": "Fiora",
    "b": "Vex",
-   "wr": 40.9,
-   "n": 23
+   "wr": 42.9,
+   "n": 22
   },
   {
    "a": "Fiora",
@@ -2797,8 +2785,8 @@
    "n": 3
   },
   {
-   "a": "Fiora",
-   "b": "Zed",
+   "a": "Garen",
+   "b": "Akali",
    "wr": 0,
    "n": 1
   },
@@ -2841,8 +2829,8 @@
   {
    "a": "Irelia",
    "b": "Diana",
-   "wr": 42.9,
-   "n": 23
+   "wr": 45.5,
+   "n": 24
   },
   {
    "a": "Irelia",
@@ -2865,8 +2853,8 @@
   {
    "a": "Irelia",
    "b": "Ezreal",
-   "wr": 83.3,
-   "n": 12
+   "wr": 81.8,
+   "n": 11
   },
   {
    "a": "Irelia",
@@ -2913,8 +2901,8 @@
   {
    "a": "Irelia",
    "b": "Kai'Sa",
-   "wr": 70.8,
-   "n": 31
+   "wr": 67.7,
+   "n": 38
   },
   {
    "a": "Irelia",
@@ -2949,8 +2937,8 @@
   {
    "a": "Irelia",
    "b": "Lillia",
-   "wr": 53.8,
-   "n": 29
+   "wr": 50,
+   "n": 31
   },
   {
    "a": "Irelia",
@@ -2967,8 +2955,8 @@
   {
    "a": "Irelia",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 33.3,
-   "n": 12
+   "wr": 27.3,
+   "n": 11
   },
   {
    "a": "Irelia",
@@ -2979,8 +2967,8 @@
   {
    "a": "Irelia",
    "b": "Mel",
-   "wr": 0,
-   "n": 5
+   "wr": 20,
+   "n": 6
   },
   {
    "a": "Irelia",
@@ -2991,26 +2979,26 @@
   {
    "a": "Irelia",
    "b": "Mordekaiser",
-   "wr": 69.6,
-   "n": 26
+   "wr": 68.2,
+   "n": 25
   },
   {
    "a": "Irelia",
    "b": "Nasus",
-   "wr": 36.6,
-   "n": 48
+   "wr": 43.8,
+   "n": 55
   },
   {
    "a": "Irelia",
    "b": "Orianna",
-   "wr": 66.7,
-   "n": 9
+   "wr": 71.4,
+   "n": 10
   },
   {
    "a": "Irelia",
    "b": "Ornn",
-   "wr": 57.1,
-   "n": 23
+   "wr": 54.5,
+   "n": 25
   },
   {
    "a": "Irelia",
@@ -3021,14 +3009,14 @@
   {
    "a": "Irelia",
    "b": "Pyke",
-   "wr": 66.7,
-   "n": 8
+   "wr": 71.4,
+   "n": 9
   },
   {
    "a": "Irelia",
    "b": "Rek'Sai",
-   "wr": 40.9,
-   "n": 26
+   "wr": 42.9,
+   "n": 25
   },
   {
    "a": "Irelia",
@@ -3075,8 +3063,8 @@
   {
    "a": "Irelia",
    "b": "Vex",
-   "wr": 50,
-   "n": 46
+   "wr": 51.2,
+   "n": 47
   },
   {
    "a": "Irelia",
@@ -3250,7 +3238,7 @@
    "a": "Ivern",
    "b": "Nasus",
    "wr": 0,
-   "n": 3
+   "n": 4
   },
   {
    "a": "Ivern",
@@ -3267,8 +3255,8 @@
   {
    "a": "Ivern",
    "b": "Pyke",
-   "wr": 40,
-   "n": 6
+   "wr": 50,
+   "n": 5
   },
   {
    "a": "Ivern",
@@ -3369,8 +3357,8 @@
   {
    "a": "Jarvan IV",
    "b": "Draven",
-   "wr": 33.3,
-   "n": 3
+   "wr": 25,
+   "n": 4
   },
   {
    "a": "Jarvan IV",
@@ -3465,8 +3453,8 @@
   {
    "a": "Jarvan IV",
    "b": "Nasus",
-   "wr": 33.3,
-   "n": 5
+   "wr": 50,
+   "n": 6
   },
   {
    "a": "Jarvan IV",
@@ -3477,8 +3465,8 @@
   {
    "a": "Jarvan IV",
    "b": "Ornn",
-   "wr": 50,
-   "n": 2
+   "wr": 66.7,
+   "n": 3
   },
   {
    "a": "Jarvan IV",
@@ -3513,8 +3501,8 @@
   {
    "a": "Jarvan IV",
    "b": "Vex",
-   "wr": 50,
-   "n": 2
+   "wr": 100,
+   "n": 1
   },
   {
    "a": "Jarvan IV",
@@ -3640,7 +3628,7 @@
    "a": "Jax",
    "b": "Rek'Sai",
    "wr": 0,
-   "n": 2
+   "n": 1
   },
   {
    "a": "Jax",
@@ -3663,8 +3651,8 @@
   {
    "a": "Jax",
    "b": "Vex",
-   "wr": 50,
-   "n": 2
+   "wr": 0,
+   "n": 1
   },
   {
    "a": "Jax",
@@ -3699,8 +3687,8 @@
   {
    "a": "Jayce",
    "b": "Annie",
-   "wr": 50,
-   "n": 2
+   "wr": 100,
+   "n": 1
   },
   {
    "a": "Jayce",
@@ -3801,8 +3789,8 @@
   {
    "a": "Jayce",
    "b": "Lillia",
-   "wr": 33.3,
-   "n": 7
+   "wr": 28.6,
+   "n": 8
   },
   {
    "a": "Jayce",
@@ -3838,7 +3826,7 @@
    "a": "Jayce",
    "b": "Nasus",
    "wr": 0,
-   "n": 6
+   "n": 5
   },
   {
    "a": "Jayce",
@@ -3849,8 +3837,8 @@
   {
    "a": "Jayce",
    "b": "Ornn",
-   "wr": 22.2,
-   "n": 10
+   "wr": 20,
+   "n": 11
   },
   {
    "a": "Jayce",
@@ -3903,8 +3891,8 @@
   {
    "a": "Jayce",
    "b": "Vex",
-   "wr": 33.3,
-   "n": 7
+   "wr": 40,
+   "n": 6
   },
   {
    "a": "Jayce",
@@ -3963,8 +3951,8 @@
   {
    "a": "Jhin",
    "b": "Ekko",
-   "wr": 50,
-   "n": 2
+   "wr": 100,
+   "n": 1
   },
   {
    "a": "Jhin",
@@ -4013,12 +4001,6 @@
    "b": "LeBlanc",
    "wr": 50,
    "n": 3
-  },
-  {
-   "a": "Jhin",
-   "b": "Leona",
-   "wr": 0,
-   "n": 1
   },
   {
    "a": "Jhin",
@@ -4287,8 +4269,8 @@
   {
    "a": "K'Sante",
    "b": "Fiora",
-   "wr": 100,
-   "n": 1
+   "wr": 50,
+   "n": 2
   },
   {
    "a": "K'Sante",
@@ -4312,7 +4294,7 @@
    "a": "K'Sante",
    "b": "Kai'Sa",
    "wr": 33.3,
-   "n": 4
+   "n": 3
   },
   {
    "a": "K'Sante",
@@ -4371,8 +4353,8 @@
   {
    "a": "K'Sante",
    "b": "Pyke",
-   "wr": 33.3,
-   "n": 3
+   "wr": 100,
+   "n": 1
   },
   {
    "a": "K'Sante",
@@ -4425,14 +4407,14 @@
   {
    "a": "Kai'Sa",
    "b": "Ahri",
-   "wr": 0,
-   "n": 1
+   "wr": 33.3,
+   "n": 3
   },
   {
    "a": "Kai'Sa",
    "b": "Akali",
-   "wr": 72.7,
-   "n": 12
+   "wr": 70,
+   "n": 11
   },
   {
    "a": "Kai'Sa",
@@ -4443,8 +4425,8 @@
   {
    "a": "Kai'Sa",
    "b": "Azir",
-   "wr": 66.7,
-   "n": 13
+   "wr": 61.5,
+   "n": 14
   },
   {
    "a": "Kai'Sa",
@@ -4473,20 +4455,20 @@
   {
    "a": "Kai'Sa",
    "b": "Ezreal",
-   "wr": 80,
-   "n": 13
+   "wr": 77.8,
+   "n": 12
   },
   {
    "a": "Kai'Sa",
    "b": "Fiora",
-   "wr": 35.7,
-   "n": 16
+   "wr": 40,
+   "n": 17
   },
   {
    "a": "Kai'Sa",
    "b": "Irelia",
-   "wr": 29.2,
-   "n": 31
+   "wr": 32.3,
+   "n": 38
   },
   {
    "a": "Kai'Sa",
@@ -4528,7 +4510,7 @@
    "a": "Kai'Sa",
    "b": "K'Sante",
    "wr": 66.7,
-   "n": 4
+   "n": 3
   },
   {
    "a": "Kai'Sa",
@@ -4540,7 +4522,7 @@
    "a": "Kai'Sa",
    "b": "Kha'Zix",
    "wr": 100,
-   "n": 8
+   "n": 7
   },
   {
    "a": "Kai'Sa",
@@ -4563,8 +4545,8 @@
   {
    "a": "Kai'Sa",
    "b": "Lillia",
-   "wr": 23.1,
-   "n": 29
+   "wr": 25.9,
+   "n": 30
   },
   {
    "a": "Kai'Sa",
@@ -4575,20 +4557,20 @@
   {
    "a": "Kai'Sa",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 61.1,
-   "n": 22
+   "wr": 63.2,
+   "n": 23
   },
   {
    "a": "Kai'Sa",
    "b": "Master Yi, Wuju Master",
    "wr": 100,
-   "n": 3
+   "n": 2
   },
   {
    "a": "Kai'Sa",
    "b": "Mel",
-   "wr": 88.9,
-   "n": 10
+   "wr": 90,
+   "n": 11
   },
   {
    "a": "Kai'Sa",
@@ -4599,14 +4581,14 @@
   {
    "a": "Kai'Sa",
    "b": "Mordekaiser",
-   "wr": 68.4,
-   "n": 25
+   "wr": 66.7,
+   "n": 24
   },
   {
    "a": "Kai'Sa",
    "b": "Nasus",
-   "wr": 26.9,
-   "n": 33
+   "wr": 29.6,
+   "n": 34
   },
   {
    "a": "Kai'Sa",
@@ -4617,8 +4599,8 @@
   {
    "a": "Kai'Sa",
    "b": "Ornn",
-   "wr": 65.5,
-   "n": 30
+   "wr": 63,
+   "n": 28
   },
   {
    "a": "Kai'Sa",
@@ -4629,8 +4611,8 @@
   {
    "a": "Kai'Sa",
    "b": "Pyke",
-   "wr": 83.3,
-   "n": 14
+   "wr": 90.9,
+   "n": 13
   },
   {
    "a": "Kai'Sa",
@@ -4659,8 +4641,8 @@
   {
    "a": "Kai'Sa",
    "b": "Riven",
-   "wr": 60,
-   "n": 22
+   "wr": 63.2,
+   "n": 21
   },
   {
    "a": "Kai'Sa",
@@ -4672,7 +4654,7 @@
    "a": "Kai'Sa",
    "b": "Seraphine",
    "wr": 100,
-   "n": 3
+   "n": 2
   },
   {
    "a": "Kai'Sa",
@@ -4695,8 +4677,8 @@
   {
    "a": "Kai'Sa",
    "b": "Vex",
-   "wr": 48.8,
-   "n": 44
+   "wr": 50,
+   "n": 47
   },
   {
    "a": "Kai'Sa",
@@ -4707,8 +4689,8 @@
   {
    "a": "Kai'Sa",
    "b": "Viktor",
-   "wr": 28.6,
-   "n": 19
+   "wr": 33.3,
+   "n": 20
   },
   {
    "a": "Kai'Sa",
@@ -4725,8 +4707,8 @@
   {
    "a": "Kai'Sa",
    "b": "Zed",
-   "wr": 60,
-   "n": 5
+   "wr": 50,
+   "n": 4
   },
   {
    "a": "Kai'Sa",
@@ -4737,8 +4719,8 @@
   {
    "a": "Kennen",
    "b": "Ahri",
-   "wr": 66.7,
-   "n": 3
+   "wr": 33.3,
+   "n": 6
   },
   {
    "a": "Kennen",
@@ -4749,14 +4731,14 @@
   {
    "a": "Kennen",
    "b": "Ambessa",
-   "wr": 0,
-   "n": 1
+   "wr": 50,
+   "n": 2
   },
   {
    "a": "Kennen",
    "b": "Azir",
-   "wr": 41.7,
-   "n": 14
+   "wr": 45.5,
+   "n": 13
   },
   {
    "a": "Kennen",
@@ -4767,8 +4749,8 @@
   {
    "a": "Kennen",
    "b": "Diana",
-   "wr": 23.5,
-   "n": 21
+   "wr": 22.2,
+   "n": 22
   },
   {
    "a": "Kennen",
@@ -4780,13 +4762,13 @@
    "a": "Kennen",
    "b": "Ekko",
    "wr": 100,
-   "n": 7
+   "n": 6
   },
   {
    "a": "Kennen",
    "b": "Evelynn",
-   "wr": 61.5,
-   "n": 15
+   "wr": 58.3,
+   "n": 14
   },
   {
    "a": "Kennen",
@@ -4797,8 +4779,8 @@
   {
    "a": "Kennen",
    "b": "Fiora",
-   "wr": 25,
-   "n": 8
+   "wr": 22.2,
+   "n": 9
   },
   {
    "a": "Kennen",
@@ -4851,14 +4833,14 @@
   {
    "a": "Kennen",
    "b": "Kha'Zix",
-   "wr": 60,
-   "n": 6
+   "wr": 50,
+   "n": 5
   },
   {
    "a": "Kennen",
    "b": "LeBlanc",
-   "wr": 50,
-   "n": 11
+   "wr": 54.5,
+   "n": 12
   },
   {
    "a": "Kennen",
@@ -4869,8 +4851,8 @@
   {
    "a": "Kennen",
    "b": "Lillia",
-   "wr": 36,
-   "n": 26
+   "wr": 40.7,
+   "n": 28
   },
   {
    "a": "Kennen",
@@ -4881,8 +4863,8 @@
   {
    "a": "Kennen",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 21.4,
-   "n": 15
+   "wr": 20,
+   "n": 16
   },
   {
    "a": "Kennen",
@@ -4905,8 +4887,8 @@
   {
    "a": "Kennen",
    "b": "Mordekaiser",
-   "wr": 45.5,
-   "n": 12
+   "wr": 41.7,
+   "n": 14
   },
   {
    "a": "Kennen",
@@ -4923,8 +4905,8 @@
   {
    "a": "Kennen",
    "b": "Ornn",
-   "wr": 31.8,
-   "n": 22
+   "wr": 26.1,
+   "n": 23
   },
   {
    "a": "Kennen",
@@ -4936,13 +4918,13 @@
    "a": "Kennen",
    "b": "Pyke",
    "wr": 50,
-   "n": 8
+   "n": 9
   },
   {
    "a": "Kennen",
    "b": "Rek'Sai",
    "wr": 25,
-   "n": 19
+   "n": 18
   },
   {
    "a": "Kennen",
@@ -4977,8 +4959,8 @@
   {
    "a": "Kennen",
    "b": "Sett",
-   "wr": 41.7,
-   "n": 12
+   "wr": 36.4,
+   "n": 11
   },
   {
    "a": "Kennen",
@@ -5001,8 +4983,8 @@
   {
    "a": "Kennen",
    "b": "Vex",
-   "wr": 28,
-   "n": 28
+   "wr": 25,
+   "n": 27
   },
   {
    "a": "Kennen",
@@ -5013,8 +4995,8 @@
   {
    "a": "Kennen",
    "b": "Volibear",
-   "wr": 66.7,
-   "n": 5
+   "wr": 100,
+   "n": 4
   },
   {
    "a": "Kennen",
@@ -5025,8 +5007,8 @@
   {
    "a": "Kennen",
    "b": "Zed",
-   "wr": 50,
-   "n": 3
+   "wr": 100,
+   "n": 2
   },
   {
    "a": "Kennen",
@@ -5104,13 +5086,13 @@
    "a": "Kha'Zix",
    "b": "Kai'Sa",
    "wr": 0,
-   "n": 8
+   "n": 7
   },
   {
    "a": "Kha'Zix",
    "b": "Kennen",
-   "wr": 40,
-   "n": 6
+   "wr": 50,
+   "n": 5
   },
   {
    "a": "Kha'Zix",
@@ -5151,8 +5133,8 @@
   {
    "a": "Kha'Zix",
    "b": "Nasus",
-   "wr": 71.4,
-   "n": 9
+   "wr": 83.3,
+   "n": 8
   },
   {
    "a": "Kha'Zix",
@@ -5187,8 +5169,8 @@
   {
    "a": "Kha'Zix",
    "b": "Riven",
-   "wr": 42.9,
-   "n": 8
+   "wr": 60,
+   "n": 6
   },
   {
    "a": "Kha'Zix",
@@ -5205,8 +5187,8 @@
   {
    "a": "Kha'Zix",
    "b": "Vex",
-   "wr": 12.5,
-   "n": 9
+   "wr": 14.3,
+   "n": 8
   },
   {
    "a": "Kha'Zix",
@@ -5289,8 +5271,8 @@
   {
    "a": "LeBlanc",
    "b": "Ezreal",
-   "wr": 75,
-   "n": 4
+   "wr": 66.7,
+   "n": 3
   },
   {
    "a": "LeBlanc",
@@ -5349,8 +5331,8 @@
   {
    "a": "LeBlanc",
    "b": "Kennen",
-   "wr": 50,
-   "n": 11
+   "wr": 45.5,
+   "n": 12
   },
   {
    "a": "LeBlanc",
@@ -5373,8 +5355,8 @@
   {
    "a": "LeBlanc",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 16.7,
-   "n": 6
+   "wr": 14.3,
+   "n": 7
   },
   {
    "a": "LeBlanc",
@@ -5397,8 +5379,8 @@
   {
    "a": "LeBlanc",
    "b": "Nasus",
-   "wr": 69.2,
-   "n": 14
+   "wr": 77.8,
+   "n": 19
   },
   {
    "a": "LeBlanc",
@@ -5409,8 +5391,8 @@
   {
    "a": "LeBlanc",
    "b": "Ornn",
-   "wr": 40,
-   "n": 15
+   "wr": 46.2,
+   "n": 13
   },
   {
    "a": "LeBlanc",
@@ -5421,14 +5403,14 @@
   {
    "a": "LeBlanc",
    "b": "Pyke",
-   "wr": 50,
-   "n": 6
+   "wr": 75,
+   "n": 4
   },
   {
    "a": "LeBlanc",
    "b": "Rek'Sai",
-   "wr": 14.3,
-   "n": 8
+   "wr": 25,
+   "n": 9
   },
   {
    "a": "LeBlanc",
@@ -5451,8 +5433,8 @@
   {
    "a": "LeBlanc",
    "b": "Sett",
-   "wr": 40,
-   "n": 6
+   "wr": 50,
+   "n": 5
   },
   {
    "a": "LeBlanc",
@@ -5463,8 +5445,8 @@
   {
    "a": "LeBlanc",
    "b": "Vex",
-   "wr": 28.6,
-   "n": 14
+   "wr": 30.8,
+   "n": 13
   },
   {
    "a": "LeBlanc",
@@ -5583,8 +5565,8 @@
   {
    "a": "Lee Sin",
    "b": "Pyke",
-   "wr": 50,
-   "n": 2
+   "wr": 100,
+   "n": 1
   },
   {
    "a": "Lee Sin",
@@ -5669,12 +5651,6 @@
    "b": "Jayce",
    "wr": 0,
    "n": 2
-  },
-  {
-   "a": "Leona",
-   "b": "Jhin",
-   "wr": 100,
-   "n": 1
   },
   {
    "a": "Leona",
@@ -5830,7 +5806,7 @@
    "a": "Lillia",
    "b": "Diana",
    "wr": 53.3,
-   "n": 33
+   "n": 32
   },
   {
    "a": "Lillia",
@@ -5842,13 +5818,13 @@
    "a": "Lillia",
    "b": "Ekko",
    "wr": 100,
-   "n": 6
+   "n": 5
   },
   {
    "a": "Lillia",
    "b": "Evelynn",
-   "wr": 33.3,
-   "n": 20
+   "wr": 35.3,
+   "n": 19
   },
   {
    "a": "Lillia",
@@ -5865,8 +5841,8 @@
   {
    "a": "Lillia",
    "b": "Irelia",
-   "wr": 46.2,
-   "n": 29
+   "wr": 50,
+   "n": 31
   },
   {
    "a": "Lillia",
@@ -5889,8 +5865,8 @@
   {
    "a": "Lillia",
    "b": "Jayce",
-   "wr": 66.7,
-   "n": 7
+   "wr": 71.4,
+   "n": 8
   },
   {
    "a": "Lillia",
@@ -5913,14 +5889,14 @@
   {
    "a": "Lillia",
    "b": "Kai'Sa",
-   "wr": 76.9,
-   "n": 29
+   "wr": 74.1,
+   "n": 30
   },
   {
    "a": "Lillia",
    "b": "Kennen",
-   "wr": 64,
-   "n": 26
+   "wr": 59.3,
+   "n": 28
   },
   {
    "a": "Lillia",
@@ -5955,8 +5931,8 @@
   {
    "a": "Lillia",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 31.3,
-   "n": 19
+   "wr": 35.3,
+   "n": 20
   },
   {
    "a": "Lillia",
@@ -5985,8 +5961,8 @@
   {
    "a": "Lillia",
    "b": "Nasus",
-   "wr": 59.5,
-   "n": 41
+   "wr": 57.5,
+   "n": 44
   },
   {
    "a": "Lillia",
@@ -5997,8 +5973,8 @@
   {
    "a": "Lillia",
    "b": "Ornn",
-   "wr": 57.5,
-   "n": 42
+   "wr": 54.8,
+   "n": 44
   },
   {
    "a": "Lillia",
@@ -6015,8 +5991,8 @@
   {
    "a": "Lillia",
    "b": "Rek'Sai",
-   "wr": 67.9,
-   "n": 32
+   "wr": 69,
+   "n": 33
   },
   {
    "a": "Lillia",
@@ -6039,8 +6015,8 @@
   {
    "a": "Lillia",
    "b": "Riven",
-   "wr": 63.6,
-   "n": 13
+   "wr": 60,
+   "n": 12
   },
   {
    "a": "Lillia",
@@ -6057,8 +6033,8 @@
   {
    "a": "Lillia",
    "b": "Sett",
-   "wr": 31.6,
-   "n": 19
+   "wr": 30,
+   "n": 20
   },
   {
    "a": "Lillia",
@@ -6093,8 +6069,8 @@
   {
    "a": "Lillia",
    "b": "Viktor",
-   "wr": 66.7,
-   "n": 12
+   "wr": 62.5,
+   "n": 11
   },
   {
    "a": "Lillia",
@@ -6123,8 +6099,8 @@
   {
    "a": "Lucian",
    "b": "Ahri",
-   "wr": 100,
-   "n": 1
+   "wr": 50,
+   "n": 2
   },
   {
    "a": "Lucian",
@@ -6136,7 +6112,7 @@
    "a": "Lucian",
    "b": "Diana",
    "wr": 0,
-   "n": 2
+   "n": 1
   },
   {
    "a": "Lucian",
@@ -6213,8 +6189,8 @@
   {
    "a": "Lucian",
    "b": "Ornn",
-   "wr": 28.6,
-   "n": 8
+   "wr": 33.3,
+   "n": 7
   },
   {
    "a": "Lucian",
@@ -6363,20 +6339,20 @@
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Diana",
-   "wr": 28.6,
-   "n": 7
+   "wr": 37.5,
+   "n": 8
   },
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Draven",
-   "wr": 66.7,
-   "n": 4
+   "wr": 75,
+   "n": 5
   },
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Ekko",
-   "wr": 57.1,
-   "n": 7
+   "wr": 62.5,
+   "n": 8
   },
   {
    "a": "Master Yi, Wuju Bladesman",
@@ -6393,14 +6369,14 @@
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Fiora",
-   "wr": 38.5,
-   "n": 16
+   "wr": 42.9,
+   "n": 17
   },
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Irelia",
-   "wr": 66.7,
-   "n": 12
+   "wr": 72.7,
+   "n": 11
   },
   {
    "a": "Master Yi, Wuju Bladesman",
@@ -6441,14 +6417,14 @@
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Kai'Sa",
-   "wr": 38.9,
-   "n": 22
+   "wr": 36.8,
+   "n": 23
   },
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Kennen",
-   "wr": 78.6,
-   "n": 15
+   "wr": 80,
+   "n": 16
   },
   {
    "a": "Master Yi, Wuju Bladesman",
@@ -6459,8 +6435,8 @@
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "LeBlanc",
-   "wr": 83.3,
-   "n": 6
+   "wr": 85.7,
+   "n": 7
   },
   {
    "a": "Master Yi, Wuju Bladesman",
@@ -6477,8 +6453,8 @@
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Lillia",
-   "wr": 68.8,
-   "n": 19
+   "wr": 64.7,
+   "n": 20
   },
   {
    "a": "Master Yi, Wuju Bladesman",
@@ -6495,20 +6471,20 @@
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Miss Fortune",
-   "wr": 50,
-   "n": 2
+   "wr": 66.7,
+   "n": 3
   },
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Mordekaiser",
-   "wr": 33.3,
-   "n": 15
+   "wr": 36.4,
+   "n": 14
   },
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Nasus",
-   "wr": 58.8,
-   "n": 20
+   "wr": 66.7,
+   "n": 21
   },
   {
    "a": "Master Yi, Wuju Bladesman",
@@ -6519,8 +6495,8 @@
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Ornn",
-   "wr": 54.5,
-   "n": 24
+   "wr": 57.1,
+   "n": 23
   },
   {
    "a": "Master Yi, Wuju Bladesman",
@@ -6555,14 +6531,14 @@
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Sett",
-   "wr": 50,
-   "n": 7
+   "wr": 57.1,
+   "n": 8
   },
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Shen",
    "wr": 100,
-   "n": 2
+   "n": 3
   },
   {
    "a": "Master Yi, Wuju Bladesman",
@@ -6573,8 +6549,8 @@
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Vex",
-   "wr": 53.8,
-   "n": 29
+   "wr": 57.1,
+   "n": 31
   },
   {
    "a": "Master Yi, Wuju Bladesman",
@@ -6585,8 +6561,8 @@
   {
    "a": "Master Yi, Wuju Bladesman",
    "b": "Viktor",
-   "wr": 50,
-   "n": 6
+   "wr": 66.7,
+   "n": 8
   },
   {
    "a": "Master Yi, Wuju Bladesman",
@@ -6604,7 +6580,7 @@
    "a": "Master Yi, Wuju Master",
    "b": "Azir",
    "wr": 100,
-   "n": 1
+   "n": 2
   },
   {
    "a": "Master Yi, Wuju Master",
@@ -6620,15 +6596,9 @@
   },
   {
    "a": "Master Yi, Wuju Master",
-   "b": "Ekko",
-   "wr": 0,
-   "n": 1
-  },
-  {
-   "a": "Master Yi, Wuju Master",
    "b": "Evelynn",
-   "wr": 50,
-   "n": 4
+   "wr": 40,
+   "n": 5
   },
   {
    "a": "Master Yi, Wuju Master",
@@ -6664,7 +6634,7 @@
    "a": "Master Yi, Wuju Master",
    "b": "Kai'Sa",
    "wr": 0,
-   "n": 3
+   "n": 2
   },
   {
    "a": "Master Yi, Wuju Master",
@@ -6764,12 +6734,6 @@
   },
   {
    "a": "Mel",
-   "b": "Annie",
-   "wr": 0,
-   "n": 1
-  },
-  {
-   "a": "Mel",
    "b": "Diana",
    "wr": 75,
    "n": 4
@@ -6795,14 +6759,14 @@
   {
    "a": "Mel",
    "b": "Fiora",
-   "wr": 60,
-   "n": 5
+   "wr": 50,
+   "n": 6
   },
   {
    "a": "Mel",
    "b": "Irelia",
-   "wr": 100,
-   "n": 5
+   "wr": 80,
+   "n": 6
   },
   {
    "a": "Mel",
@@ -6843,8 +6807,8 @@
   {
    "a": "Mel",
    "b": "Kai'Sa",
-   "wr": 11.1,
-   "n": 10
+   "wr": 10,
+   "n": 11
   },
   {
    "a": "Mel",
@@ -6903,20 +6867,26 @@
   {
    "a": "Mel",
    "b": "Nasus",
-   "wr": 44.4,
-   "n": 9
+   "wr": 40,
+   "n": 10
   },
   {
    "a": "Mel",
    "b": "Orianna",
-   "wr": 50,
-   "n": 2
+   "wr": 66.7,
+   "n": 3
   },
   {
    "a": "Mel",
    "b": "Ornn",
    "wr": 16.7,
    "n": 6
+  },
+  {
+   "a": "Mel",
+   "b": "Pyke",
+   "wr": 100,
+   "n": 1
   },
   {
    "a": "Mel",
@@ -6975,8 +6945,8 @@
   {
    "a": "Mel",
    "b": "Vi",
-   "wr": 25,
-   "n": 4
+   "wr": 33.3,
+   "n": 3
   },
   {
    "a": "Mel",
@@ -6994,7 +6964,7 @@
    "a": "Mel",
    "b": "Yasuo",
    "wr": 100,
-   "n": 1
+   "n": 2
   },
   {
    "a": "Mel",
@@ -7059,8 +7029,8 @@
   {
    "a": "Miss Fortune",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 50,
-   "n": 2
+   "wr": 33.3,
+   "n": 3
   },
   {
    "a": "Miss Fortune",
@@ -7119,8 +7089,8 @@
   {
    "a": "Mordekaiser",
    "b": "Akali",
-   "wr": 50,
-   "n": 7
+   "wr": 60,
+   "n": 8
   },
   {
    "a": "Mordekaiser",
@@ -7137,8 +7107,8 @@
   {
    "a": "Mordekaiser",
    "b": "Azir",
-   "wr": 33.3,
-   "n": 8
+   "wr": 28.6,
+   "n": 9
   },
   {
    "a": "Mordekaiser",
@@ -7161,8 +7131,8 @@
   {
    "a": "Mordekaiser",
    "b": "Evelynn",
-   "wr": 36.8,
-   "n": 22
+   "wr": 38.9,
+   "n": 21
   },
   {
    "a": "Mordekaiser",
@@ -7179,8 +7149,8 @@
   {
    "a": "Mordekaiser",
    "b": "Irelia",
-   "wr": 30.4,
-   "n": 26
+   "wr": 31.8,
+   "n": 25
   },
   {
    "a": "Mordekaiser",
@@ -7227,14 +7197,14 @@
   {
    "a": "Mordekaiser",
    "b": "Kai'Sa",
-   "wr": 31.6,
-   "n": 25
+   "wr": 33.3,
+   "n": 24
   },
   {
    "a": "Mordekaiser",
    "b": "Kennen",
-   "wr": 54.5,
-   "n": 12
+   "wr": 58.3,
+   "n": 14
   },
   {
    "a": "Mordekaiser",
@@ -7281,8 +7251,8 @@
   {
    "a": "Mordekaiser",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 66.7,
-   "n": 15
+   "wr": 63.6,
+   "n": 14
   },
   {
    "a": "Mordekaiser",
@@ -7299,8 +7269,8 @@
   {
    "a": "Mordekaiser",
    "b": "Nasus",
-   "wr": 57.7,
-   "n": 31
+   "wr": 56,
+   "n": 30
   },
   {
    "a": "Mordekaiser",
@@ -7323,8 +7293,8 @@
   {
    "a": "Mordekaiser",
    "b": "Pyke",
-   "wr": 25,
-   "n": 12
+   "wr": 27.3,
+   "n": 11
   },
   {
    "a": "Mordekaiser",
@@ -7359,8 +7329,8 @@
   {
    "a": "Mordekaiser",
    "b": "Seraphine",
-   "wr": 80,
-   "n": 5
+   "wr": 75,
+   "n": 4
   },
   {
    "a": "Mordekaiser",
@@ -7389,7 +7359,7 @@
   {
    "a": "Mordekaiser",
    "b": "Vex",
-   "wr": 46.2,
+   "wr": 42.3,
    "n": 26
   },
   {
@@ -7401,14 +7371,14 @@
   {
    "a": "Mordekaiser",
    "b": "Viktor",
-   "wr": 28.6,
-   "n": 15
+   "wr": 30.8,
+   "n": 14
   },
   {
    "a": "Mordekaiser",
    "b": "Volibear",
-   "wr": 81.8,
-   "n": 12
+   "wr": 80,
+   "n": 11
   },
   {
    "a": "Mordekaiser",
@@ -7437,14 +7407,14 @@
   {
    "a": "Nasus",
    "b": "Akali",
-   "wr": 60,
-   "n": 12
+   "wr": 54.5,
+   "n": 13
   },
   {
    "a": "Nasus",
    "b": "Ambessa",
    "wr": 100,
-   "n": 4
+   "n": 3
   },
   {
    "a": "Nasus",
@@ -7455,26 +7425,26 @@
   {
    "a": "Nasus",
    "b": "Azir",
-   "wr": 42.1,
-   "n": 20
+   "wr": 38.1,
+   "n": 22
   },
   {
    "a": "Nasus",
    "b": "Darius",
    "wr": 100,
-   "n": 5
+   "n": 4
   },
   {
    "a": "Nasus",
    "b": "Diana",
-   "wr": 46.2,
-   "n": 32
+   "wr": 48.1,
+   "n": 33
   },
   {
    "a": "Nasus",
    "b": "Draven",
-   "wr": 46.7,
-   "n": 16
+   "wr": 47.1,
+   "n": 18
   },
   {
    "a": "Nasus",
@@ -7485,38 +7455,38 @@
   {
    "a": "Nasus",
    "b": "Evelynn",
-   "wr": 56.8,
-   "n": 42
+   "wr": 54.3,
+   "n": 40
   },
   {
    "a": "Nasus",
    "b": "Ezreal",
    "wr": 87.5,
-   "n": 10
+   "n": 9
   },
   {
    "a": "Nasus",
    "b": "Fiora",
-   "wr": 53.6,
-   "n": 32
+   "wr": 53.3,
+   "n": 34
   },
   {
    "a": "Nasus",
    "b": "Irelia",
-   "wr": 63.4,
-   "n": 48
+   "wr": 56.3,
+   "n": 55
   },
   {
    "a": "Nasus",
    "b": "Ivern",
    "wr": 100,
-   "n": 3
+   "n": 4
   },
   {
    "a": "Nasus",
    "b": "Jarvan IV",
-   "wr": 66.7,
-   "n": 5
+   "wr": 50,
+   "n": 6
   },
   {
    "a": "Nasus",
@@ -7528,7 +7498,7 @@
    "a": "Nasus",
    "b": "Jayce",
    "wr": 100,
-   "n": 6
+   "n": 5
   },
   {
    "a": "Nasus",
@@ -7545,8 +7515,8 @@
   {
    "a": "Nasus",
    "b": "Kai'Sa",
-   "wr": 73.1,
-   "n": 33
+   "wr": 70.4,
+   "n": 34
   },
   {
    "a": "Nasus",
@@ -7557,14 +7527,14 @@
   {
    "a": "Nasus",
    "b": "Kha'Zix",
-   "wr": 28.6,
-   "n": 9
+   "wr": 16.7,
+   "n": 8
   },
   {
    "a": "Nasus",
    "b": "LeBlanc",
-   "wr": 30.8,
-   "n": 14
+   "wr": 22.2,
+   "n": 19
   },
   {
    "a": "Nasus",
@@ -7581,8 +7551,8 @@
   {
    "a": "Nasus",
    "b": "Lillia",
-   "wr": 40.5,
-   "n": 41
+   "wr": 42.5,
+   "n": 44
   },
   {
    "a": "Nasus",
@@ -7599,8 +7569,8 @@
   {
    "a": "Nasus",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 41.2,
-   "n": 20
+   "wr": 33.3,
+   "n": 21
   },
   {
    "a": "Nasus",
@@ -7611,14 +7581,14 @@
   {
    "a": "Nasus",
    "b": "Mel",
-   "wr": 55.6,
-   "n": 9
+   "wr": 60,
+   "n": 10
   },
   {
    "a": "Nasus",
    "b": "Mordekaiser",
-   "wr": 42.3,
-   "n": 31
+   "wr": 44,
+   "n": 30
   },
   {
    "a": "Nasus",
@@ -7678,7 +7648,7 @@
    "a": "Nasus",
    "b": "Seraphine",
    "wr": 100,
-   "n": 2
+   "n": 3
   },
   {
    "a": "Nasus",
@@ -7701,8 +7671,8 @@
   {
    "a": "Nasus",
    "b": "Vex",
-   "wr": 22.8,
-   "n": 64
+   "wr": 27,
+   "n": 70
   },
   {
    "a": "Nasus",
@@ -7719,8 +7689,8 @@
   {
    "a": "Nasus",
    "b": "Volibear",
-   "wr": 50,
-   "n": 6
+   "wr": 37.5,
+   "n": 8
   },
   {
    "a": "Nasus",
@@ -7779,8 +7749,8 @@
   {
    "a": "Orianna",
    "b": "Diana",
-   "wr": 50,
-   "n": 9
+   "wr": 57.1,
+   "n": 10
   },
   {
    "a": "Orianna",
@@ -7797,8 +7767,8 @@
   {
    "a": "Orianna",
    "b": "Evelynn",
-   "wr": 20,
-   "n": 12
+   "wr": 11.1,
+   "n": 11
   },
   {
    "a": "Orianna",
@@ -7815,8 +7785,8 @@
   {
    "a": "Orianna",
    "b": "Irelia",
-   "wr": 33.3,
-   "n": 9
+   "wr": 28.6,
+   "n": 10
   },
   {
    "a": "Orianna",
@@ -7917,8 +7887,8 @@
   {
    "a": "Orianna",
    "b": "Mel",
-   "wr": 50,
-   "n": 2
+   "wr": 33.3,
+   "n": 3
   },
   {
    "a": "Orianna",
@@ -7959,8 +7929,8 @@
   {
    "a": "Orianna",
    "b": "Riven",
-   "wr": 44.4,
-   "n": 11
+   "wr": 50,
+   "n": 10
   },
   {
    "a": "Orianna",
@@ -7977,8 +7947,8 @@
   {
    "a": "Orianna",
    "b": "Sett",
-   "wr": 37.5,
-   "n": 8
+   "wr": 28.6,
+   "n": 7
   },
   {
    "a": "Orianna",
@@ -7989,14 +7959,14 @@
   {
    "a": "Orianna",
    "b": "Vex",
-   "wr": 30.8,
+   "wr": 38.5,
    "n": 13
   },
   {
    "a": "Orianna",
    "b": "Vi",
-   "wr": 33.3,
-   "n": 4
+   "wr": 50,
+   "n": 3
   },
   {
    "a": "Orianna",
@@ -8007,8 +7977,8 @@
   {
    "a": "Orianna",
    "b": "Volibear",
-   "wr": 0,
-   "n": 2
+   "wr": 33.3,
+   "n": 3
   },
   {
    "a": "Orianna",
@@ -8025,14 +7995,14 @@
   {
    "a": "Ornn",
    "b": "Ahri",
-   "wr": 0,
-   "n": 1
+   "wr": 50,
+   "n": 2
   },
   {
    "a": "Ornn",
    "b": "Akali",
    "wr": 100,
-   "n": 9
+   "n": 8
   },
   {
    "a": "Ornn",
@@ -8073,8 +8043,8 @@
   {
    "a": "Ornn",
    "b": "Evelynn",
-   "wr": 42.3,
-   "n": 28
+   "wr": 40,
+   "n": 27
   },
   {
    "a": "Ornn",
@@ -8091,8 +8061,8 @@
   {
    "a": "Ornn",
    "b": "Irelia",
-   "wr": 42.9,
-   "n": 23
+   "wr": 45.5,
+   "n": 25
   },
   {
    "a": "Ornn",
@@ -8103,8 +8073,8 @@
   {
    "a": "Ornn",
    "b": "Jarvan IV",
-   "wr": 50,
-   "n": 2
+   "wr": 33.3,
+   "n": 3
   },
   {
    "a": "Ornn",
@@ -8115,8 +8085,8 @@
   {
    "a": "Ornn",
    "b": "Jayce",
-   "wr": 77.8,
-   "n": 10
+   "wr": 80,
+   "n": 11
   },
   {
    "a": "Ornn",
@@ -8133,14 +8103,14 @@
   {
    "a": "Ornn",
    "b": "Kai'Sa",
-   "wr": 34.5,
-   "n": 30
+   "wr": 37,
+   "n": 28
   },
   {
    "a": "Ornn",
    "b": "Kennen",
-   "wr": 68.2,
-   "n": 22
+   "wr": 73.9,
+   "n": 23
   },
   {
    "a": "Ornn",
@@ -8151,8 +8121,8 @@
   {
    "a": "Ornn",
    "b": "LeBlanc",
-   "wr": 60,
-   "n": 15
+   "wr": 53.8,
+   "n": 13
   },
   {
    "a": "Ornn",
@@ -8169,14 +8139,14 @@
   {
    "a": "Ornn",
    "b": "Lillia",
-   "wr": 42.5,
-   "n": 42
+   "wr": 45.2,
+   "n": 44
   },
   {
    "a": "Ornn",
    "b": "Lucian",
-   "wr": 71.4,
-   "n": 8
+   "wr": 66.7,
+   "n": 7
   },
   {
    "a": "Ornn",
@@ -8187,8 +8157,8 @@
   {
    "a": "Ornn",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 45.5,
-   "n": 24
+   "wr": 42.9,
+   "n": 23
   },
   {
    "a": "Ornn",
@@ -8235,20 +8205,14 @@
   {
    "a": "Ornn",
    "b": "Pyke",
-   "wr": 40,
-   "n": 7
+   "wr": 50,
+   "n": 6
   },
   {
    "a": "Ornn",
    "b": "Rek'Sai",
    "wr": 51.9,
    "n": 29
-  },
-  {
-   "a": "Ornn",
-   "b": "Renata Glasc",
-   "wr": 100,
-   "n": 1
   },
   {
    "a": "Ornn",
@@ -8265,8 +8229,8 @@
   {
    "a": "Ornn",
    "b": "Riven",
-   "wr": 52.4,
-   "n": 24
+   "wr": 54.5,
+   "n": 25
   },
   {
    "a": "Ornn",
@@ -8283,8 +8247,8 @@
   {
    "a": "Ornn",
    "b": "Sett",
-   "wr": 31.6,
-   "n": 23
+   "wr": 35.3,
+   "n": 20
   },
   {
    "a": "Ornn",
@@ -8301,8 +8265,8 @@
   {
    "a": "Ornn",
    "b": "Vex",
-   "wr": 40.9,
-   "n": 45
+   "wr": 42.2,
+   "n": 46
   },
   {
    "a": "Ornn",
@@ -8313,8 +8277,8 @@
   {
    "a": "Ornn",
    "b": "Viktor",
-   "wr": 54.5,
-   "n": 13
+   "wr": 61.5,
+   "n": 15
   },
   {
    "a": "Ornn",
@@ -8326,7 +8290,7 @@
    "a": "Ornn",
    "b": "Yasuo",
    "wr": 50,
-   "n": 2
+   "n": 3
   },
   {
    "a": "Ornn",
@@ -8474,21 +8438,15 @@
   },
   {
    "a": "Pyke",
-   "b": "Ahri",
-   "wr": 100,
-   "n": 1
-  },
-  {
-   "a": "Pyke",
    "b": "Akali",
-   "wr": 20,
-   "n": 5
+   "wr": 25,
+   "n": 4
   },
   {
    "a": "Pyke",
    "b": "Ambessa",
    "wr": 50,
-   "n": 6
+   "n": 4
   },
   {
    "a": "Pyke",
@@ -8499,8 +8457,8 @@
   {
    "a": "Pyke",
    "b": "Azir",
-   "wr": 57.1,
-   "n": 10
+   "wr": 50,
+   "n": 8
   },
   {
    "a": "Pyke",
@@ -8517,8 +8475,8 @@
   {
    "a": "Pyke",
    "b": "Ekko",
-   "wr": 57.1,
-   "n": 7
+   "wr": 50,
+   "n": 6
   },
   {
    "a": "Pyke",
@@ -8541,14 +8499,14 @@
   {
    "a": "Pyke",
    "b": "Irelia",
-   "wr": 33.3,
-   "n": 8
+   "wr": 28.6,
+   "n": 9
   },
   {
    "a": "Pyke",
    "b": "Ivern",
-   "wr": 60,
-   "n": 6
+   "wr": 50,
+   "n": 5
   },
   {
    "a": "Pyke",
@@ -8583,20 +8541,20 @@
   {
    "a": "Pyke",
    "b": "K'Sante",
-   "wr": 66.7,
-   "n": 3
+   "wr": 0,
+   "n": 1
   },
   {
    "a": "Pyke",
    "b": "Kai'Sa",
-   "wr": 16.7,
-   "n": 14
+   "wr": 9.1,
+   "n": 13
   },
   {
    "a": "Pyke",
    "b": "Kennen",
    "wr": 50,
-   "n": 8
+   "n": 9
   },
   {
    "a": "Pyke",
@@ -8607,14 +8565,14 @@
   {
    "a": "Pyke",
    "b": "LeBlanc",
-   "wr": 50,
-   "n": 6
+   "wr": 25,
+   "n": 4
   },
   {
    "a": "Pyke",
    "b": "Lee Sin",
-   "wr": 50,
-   "n": 2
+   "wr": 0,
+   "n": 1
   },
   {
    "a": "Pyke",
@@ -8636,9 +8594,15 @@
   },
   {
    "a": "Pyke",
+   "b": "Mel",
+   "wr": 0,
+   "n": 1
+  },
+  {
+   "a": "Pyke",
    "b": "Mordekaiser",
-   "wr": 75,
-   "n": 12
+   "wr": 72.7,
+   "n": 11
   },
   {
    "a": "Pyke",
@@ -8649,8 +8613,8 @@
   {
    "a": "Pyke",
    "b": "Ornn",
-   "wr": 60,
-   "n": 7
+   "wr": 50,
+   "n": 6
   },
   {
    "a": "Pyke",
@@ -8662,7 +8626,7 @@
    "a": "Pyke",
    "b": "Rek'Sai",
    "wr": 50,
-   "n": 5
+   "n": 4
   },
   {
    "a": "Pyke",
@@ -8697,8 +8661,8 @@
   {
    "a": "Pyke",
    "b": "Sett",
-   "wr": 55.6,
-   "n": 9
+   "wr": 62.5,
+   "n": 8
   },
   {
    "a": "Pyke",
@@ -8721,8 +8685,8 @@
   {
    "a": "Pyke",
    "b": "Vex",
-   "wr": 55.8,
-   "n": 44
+   "wr": 57.1,
+   "n": 43
   },
   {
    "a": "Pyke",
@@ -8733,8 +8697,8 @@
   {
    "a": "Pyke",
    "b": "Viktor",
-   "wr": 33.3,
-   "n": 17
+   "wr": 37.5,
+   "n": 18
   },
   {
    "a": "Pyke",
@@ -8757,8 +8721,8 @@
   {
    "a": "Rek'Sai",
    "b": "Akali",
-   "wr": 62.5,
-   "n": 9
+   "wr": 57.1,
+   "n": 8
   },
   {
    "a": "Rek'Sai",
@@ -8793,14 +8757,14 @@
   {
    "a": "Rek'Sai",
    "b": "Ekko",
-   "wr": 30.8,
-   "n": 15
+   "wr": 30,
+   "n": 12
   },
   {
    "a": "Rek'Sai",
    "b": "Evelynn",
-   "wr": 76.5,
-   "n": 25
+   "wr": 75,
+   "n": 23
   },
   {
    "a": "Rek'Sai",
@@ -8817,8 +8781,8 @@
   {
    "a": "Rek'Sai",
    "b": "Irelia",
-   "wr": 59.1,
-   "n": 26
+   "wr": 57.1,
+   "n": 25
   },
   {
    "a": "Rek'Sai",
@@ -8836,7 +8800,7 @@
    "a": "Rek'Sai",
    "b": "Jax",
    "wr": 100,
-   "n": 2
+   "n": 1
   },
   {
    "a": "Rek'Sai",
@@ -8866,7 +8830,7 @@
    "a": "Rek'Sai",
    "b": "Kennen",
    "wr": 75,
-   "n": 19
+   "n": 18
   },
   {
    "a": "Rek'Sai",
@@ -8877,8 +8841,8 @@
   {
    "a": "Rek'Sai",
    "b": "LeBlanc",
-   "wr": 85.7,
-   "n": 8
+   "wr": 75,
+   "n": 9
   },
   {
    "a": "Rek'Sai",
@@ -8895,8 +8859,8 @@
   {
    "a": "Rek'Sai",
    "b": "Lillia",
-   "wr": 32.1,
-   "n": 32
+   "wr": 31,
+   "n": 33
   },
   {
    "a": "Rek'Sai",
@@ -8956,7 +8920,7 @@
    "a": "Rek'Sai",
    "b": "Pyke",
    "wr": 50,
-   "n": 5
+   "n": 4
   },
   {
    "a": "Rek'Sai",
@@ -9009,8 +8973,8 @@
   {
    "a": "Rek'Sai",
    "b": "Vex",
-   "wr": 66.7,
-   "n": 38
+   "wr": 65.8,
+   "n": 40
   },
   {
    "a": "Rek'Sai",
@@ -9022,7 +8986,7 @@
    "a": "Rek'Sai",
    "b": "Viktor",
    "wr": 70,
-   "n": 12
+   "n": 11
   },
   {
    "a": "Rek'Sai",
@@ -9047,6 +9011,12 @@
    "b": "Ziggs",
    "wr": 100,
    "n": 2
+  },
+  {
+   "a": "Renata Glasc",
+   "b": "Akali",
+   "wr": 0,
+   "n": 1
   },
   {
    "a": "Renata Glasc",
@@ -9105,12 +9075,6 @@
   {
    "a": "Renata Glasc",
    "b": "Orianna",
-   "wr": 0,
-   "n": 1
-  },
-  {
-   "a": "Renata Glasc",
-   "b": "Ornn",
    "wr": 0,
    "n": 1
   },
@@ -9178,12 +9142,6 @@
    "a": "Renekton",
    "b": "Draven",
    "wr": 100,
-   "n": 1
-  },
-  {
-   "a": "Renekton",
-   "b": "Ekko",
-   "wr": 0,
    "n": 1
   },
   {
@@ -9279,8 +9237,8 @@
   {
    "a": "Rengar",
    "b": "Azir",
-   "wr": 45.5,
-   "n": 14
+   "wr": 55.6,
+   "n": 11
   },
   {
    "a": "Rengar",
@@ -9465,8 +9423,8 @@
   {
    "a": "Rengar",
    "b": "Vex",
-   "wr": 46.7,
-   "n": 33
+   "wr": 41.9,
+   "n": 34
   },
   {
    "a": "Rengar",
@@ -9496,7 +9454,7 @@
    "a": "Riven",
    "b": "Ahri",
    "wr": 100,
-   "n": 3
+   "n": 4
   },
   {
    "a": "Riven",
@@ -9513,14 +9471,14 @@
   {
    "a": "Riven",
    "b": "Annie",
-   "wr": 66.7,
-   "n": 3
+   "wr": 100,
+   "n": 2
   },
   {
    "a": "Riven",
    "b": "Azir",
-   "wr": 42.9,
-   "n": 15
+   "wr": 38.5,
+   "n": 14
   },
   {
    "a": "Riven",
@@ -9543,8 +9501,8 @@
   {
    "a": "Riven",
    "b": "Ekko",
-   "wr": 50,
-   "n": 8
+   "wr": 57.1,
+   "n": 9
   },
   {
    "a": "Riven",
@@ -9561,8 +9519,8 @@
   {
    "a": "Riven",
    "b": "Fiora",
-   "wr": 53.3,
-   "n": 20
+   "wr": 50,
+   "n": 19
   },
   {
    "a": "Riven",
@@ -9621,8 +9579,8 @@
   {
    "a": "Riven",
    "b": "Kai'Sa",
-   "wr": 40,
-   "n": 22
+   "wr": 36.8,
+   "n": 21
   },
   {
    "a": "Riven",
@@ -9633,8 +9591,8 @@
   {
    "a": "Riven",
    "b": "Kha'Zix",
-   "wr": 57.1,
-   "n": 8
+   "wr": 40,
+   "n": 6
   },
   {
    "a": "Riven",
@@ -9657,8 +9615,8 @@
   {
    "a": "Riven",
    "b": "Lillia",
-   "wr": 36.4,
-   "n": 13
+   "wr": 40,
+   "n": 12
   },
   {
    "a": "Riven",
@@ -9699,14 +9657,14 @@
   {
    "a": "Riven",
    "b": "Orianna",
-   "wr": 55.6,
-   "n": 11
+   "wr": 50,
+   "n": 10
   },
   {
    "a": "Riven",
    "b": "Ornn",
-   "wr": 47.6,
-   "n": 24
+   "wr": 45.5,
+   "n": 25
   },
   {
    "a": "Riven",
@@ -9747,8 +9705,8 @@
   {
    "a": "Riven",
    "b": "Sett",
-   "wr": 47.8,
-   "n": 23
+   "wr": 45.5,
+   "n": 22
   },
   {
    "a": "Riven",
@@ -9765,8 +9723,8 @@
   {
    "a": "Riven",
    "b": "Vex",
-   "wr": 63.6,
-   "n": 27
+   "wr": 60.9,
+   "n": 29
   },
   {
    "a": "Riven",
@@ -9939,8 +9897,8 @@
   {
    "a": "Seraphine",
    "b": "Diana",
-   "wr": 33.3,
-   "n": 4
+   "wr": 50,
+   "n": 3
   },
   {
    "a": "Seraphine",
@@ -10018,7 +9976,7 @@
    "a": "Seraphine",
    "b": "Kai'Sa",
    "wr": 0,
-   "n": 3
+   "n": 2
   },
   {
    "a": "Seraphine",
@@ -10071,14 +10029,14 @@
   {
    "a": "Seraphine",
    "b": "Mordekaiser",
-   "wr": 20,
-   "n": 5
+   "wr": 25,
+   "n": 4
   },
   {
    "a": "Seraphine",
    "b": "Nasus",
    "wr": 0,
-   "n": 2
+   "n": 3
   },
   {
    "a": "Seraphine",
@@ -10137,8 +10095,8 @@
   {
    "a": "Seraphine",
    "b": "Vex",
-   "wr": 50,
-   "n": 4
+   "wr": 0,
+   "n": 2
   },
   {
    "a": "Seraphine",
@@ -10150,7 +10108,7 @@
    "a": "Seraphine",
    "b": "Viktor",
    "wr": 0,
-   "n": 5
+   "n": 4
   },
   {
    "a": "Seraphine",
@@ -10179,8 +10137,8 @@
   {
    "a": "Sett",
    "b": "Azir",
-   "wr": 75,
-   "n": 6
+   "wr": 66.7,
+   "n": 5
   },
   {
    "a": "Sett",
@@ -10197,8 +10155,8 @@
   {
    "a": "Sett",
    "b": "Evelynn",
-   "wr": 58.3,
-   "n": 14
+   "wr": 63.6,
+   "n": 13
   },
   {
    "a": "Sett",
@@ -10263,8 +10221,8 @@
   {
    "a": "Sett",
    "b": "Kennen",
-   "wr": 58.3,
-   "n": 12
+   "wr": 63.6,
+   "n": 11
   },
   {
    "a": "Sett",
@@ -10275,8 +10233,8 @@
   {
    "a": "Sett",
    "b": "LeBlanc",
-   "wr": 60,
-   "n": 6
+   "wr": 50,
+   "n": 5
   },
   {
    "a": "Sett",
@@ -10287,8 +10245,8 @@
   {
    "a": "Sett",
    "b": "Lillia",
-   "wr": 68.4,
-   "n": 19
+   "wr": 70,
+   "n": 20
   },
   {
    "a": "Sett",
@@ -10305,8 +10263,8 @@
   {
    "a": "Sett",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 50,
-   "n": 7
+   "wr": 42.9,
+   "n": 8
   },
   {
    "a": "Sett",
@@ -10329,20 +10287,20 @@
   {
    "a": "Sett",
    "b": "Orianna",
-   "wr": 62.5,
-   "n": 8
+   "wr": 71.4,
+   "n": 7
   },
   {
    "a": "Sett",
    "b": "Ornn",
-   "wr": 68.4,
-   "n": 23
+   "wr": 64.7,
+   "n": 20
   },
   {
    "a": "Sett",
    "b": "Pyke",
-   "wr": 44.4,
-   "n": 9
+   "wr": 37.5,
+   "n": 8
   },
   {
    "a": "Sett",
@@ -10371,8 +10329,8 @@
   {
    "a": "Sett",
    "b": "Riven",
-   "wr": 52.2,
-   "n": 23
+   "wr": 54.5,
+   "n": 22
   },
   {
    "a": "Sett",
@@ -10389,8 +10347,8 @@
   {
    "a": "Sett",
    "b": "Shen",
-   "wr": 66.7,
-   "n": 3
+   "wr": 100,
+   "n": 2
   },
   {
    "a": "Sett",
@@ -10401,8 +10359,8 @@
   {
    "a": "Sett",
    "b": "Vex",
-   "wr": 18.8,
-   "n": 18
+   "wr": 23.5,
+   "n": 19
   },
   {
    "a": "Sett",
@@ -10445,12 +10403,6 @@
    "b": "Draven",
    "wr": 50,
    "n": 5
-  },
-  {
-   "a": "Shen",
-   "b": "Ekko",
-   "wr": 0,
-   "n": 1
   },
   {
    "a": "Shen",
@@ -10510,7 +10462,7 @@
    "a": "Shen",
    "b": "Master Yi, Wuju Bladesman",
    "wr": 0,
-   "n": 2
+   "n": 3
   },
   {
    "a": "Shen",
@@ -10569,8 +10521,8 @@
   {
    "a": "Shen",
    "b": "Sett",
-   "wr": 33.3,
-   "n": 3
+   "wr": 0,
+   "n": 2
   },
   {
    "a": "Shen",
@@ -10754,12 +10706,6 @@
   },
   {
    "a": "Teemo",
-   "b": "Vi",
-   "wr": 0,
-   "n": 1
-  },
-  {
-   "a": "Teemo",
    "b": "Viktor",
    "wr": 33.3,
    "n": 3
@@ -10773,14 +10719,14 @@
   {
    "a": "Vex",
    "b": "Ahri",
-   "wr": 50,
-   "n": 4
+   "wr": 33.3,
+   "n": 3
   },
   {
    "a": "Vex",
    "b": "Akali",
-   "wr": 54.5,
-   "n": 11
+   "wr": 58.3,
+   "n": 12
   },
   {
    "a": "Vex",
@@ -10797,14 +10743,14 @@
   {
    "a": "Vex",
    "b": "Azir",
-   "wr": 33.3,
-   "n": 20
+   "wr": 35,
+   "n": 22
   },
   {
    "a": "Vex",
    "b": "Diana",
    "wr": 52.9,
-   "n": 22
+   "n": 24
   },
   {
    "a": "Vex",
@@ -10815,32 +10761,32 @@
   {
    "a": "Vex",
    "b": "Ekko",
-   "wr": 42.9,
-   "n": 7
+   "wr": 33.3,
+   "n": 6
   },
   {
    "a": "Vex",
    "b": "Evelynn",
-   "wr": 72.2,
-   "n": 24
+   "wr": 70.6,
+   "n": 23
   },
   {
    "a": "Vex",
    "b": "Ezreal",
-   "wr": 94.4,
+   "wr": 94.1,
    "n": 18
   },
   {
    "a": "Vex",
    "b": "Fiora",
-   "wr": 59.1,
-   "n": 23
+   "wr": 57.1,
+   "n": 22
   },
   {
    "a": "Vex",
    "b": "Irelia",
-   "wr": 50,
-   "n": 46
+   "wr": 48.8,
+   "n": 47
   },
   {
    "a": "Vex",
@@ -10851,20 +10797,20 @@
   {
    "a": "Vex",
    "b": "Jarvan IV",
-   "wr": 50,
-   "n": 2
+   "wr": 0,
+   "n": 1
   },
   {
    "a": "Vex",
    "b": "Jax",
-   "wr": 50,
-   "n": 2
+   "wr": 100,
+   "n": 1
   },
   {
    "a": "Vex",
    "b": "Jayce",
-   "wr": 66.7,
-   "n": 7
+   "wr": 60,
+   "n": 6
   },
   {
    "a": "Vex",
@@ -10881,26 +10827,26 @@
   {
    "a": "Vex",
    "b": "Kai'Sa",
-   "wr": 51.2,
-   "n": 44
+   "wr": 50,
+   "n": 47
   },
   {
    "a": "Vex",
    "b": "Kennen",
-   "wr": 72,
-   "n": 28
+   "wr": 75,
+   "n": 27
   },
   {
    "a": "Vex",
    "b": "Kha'Zix",
-   "wr": 87.5,
-   "n": 9
+   "wr": 85.7,
+   "n": 8
   },
   {
    "a": "Vex",
    "b": "LeBlanc",
-   "wr": 71.4,
-   "n": 14
+   "wr": 69.2,
+   "n": 13
   },
   {
    "a": "Vex",
@@ -10935,8 +10881,8 @@
   {
    "a": "Vex",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 46.2,
-   "n": 29
+   "wr": 42.9,
+   "n": 31
   },
   {
    "a": "Vex",
@@ -10959,26 +10905,26 @@
   {
    "a": "Vex",
    "b": "Mordekaiser",
-   "wr": 53.8,
+   "wr": 57.7,
    "n": 26
   },
   {
    "a": "Vex",
    "b": "Nasus",
-   "wr": 77.2,
-   "n": 64
+   "wr": 73,
+   "n": 70
   },
   {
    "a": "Vex",
    "b": "Orianna",
-   "wr": 69.2,
+   "wr": 61.5,
    "n": 13
   },
   {
    "a": "Vex",
    "b": "Ornn",
-   "wr": 59.1,
-   "n": 45
+   "wr": 57.8,
+   "n": 46
   },
   {
    "a": "Vex",
@@ -10989,14 +10935,14 @@
   {
    "a": "Vex",
    "b": "Pyke",
-   "wr": 44.2,
-   "n": 44
+   "wr": 42.9,
+   "n": 43
   },
   {
    "a": "Vex",
    "b": "Rek'Sai",
-   "wr": 33.3,
-   "n": 38
+   "wr": 34.2,
+   "n": 40
   },
   {
    "a": "Vex",
@@ -11007,14 +10953,14 @@
   {
    "a": "Vex",
    "b": "Rengar",
-   "wr": 53.3,
-   "n": 33
+   "wr": 58.1,
+   "n": 34
   },
   {
    "a": "Vex",
    "b": "Riven",
-   "wr": 36.4,
-   "n": 27
+   "wr": 39.1,
+   "n": 29
   },
   {
    "a": "Vex",
@@ -11025,14 +10971,14 @@
   {
    "a": "Vex",
    "b": "Seraphine",
-   "wr": 50,
-   "n": 4
+   "wr": 100,
+   "n": 2
   },
   {
    "a": "Vex",
    "b": "Sett",
-   "wr": 81.3,
-   "n": 18
+   "wr": 76.5,
+   "n": 19
   },
   {
    "a": "Vex",
@@ -11044,19 +10990,19 @@
    "a": "Vex",
    "b": "Vi",
    "wr": 0,
-   "n": 1
+   "n": 2
   },
   {
    "a": "Vex",
    "b": "Viktor",
-   "wr": 45,
+   "wr": 47.4,
    "n": 20
   },
   {
    "a": "Vex",
    "b": "Volibear",
-   "wr": 76.9,
-   "n": 15
+   "wr": 75,
+   "n": 14
   },
   {
    "a": "Vex",
@@ -11151,8 +11097,8 @@
   {
    "a": "Vi",
    "b": "Mel",
-   "wr": 75,
-   "n": 4
+   "wr": 66.7,
+   "n": 3
   },
   {
    "a": "Vi",
@@ -11169,8 +11115,8 @@
   {
    "a": "Vi",
    "b": "Orianna",
-   "wr": 66.7,
-   "n": 4
+   "wr": 50,
+   "n": 3
   },
   {
    "a": "Vi",
@@ -11216,15 +11162,9 @@
   },
   {
    "a": "Vi",
-   "b": "Teemo",
-   "wr": 100,
-   "n": 1
-  },
-  {
-   "a": "Vi",
    "b": "Vex",
    "wr": 100,
-   "n": 1
+   "n": 2
   },
   {
    "a": "Vi",
@@ -11265,8 +11205,8 @@
   {
    "a": "Viktor",
    "b": "Annie",
-   "wr": 100,
-   "n": 1
+   "wr": 50,
+   "n": 2
   },
   {
    "a": "Viktor",
@@ -11283,8 +11223,8 @@
   {
    "a": "Viktor",
    "b": "Diana",
-   "wr": 46.7,
-   "n": 18
+   "wr": 43.8,
+   "n": 19
   },
   {
    "a": "Viktor",
@@ -11295,8 +11235,8 @@
   {
    "a": "Viktor",
    "b": "Ekko",
-   "wr": 33.3,
-   "n": 3
+   "wr": 50,
+   "n": 2
   },
   {
    "a": "Viktor",
@@ -11307,8 +11247,8 @@
   {
    "a": "Viktor",
    "b": "Ezreal",
-   "wr": 85.7,
-   "n": 7
+   "wr": 80,
+   "n": 5
   },
   {
    "a": "Viktor",
@@ -11367,8 +11307,8 @@
   {
    "a": "Viktor",
    "b": "Kai'Sa",
-   "wr": 71.4,
-   "n": 19
+   "wr": 66.7,
+   "n": 20
   },
   {
    "a": "Viktor",
@@ -11397,8 +11337,8 @@
   {
    "a": "Viktor",
    "b": "Lillia",
-   "wr": 33.3,
-   "n": 12
+   "wr": 37.5,
+   "n": 11
   },
   {
    "a": "Viktor",
@@ -11409,8 +11349,8 @@
   {
    "a": "Viktor",
    "b": "Master Yi, Wuju Bladesman",
-   "wr": 50,
-   "n": 6
+   "wr": 33.3,
+   "n": 8
   },
   {
    "a": "Viktor",
@@ -11427,8 +11367,8 @@
   {
    "a": "Viktor",
    "b": "Mordekaiser",
-   "wr": 71.4,
-   "n": 15
+   "wr": 69.2,
+   "n": 14
   },
   {
    "a": "Viktor",
@@ -11445,8 +11385,8 @@
   {
    "a": "Viktor",
    "b": "Ornn",
-   "wr": 45.5,
-   "n": 13
+   "wr": 38.5,
+   "n": 15
   },
   {
    "a": "Viktor",
@@ -11457,14 +11397,14 @@
   {
    "a": "Viktor",
    "b": "Pyke",
-   "wr": 66.7,
-   "n": 17
+   "wr": 62.5,
+   "n": 18
   },
   {
    "a": "Viktor",
    "b": "Rek'Sai",
    "wr": 30,
-   "n": 12
+   "n": 11
   },
   {
    "a": "Viktor",
@@ -11500,7 +11440,7 @@
    "a": "Viktor",
    "b": "Seraphine",
    "wr": 100,
-   "n": 5
+   "n": 4
   },
   {
    "a": "Viktor",
@@ -11523,7 +11463,7 @@
   {
    "a": "Viktor",
    "b": "Vex",
-   "wr": 55,
+   "wr": 52.6,
    "n": 20
   },
   {
@@ -11549,6 +11489,12 @@
    "b": "Ziggs",
    "wr": 100,
    "n": 3
+  },
+  {
+   "a": "Volibear",
+   "b": "Ahri",
+   "wr": 100,
+   "n": 1
   },
   {
    "a": "Volibear",
@@ -11583,8 +11529,8 @@
   {
    "a": "Volibear",
    "b": "Evelynn",
-   "wr": 66.7,
-   "n": 6
+   "wr": 80,
+   "n": 5
   },
   {
    "a": "Volibear",
@@ -11637,8 +11583,8 @@
   {
    "a": "Volibear",
    "b": "Kennen",
-   "wr": 33.3,
-   "n": 5
+   "wr": 0,
+   "n": 4
   },
   {
    "a": "Volibear",
@@ -11691,20 +11637,20 @@
   {
    "a": "Volibear",
    "b": "Mordekaiser",
-   "wr": 18.2,
-   "n": 12
+   "wr": 20,
+   "n": 11
   },
   {
    "a": "Volibear",
    "b": "Nasus",
-   "wr": 50,
-   "n": 6
+   "wr": 62.5,
+   "n": 8
   },
   {
    "a": "Volibear",
    "b": "Orianna",
-   "wr": 100,
-   "n": 2
+   "wr": 66.7,
+   "n": 3
   },
   {
    "a": "Volibear",
@@ -11763,8 +11709,8 @@
   {
    "a": "Volibear",
    "b": "Vex",
-   "wr": 23.1,
-   "n": 15
+   "wr": 25,
+   "n": 14
   },
   {
    "a": "Volibear",
@@ -11785,16 +11731,10 @@
    "n": 1
   },
   {
-   "a": "Volibear",
-   "b": "Zed",
-   "wr": 0,
-   "n": 1
-  },
-  {
    "a": "Yasuo",
    "b": "Draven",
-   "wr": 66.7,
-   "n": 4
+   "wr": 50,
+   "n": 7
   },
   {
    "a": "Yasuo",
@@ -11866,7 +11806,7 @@
    "a": "Yasuo",
    "b": "Mel",
    "wr": 0,
-   "n": 1
+   "n": 2
   },
   {
    "a": "Yasuo",
@@ -11884,7 +11824,7 @@
    "a": "Yasuo",
    "b": "Ornn",
    "wr": 50,
-   "n": 2
+   "n": 3
   },
   {
    "a": "Yasuo",
@@ -11926,13 +11866,13 @@
    "a": "Zed",
    "b": "Draven",
    "wr": 0,
-   "n": 2
+   "n": 1
   },
   {
    "a": "Zed",
    "b": "Ekko",
-   "wr": 33.3,
-   "n": 3
+   "wr": 0,
+   "n": 1
   },
   {
    "a": "Zed",
@@ -11943,12 +11883,6 @@
   {
    "a": "Zed",
    "b": "Ezreal",
-   "wr": 100,
-   "n": 1
-  },
-  {
-   "a": "Zed",
-   "b": "Fiora",
    "wr": 100,
    "n": 1
   },
@@ -11967,14 +11901,14 @@
   {
    "a": "Zed",
    "b": "Kai'Sa",
-   "wr": 40,
-   "n": 5
+   "wr": 50,
+   "n": 4
   },
   {
    "a": "Zed",
    "b": "Kennen",
-   "wr": 50,
-   "n": 3
+   "wr": 0,
+   "n": 2
   },
   {
    "a": "Zed",
@@ -12065,12 +11999,6 @@
    "b": "Viktor",
    "wr": 50,
    "n": 2
-  },
-  {
-   "a": "Zed",
-   "b": "Volibear",
-   "wr": 100,
-   "n": 1
   },
   {
    "a": "Ziggs",

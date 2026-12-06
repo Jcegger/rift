@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05",
+ "generatedAt": "2026-12-06",
  "source": "api.dotgg.gg/cgfw/gettournaments (riftbound.gg), paginated and accumulated",
  "note": "Player counts weight a deck's credibility. Coverage records how many events the deck snapshot actually has lists for, which is well short of all of them. Upstream's archive is North American and online only: claimedEvents counts events that decks name and this file has never heard of, and none of them have ever matched.",
  "coverage": {
@@ -8,15 +8,15 @@
   "players": 82067,
   "playersWithDecks": 16281,
   "unresolvedDeckEvents": [],
-  "claimedEvents": 73,
-  "claimedEventsUnmatched": 68,
+  "claimedEvents": 72,
+  "claimedEventsUnmatched": 67,
   "claimedEventAliases": {
    "16k€ Grand Summoner Skirmish": "Summoner Skirmish"
   },
   "claimedDecksByRegion": {
-   "Asia": 117,
+   "Asia": 115,
    "Europe": 69,
-   "unknown": 191,
+   "unknown": 183,
    "North America": 2,
    "Oceania": 5
   },
@@ -26,7 +26,6 @@
   },
   "unresolvedClaimEvents": [
    "*BREAK IF MUST",
-   "... Always",
    "28P Online",
    "Atlante RQ",
    "Barcelona RQ",
