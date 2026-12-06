@@ -1,0 +1,10 @@
+[
+  { "label": "Rengar -> Zed (1)", "changes": ["-1 Rengar, Trophy Hunter", "+1 Zed, Without a Sound"] },
+  { "label": "Rengar x2 -> Zed x2", "changes": ["-2 Rengar, Trophy Hunter", "+2 Zed, Without a Sound"] },
+  { "label": "Nidalee -> Pyke (3rd)", "changes": ["-1 Nidalee, Cat Form", "+1 Pyke, Returned"] },
+  { "label": "Ember Monk -> Gust (3rd)", "changes": ["-1 Ember Monk", "+1 Gust"] },
+  { "label": "Ember Monk -> Up from the Deep", "changes": ["-1 Ember Monk", "+1 Up from the Deep"] },
+  { "label": "Ember Monk -> Existential Dread", "changes": ["-1 Ember Monk", "+1 Existential Dread"] },
+  { "label": "Rebuke -> Kinkou", "changes": ["-1 Rebuke", "+1 Kinkou Initiate"] },
+  { "label": "Boots -> Gust (3rd)", "changes": ["-1 Boots of Swiftness", "+1 Gust"] }
+]

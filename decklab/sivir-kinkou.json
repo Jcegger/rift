@@ -1,0 +1,4 @@
+[
+  { "label": "Rebuke -> Kinkou (1)", "changes": ["-1 Rebuke", "+1 Kinkou Initiate"] },
+  { "label": "Rebuke x2 -> Kinkou x2", "changes": ["-2 Rebuke", "+2 Kinkou Initiate"] }
+]
