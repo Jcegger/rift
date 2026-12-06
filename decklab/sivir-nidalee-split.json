@@ -1,0 +1,5 @@
+[
+  { "label": "Pyke 3 -> 2, Nidalee 1", "changes": ["-1 Pyke, Returned", "+1 Nidalee, Cat Form"] },
+  { "label": "Pyke 3 -> 1, Nidalee 2", "changes": ["-2 Pyke, Returned", "+2 Nidalee, Cat Form"] },
+  { "label": "Pyke 3 -> 0, Nidalee 3", "changes": ["-3 Pyke, Returned", "+3 Nidalee, Cat Form"] }
+]

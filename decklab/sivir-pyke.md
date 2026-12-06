@@ -41,3 +41,14 @@ He was right: with the 5 Dec package the deck made less Gold (4.09 → 3.75) and
 | −2 Gutter Guardian +2 Kinkou Initiate | −0.19 | −0.24 | −0.40 (out: shown worse) | −0.27 | +0.12 |
 
 Applied: −2 Gutter Guardian +2 Tideturner (a tie or better everywhere; the cheaper Hidden 2-drop fits the trap). **The deck is now Trying Her Best with −3 Nidalee +3 Pyke and −1 Existential Dread +1 Ember Monk** (sideboard −Ravenbloom Prefect +Existential Dread). Backup: `backups/state-pre-sivir-pyke-tideturner-2026-12-06.json`.
+
+## 6 Dec: one Nidalee back (Jay: "what if nidalee fits the trap idea more?")
+His point holds on the rules: one face-down card per battlefield (§811.1.b), and the list had 7 Hidden cards (2 Stranger, 2 Tideturner, 3 Pyke) for A's one slot; Nidalee's Ambush (§822.1.b) lands on top of the face-down card and draws when she wins. Splits, 120 games each (`decklab/sivir-nidalee-split.json`; all within noise, the model does enforce one face-down per battlefield):
+
+| split | field | Evelynn | Vex | Master Yi | Kai'Sa |
+|---|---|---|---|---|---|
+| **2 Pyke + 1 Nidalee** | +0.02 | +0.28 | −0.13 | −0.21 | +0.33 |
+| 1 Pyke + 2 Nidalee | −0.14 | −0.02 | +0.21 | −0.46 | +0.17 |
+| 3 Nidalee | −0.13 | −0.32 | +0.13 | −0.59 | +0.34 |
+
+Applied 2 Pyke + 1 Nidalee on the card logic. **The deck vs the 5 Dec start: −2 Nidalee +2 Pyke, −1 Existential Dread +1 Ember Monk.** Backup: `backups/state-pre-sivir-pyke-nidalee-2026-12-06.json`. The app shows Nidalee owned 0 (the 3 Nov copies were a proxy / a pending trade).
