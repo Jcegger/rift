@@ -1,0 +1,6 @@
+[
+  { "label": "GG x2 -> Tideturner x2 (early unit)", "changes": ["-2 Gutter Guardian", "+2 Tideturner"] },
+  { "label": "GG x2 -> Kinkou x2 (draw)", "changes": ["-2 Gutter Guardian", "+2 Kinkou Initiate"] },
+  { "label": "GG x2 -> Dread + Tideturner", "changes": ["-2 Gutter Guardian", "+1 Existential Dread", "+1 Tideturner"] },
+  { "label": "GG + Innovator -> Tideturner x2", "changes": ["-1 Gutter Guardian", "-1 Reckless Innovator", "+2 Tideturner"] }
+]

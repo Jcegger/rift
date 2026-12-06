@@ -29,3 +29,15 @@ P5's mechanisms against Evelynn hold: units by turn 5 6.3 → 6.2, extra cards 4
 | sideboard | Ravenbloom Prefect | Existential Dread | Prefect's target (Ziggs) doesn't come to Sip & Play |
 
 Confidence: moderate-low. The sign is the same in 18 of 18 package runs and the real data agrees, but no single interval clears 0. What would reverse it: Pyke and Gutter Guardian sitting dead in hand early (both 3E), or real games showing the trap closes less often without Tideturner's swap. Watch: log each game's turn-3 board and whether Sivir was switched on the closing turn.
+
+## 6 Dec: Gutter Guardian back out (Jay: "does it make sense to stack energy adding + gold adding when we can already do that?")
+He was right: with the 5 Dec package the deck made less Gold (4.09 → 3.75) and switched Sivir on less (36% → 32%), so the resource cards added nothing usable; Sivir needs 2 Power in one turn, which Innovator and the legend already reach. Gutter Guardian's slot, same deals, 480 games each (`decklab/sivir-gg-slot.json`):
+
+| candidate | field | Evelynn | Vex | Master Yi | Kai'Sa |
+|---|---|---|---|---|---|
+| **−2 Gutter Guardian +2 Tideturner** | −0.03 (−0.45 to +0.39) | +0.04 | +0.06 | **+0.14** (−0.27 to +0.54) | **+0.16** (−0.30 to +0.62) |
+| −1 Gutter Guardian −1 Innovator +2 Tideturner | −0.23 | +0.12 | +0.20 | +0.03 | +0.03 |
+| −2 Gutter Guardian +1 Dread +1 Tideturner | −0.22 | −0.19 | −0.22 | −0.20 | −0.10 |
+| −2 Gutter Guardian +2 Kinkou Initiate | −0.19 | −0.24 | −0.40 (out: shown worse) | −0.27 | +0.12 |
+
+Applied: −2 Gutter Guardian +2 Tideturner (a tie or better everywhere; the cheaper Hidden 2-drop fits the trap). **The deck is now Trying Her Best with −3 Nidalee +3 Pyke and −1 Existential Dread +1 Ember Monk** (sideboard −Ravenbloom Prefect +Existential Dread). Backup: `backups/state-pre-sivir-pyke-tideturner-2026-12-06.json`.
