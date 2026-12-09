@@ -111,6 +111,17 @@ const canon = (t) => String(t || "")
 // runs — matching on the uppercase form finds nothing and the fallback never fires.
 const loose = (t) => canon(t).replace(/<any>/gi, "<p>");
 
+// "Do this N times:" is the ORIGINS wording of Falling Star and Icathian Rain: a
+// reflexive trigger (Core Rules §388.1.a), which the Spiritforged errata (2026-01-14)
+// replaced with N plain instructions on purpose ("a mistake", rules-faq.md). On 8 Dec
+// Riot's card feed went back to it, reworded slightly ("2 times" for "twice", the
+// closing period outside the reminder parenthesis). Until Riot says the errata was
+// reverted, that is the catalog showing the OLD text, so the overlay must keep winning.
+// This folds the two spellings together and is used only as a last-resort comparison.
+const reflexOld = (t) => canon(t)
+  .replace(/\bdo +this +twice\b/g, "do this 2 times")
+  .replace(/\(you can choose different units\.?\)\.?/g, "(you can choose different units)");
+
 // Riot writes card text in two dialects. The card feed uses :rb_might: and
 // :rb_rune_chaos:; the errata pages use [M] and [C]. Overlaying the errata text raw
 // meant 32 corrected cards rendered in one notation while every card beside them
@@ -244,6 +255,8 @@ function resolveSplit(entry, catalogText) {
     (o, n) => canon(n) === now,
     (o, n) => loose(o) === looseNow,
     (o, n) => loose(n) === looseNow,
+    // Last: the 8 Dec "Do this N times" wording (see reflexOld).
+    (o, n) => /do this/.test(canon(o)) && reflexOld(o) === reflexOld(catalogText),
   ];
   for (const hit of passes)
     for (let k = blocks.length - 1; k >= 1; k--) {
@@ -343,8 +356,10 @@ const main = async () => {
         : canon(halves.new) === now ? "current"
         : loose(halves.old) === looseNow ? "catalog-stale"
         : loose(halves.new) === looseNow ? "current"
+        : reflexOld(halves.old) === reflexOld(cand.x) && /do this/.test(canon(halves.old)) ? "catalog-stale"
         : "no-match";
-      return { cand, halves, status, now, looseNow };
+      const viaReflex = status === "catalog-stale" && canon(halves.old) !== now && loose(halves.old) !== looseNow;
+      return { cand, halves, status, now, looseNow, viaReflex };
     };
     const scored = cands.map(score);
     // A resolved boundary beats a guessed one when both otherwise match.
@@ -375,7 +390,7 @@ const main = async () => {
     // a stale entry, since "stale" means the catalog still holds exactly that text. If
     // it doesn't, the translation is lossy and the NEW half it produced is not
     // trustworthy either — so report rather than quietly ship it.
-    if (status === "catalog-stale" &&
+    if (status === "catalog-stale" && !best.viaReflex &&
         toCatalogDialect(halves.old, c, learned).trim() !== String(c.x).trim())
       dialectDrift.push(c.n);
     cards.push({ ...rest, name: c.n, new: asCatalog, newAsPrinted: halves.new,

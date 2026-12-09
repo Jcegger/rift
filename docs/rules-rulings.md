@@ -580,3 +580,19 @@ hold at the Tomb bring her back, and can she be played again?
 
 **Weakest link:** none in the reading; the model doesn't implement Hallowed Tomb (`lib/match.mjs` plays only five
 battlefields' text), so its value is untested.
+
+## Falling Star and Icathian Rain: the 8 Dec "Do this N times" catalog text is not the card's current wording
+
+**Date:** 2026-12-09
+**Source:** Derived in this repo from the Core Rules, the Spiritforged FAQ (Dave Guskin's note) and the Rules FAQ; no Riot staff ruling that the errata was reverted. Found when Riot's card feed changed these two cards on 8 Dec and the daily refresh went red.
+**Rules:** §388.1, §388.1.a, §429.5.d
+**Expires:** when Riot publishes an errata or FAQ that names Falling Star or Icathian Rain again, or when the feed's text matches the errata's new half
+
+**Question.** The feed now reads "Do this 2 times: Deal 3 to a unit. (You can choose different units)." (Falling Star; Icathian Rain "6 times", 2 damage). Is that a change to how the cards play?
+
+**Derived answer.** We treat it as the feed showing the OLD (Origins) text, and keep playing the errata'd cards.
+- "Do this" followed by "N times" is a Reflexive Trigger: *"The Reflexive Trigger will thus be added to the chain N times"* (§388.1.a). Played that way the spell has no targets of its own; each instance is put on the chain separately and resolves one at a time.
+- The Spiritforged errata (2026-01-14) replaced exactly that with N plain instructions: *"you pick all the targets up front, the other player can react before any of it resolves"*, and called the reflexive version *"a mistake"*. The errata pages are unchanged, and nothing in the news feed or FAQ reverses it.
+- So the two wordings do not play the same. `scripts/build-errata.mjs` marks both cards `catalog-stale` (the overlay still wins) through its `reflexOld` comparison; the engine and the app read the split form.
+
+**Weakest link:** whether Riot reverted the errata on purpose. If so, both cards become reflexive triggers again (no targets on cast, Deflect per instance, resolve in reverse order) and the engine's Falling Star test, `docs/fundamentals.md` and this entry all need redoing.

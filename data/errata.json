@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-07",
+ "generatedAt": "2026-12-09",
  "source": "Riot's per-set errata pages, as tracked in data/rules.json",
  "note": "`new` is the current text and supersedes what data/cards.json carries for that card.",
- "catalogAt": "2026-12-07",
+ "catalogAt": "2026-12-09",
  "pages": [
   {
    "slug": "riftbound-origins-card-errata",
@@ -417,7 +417,7 @@
    "newAsPrinted": "Deal 3 to a unit.\nDeal 3 to a unit.",
    "old": "Do this twice:\nDeal 3 to a unit. (You can choose different units.)",
    "code": "OGN-029/298",
-   "status": "current",
+   "status": "catalog-stale",
    "split": true
   },
   {
@@ -429,7 +429,7 @@
    "newAsPrinted": "Deal 2 to a unit.\nDeal 2 to a unit.\nDeal 2 to a unit.\nDeal 2 to a unit.\nDeal 2 to a unit.\nDeal 2 to a unit.",
    "old": "Do this 6 times:\nDeal 2 to a unit. (You can choose different units.)",
    "code": "OGN-248/298",
-   "status": "current",
+   "status": "catalog-stale",
    "split": true
   },
   {
