@@ -4,19 +4,20 @@ Where the last session stopped. Rewrite it at the end of a session; git is the l
 what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross-project list is one line per thread in
 `~/projects/dotclaude/HUB.md`.
 
-**Updated:** 2026-12-06 (Evelynn net deck for Tue 8 Dec, Sivir the fallback; Sivir fixed for Nexus Night Tue 8 Dec: deck Sivir Is Trying Her Best (8 Dec), one change (Dread → Ember Monk) after a full audit, `decklab/sivir-pyke.md`; sheet updated; engine next: Sivir test bench; phase 5 parked; `node scripts/check.mjs` green at the last push)
+**Updated:** 2026-12-09 (refresh fixed after 4 red runs; Lillia net deck for Fri 11 Dec Nexus Night written to the app, sheet made; engine next step unchanged: Sivir test bench; `node scripts/check.mjs` green at 646ebc8)
 
 ## State
 
-- **Daily refresh: red 25–30 Nov, green again 30 Nov** (6643f37, run 46450879522: 11 of 11, all checks pass, site
-  report pushed, issue #31 closed). Found by dotclaude's new status digest, not by us. Three checks, all new data:
-  synergy share over 1 (off-domain public lists; builder now counts both sides over the same lists); promo printings
-  under their own set code (KDA, T1A/T1S, W26, RC) read as unknown: `cards.json` now carries `aliases` from dotgg and
-  build-decks resolves through it (21 unknown codes → 4 tokens); the no-record marker check now uses a fixture when
-  every live row has a record. 25–27 Nov came back thin (18, 79, 90 decks against ~250–300 a day): the `backfill_since=2026-11-25` run (46455367441,
-  green) recovered none: every domain walk hits the feed's 26-page end at 26–28 Nov. Those days stay thin; Thanksgiving
-  (26 Nov) may account for part of it. The bot's commit said "undefined decks" (summary step, cosmetic).
-  `lib/cardtext.test.mjs` fails on master (report-only step); not looked at yet.
+- **Daily refresh: red 8-9 Dec, fixed 9 Dec** (9fc9063; manual run 48414258029 green). On 8 Dec Riot's card feed put
+  Falling Star and Icathian Rain back to the Origins wording ("Do this N times:", a reflexive trigger, §388.1.a) that the
+  Spiritforged errata replaced on purpose. `build-errata.mjs` now folds it (`reflexOld`) and marks both `catalog-stale`, so
+  the overlay still wins and the engine plays the split form. Rousing Display's override re-keyed (Riot dropped the typo).
+  Ruling, with what would reverse it: `docs/rules-rulings.md` ("Falling Star and Icathian Rain"). **Weakest link:** Riot may
+  have reverted the errata on purpose; look for a new errata/FAQ naming these cards.
+- **Still stale, non-blocking:** `data/tiers.json` kept since 1 Dec (`build-tiers`: "no tier marker and no '<Set> Metagame'
+  heading", page structure changed), `data/winrates.json` since 6 Dec. They block once past `FRESH_LIMITS`. "kobo sheets"
+  workflow red since 5 Dec (not looked at). `lib/cardtext.test.mjs` failing on master (report-only), not looked at.
+  25-27 Nov decks stay thin.
 - Main deck: **Sivir Is Trying Her Best**, **not locked since 5 Dec** (Jay: "it's not locked atm bc we want to try to fix it with the model"; the list is still the 28 Nov one: −3 Ride the Wind, +2 Switcheroo, +1 Ezreal). Audited
   27–28 Nov (`decklab/sivir-tune.md` "Audit, 27–28 Nov"): against the 26 Nov list it gains beyond noise on the field
   (69→75%), Yi (69→76%), Kai'Sa (47→54%) and Evelynn (61→71%); closing from 7 dips 35→32%, within noise. Everything is
@@ -67,6 +68,16 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
   `deck-write` skills. rift commits and pushes finished work once `scripts/check.mjs` passes.
 
 ## Next
+
+**Fri 11 Dec, Nexus Night (Sip & Play, Bo3): Lillia, Bashful Bloom (Jay's pick of Evelynn / Rek'Sai / Lillia, 9 Dec).** Deck in the app:
+**Lillia net deck (China RO, 9 Dec)** = China Regional Open 2nd of 2,047 (`decklab/lillia-net.deck.txt`, worksheet
+`decklab/lillia-net.md`, gates 1-4 quoted) with two flex swaps (-Tomb-Raider Barbara +Twilight Shroud, -Back Off +Brutalizer).
+Sheet `guides/lillia-nexus-night-sheet.md` (+PDF, on the reMarkable and Kobo lists). To buy: 9 cards, about $19 (3 Sprite
+Fountain, 3 Mask of Foresight, 1 Lillia Fae Fawn, 1 En Garde, 1 Defy). Open: 2 vs 1 Lillia, Fae Fawn (the list and every
+net deck run 2; the rules check wants 1); the sheet's in/out swaps are judgment, no sideboard data exists in the feed;
+Brutalizer's feed text is cost-only (+2 Might the turn attached is our reader's). Fallback: Evelynn net deck. Tue 8 Dec
+Nexus Night was skipped. After Friday: `rift journal` every game, review with `play-advice`. Karthussy Goat's Piltover Lillia
+list was read and not taken (no result behind it).
 
 **Goal (Jay, 5 Dec): a Sivir deck that goes 3-0, or 2-1 consistently, at Sip & Play's Nexus Night; Claude makes the calls ("make decisions on your own").** Plan: `~/.claude/plans/` copy not kept; summary here.
 - **Tue 8 Dec: Jay plays Evelynn (6 Dec, his call: "she's popular enough i can just net deck her").** Deck **Evelynn — Manila net deck (Elijah)** (Manila 2nd of 513, card for card; flex test found nothing, `decklab/evelynn-net.md`), sheet `guides/evelynn-nexus-night-sheet.md` (reMarkable/Kobo). Needs a 3rd Rengar, Trophy Hunter (owns 2). Sivir (8 Dec) is the fallback; the Sivir goal (unpopular legend) is paused, not dropped.
@@ -188,6 +199,9 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
   (test 222; calibration within noise, r 0.22).
 - 2026-11-28: against Master Yi and Kai'Sa, Forbidding Waste in game 1 (legends are visible before the pick, §111,
   §488.5); Sigil after a win, Recital after a loss.
+- Lillia over Evelynn and Rek'Sai for 11 Dec: best top-8 rate (15% vs 9-10%) and no lopsided regular matchup but Evelynn (9 Dec).
+- China RO list as the base though some China events may be Bo1: best US Lillia finish is 9th of 27, so no US list to prefer (9 Dec).
+- Errata overlay wins over the feed's "Do this N times" text until Riot says otherwise (9 Dec).
 
 ## Rejected
 
@@ -203,3 +217,6 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
   table only if Kai'Sa keeps killing Sivir.
 - 2026-11-25: blaming Reckless Innovator's reading. Its text is read right; it wins in the model because the cards it's
   compared against are broken there.
+- Reading "Do this N times" as N plain instructions: it is a reflexive trigger (no targets on cast, Deflect per instance), a different card.
+- Karthussy Goat's Piltover Lillia list: no result attached, 3 Life from Stone and Unchecked Power are not winners' cards (lifts inside noise).
+- `rift try` for Lillia: its engine section is built around Evelynn's cards; says nothing about Sprites.
