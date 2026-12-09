@@ -28,6 +28,7 @@
 # answers: re-enable with the first real batch of questions
 # /riftbound           update  notes/answers.md
 
+/riftbound/table     update  guides/lillia-nexus-night-sheet.md
 /riftbound/table     update  guides/evelynn-nexus-night-sheet.md
 /riftbound/table     update  guides/sivir-nexus-night-sheet.md
 /riftbound/table     update  guides/sivir-one-army-sheet.md
