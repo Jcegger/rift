@@ -3,10 +3,10 @@
  "source": "api.dotgg.gg/cgfw/gettournaments (riftbound.gg), paginated and accumulated",
  "note": "Player counts weight a deck's credibility. Coverage records how many events the deck snapshot actually has lists for, which is well short of all of them. Upstream's archive is North American and online only: claimedEvents counts events that decks name and this file has never heard of, and none of them have ever matched.",
  "coverage": {
-  "events": 2572,
-  "eventsWithDecks": 104,
-  "players": 83838,
-  "playersWithDecks": 18052,
+  "events": 2575,
+  "eventsWithDecks": 107,
+  "players": 84187,
+  "playersWithDecks": 18401,
   "unresolvedDeckEvents": [],
   "claimedEvents": 66,
   "claimedEventsUnmatched": 61,
@@ -14,15 +14,15 @@
    "16k€ Grand Summoner Skirmish": "Summoner Skirmish"
   },
   "claimedDecksByRegion": {
-   "unknown": 136,
+   "Asia": 99,
+   "unknown": 138,
    "Europe": 62,
-   "Asia": 98,
    "North America": 2,
    "Oceania": 4
   },
   "registryEventsByRegion": {
    "unknown": 2529,
-   "Asia": 43
+   "Asia": 46
   },
   "unresolvedClaimEvents": [
    "*BREAK IF MUST",
@@ -126,11 +126,14 @@
    "Hangzhou City Challenge 2026-11-28 - 224660 (China)": 62,
    "Guangzhou City Challenge 2026-11-15 - 218909 (China)": 62,
    "NovaRiftbound's $2,000 Online Showdown 5": 62,
+   "China City Challenge 2026-12-06 - 228014": 61,
    "Beijing City Challenge 2026-11-29 - 225031 (China)": 61,
    "Suzhou City Challenge 2026-11-28 - 224727 (China)": 61,
+   "China City Challenge 2026-12-06 - 228013": 60,
    "Guangzhou Tournament 2026-11-29 - 226182 (China)": 60,
    "Shenyang City Challenge 2026-11-29 - 224725 (China)": 60,
    "Guangzhou City Challenge 2026-11-29 - 224698 (China)": 59,
+   "China City Challenge 2026-12-06 - 228015": 58,
    "China Regional Open 2026-12-05 - 224985": 58,
    "Chengdu City Challenge 2026-11-29 - 225109 (China)": 58,
    "Shanghai City Challenge 2026-11-28 - 225034 (China)": 56,
@@ -204,6 +207,75 @@
    "country": null,
    "slug": "convergence-v-rescheduled-to-126",
    "top": []
+  },
+  {
+   "name": "China City Challenge 2026-12-06 - 228015",
+   "dt": "2026-12-06",
+   "players": 104,
+   "format": "Constructed",
+   "winner": "海克斯YK见手青",
+   "country": "CN",
+   "slug": "china-city-challenge-2026-12-06-228015",
+   "top": [
+    [
+     "UNL-189",
+     18
+    ],
+    [
+     "UNL-197",
+     10
+    ],
+    [
+     "UNL-193",
+     8
+    ]
+   ]
+  },
+  {
+   "name": "China City Challenge 2026-12-06 - 228013",
+   "dt": "2026-12-06",
+   "players": 121,
+   "format": "Constructed",
+   "winner": "呀哈哈·旋木时光",
+   "country": "CN",
+   "slug": "china-city-challenge-2026-12-06-228013",
+   "top": [
+    [
+     "UNL-197",
+     14
+    ],
+    [
+     "VEN-145",
+     13
+    ],
+    [
+     "SFD-195",
+     7
+    ]
+   ]
+  },
+  {
+   "name": "China City Challenge 2026-12-06 - 228014",
+   "dt": "2026-12-06",
+   "players": 124,
+   "format": "Constructed",
+   "winner": "YYP·今今抽卡",
+   "country": "CN",
+   "slug": "china-city-challenge-2026-12-06-228014",
+   "top": [
+    [
+     "UNL-189",
+     12
+    ],
+    [
+     "VEN-145",
+     12
+    ],
+    [
+     "OGS-019",
+     12
+    ]
+   ]
   },
   {
    "name": "The Magma Chamber Presents: Duo Queue 2",
