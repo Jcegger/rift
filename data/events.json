@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09",
+ "generatedAt": "2026-12-10",
  "source": "api.dotgg.gg/cgfw/gettournaments (riftbound.gg), paginated and accumulated",
  "note": "Player counts weight a deck's credibility. Coverage records how many events the deck snapshot actually has lists for, which is well short of all of them. Upstream's archive is North American and online only: claimedEvents counts events that decks name and this file has never heard of, and none of them have ever matched.",
  "coverage": {
@@ -8,15 +8,15 @@
   "players": 83838,
   "playersWithDecks": 18052,
   "unresolvedDeckEvents": [],
-  "claimedEvents": 68,
-  "claimedEventsUnmatched": 63,
+  "claimedEvents": 66,
+  "claimedEventsUnmatched": 61,
   "claimedEventAliases": {
    "16k€ Grand Summoner Skirmish": "Summoner Skirmish"
   },
   "claimedDecksByRegion": {
-   "unknown": 146,
-   "Europe": 67,
-   "Asia": 101,
+   "unknown": 136,
+   "Europe": 62,
+   "Asia": 98,
    "North America": 2,
    "Oceania": 4
   },
@@ -34,7 +34,6 @@
    "CCS 25k Qualifier #5",
    "Changsha RQ",
    "Chengdu Regional",
-   "Dalian Regional",
    "Dinan Regional",
    "Fury Mind by will",
    "Hartford RQ",
@@ -77,7 +76,6 @@
    "Singapore RQ",
    "Sydney Regional Qualifier",
    "Tianjin Regional",
-   "Tianjing Regional",
    "Top Shelf Masters Tournament",
    "Utrecht RQ",
    "Vancouver RQ",
