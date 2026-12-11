@@ -1,24 +1,24 @@
 {
- "generatedAt": "2026-12-10",
+ "generatedAt": "2026-12-11",
  "source": "api.dotgg.gg/cgfw/gettournaments (riftbound.gg), paginated and accumulated",
  "note": "Player counts weight a deck's credibility. Coverage records how many events the deck snapshot actually has lists for, which is well short of all of them. Upstream's archive is North American and online only: claimedEvents counts events that decks name and this file has never heard of, and none of them have ever matched.",
  "coverage": {
   "events": 2575,
-  "eventsWithDecks": 107,
+  "eventsWithDecks": 106,
   "players": 84187,
-  "playersWithDecks": 18401,
+  "playersWithDecks": 18381,
   "unresolvedDeckEvents": [],
-  "claimedEvents": 66,
-  "claimedEventsUnmatched": 61,
+  "claimedEvents": 64,
+  "claimedEventsUnmatched": 59,
   "claimedEventAliases": {
    "16k€ Grand Summoner Skirmish": "Summoner Skirmish"
   },
   "claimedDecksByRegion": {
-   "Asia": 99,
-   "unknown": 138,
-   "Europe": 62,
+   "unknown": 136,
+   "Asia": 98,
+   "Europe": 61,
    "North America": 2,
-   "Oceania": 4
+   "Oceania": 3
   },
   "registryEventsByRegion": {
    "unknown": 2529,
@@ -58,7 +58,6 @@
    "S3 Shenyang City Challenge",
    "S4 Beijing City Challenge",
    "S4 Nanjing City Challenge",
-   "S4 Shanghai City Challenge",
    "S4 Tianjin City Challenge",
    "S4 Wuhan City Challenge",
    "S4 Wuhan Regional Open",
@@ -80,7 +79,6 @@
    "Utrecht RQ",
    "Vancouver RQ",
    "Vilemaw's Cup",
-   "Wins Riftbound Showdown Series: Malmö",
    "Wuhan Regional Open",
    "Xi'an Regional",
    "[RC Stuttgart",
@@ -170,7 +168,6 @@
    "Fast Cup Radiance #3": 14,
    "Open the Vault - KDA Bundle Flight 1": 13,
    "LDXP Sacramento - Radiance-Win-A-Case": 13,
-   "Card Cosmos Denver Riftbound $1K Tourney": 12,
    "RNC FINALS - RUNES LEAGUE EVENTS - BOLOGNA": 9,
    "Club9 Riftbound Clash #3": 9,
    "Ronin Skrimish [Post Ban]": 8,
