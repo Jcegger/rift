@@ -1,23 +1,23 @@
 {
- "generatedAt": "2026-12-11",
+ "generatedAt": "2026-12-12",
  "source": "api.dotgg.gg/cgfw/gettournaments (riftbound.gg), paginated and accumulated",
  "note": "Player counts weight a deck's credibility. Coverage records how many events the deck snapshot actually has lists for, which is well short of all of them. Upstream's archive is North American and online only: claimedEvents counts events that decks name and this file has never heard of, and none of them have ever matched.",
  "coverage": {
   "events": 2575,
-  "eventsWithDecks": 106,
+  "eventsWithDecks": 103,
   "players": 84187,
-  "playersWithDecks": 18381,
+  "playersWithDecks": 18109,
   "unresolvedDeckEvents": [],
-  "claimedEvents": 64,
-  "claimedEventsUnmatched": 59,
+  "claimedEvents": 65,
+  "claimedEventsUnmatched": 60,
   "claimedEventAliases": {
    "16k€ Grand Summoner Skirmish": "Summoner Skirmish"
   },
   "claimedDecksByRegion": {
-   "unknown": 136,
+   "North America": 3,
+   "unknown": 137,
    "Asia": 98,
    "Europe": 61,
-   "North America": 2,
    "Oceania": 3
   },
   "registryEventsByRegion": {
@@ -34,6 +34,7 @@
    "CCS 25k Qualifier #5",
    "Changsha RQ",
    "Chengdu Regional",
+   "Common Box Games Summoner Skirmish",
    "Dinan Regional",
    "Fury Mind by will",
    "Hartford RQ",
@@ -91,7 +92,6 @@
    "Riftbound Showdown Manila 2026": 495,
    "Convergence IV": 232,
    "Convergence V (Rescheduled to 12/6)": 228,
-   "CCS $25,000 Riftbound Invitational Qualifier #6": 177,
    "Budapest Showdown - Lunar Revel Challenge - Standard": 79,
    "CCS $50,000 Riftbound Invitational Event + LCQs": 70,
    "China Regional Open 2026-11-21 - 219254": 64,
@@ -149,7 +149,6 @@
    "MFG's Riftbound $2k": 31,
    "China City Challenge 2026-11-29 - 224695": 30,
    "Riftbound Online Series Season 5 Week 4": 30,
-   "Haven Online Challenger Series #5 - October 11th 2026 (Radiance Preview)": 27,
    "China City Challenge 2026-11-28 - 225053": 26,
    "Chaotic Goods $2k Chaos Cup!": 26,
    "Demacia League Bologna - [Post-Ban Meta]": 25,
@@ -161,7 +160,6 @@
    "CoolStuffCon Orlando 2026- Riftbound Showdown Series $25k": 20,
    "Monday Clash #1": 17,
    "Fast Cup Radiance #4": 17,
-   "WA RIFTBOUND CUP (Vendetta) 11 Oct - 9am AWST": 16,
    "Wednesday Clash #1": 15,
    "League Cup #4 — Cycle 3": 15,
    "Fast Cup Radiance #2": 14,

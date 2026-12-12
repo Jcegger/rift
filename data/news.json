@@ -1,21 +1,30 @@
 {
- "generatedAt": "2026-12-11",
+ "generatedAt": "2026-12-12",
  "source": "api.dotgg.gg/cgfw/getposts, filtered to riftbound.gg",
  "note": "Titles only; the endpoint carries no body text. Champion matching is done in the app so the name fold is not duplicated.",
  "pagesRead": 8,
  "postsSeen": 1600,
  "cutShort": null,
- "carriedFromPrevious": 81,
+ "carriedFromPrevious": 83,
  "tags": {
+  "Events": 25,
   "Metagame": 28,
   "News": 63,
   "Legends": 24,
-  "Events": 24,
   "Guides": 9,
   "Sets": 4,
   "Rules": 2
  },
  "posts": [
+  {
+   "title": "America Regional Championship 2026: Decks, Metagame, Popularity, Win & Conversion Rates",
+   "dt": "2026-12-12",
+   "url": "https://riftbound.gg/america-regional-championship-2026",
+   "tags": [
+    "Events"
+   ],
+   "author": "Den"
+  },
   {
    "title": "Riftbound Meta Report - Best Decks for  Radiance - December 10, 2026: Heading to Las Vegas",
    "dt": "2026-12-10",
