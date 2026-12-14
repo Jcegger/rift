@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13",
+ "generatedAt": "2026-12-14",
  "source": "api.dotgg.gg/cgfw/gettournaments (riftbound.gg), paginated and accumulated",
  "note": "Player counts weight a deck's credibility. Coverage records how many events the deck snapshot actually has lists for, which is well short of all of them. Upstream's archive is North American and online only: claimedEvents counts events that decks name and this file has never heard of, and none of them have ever matched.",
  "coverage": {
@@ -8,15 +8,15 @@
   "players": 84785,
   "playersWithDecks": 18707,
   "unresolvedDeckEvents": [],
-  "claimedEvents": 65,
-  "claimedEventsUnmatched": 60,
+  "claimedEvents": 67,
+  "claimedEventsUnmatched": 62,
   "claimedEventAliases": {
    "16k€ Grand Summoner Skirmish": "Summoner Skirmish"
   },
   "claimedDecksByRegion": {
-   "unknown": 139,
+   "Asia": 100,
+   "unknown": 140,
    "North America": 3,
-   "Asia": 98,
    "Europe": 61,
    "Oceania": 3
   },
@@ -50,6 +50,7 @@
    "RiftAtlas Convergence #2",
    "Riftbound Showdown Series $25k - CoolStuffCon Orlando 2026",
    "Riftbound Showdown Series: Malmö",
+   "Runes & Rift Invitational",
    "Runes & Rift Open 12",
    "Runes & Rift Open 25",
    "Runes & Rift Weekly",
@@ -82,6 +83,7 @@
    "Vilemaw's Cup",
    "Wuhan Regional Open",
    "Xi'an Regional",
+   "Xi'an Regional Open",
    "[RC Stuttgart",
    "box open",
    "for the"
