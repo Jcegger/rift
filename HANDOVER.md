@@ -4,20 +4,24 @@ Where the last session stopped. Rewrite it at the end of a session; git is the l
 what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross-project list is one line per thread in
 `~/projects/dotclaude/HUB.md`.
 
-**Updated:** 2026-12-09 (refresh fixed after 4 red runs; Lillia net deck for Fri 11 Dec Nexus Night written to the app, sheet made; engine next step unchanged: Sivir test bench; `node scripts/check.mjs` green at 646ebc8)
+**Updated:** 2026-12-21 (daily refresh and kobo sheets green again after 13 red refresh runs; 99c2a5a, manual run 50727624964; site field report fresh 21 Dec)
 
 ## State
 
-- **Daily refresh: red 8-9 Dec, fixed 9 Dec** (9fc9063; manual run 48414258029 green). On 8 Dec Riot's card feed put
-  Falling Star and Icathian Rain back to the Origins wording ("Do this N times:", a reflexive trigger, §388.1.a) that the
-  Spiritforged errata replaced on purpose. `build-errata.mjs` now folds it (`reflexOld`) and marks both `catalog-stale`, so
-  the overlay still wins and the engine plays the split form. Rousing Display's override re-keyed (Riot dropped the typo).
-  Ruling, with what would reverse it: `docs/rules-rulings.md` ("Falling Star and Icathian Rain"). **Weakest link:** Riot may
-  have reverted the errata on purpose; look for a new errata/FAQ naming these cards.
-- **Still stale, non-blocking:** `data/tiers.json` kept since 1 Dec (`build-tiers`: "no tier marker and no '<Set> Metagame'
-  heading", page structure changed), `data/winrates.json` since 6 Dec. They block once past `FRESH_LIMITS`. "kobo sheets"
-  workflow red since 5 Dec (not looked at). `lib/cardtext.test.mjs` failing on master (report-only), not looked at.
-  25-27 Nov decks stay thin.
+- **Daily refresh: red 14-20 Dec, fixed 21 Dec** (99c2a5a; manual refresh 50727624964 and kobo sheets 50727625097 green;
+  issue #33 closed; jayegger.com field report updated 21 Dec). Three upstream shape changes:
+  - RiftLite's matrix page stopped rendering aria-labels; cells are compact arrays in the Next.js page data
+    (`parseFlightMatrix`). **Lost:** RiftLite no longer embeds match records, so `data/matches.json` and
+    `data/riftlite-decks.json` stop growing (calibrate's `--real-since` sample freezes). Getting them back would mean
+    RiftLite's per-pair API (`/api/community/matrix/pair`, about 2,000 requests): ask Jay before doing that.
+  - Riot's spoiled **Legacy** set (LGC-) is in dotgg, not yet Riot's gallery; its alt-art runes were in Pro-Play Summit
+    lists. The catalog aliases same-name reprints from a set with no catalog cards. Legacy's new cards stay "unknown"
+    until the gallery adds the set (6 codes today, within the check's limit).
+  - **Tier list is now riftbound.gg's automatic one** (dotgg `getmetasnapshot`): S-D on 30 days of results, only
+    legends with enough data (18 of 56 on 21 Dec), stored 0-4 with the letter in `label`; the app and Muse print
+    "Tier A". check.mjs floor 10 graded legends. **Jay to confirm** he's fine with letters and the shorter list.
+  - Kobo sheets: unquoted ": " in three Nexus Night sheet subtitles (CI pandoc rejects it). Quote subtitles with colons.
+  - Still not looked at: `lib/cardtext.test.mjs` failing on master (report-only).
 - Main deck: **Sivir Is Trying Her Best**, **not locked since 5 Dec** (Jay: "it's not locked atm bc we want to try to fix it with the model"; the list is still the 28 Nov one: −3 Ride the Wind, +2 Switcheroo, +1 Ezreal). Audited
   27–28 Nov (`decklab/sivir-tune.md` "Audit, 27–28 Nov"): against the 26 Nov list it gains beyond noise on the field
   (69→75%), Yi (69→76%), Kai'Sa (47→54%) and Evelynn (61→71%); closing from 7 dips 35→32%, within noise. Everything is
