@@ -1005,15 +1005,19 @@ if (!tiers) {
   ok('tier list present', false, 'data/tiers.json missing — run build-tiers.mjs');
 } else {
   const T = tiers.tiers;
+  // From 21 Dec 2026 the list is riftbound.gg's automatic one (dotgg's meta snapshot): letters S-D stored as 0-4, and
+  // only legends with enough results are graded (18 of 56 that day), so the floor is 10, not the curated list's 20.
+  const lettered = T.some((t) => /^[A-D]$/.test(t.label));
   ok('every tier entry has a champion, a tier and a rank',
-     Array.isArray(T) && T.length >= 20 &&
+     Array.isArray(T) && T.length >= (lettered ? 10 : 20) &&
      T.every((t) => t.champion && Number.isInteger(t.tier) && t.tier >= 0 && Number.isInteger(t.rank) && t.rank >= 1),
      `${T.length} legends`);
   // Tier S arrived with Radiance (2026-11-06) and is stored as 0, so every numeric sort
   // still puts it first; `label` is what gets printed. An S tier is optional, Tier 1 is not.
+  const want = (t) => (lettered ? 'SABCD'[t.tier] : t.tier === 0 ? 'S' : String(t.tier));
   ok('every tier entry carries the label that matches its number (S is 0)',
-     T.every((t) => t.label === (t.tier === 0 ? 'S' : String(t.tier))),
-     T.filter((t) => t.label !== (t.tier === 0 ? 'S' : String(t.tier))).slice(0, 3).map((t) => `${t.champion} ${t.tier}/${t.label}`).join(', '));
+     T.every((t) => t.label === want(t)),
+     T.filter((t) => t.label !== want(t)).slice(0, 3).map((t) => `${t.champion} ${t.tier}/${t.label}`).join(', '));
   ok('tiers run (S,) 1..N with no gaps',
      (() => { const ns = [...new Set(T.map((t) => t.tier))].sort((a, b) => a - b);
               const from = ns[0] === 0 ? 1 : 0;
@@ -1126,7 +1130,8 @@ if (!tiers) {
 }
 
 /* ══ Win rates (RiftLite) ═══════════════════════════════════════════════════
-   data/winrates.json is parsed from aria-labels on RiftLite's matrix page. A half-parse
+   data/winrates.json is parsed from RiftLite's matrix page (aria-labels until ~14 Dec 2026, now the
+   compact cells in the page's Next.js data; build-winrates.mjs parseFlightMatrix). A half-parse
    is still valid JSON, so assert meaning: each pairing's two sides add up to 100%, the
    legends are champions the catalog knows, the season is Radiance, and it's fresh.     */
 section('Win rates (RiftLite)');

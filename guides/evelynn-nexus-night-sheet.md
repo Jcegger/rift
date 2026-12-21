@@ -1,6 +1,6 @@
 ---
 title: Evelynn at Nexus Night — the seven locals
-subtitle: Tue 8 Dec 2026, Sip & Play, Bo3. Deck: Evelynn — Manila net deck (Elijah), 2nd of 513 at Showdown Manila. Fallback: Sivir Is Trying Her Best (8 Dec)
+subtitle: "Tue 8 Dec 2026, Sip & Play, Bo3. Deck: Evelynn — Manila net deck (Elijah), 2nd of 513 at Showdown Manila. Fallback: Sivir Is Trying Her Best (8 Dec)"
 author: rift toolchain
 date: 2026-12-06
 ---

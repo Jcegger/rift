@@ -138,7 +138,9 @@ is archived read-only at `/old/`. Much of this README describes its engine, whic
   most-played legends (`top`, up to six) — how `build-field.mjs` finds the new format's events.
 - `data/news.json` - riftbound.gg's posts (title, date, tag, link) and, under `riot`,
   Riot's own news from playriftbound.com with its one-line summaries.
-- `data/tiers.json` - riftbound.gg's weekly tier list (S, then 1-N), per Legend, scraped.
+- `data/tiers.json` - riftbound.gg's tier list, per Legend. Since 21 Dec 2026 their automatic one (dotgg's meta snapshot,
+  `api.dotgg.gg/cgfw/getmetasnapshot`): letters S-D on the last 30 days of results, stored as 0-4 with the letter in
+  `label` and their reason in `reason`; ungraded legends are left out. The old curated page (S, then 1-N) is the fallback.
 - `data/topdecks.json` - Riot's own RQ "Top Decks" articles: every Top 8 and Best-Of list,
   with finishes, and each event's Day 1 / Day 2 field by legend.
 - `data/winrates.json` - legend-vs-legend win rates from RiftLite's community matchup matrix

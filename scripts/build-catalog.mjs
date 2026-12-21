@@ -323,9 +323,15 @@ const main = async () => {
       (byNameType.get(k) || byNameType.set(k, []).get(k)).push(c);
     }
     const known = new Set(cards.map((c) => c.c.split("/")[0]));
+    // From 21 Dec 2026, also reprints in a set Riot's gallery doesn't carry yet: dotgg lists the spoiled "Legacy" set
+    // (LGC-) under its plain names, and its alt-art runes ("LGC-R05A", Chaos Rune) were already in Pro-Play Summit
+    // lists. A same-name, same-type match in the catalog is the same card; Legacy's new cards match nothing and stay
+    // reported as unknown until the gallery adds the set.
+    const knownSets = new Set(cards.map((c) => c.s));
     for (const x of dgRows) {
       const id = String(x.id || "");
-      if (!id || known.has(id.split("/")[0]) || !/\([^)]*\)\s*$/.test(String(x.name))) continue;
+      const unknownSet = !knownSets.has(id.split("-")[0]);
+      if (!id || known.has(id.split("/")[0]) || (!unknownSet && !/\([^)]*\)\s*$/.test(String(x.name)))) continue;
       const type = Array.isArray(x.type) ? x.type[0] : null;
       // "Annie - Dark Child - Starter": the catalog keeps everything after the champion.
       const name = String(x.name).replace(/\s*\([^)]*\)\s*$/, "");

@@ -1,6 +1,6 @@
 ---
 title: Sivir at Nexus Night — the seven locals
-subtitle: Tue 8 Dec 2026, Sip & Play, Bo3. Deck: Sivir Is Trying Her Best (8 Dec). Full chapters in sivir-one-army-matchups.md
+subtitle: "Tue 8 Dec 2026, Sip & Play, Bo3. Deck: Sivir Is Trying Her Best (8 Dec). Full chapters in sivir-one-army-matchups.md"
 author: rift toolchain
 date: 2026-12-05
 ---

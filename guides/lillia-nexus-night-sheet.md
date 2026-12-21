@@ -1,6 +1,6 @@
 ---
 title: Lillia at Nexus Night — the locals
-subtitle: Fri 11 Dec 2026, Sip & Play, Bo3. Deck: Lillia net deck (China RO, 9 Dec), 2nd of 2,047 at the China Regional Open, with two flex swaps. Fallback: Evelynn — Manila net deck (Elijah)
+subtitle: "Fri 11 Dec 2026, Sip & Play, Bo3. Deck: Lillia net deck (China RO, 9 Dec), 2nd of 2,047 at the China Regional Open, with two flex swaps. Fallback: Evelynn — Manila net deck (Elijah)"
 author: rift toolchain
 date: 2026-12-09
 ---

@@ -1,474 +1,172 @@
 {
- "generatedAt": "2026-12-01",
- "source": "https://riftbound.gg/tier-list/",
+ "generatedAt": "2026-12-21",
+ "source": "https://api.dotgg.gg/cgfw/getmetasnapshot?game=riftbound",
  "set": "Radiance",
  "report": "https://riftbound.gg/riftbound-meta-tier-list-best-decks-for-radiance-week-2/",
- "week": 2,
- "note": "riftbound.gg's curated weekly tier list, scraped from the page HTML. Tier S (stored as 0) is best, then 1, 2, …; `label` is the printed name. Ranks are within a tier. The app joins these to archetypes by champion; Master Yi has two legends and is split by the epithet in its guide slug.",
+ "week": null,
+ "note": "riftbound.gg's automatic tier list (dotgg's meta snapshot, the data behind riftbound.gg/tier-list/): legends graded S to D on the last 30 days of results; legends without enough data are ungraded and left out. Stored as numbers, S 0, A 1, B 2, C 3, D 4; `label` is the letter; `reason` is theirs. Ranks are within a tier. The app joins these to archetypes by champion; Master Yi has two legends and is split by the epithet.",
  "tiers": [
   {
-   "champion": "Azir",
+   "champion": "Rek'Sai",
    "tier": 1,
-   "label": "1",
-   "rank": 1,
-   "guide": "https://riftbound.gg/meta/sfd-197-azir/",
-   "epithet": "Emperor of the Sands"
+   "label": "A",
+   "guide": "https://riftbound.gg/meta/sfd-187-reksai/",
+   "epithet": "Void Burrower",
+   "reason": "Represents 3.4% of the field and wins 56% at big events (848 matches), 55% overall. 11 top cuts from 212 entries at big events, where the average performer would have 6 top cuts.",
+   "rank": 1
   },
   {
    "champion": "Vex",
    "tier": 1,
-   "label": "1",
-   "rank": 2,
+   "label": "A",
    "guide": "https://riftbound.gg/meta/unl-193-vex/",
-   "epithet": "Gloomist"
+   "epithet": "Gloomist",
+   "reason": "Represents 6.4% of the field and wins 53% of its matches (1,964). 23 top cuts from 416 entries at big events, where the average performer would have 12 top cuts.",
+   "rank": 2
   },
   {
-   "champion": "Rek'Sai",
+   "champion": "Kennen",
    "tier": 1,
-   "label": "1",
-   "rank": 3,
-   "guide": "https://riftbound.gg/meta/sfd-187-reksai/",
-   "epithet": "Void Burrower"
+   "label": "A",
+   "guide": "https://riftbound.gg/meta/ven-155-kennen/",
+   "epithet": "Heart of the Tempest",
+   "reason": "Represents 4.5% of the field and wins 52% of its matches (1,053). 23 top cuts from 314 entries at big events, where the average performer would have 9 top cuts. Won Riftbound North American Regional Championships (Las Vegas) and China Regional Open 2026-12-05 - 224985 and 1 more.",
+   "rank": 3
   },
   {
-   "champion": "Kai'Sa",
-   "tier": 1,
-   "label": "1",
-   "rank": 4,
-   "guide": "https://riftbound.gg/meta/ogn-247-kaisa/",
-   "epithet": "Daughter of the Void"
+   "champion": "Fiora",
+   "tier": 2,
+   "label": "B",
+   "guide": "https://riftbound.gg/meta/sfd-205-fiora/",
+   "epithet": "Grand Duelist",
+   "reason": "Represents 3.3% of the field and wins 54% at big events (911 matches), 54% overall. 5 top cuts from 202 entries at big events, where the average performer would have 6 top cuts. Won Convergence V (Rescheduled to 12/6).",
+   "rank": 1
+  },
+  {
+   "champion": "Lillia",
+   "tier": 2,
+   "label": "B",
+   "guide": "https://riftbound.gg/meta/unl-189-lillia/",
+   "epithet": "Bashful Bloom",
+   "reason": "Represents 5.8% of the field and wins 52% of its matches (1,437). 13 top cuts from 326 entries at big events, where the average performer would have 10 top cuts.",
+   "rank": 2
+  },
+  {
+   "champion": "Nasus",
+   "tier": 2,
+   "label": "B",
+   "guide": "https://riftbound.gg/meta/ven-145-nasus/",
+   "epithet": "Curator of the Sands",
+   "reason": "Represents 5.6% of the field and wins 53% at big events (1,612 matches), 53% overall. 11 top cuts from 371 entries at big events, where the average performer would have 11 top cuts.",
+   "rank": 3
+  },
+  {
+   "champion": "Diana",
+   "tier": 2,
+   "label": "B",
+   "guide": "https://riftbound.gg/meta/unl-197-diana/",
+   "epithet": "Scorn of the Moon",
+   "reason": "Represents 5.6% of the field and wins 54% of its matches (1,322). 7 top cuts from 302 entries at big events, where the average performer would have 9 top cuts. Won Brazil Showdown (Consolação).",
+   "rank": 4
+  },
+  {
+   "champion": "Irelia",
+   "tier": 2,
+   "label": "B",
+   "guide": "https://riftbound.gg/meta/sfd-195-irelia/",
+   "epithet": "Blade Dancer",
+   "reason": "Represents 3.9% of the field and wins 52% at big events (1,072 matches), 53% overall. 8 top cuts from 247 entries at big events, where the average performer would have 7 top cuts.",
+   "rank": 5
   },
   {
    "champion": "Rengar",
    "tier": 2,
-   "label": "2",
-   "rank": 1,
+   "label": "B",
    "guide": "https://riftbound.gg/meta/unl-183-rengar/",
-   "epithet": "Pridestalker"
+   "epithet": "Pridestalker",
+   "reason": "Represents 2.8% of the field and wins 53% at big events (901 matches), 53% overall. 5 top cuts from 204 entries at big events, where the average performer would have 6 top cuts. Won Riftbound North American Regional Championships - Radiance Standard Challenge Side Event and China Tournament 2026-11-20 - 222466.",
+   "rank": 6
   },
   {
-   "champion": "Ornn",
+   "champion": "Kai'Sa",
    "tier": 2,
-   "label": "2",
-   "rank": 2,
-   "guide": "https://riftbound.gg/meta/sfd-189-ornn/",
-   "epithet": "Fire Below the Mountain"
-  },
-  {
-   "champion": "Sett",
-   "tier": 2,
-   "label": "2",
-   "rank": 3,
-   "guide": "https://riftbound.gg/meta/ogn-269-sett/",
-   "epithet": "The Boss"
+   "label": "B",
+   "guide": "https://riftbound.gg/meta/ogn-247-kaisa/",
+   "epithet": "Daughter of the Void",
+   "reason": "Represents 5.9% of the field and wins 52% of its matches (1,570). 11 top cuts from 342 entries at big events, where the average performer would have 10 top cuts.",
+   "rank": 7
   },
   {
    "champion": "Master Yi",
    "tier": 2,
-   "label": "2",
-   "rank": 4,
+   "label": "B",
    "guide": "https://riftbound.gg/meta/ogs-019-master-yi/",
-   "epithet": "Wuju Bladesman - Starter"
+   "epithet": "Wuju Bladesman - Starter",
+   "reason": "Represents 4.1% of the field and wins 52% of its matches (934). 7 top cuts from 223 entries at big events, where the average performer would have 7 top cuts.",
+   "rank": 8
   },
   {
-   "champion": "Ezreal",
+   "champion": "Azir",
    "tier": 2,
-   "label": "2",
-   "rank": 5,
-   "guide": "https://riftbound.gg/meta/sfd-199-ezreal/",
-   "epithet": "Prodigal Explorer"
+   "label": "B",
+   "guide": "https://riftbound.gg/meta/sfd-197-azir/",
+   "epithet": "Emperor of the Sands",
+   "reason": "Represents 3.1% of the field and wins 53% of its matches (937). 3 top cuts from 174 entries at big events, where the average performer would have 5 top cuts.",
+   "rank": 9
   },
   {
-   "champion": "Orianna",
-   "tier": 3,
-   "label": "3",
-   "rank": 1,
-   "guide": "https://riftbound.gg/meta/rad-145-orianna/",
-   "epithet": "Lady of Clockwork"
-  },
-  {
-   "champion": "Kennen",
-   "tier": 3,
-   "label": "3",
-   "rank": 2,
-   "guide": "https://riftbound.gg/meta/ven-155-kennen/",
-   "epithet": "Heart of the Tempest"
-  },
-  {
-   "champion": "Lillia",
-   "tier": 3,
-   "label": "3",
-   "rank": 3,
-   "guide": "https://riftbound.gg/meta/unl-189-lillia/",
-   "epithet": "Bashful Bloom"
-  },
-  {
-   "champion": "Irelia",
-   "tier": 3,
-   "label": "3",
-   "rank": 4,
-   "guide": "https://riftbound.gg/meta/sfd-195-irelia/",
-   "epithet": "Blade Dancer"
-  },
-  {
-   "champion": "Viktor",
-   "tier": 3,
-   "label": "3",
-   "rank": 5,
-   "guide": "https://riftbound.gg/meta/ogn-265-viktor/",
-   "epithet": "Herald of the Arcane"
-  },
-  {
-   "champion": "LeBlanc",
-   "tier": 3,
-   "label": "3",
-   "rank": 6,
-   "guide": "https://riftbound.gg/meta/unl-199-leblanc/",
-   "epithet": "Deceiver"
-  },
-  {
-   "champion": "Diana",
-   "tier": 3,
-   "label": "3",
-   "rank": 7,
-   "guide": "https://riftbound.gg/meta/unl-197-diana/",
-   "epithet": "Scorn of the Moon"
-  },
-  {
-   "champion": "Kha'Zix",
-   "tier": 3,
-   "label": "3",
-   "rank": 8,
-   "guide": "https://riftbound.gg/meta/unl-201-khazix/",
-   "epithet": "Voidreaver"
+   "champion": "Riven",
+   "tier": 2,
+   "label": "B",
+   "guide": "https://riftbound.gg/meta/rad-173-riven/",
+   "epithet": "The Exile",
+   "reason": "Represents 5.3% of the field and wins 49% of its matches (687). 32 top cuts from 398 entries at big events, where the average performer would have 12 top cuts.",
+   "rank": 10
   },
   {
    "champion": "Evelynn",
    "tier": 3,
-   "label": "3",
-   "rank": 9,
+   "label": "C",
    "guide": "https://riftbound.gg/meta/rad-153-evelynn/",
-   "epithet": "Agony's Embrace"
+   "epithet": "Agony's Embrace",
+   "reason": "Represents 3.8% of the field and wins 50% of its matches (1,185). 6 top cuts from 243 entries at big events, where the average performer would have 7 top cuts. Won Riftbound Showdown Manila 2026.",
+   "rank": 1
   },
   {
-   "champion": "Riven",
-   "tier": 4,
-   "label": "4",
-   "rank": 1,
-   "guide": "https://riftbound.gg/meta/rad-173-riven/",
-   "epithet": "The Exile"
-  },
-  {
-   "champion": "Lucian",
-   "tier": 4,
-   "label": "4",
-   "rank": 2,
-   "guide": "https://riftbound.gg/meta/sfd-183-lucian/",
-   "epithet": "Purifier"
-  },
-  {
-   "champion": "Pyke",
-   "tier": 4,
-   "label": "4",
-   "rank": 3,
-   "guide": "https://riftbound.gg/meta/unl-185-pyke/",
-   "epithet": "Bloodharbor Ripper"
-  },
-  {
-   "champion": "Nasus",
-   "tier": 4,
-   "label": "4",
-   "rank": 4,
-   "guide": "https://riftbound.gg/meta/ven-145-nasus/",
-   "epithet": "Curator of the Sands"
-  },
-  {
-   "champion": "Teemo",
-   "tier": 4,
-   "label": "4",
-   "rank": 5,
-   "guide": "https://riftbound.gg/meta/ogn-263-teemo/",
-   "epithet": "Swift Scout"
-  },
-  {
-   "champion": "Akali",
-   "tier": 4,
-   "label": "4",
-   "rank": 6,
-   "guide": "https://riftbound.gg/meta/ven-139-akali/",
-   "epithet": "Rogue Assassin"
-  },
-  {
-   "champion": "Fiora",
-   "tier": 4,
-   "label": "4",
-   "rank": 7,
-   "guide": "https://riftbound.gg/meta/sfd-205-fiora/",
-   "epithet": "Grand Duelist"
+   "champion": "Ornn",
+   "tier": 3,
+   "label": "C",
+   "guide": "https://riftbound.gg/meta/sfd-189-ornn/",
+   "epithet": "Fire Below the Mountain",
+   "reason": "Represents 2.4% of the field and wins 52% at big events (666 matches), 51% overall. 2 top cuts from 155 entries at big events, where the average performer would have 5 top cuts. Won Budapest Showdown - Main event.",
+   "rank": 2
   },
   {
    "champion": "Mordekaiser",
-   "tier": 4,
-   "label": "4",
-   "rank": 8,
+   "tier": 3,
+   "label": "C",
    "guide": "https://riftbound.gg/meta/rad-143-mordekaiser/",
-   "epithet": "Iron Revenant"
+   "epithet": "Iron Revenant",
+   "reason": "Represents 2.4% of the field and wins 50% of its matches (635). 2 top cuts from 163 entries at big events, where the average performer would have 5 top cuts.",
+   "rank": 3
   },
   {
-   "champion": "Draven",
+   "champion": "LeBlanc",
    "tier": 4,
-   "label": "4",
-   "rank": 9,
-   "guide": "https://riftbound.gg/meta/sfd-185-draven/",
-   "epithet": "Glorious Executioner"
+   "label": "D",
+   "guide": "https://riftbound.gg/meta/unl-199-leblanc/",
+   "epithet": "Deceiver",
+   "reason": "Represents 3.0% of the field and wins 49% of its matches (822). 2 top cuts from 173 entries at big events, where the average performer would have 5 top cuts.",
+   "rank": 1
   },
   {
-   "champion": "K'Sante",
-   "tier": 5,
-   "label": "5",
-   "rank": 1,
-   "guide": "https://riftbound.gg/meta/rad-147-ksante/",
-   "epithet": "Pride of Nazumah"
-  },
-  {
-   "champion": "Mel",
-   "tier": 5,
-   "label": "5",
-   "rank": 2,
-   "guide": "https://riftbound.gg/meta/ven-151-mel/",
-   "epithet": "Soul's Reflection"
-  },
-  {
-   "champion": "Jayce",
-   "tier": 5,
-   "label": "5",
-   "rank": 3,
-   "guide": "https://riftbound.gg/meta/ven-149-jayce/",
-   "epithet": "Defender of Tomorrow"
-  },
-  {
-   "champion": "Darius",
-   "tier": 5,
-   "label": "5",
-   "rank": 4,
-   "guide": "https://riftbound.gg/meta/ogn-253-darius/",
-   "epithet": "Hand of Noxus"
-  },
-  {
-   "champion": "Yasuo",
-   "tier": 5,
-   "label": "5",
-   "rank": 5,
-   "guide": "https://riftbound.gg/meta/ogn-259-yasuo/",
-   "epithet": "Unforgiven"
-  },
-  {
-   "champion": "Seraphine",
-   "tier": 5,
-   "label": "5",
-   "rank": 6,
-   "guide": "https://riftbound.gg/meta/rad-151-seraphine/",
-   "epithet": "Starry-Eyed Songstress"
-  },
-  {
-   "champion": "Lux",
-   "tier": 5,
-   "label": "5",
-   "rank": 7,
-   "guide": "https://riftbound.gg/meta/ogs-021-lux/",
-   "epithet": "Lady of Luminosity - Starter"
-  },
-  {
-   "champion": "Ambessa",
-   "tier": 5,
-   "label": "5",
-   "rank": 8,
-   "guide": "https://riftbound.gg/meta/ven-153-ambessa/",
-   "epithet": "Matriarch of War"
-  },
-  {
-   "champion": "Ahri",
-   "tier": 5,
-   "label": "5",
-   "rank": 9,
-   "guide": "https://riftbound.gg/meta/ogn-255-ahri/",
-   "epithet": "Nine-Tailed Fox"
-  },
-  {
-   "champion": "Shen",
-   "tier": 5,
-   "label": "5",
-   "rank": 10,
-   "guide": "https://riftbound.gg/meta/ven-147-shen/",
-   "epithet": "Eye of Twilight"
-  },
-  {
-   "champion": "Renata Glasc",
-   "tier": 5,
-   "label": "5",
-   "rank": 11,
-   "guide": "https://riftbound.gg/meta/sfd-201-renata-glasc/",
-   "epithet": "Chem-Baroness"
-  },
-  {
-   "champion": "Jhin",
-   "tier": 5,
-   "label": "5",
-   "rank": 12,
-   "guide": "https://riftbound.gg/meta/unl-181-jhin/",
-   "epithet": "Virtuoso"
-  },
-  {
-   "champion": "Ziggs",
-   "tier": 5,
-   "label": "5",
-   "rank": 13,
-   "guide": "https://riftbound.gg/meta/rad-141-yordle/",
-   "epithet": "Hexplosives Expert"
-  },
-  {
-   "champion": "Sivir",
-   "tier": 5,
-   "label": "5",
-   "rank": 14,
-   "guide": "https://riftbound.gg/meta/sfd-203-sivir/",
-   "epithet": "Battle Mistress"
-  },
-  {
-   "champion": "Jax",
-   "tier": 5,
-   "label": "5",
-   "rank": 15,
-   "guide": "https://riftbound.gg/meta/sfd-193-jax/",
-   "epithet": "Grandmaster at Arms"
-  },
-  {
-   "champion": "Reneton",
-   "tier": 5,
-   "label": "5",
-   "rank": 16,
-   "guide": "https://riftbound.gg/meta/ven-141-renekton/",
-   "epithet": "Butcher of the Sands"
-  },
-  {
-   "champion": "Leona",
-   "tier": 5,
-   "label": "5",
-   "rank": 17,
-   "guide": "https://riftbound.gg/meta/ogn-261-leona/",
-   "epithet": "Radiant Dawn"
-  },
-  {
-   "champion": "Vi",
-   "tier": 5,
-   "label": "5",
-   "rank": 18,
-   "guide": "https://riftbound.gg/meta/unl-187-vi/",
-   "epithet": "Piltover Enforcer"
-  },
-  {
-   "champion": "Volibear",
-   "tier": 5,
-   "label": "5",
-   "rank": 19,
-   "guide": "https://riftbound.gg/meta/ogn-249-volibear/",
-   "epithet": "Relentless Storm"
-  },
-  {
-   "champion": "Ekko",
-   "tier": 5,
-   "label": "5",
-   "rank": 20,
-   "guide": "https://riftbound.gg/meta/rad-139-ekko/",
-   "epithet": "Boy Who Shattered Time"
-  },
-  {
-   "champion": "Zed",
-   "tier": 5,
-   "label": "5",
-   "rank": 21,
-   "guide": "https://riftbound.gg/meta/ven-143-zed/",
-   "epithet": "Master of Shadows"
-  },
-  {
-   "champion": "Ivern",
-   "tier": 5,
-   "label": "5",
-   "rank": 22,
-   "guide": "https://riftbound.gg/meta/unl-195-ivern/",
-   "epithet": "Green Father"
-  },
-  {
-   "champion": "Miss Fortune",
-   "tier": 5,
-   "label": "5",
-   "rank": 23,
-   "guide": "https://riftbound.gg/meta/ogn-267-miss-fortune/",
-   "epithet": "Bounty Hunter"
-  },
-  {
-   "champion": "Lee Sin",
-   "tier": 5,
-   "label": "5",
-   "rank": 24,
-   "guide": "https://riftbound.gg/meta/ogn-257-lee-sin/",
-   "epithet": "Blind Monk"
-  },
-  {
-   "champion": "Jinx",
-   "tier": 5,
-   "label": "5",
-   "rank": 25,
-   "guide": "https://riftbound.gg/meta/ogn-251-jinx/",
-   "epithet": "Loose Cannon"
-  },
-  {
-   "champion": "Rumble",
-   "tier": 5,
-   "label": "5",
-   "rank": 26,
-   "guide": "https://riftbound.gg/meta/sfd-181-rumble/",
-   "epithet": "Mechanized Menace"
-  },
-  {
-   "champion": "Garen",
-   "tier": 5,
-   "label": "5",
-   "rank": 27,
-   "guide": "https://riftbound.gg/meta/ogs-023-garen/",
-   "epithet": "Might of Demacia - Starter"
-  },
-  {
-   "champion": "Jarvan IV",
-   "tier": 5,
-   "label": "5",
-   "rank": 28,
-   "guide": "https://riftbound.gg/meta/rad-155-jarvan-iv/",
-   "epithet": "Exemplar of Demacia"
-  },
-  {
-   "champion": "Master Yi",
-   "tier": 5,
-   "label": "5",
-   "rank": 29,
-   "guide": "https://riftbound.gg/meta/unl-191-master-yi/",
-   "epithet": "Wuju Master"
-  },
-  {
-   "champion": "Poppy",
-   "tier": 5,
-   "label": "5",
-   "rank": 30,
-   "guide": "https://riftbound.gg/meta/unl-203-poppy/",
-   "epithet": "Keeper of the Hammer"
-  },
-  {
-   "champion": "Annie",
-   "tier": 5,
-   "label": "5",
-   "rank": 31,
-   "guide": "https://riftbound.gg/meta/ogs-017-annie/",
-   "epithet": "Dark Child - Starter"
+   "champion": "Orianna",
+   "tier": 4,
+   "label": "D",
+   "guide": "https://riftbound.gg/meta/rad-145-orianna/",
+   "epithet": "Lady of Clockwork",
+   "reason": "Represents 2.4% of the field and wins 44% of its matches (497). 0 top cuts from 152 entries at big events, where the average performer would have 4 top cuts.",
+   "rank": 2
   }
  ]
 }

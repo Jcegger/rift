@@ -38,6 +38,35 @@ const METAGAME = "https://riftbound.gg/metagame/";
 const UA = "Mozilla/5.0 (rift.jayegger.com tier builder; +https://rift.jayegger.com)";
 const MIN_LEGENDS = 20;   // the list has run ~50; well under this means the parse broke
 
+/* From about 1 Dec 2026 the tier-list page is no longer a curated weekly list: riftbound.gg
+   replaced it with an automatic one, drawn in the browser from dotgg's meta snapshot
+   (api.dotgg.gg/cgfw/getmetasnapshot, the same API family the deck and card builders read).
+   It grades each legend S to D on results over the last 30 days (field share, win rate,
+   top cuts at big events; `tier_reason` says why) and leaves legends without enough data
+   ungraded. So the page HTML has no tiers to scrape (a loading skeleton), and the honest
+   source is the snapshot itself. Graded legends only: an ungraded one is unknown, not
+   "low tier". Letters are stored as numbers so every sort keeps working: S 0, A 1, B 2,
+   C 3, D 4, and `label` carries the letter. The page scrape below stays as the fallback. */
+const SNAPSHOT = "https://api.dotgg.gg/cgfw/getmetasnapshot?game=riftbound";
+const LETTERS = ["S", "A", "B", "C", "D"];
+const MIN_GRADED = 10;   // 21 Dec 2026: 18 graded of 56 legends. Far fewer means the snapshot changed shape.
+
+export function tiersFromSnapshot(snap, legendByCode = new Map()) {
+  const graded = (snap?.archetypes || []).filter((a) => LETTERS.includes(a.tier));
+  const out = graded
+    .map((a) => {
+      const parts = String(a.name || "").split(" - ").map((s) => s.trim()).filter((s) => s && s !== "Starter");
+      const champion = parts[0];
+      const epithet = legendByCode.get(String(a.leader || "").toUpperCase()) || parts.slice(1).join(" - ") || null;
+      return { champion, tier: LETTERS.indexOf(a.tier), label: a.tier, score: a.tier_score ?? null, share: a.share ?? 0,
+               guide: a.slug ? `https://riftbound.gg/meta/${a.slug}/` : null, epithet, reason: a.tier_reason || null };
+    })
+    .filter((x) => x.champion)
+    .sort((x, y) => x.tier - y.tier || (y.score ?? 0) - (x.score ?? 0) || y.share - x.share);
+  const rankIn = new Map();
+  return out.map(({ score, share, ...x }) => ({ ...x, rank: rankIn.set(x.tier, (rankIn.get(x.tier) || 0) + 1).get(x.tier) }));
+}
+
 const decode = (s) => String(s || "")
   .replace(/&#8217;|&#039;|&#39;/g, "'").replace(/&#8211;|&#8212;/g, "-")
   .replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").trim();
@@ -81,10 +110,32 @@ const main = async () => {
     }
   } catch { /* no catalog yet; the slug fallback still works */ }
 
+  // The automatic list first (see SNAPSHOT above); the page scrape only if the snapshot fails.
+  let snapTiers = null, snapSet = null;
+  try {
+    const sr = await fetch(SNAPSHOT, { headers: { "User-Agent": UA, Origin: "https://riftbound.gg" } });
+    if (!sr.ok) throw new Error(`${sr.status} ${sr.statusText}`);
+    const snap = await sr.json();
+    const st = tiersFromSnapshot(snap, legendByCode);
+    if (st.length < MIN_GRADED) throw new Error(`only ${st.length} graded legends (expected ${MIN_GRADED}+)`);
+    snapTiers = st;
+    try {
+      const cat = JSON.parse(await readFile(new URL("../data/cards.json", import.meta.url), "utf8"));
+      snapSet = (cat.sets || []).find((s) => s.id === snap.set_code)?.name || null;
+    } catch { /* set name stays unknown */ }
+    console.log(`meta snapshot: ${st.length} graded legends, set ${snapSet || snap.set_code}, window ${snap.window}`);
+  } catch (e) {
+    console.log(`meta snapshot unusable (${e.message}); falling back to the page`);
+  }
+
+  let html = "";
+  const tiers = snapTiers || [];
+  let listSet = snapSet;
+  if (!snapTiers) {
   process.stdout.write("fetching tier list… ");
   const r = await fetch(PAGE, { headers: { "User-Agent": UA, "Accept-Language": "en-US" } });
   if (!r.ok) throw new Error(`${r.status} ${r.statusText} for ${PAGE}`);
-  let html = await r.text();
+  html = await r.text();
   html = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "");
   console.log(`${(html.length / 1024).toFixed(0)}kb`);
 
@@ -97,7 +148,7 @@ const main = async () => {
   // marker when there is no such heading (the pre-Radiance shape).
   const TIER_MARK = /<strong>\s*(?:Tier\s*(S|[0-9]+)|(S|[0-9]+)\s*Tier)\s*<\/strong>/i;
   const head = /<h2[^>]*>\s*([A-Za-z][A-Za-z' ]*?)\s+Metagame\s*<\/h2>/i.exec(html);
-  let listSet = null, start;
+  let start;
   if (head) { listSet = decode(head[1]); start = head.index + head[0].length; }
   else {
     start = html.search(TIER_MARK);
@@ -110,7 +161,6 @@ const main = async () => {
   // Tier S is stored as 0 so every numeric sort and comparison keeps working; `label`
   // is what to print ("S", "1", "2", …).
   const token = new RegExp(TIER_MARK.source + `|<figcaption class="wp-element-caption">([\\s\\S]*?)<\\/figcaption>`, "gi");
-  const tiers = [];
   let tier = null, label = null, rank = 0, m;
   while ((m = token.exec(block))) {
     const mark = m[1] || m[2];
@@ -135,6 +185,7 @@ const main = async () => {
     throw new Error("legends appear before the first tier marker — page structure changed");
 
   if (tiers.length < MIN_LEGENDS) throw new Error(`only ${tiers.length} legends parsed (expected >= ${MIN_LEGENDS})`);
+  }
 
   // The set the list is for, and that set's most recent weekly report. Report slugs have
   // read "…-best-decks-for-<set>-week-<n>-report" and, since Radiance, "…-for-<set>-week-<n>"
@@ -172,12 +223,15 @@ const main = async () => {
 
   const out = {
     generatedAt: new Date().toISOString().slice(0, 10),
-    source: PAGE,
+    source: snapTiers ? SNAPSHOT : PAGE,
     set: set || null,
     report: report || null,
-    week: week >= 0 ? week : null,
-    note: "riftbound.gg's curated weekly tier list, scraped from the page HTML. Tier S (stored as 0) is best, then 1, 2, …; `label` is the printed name. " +
-          "Ranks are within a tier. The app joins these to archetypes by champion; Master Yi has two legends and is split by the epithet in its guide slug.",
+    // The automatic list isn't a week's report, so it carries no week; the newest report for the set stays the citation.
+    week: !snapTiers && week >= 0 ? week : null,
+    note: (snapTiers
+      ? "riftbound.gg's automatic tier list (dotgg's meta snapshot, the data behind riftbound.gg/tier-list/): legends graded S to D on the last 30 days of results; legends without enough data are ungraded and left out. Stored as numbers, S 0, A 1, B 2, C 3, D 4; `label` is the letter; `reason` is theirs. "
+      : "riftbound.gg's curated weekly tier list, scraped from the page HTML. Tier S (stored as 0) is best, then 1, 2, …; `label` is the printed name. ") +
+          "Ranks are within a tier. The app joins these to archetypes by champion; Master Yi has two legends and is split by the epithet.",
     tiers,
   };
   await writeFile(new URL("../data/tiers.json", import.meta.url), JSON.stringify(out, null, 1) + "\n");

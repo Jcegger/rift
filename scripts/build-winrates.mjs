@@ -30,6 +30,41 @@ const MIN_PAIRS = 300;   // 21 Nov 2026: 2,064 cells with games. Far fewer means
 
 const unescape = (s) => s.replace(/&#x27;/g, "'").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 
+// Since about 14 Dec 2026 the page no longer renders every cell's aria-label (it dropped from ~20 MB to ~100 KB). The
+// numbers ship in the Next.js page data instead (self.__next_f.push chunks): "matrix":{"rows":[legend…],"cells":[…]},
+// one cell per pairing as [row, col, w, l, d, n, w2, l2, d2, n2]. The first four are the row legend's own logs against
+// the column legend, the last four the column legend's logs against the row legend. RiftLite's MatrixBrowser pools them
+// as wins = w + l2, losses = l + w2, games = n + n2, win % = wins / (wins + losses), to one decimal: the same "Pooled"
+// number the old labels printed. Columns are the rows ("columns":"$…:matrix:rows").
+export function flightText(html) {
+  let out = "";
+  for (const m of html.matchAll(/self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)/g)) {
+    try { out += JSON.parse(`"${m[1]}"`); } catch { /* a chunk that isn't a string */ }
+  }
+  return out;
+}
+
+export function parseFlightMatrix(html) {
+  const f = flightText(html);
+  const at = f.indexOf('"matrix":{"rows":[');
+  if (at < 0) return [];
+  const rowsStart = at + '"matrix":{"rows":'.length;
+  const rows = JSON.parse(f.slice(rowsStart, f.indexOf("]", rowsStart) + 1));
+  const c = f.indexOf('"cells":[', rowsStart);
+  if (c < 0) return [];
+  const cells = JSON.parse(f.slice(c + '"cells":'.length, f.indexOf("]]", c) + 2));
+  const pairs = [];
+  for (const cell of cells) {
+    const [r, col, w, l, , n, w2, l2, , n2] = cell;
+    const a = rows[r], b = rows[col], wins = w + l2, losses = l + w2, games = n + n2;
+    // No decisive game (draws or unfinished only): the old labels read "no decisive result" and never parsed, so skip.
+    // Mirror cells (a legend against itself) were never labelled on the old page and pool both seats' logs, so skip them.
+    if (!a || !b || a === b || !games || !(wins + losses)) continue;
+    pairs.push({ a, b, wr: Number(((100 * wins) / (wins + losses)).toFixed(1)), n: games });
+  }
+  return pairs;
+}
+
 export function parseMatrix(html) {
   const page = unescape(html);
   const pairs = new Map();
@@ -38,6 +73,7 @@ export function parseMatrix(html) {
     const [, a, wr, b, n] = m;
     pairs.set(`${a}\u0000${b}`, { a, b, wr: Number(wr), n: Number(n) });
   }
+  if (pairs.size < MIN_PAIRS) for (const p of parseFlightMatrix(html)) pairs.set(`${p.a}\u0000${p.b}`, p);
   const selected = [...page.matchAll(/<option[^>]*selected[^>]*>([^<]*)<\/option>/g)].map((m) => m[1].trim());
   return { pairs: [...pairs.values()], filters: selected.slice(0, 3) };
 }
