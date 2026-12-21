@@ -1,21 +1,57 @@
 {
- "generatedAt": "2026-12-14",
+ "generatedAt": "2026-12-21",
  "source": "api.dotgg.gg/cgfw/getposts, filtered to riftbound.gg",
  "note": "Titles only; the endpoint carries no body text. Champion matching is done in the app so the name fold is not duplicated.",
  "pagesRead": 8,
  "postsSeen": 1600,
  "cutShort": null,
- "carriedFromPrevious": 83,
+ "carriedFromPrevious": 89,
  "tags": {
-  "News": 64,
-  "Sets": 4,
+  "News": 66,
+  "Metagame": 29,
   "Events": 25,
-  "Metagame": 28,
+  "Sets": 4,
   "Legends": 24,
   "Guides": 9,
   "Rules": 2
  },
  "posts": [
+  {
+   "title": "All Best-of Prizing Decks from the North American Championship in Las Vegas",
+   "dt": "2026-12-18",
+   "url": "https://riftbound.gg/all-best-of-prizing-decks-from-the-north-american-championship",
+   "tags": [
+    "News"
+   ],
+   "author": "Riftbound.gg"
+  },
+  {
+   "title": "Riftbound Meta Report - Top Decks for Radiance - December 17, 2026: Will Vegas Shape the Metagame?",
+   "dt": "2026-12-17",
+   "url": "https://riftbound.gg/riftbound-meta-report-december-17-2026",
+   "tags": [
+    "Metagame"
+   ],
+   "author": "Den"
+  },
+  {
+   "title": "America Regional Championship 2026 at Convergence Fest: Decks, Metagame, Popularity, Win & Conversion Rates",
+   "dt": "2026-12-14",
+   "url": "https://riftbound.gg/america-regional-championship-2026",
+   "tags": [
+    "Events"
+   ],
+   "author": "Den"
+  },
+  {
+   "title": "North American Regional Championship Overnumbered Foil Plated Legends Draft Pick",
+   "dt": "2026-12-14",
+   "url": "https://riftbound.gg/north-american-regional-championship-overnumbered-foil-plated-legends-draft-pick",
+   "tags": [
+    "News"
+   ],
+   "author": "Riftbound.gg"
+  },
   {
    "title": "Riftbound Legacy Sneak Peek: All Card Spoilers from Convergence Fest",
    "dt": "2026-12-13",
@@ -33,15 +69,6 @@
     "Sets"
    ],
    "author": "Theo-74825"
-  },
-  {
-   "title": "America Regional Championship 2026: Decks, Metagame, Popularity, Win & Conversion Rates",
-   "dt": "2026-12-12",
-   "url": "https://riftbound.gg/america-regional-championship-2026",
-   "tags": [
-    "Events"
-   ],
-   "author": "Den"
   },
   {
    "title": "Riftbound Meta Report - Best Decks for  Radiance - December 10, 2026: Heading to Las Vegas",
@@ -80,7 +107,7 @@
    "author": "Den"
   },
   {
-   "title": "Nasus, Curator of the Sands - Best Decks & Cards: Radiance Post-Ban Update",
+   "title": "Nasus, Curator of the Sands Guide - Best Decks & Cards: Radiance Post-Ban Update",
    "dt": "2026-12-04",
    "url": "https://riftbound.gg/nasus-curator-of-the-sands-guide",
    "tags": [
@@ -1423,8 +1450,35 @@
  ],
  "riotSource": "playriftbound.com/en-us/news/ and its three category pages",
  "riotFailed": null,
- "riotCarried": 14,
+ "riotCarried": 17,
  "riot": [
+  {
+   "title": "Legacy Preview Season",
+   "dt": "2026-12-18",
+   "url": "https://playriftbound.com/en-us/news/announcements/legacy-preview-season",
+   "tags": [
+    "Announcements"
+   ],
+   "desc": "Previews kick off December 13 at Convergence Fest, then in full swing on January 4."
+  },
+  {
+   "title": "Best-Ofs for the North American Championship",
+   "dt": "2026-12-17",
+   "url": "https://playriftbound.com/en-us/news/announcements/best-ofs-for-the-north-american-championship",
+   "tags": [
+    "Announcements"
+   ],
+   "desc": "Kennen comes out victorious in Las Vegas!"
+  },
+  {
+   "title": "January Merch Store Update",
+   "dt": "2026-12-14",
+   "url": "https://playriftbound.com/en-us/news/announcements/january-merch-store-update",
+   "tags": [
+    "Announcements"
+   ],
+   "desc": "Let’s talk about Legacy’s drawing"
+  },
   {
    "title": "Convergence Fest: Everything You Need to Know",
    "dt": "2026-12-03",

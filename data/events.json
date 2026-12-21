@@ -3,38 +3,24 @@
  "source": "api.dotgg.gg/cgfw/gettournaments (riftbound.gg), paginated and accumulated",
  "note": "Player counts weight a deck's credibility. Coverage records how many events the deck snapshot actually has lists for, which is well short of all of them. Upstream's archive is North American and online only: claimedEvents counts events that decks name and this file has never heard of, and none of them have ever matched.",
  "coverage": {
-  "events": 2581,
-  "eventsWithDecks": 107,
-  "players": 84785,
-  "playersWithDecks": 18575,
-  "unresolvedDeckEvents": [
-   "China City Challenge 2026-12-19 - 234087",
-   "Wuhan City Challenge 2026-12-19 - 233571 (China)",
-   "Guangzhou City Challenge 2026-12-19 - 233224 (China)",
-   "Fuzhou City Challenge 2026-12-19 - 233154 (China)",
-   "China City Challenge 2026-12-12 - 230458",
-   "Changsha City Challenge 2026-12-12 - 230865 (China)",
-   "Guangzhou City Challenge 2026-12-12 - 230580 (China)",
-   "Weekly Clash — Finale",
-   "Riftbound $10,000 Cash Tournament @ Pro-Play Summit: Baltimore",
-   "Eclectic Win-a-Box Tournament",
-   "i Screamery Riftbound Year-End Casuals",
-   "China City Challenge 2026-12-12 - 230792",
-   "Shenzhen Tournament 2026-12-13 - 232820 (China)"
-  ],
-  "claimedEvents": 68,
-  "claimedEventsUnmatched": 64,
+  "events": 2594,
+  "eventsWithDecks": 120,
+  "players": 85576,
+  "playersWithDecks": 19366,
+  "unresolvedDeckEvents": [],
+  "claimedEvents": 69,
+  "claimedEventsUnmatched": 65,
   "claimedEventAliases": {},
   "claimedDecksByRegion": {
-   "unknown": 133,
-   "Asia": 94,
+   "Asia": 95,
+   "unknown": 135,
    "Europe": 52,
    "North America": 4,
    "Oceania": 4
   },
   "registryEventsByRegion": {
-   "Asia": 52,
-   "unknown": 2529
+   "Asia": 61,
+   "unknown": 2533
   },
   "unresolvedClaimEvents": [
    "16k€ Grand Summoner Skirmish",
@@ -60,6 +46,7 @@
    "I'm gonna hold to",
    "Jinx, Jinx Rebel (",
    "Large Skirmish",
+   "Las Vegas",
    "Los Angeles RQ",
    "Manila Showdown",
    "Nanjing Regional",
@@ -227,6 +214,164 @@
  },
  "events": [
   {
+   "name": "China City Challenge 2026-12-19 - 234087",
+   "dt": "2026-12-19",
+   "players": 51,
+   "format": "Constructed",
+   "winner": "梦之星.杰顿",
+   "country": "CN",
+   "slug": "china-city-challenge-2026-12-19-234087",
+   "top": [
+    [
+     "UNL-197",
+     7
+    ],
+    [
+     "UNL-199",
+     3
+    ],
+    [
+     "SFD-205",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Wuhan City Challenge 2026-12-19 - 233571 (China)",
+   "dt": "2026-12-19",
+   "players": 78,
+   "format": "Constructed",
+   "winner": "闪电家.小滑板pp",
+   "country": "CN",
+   "slug": "wuhan-city-challenge-2026-12-19-233571-china",
+   "top": [
+    [
+     "VEN-145",
+     8
+    ],
+    [
+     "SFD-205",
+     5
+    ],
+    [
+     "UNL-193",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Guangzhou City Challenge 2026-12-19 - 233224 (China)",
+   "dt": "2026-12-19",
+   "players": 85,
+   "format": "Constructed",
+   "winner": "Step.咕嘎风灵",
+   "country": "CN",
+   "slug": "guangzhou-city-challenge-2026-12-19-233224-china",
+   "top": [
+    [
+     "UNL-199",
+     7
+    ],
+    [
+     "SFD-187",
+     6
+    ],
+    [
+     "UNL-197",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Fuzhou City Challenge 2026-12-19 - 233154 (China)",
+   "dt": "2026-12-19",
+   "players": 97,
+   "format": "Constructed",
+   "winner": "留鑫-颻颸",
+   "country": "CN",
+   "slug": "fuzhou-city-challenge-2026-12-19-233154-china",
+   "top": [
+    [
+     "UNL-197",
+     9
+    ],
+    [
+     "UNL-189",
+     9
+    ],
+    [
+     "SFD-195",
+     7
+    ]
+   ]
+  },
+  {
+   "name": "Weekly Clash — Finale",
+   "dt": "2026-12-14",
+   "players": 16,
+   "format": "Constructed",
+   "winner": "Despokin",
+   "country": null,
+   "slug": "weekly-clash-finale",
+   "top": [
+    [
+     "UNL-189",
+     2
+    ],
+    [
+     "UNL-197",
+     2
+    ],
+    [
+     "SFD-195",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Eclectic Win-a-Box Tournament",
+   "dt": "2026-12-13",
+   "players": 4,
+   "format": "Constructed",
+   "winner": "Rayne Armbruster ",
+   "country": null,
+   "slug": "eclectic-win-a-box-tournament",
+   "top": []
+  },
+  {
+   "name": "i Screamery Riftbound Year-End Casuals",
+   "dt": "2026-12-13",
+   "players": 12,
+   "format": "Constructed",
+   "winner": "SenseiRyujin",
+   "country": null,
+   "slug": "i-screamery-riftbound-year-end-casuals",
+   "top": []
+  },
+  {
+   "name": "Shenzhen Tournament 2026-12-13 - 232820 (China)",
+   "dt": "2026-12-13",
+   "players": 102,
+   "format": "Constructed",
+   "winner": "SFG_幽鬼",
+   "country": "CN",
+   "slug": "shenzhen-tournament-2026-12-13-232820-china",
+   "top": [
+    [
+     "UNL-197",
+     12
+    ],
+    [
+     "UNL-189",
+     5
+    ],
+    [
+     "RAD-143",
+     3
+    ]
+   ]
+  },
+  {
    "name": "Tianjin City Challenge 2026-12-12 - 230850 (China)",
    "dt": "2026-12-12",
    "players": 60,
@@ -361,6 +506,108 @@
     [
      "SFD-205",
      10
+    ]
+   ]
+  },
+  {
+   "name": "Riftbound $10,000 Cash Tournament @ Pro-Play Summit: Baltimore",
+   "dt": "2026-12-12",
+   "players": 64,
+   "format": "Constructed",
+   "winner": "Peter Kirk",
+   "country": null,
+   "slug": "riftbound-10000-cash-tournament-pro-play-summit-baltimore",
+   "top": []
+  },
+  {
+   "name": "China City Challenge 2026-12-12 - 230792",
+   "dt": "2026-12-12",
+   "players": 77,
+   "format": "Constructed",
+   "winner": "七命.七命",
+   "country": "CN",
+   "slug": "china-city-challenge-2026-12-12-230792",
+   "top": [
+    [
+     "UNL-189",
+     5
+    ],
+    [
+     "UNL-197",
+     5
+    ],
+    [
+     "SFD-205",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Guangzhou City Challenge 2026-12-12 - 230580 (China)",
+   "dt": "2026-12-12",
+   "players": 114,
+   "format": "Constructed",
+   "winner": "NGNL•毛豆",
+   "country": "CN",
+   "slug": "guangzhou-city-challenge-2026-12-12-230580-china",
+   "top": [
+    [
+     "UNL-197",
+     10
+    ],
+    [
+     "UNL-189",
+     10
+    ],
+    [
+     "UNL-193",
+     9
+    ]
+   ]
+  },
+  {
+   "name": "Changsha City Challenge 2026-12-12 - 230865 (China)",
+   "dt": "2026-12-12",
+   "players": 49,
+   "format": "Constructed",
+   "winner": "梦之星 xGAMBIT椰椰椰椰椰",
+   "country": "CN",
+   "slug": "changsha-city-challenge-2026-12-12-230865-china",
+   "top": [
+    [
+     "UNL-189",
+     7
+    ],
+    [
+     "RAD-145",
+     5
+    ],
+    [
+     "VEN-145",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "China City Challenge 2026-12-12 - 230458",
+   "dt": "2026-12-12",
+   "players": 42,
+   "format": "Constructed",
+   "winner": "沈阳哇谷.W",
+   "country": "CN",
+   "slug": "china-city-challenge-2026-12-12-230458",
+   "top": [
+    [
+     "UNL-189",
+     8
+    ],
+    [
+     "UNL-197",
+     3
+    ],
+    [
+     "VEN-155",
+     3
     ]
    ]
   },
