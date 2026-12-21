@@ -12,10 +12,10 @@
   "claimedEventsUnmatched": 65,
   "claimedEventAliases": {},
   "claimedDecksByRegion": {
-   "Asia": 95,
-   "unknown": 135,
+   "Asia": 96,
+   "unknown": 136,
+   "North America": 5,
    "Europe": 52,
-   "North America": 4,
    "Oceania": 4
   },
   "registryEventsByRegion": {
