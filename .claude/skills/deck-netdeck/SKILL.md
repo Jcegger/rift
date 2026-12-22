@@ -13,7 +13,7 @@ identity block (`decklab/_brew-template.md`, `"mode": "netdeck"`), and stop the 
 ## Stages
 
 1. **Legend.** Rank candidates by conversion, not popularity: `rift field --tiers`, `rift poll`, `rift meta --since
-   <format start>`. Then read them against his taste (memory `deck-taste`: engine decks with decisions, nothing
+   <format start>`. Then read them against his taste (`docs/how-jay-builds.md`: engine decks with decisions, nothing
    oppressive at a casual night) and never Aurora (`lib/avoid.mjs`). Offer 2–3 with one line each on how they win.
    **Gate 1:** Jay picks the legend.
 2. **The list.** `rift ideas <legend>` shows the groups (net, early, crowd), their finishes and events, and the closest

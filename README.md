@@ -399,6 +399,7 @@ is archived read-only at `/old/`. Much of this README describes its engine, whic
   Lorcana, Snap, Runeterra), each checked against our data; a 40-card consistency table; how to
   brew a new concept. Sources and quotes in `docs/deckbuilding-sources.md`. Read through the
   `deck-build` skill.
+- `docs/how-jay-builds.md` - Jay's taste and process for building decks, read by the deck skills.
 - `docs/strategy.md` - how to choose between two legal lines: the lethal check, roles,
   reading the opponent, pressure, and reviewing a game. Distilled from Mateo Ferreira's
   *The Mathematics of Winning Positions* and applied to Kha'Zix. On the Guides shelf.

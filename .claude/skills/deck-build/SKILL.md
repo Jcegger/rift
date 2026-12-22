@@ -59,6 +59,6 @@ the reason:
 - **The yardstick is set before building**, and the result is reported on the deck's own
   goal tiers too, so a list can't win only on the measure it was built for.
 
-Then the house rules: co-op stages and the same test for every change (memory
-`coop-deckbuilding`), confidence stated with what would reverse it, rules premises through
+Then the house rules: co-op stages and the same test for every change
+(`docs/how-jay-builds.md`), confidence stated with what would reverse it, rules premises through
 `rules-question`, and any app change through `deck-write`.

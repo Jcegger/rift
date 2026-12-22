@@ -5,8 +5,8 @@ description: Building a Riftbound deck from scratch with Jay, in gated stages th
 
 # Brewing a deck from scratch, gate by gate
 
-Jay argues the early stages out with you; tools test what was picked and never pick. The one from-scratch attempt so
-far (Draft B, 21 Nov, `decklab/sivir-new.md`) jumped to cards, broke the measured rules, and was shelved. The cure is
+Jay argues the early stages out with you; tools test what was picked and never pick. A brew that
+jumps straight to cards breaks the measured rules (`decklab/sivir-new.md` did). The cure is
 the **gate**: a stage ends only when Jay confirms it in his own words. Quote them in the identity block's `gates`, with
 the date and `"confirmed": true`. Your proposal, his "sounds fine" to a question he didn't get to answer, or silence
 don't count as a gate. At each gate, stop the turn on the question.
@@ -25,7 +25,7 @@ core / flex) without looking.
 1. **Field, top-down.** `rift field --tiers`, `rift meta --since <format start>`, `rift field --for <legend>`. Write the
    top 5 decks to beat: their dominant units, removal, Defy, Charm and speed, each with its count.
    **Gate 1:** Jay confirms the top 5 we build against.
-2. **Identity, in stages: one gate each** (memory `identity-by-phase`). Ask Jay questions at every stage rather than
+2. **Identity, in stages: one gate each** (`docs/how-jay-builds.md`). Ask Jay questions at every stage rather than
    presenting a finished identity.
    - **2a, direction:** 2–3 options. Each names its engine in card text (every rules premise goes through the
      `rules-question` skill), the gap in the field it uses, and the legend line it pays off. Must-haves are decided
@@ -58,7 +58,7 @@ core / flex) without looking.
    The audit can't see conditions like "4+ units here" (Bedeviling Stranger needing Faefolk), so read every kept
    card's text for what it relies on. **Gate 6:** Jay reads the draft card by card and confirms it is still the
    identity from gate 2.
-8. **Test.** The same test for every change (memory `coop-deckbuilding`):
+8. **Test.** The same test for every change (`docs/how-jay-builds.md`):
    - real data first: `rift lifts --legend <L> --deck file:<name>` where 5+ good and 5+ other lists exist;
    - then `rift try --file`, `rift search --file`, `--close`, quoted as mechanism checks, never win rates;
    - the benchmark beside it, on the goal tiers and the yardstick.
