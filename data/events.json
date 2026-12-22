@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21",
+ "generatedAt": "2026-12-22",
  "source": "api.dotgg.gg/cgfw/gettournaments (riftbound.gg), paginated and accumulated",
  "note": "Player counts weight a deck's credibility. Coverage records how many events the deck snapshot actually has lists for, which is well short of all of them. Upstream's archive is North American and online only: claimedEvents counts events that decks name and this file has never heard of, and none of them have ever matched.",
  "coverage": {
@@ -8,14 +8,14 @@
   "players": 85576,
   "playersWithDecks": 19366,
   "unresolvedDeckEvents": [],
-  "claimedEvents": 69,
-  "claimedEventsUnmatched": 65,
+  "claimedEvents": 68,
+  "claimedEventsUnmatched": 64,
   "claimedEventAliases": {},
   "claimedDecksByRegion": {
-   "Asia": 96,
-   "unknown": 136,
+   "unknown": 133,
+   "Asia": 93,
    "North America": 5,
-   "Europe": 52,
+   "Europe": 50,
    "Oceania": 4
   },
   "registryEventsByRegion": {
@@ -59,7 +59,6 @@
    "Runes & Rift Open 25",
    "Runes & Rift Weekly",
    "S2 Nanning City Challenge",
-   "S3 Guangzhou City Challenge",
    "S3 Shanghai City Challenge",
    "S3 Shenyang City Challenge",
    "S4 Beijing City Challenge",
