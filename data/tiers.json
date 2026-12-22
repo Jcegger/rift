@@ -12,8 +12,17 @@
    "label": "A",
    "guide": "https://riftbound.gg/meta/sfd-187-reksai/",
    "epithet": "Void Burrower",
-   "reason": "Represents 3.4% of the field and wins 56% at big events (848 matches), 55% overall. 11 top cuts from 212 entries at big events, where the average performer would have 6 top cuts.",
+   "reason": "Represents 3.6% of the field and wins 54% of its matches (1,085). 11 top cuts from 212 entries at big events, where the average performer would have 6 top cuts.",
    "rank": 1
+  },
+  {
+   "champion": "Sett",
+   "tier": 1,
+   "label": "A",
+   "guide": "https://riftbound.gg/meta/ogn-269-sett/",
+   "epithet": "The Boss",
+   "reason": "Represents 2.0% of the field and wins 56% of its matches (700). 3 top cuts from 106 entries at big events, where the average performer would have 3 top cuts.",
+   "rank": 2
   },
   {
    "champion": "Vex",
@@ -22,7 +31,7 @@
    "guide": "https://riftbound.gg/meta/unl-193-vex/",
    "epithet": "Gloomist",
    "reason": "Represents 6.4% of the field and wins 53% of its matches (1,995). 23 top cuts from 416 entries at big events, where the average performer would have 12 top cuts.",
-   "rank": 2
+   "rank": 3
   },
   {
    "champion": "Kennen",
@@ -30,8 +39,8 @@
    "label": "A",
    "guide": "https://riftbound.gg/meta/ven-155-kennen/",
    "epithet": "Heart of the Tempest",
-   "reason": "Represents 4.5% of the field and wins 52% of its matches (1,093). 23 top cuts from 314 entries at big events, where the average performer would have 9 top cuts. Won Riftbound North American Regional Championships (Las Vegas) and China Regional Open 2026-12-05 - 224985 and 1 more.",
-   "rank": 3
+   "reason": "Represents 4.7% of the field and wins 52% of its matches (1,093). 23 top cuts from 314 entries at big events, where the average performer would have 9 top cuts. Won Riftbound North American Regional Championships (Las Vegas) and China Regional Open 2026-12-05 - 224985 and 1 more.",
+   "rank": 4
   },
   {
    "champion": "Fiora",
@@ -39,8 +48,8 @@
    "label": "A",
    "guide": "https://riftbound.gg/meta/sfd-205-fiora/",
    "epithet": "Grand Duelist",
-   "reason": "Represents 3.3% of the field and wins 54% at big events (911 matches), 55% overall. 5 top cuts from 202 entries at big events, where the average performer would have 6 top cuts. Won Convergence V (Rescheduled to 12/6).",
-   "rank": 4
+   "reason": "Represents 3.4% of the field and wins 54% at big events (911 matches), 55% overall. 5 top cuts from 202 entries at big events, where the average performer would have 6 top cuts. Won Convergence V (Rescheduled to 12/6).",
+   "rank": 5
   },
   {
    "champion": "Lillia",
@@ -66,7 +75,7 @@
    "label": "B",
    "guide": "https://riftbound.gg/meta/unl-197-diana/",
    "epithet": "Scorn of the Moon",
-   "reason": "Represents 5.5% of the field and wins 54% of its matches (1,369). 7 top cuts from 302 entries at big events, where the average performer would have 9 top cuts. Won Brazil Showdown (Consolação).",
+   "reason": "Represents 5.6% of the field and wins 54% of its matches (1,369). 7 top cuts from 302 entries at big events, where the average performer would have 9 top cuts. Won Brazil Showdown (Consolação).",
    "rank": 3
   },
   {
@@ -93,7 +102,7 @@
    "label": "B",
    "guide": "https://riftbound.gg/meta/ogn-247-kaisa/",
    "epithet": "Daughter of the Void",
-   "reason": "Represents 5.9% of the field and wins 52% of its matches (1,604). 11 top cuts from 342 entries at big events, where the average performer would have 10 top cuts.",
+   "reason": "Represents 5.8% of the field and wins 52% of its matches (1,604). 11 top cuts from 342 entries at big events, where the average performer would have 10 top cuts.",
    "rank": 6
   },
   {
@@ -111,7 +120,7 @@
    "label": "B",
    "guide": "https://riftbound.gg/meta/sfd-197-azir/",
    "epithet": "Emperor of the Sands",
-   "reason": "Represents 3.1% of the field and wins 53% at big events (718 matches), 53% overall. 3 top cuts from 174 entries at big events, where the average performer would have 5 top cuts.",
+   "reason": "Represents 3.1% of the field and wins 53% of its matches (980). 3 top cuts from 174 entries at big events, where the average performer would have 5 top cuts.",
    "rank": 8
   },
   {
@@ -120,7 +129,7 @@
    "label": "B",
    "guide": "https://riftbound.gg/meta/rad-173-riven/",
    "epithet": "The Exile",
-   "reason": "Represents 5.3% of the field and wins 49% of its matches (687). 32 top cuts from 398 entries at big events, where the average performer would have 12 top cuts.",
+   "reason": "Represents 5.1% of the field and wins 49% of its matches (687). 32 top cuts from 398 entries at big events, where the average performer would have 12 top cuts.",
    "rank": 9
   },
   {
@@ -129,7 +138,7 @@
    "label": "C",
    "guide": "https://riftbound.gg/meta/rad-153-evelynn/",
    "epithet": "Agony's Embrace",
-   "reason": "Represents 3.8% of the field and wins 50% of its matches (1,191). 6 top cuts from 243 entries at big events, where the average performer would have 7 top cuts. Won Riftbound Showdown Manila 2026.",
+   "reason": "Represents 3.6% of the field and wins 50% of its matches (1,191). 6 top cuts from 243 entries at big events, where the average performer would have 7 top cuts. Won Riftbound Showdown Manila 2026.",
    "rank": 1
   },
   {

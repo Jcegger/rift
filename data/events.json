@@ -3,24 +3,24 @@
  "source": "api.dotgg.gg/cgfw/gettournaments (riftbound.gg), paginated and accumulated",
  "note": "Player counts weight a deck's credibility. Coverage records how many events the deck snapshot actually has lists for, which is well short of all of them. Upstream's archive is North American and online only: claimedEvents counts events that decks name and this file has never heard of, and none of them have ever matched.",
  "coverage": {
-  "events": 2594,
-  "eventsWithDecks": 120,
-  "players": 85576,
-  "playersWithDecks": 19366,
+  "events": 2601,
+  "eventsWithDecks": 127,
+  "players": 86119,
+  "playersWithDecks": 19909,
   "unresolvedDeckEvents": [],
   "claimedEvents": 68,
   "claimedEventsUnmatched": 64,
   "claimedEventAliases": {},
   "claimedDecksByRegion": {
-   "unknown": 133,
-   "Asia": 93,
-   "North America": 5,
-   "Europe": 50,
+   "Europe": 51,
+   "Asia": 94,
+   "unknown": 134,
+   "North America": 6,
    "Oceania": 4
   },
   "registryEventsByRegion": {
-   "Asia": 61,
-   "unknown": 2533
+   "unknown": 2534,
+   "Asia": 67
   },
   "unresolvedClaimEvents": [
    "16k€ Grand Summoner Skirmish",
@@ -124,6 +124,7 @@
    "Guangzhou City Challenge 2026-11-01 - 210471 (China)": 63,
    "Shanghai City Challenge 2026-11-07 - 214656 (China)": 63,
    "Beijing City Challenge 2026-11-08 - 214953 (China)": 63,
+   "Shanghai City Challenge 2026-12-20 - 234001 (China)": 62,
    "Fuzhou City Challenge 2026-12-19 - 233154 (China)": 62,
    "Guangzhou City Challenge 2026-12-12 - 230580 (China)": 62,
    "Beijing City Challenge 2026-12-12 - 230914 (China)": 62,
@@ -133,6 +134,7 @@
    "China City Challenge 2026-12-06 - 228014": 61,
    "Beijing City Challenge 2026-11-29 - 225031 (China)": 61,
    "Suzhou City Challenge 2026-11-28 - 224727 (China)": 61,
+   "Chongqing City Challenge 2026-12-20 - 233423 (China)": 60,
    "Wuhan City Challenge 2026-12-19 - 233571 (China)": 60,
    "China City Challenge 2026-12-06 - 228013": 60,
    "Guangzhou Tournament 2026-11-29 - 226182 (China)": 60,
@@ -142,6 +144,9 @@
    "China City Challenge 2026-12-06 - 228015": 58,
    "China Regional Open 2026-12-05 - 224985": 58,
    "Chengdu City Challenge 2026-11-29 - 225109 (China)": 58,
+   "Nanning City Challenge 2026-12-19 - 233462 (China)": 57,
+   "Cafard Cup": 57,
+   "Shenzhen City Challenge 2026-12-20 - 233418 (China)": 57,
    "Shenzhen Tournament 2026-12-13 - 232820 (China)": 57,
    "China City Challenge 2026-12-12 - 230600": 56,
    "Guangzhou Tournament 2026-12-12 - 233407 (China)": 56,
@@ -151,7 +156,9 @@
    "China City Challenge 2026-12-12 - 230792": 55,
    "Vilemaw's V Edition [Post-Ban Meta]": 54,
    "Tianjin City Challenge 2026-12-12 - 230850 (China)": 52,
+   "China City Challenge 2026-12-20 - 233308": 50,
    "S5 Ningbo Regional Open – Promising Future Tournament": 50,
+   "China City Challenge 2026-12-20 - 233271": 44,
    "Riftbanding Challenge #2 — Édition \"One of\"": 44,
    "Open the Vault - Riftbound $5k": 42,
    "Changsha City Challenge 2026-12-12 - 230865 (China)": 41,
@@ -212,6 +219,144 @@
   }
  },
  "events": [
+  {
+   "name": "Cafard Cup",
+   "dt": "2026-12-20",
+   "players": 76,
+   "format": "Constructed",
+   "winner": "Climont",
+   "country": null,
+   "slug": "cafard-cup",
+   "top": [
+    [
+     "OGN-269",
+     7
+    ],
+    [
+     "VEN-155",
+     6
+    ],
+    [
+     "OGN-247",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "China City Challenge 2026-12-20 - 233271",
+   "dt": "2026-12-20",
+   "players": 50,
+   "format": "Constructed",
+   "winner": "DWT-阿龙",
+   "country": "CN",
+   "slug": "china-city-challenge-2026-12-20-233271",
+   "top": [
+    [
+     "UNL-199",
+     5
+    ],
+    [
+     "VEN-155",
+     5
+    ],
+    [
+     "UNL-197",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "China City Challenge 2026-12-20 - 233308",
+   "dt": "2026-12-20",
+   "players": 56,
+   "format": "Constructed",
+   "winner": "ibtv.ff",
+   "country": "CN",
+   "slug": "china-city-challenge-2026-12-20-233308",
+   "top": [
+    [
+     "UNL-197",
+     5
+    ],
+    [
+     "VEN-145",
+     4
+    ],
+    [
+     "OGN-269",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Chongqing City Challenge 2026-12-20 - 233423 (China)",
+   "dt": "2026-12-20",
+   "players": 70,
+   "format": "Constructed",
+   "winner": "珞珈山小虎",
+   "country": "CN",
+   "slug": "chongqing-city-challenge-2026-12-20-233423-china",
+   "top": [
+    [
+     "VEN-145",
+     8
+    ],
+    [
+     "SFD-187",
+     6
+    ],
+    [
+     "UNL-193",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Shenzhen City Challenge 2026-12-20 - 233418 (China)",
+   "dt": "2026-12-20",
+   "players": 101,
+   "format": "Constructed",
+   "winner": "今今抽卡丨3+X丨冰箫茶丶",
+   "country": "CN",
+   "slug": "shenzhen-city-challenge-2026-12-20-233418-china",
+   "top": [
+    [
+     "UNL-189",
+     9
+    ],
+    [
+     "SFD-187",
+     9
+    ],
+    [
+     "VEN-155",
+     8
+    ]
+   ]
+  },
+  {
+   "name": "Shanghai City Challenge 2026-12-20 - 234001 (China)",
+   "dt": "2026-12-20",
+   "players": 123,
+   "format": "Constructed",
+   "winner": "clks",
+   "country": "CN",
+   "slug": "shanghai-city-challenge-2026-12-20-234001-china",
+   "top": [
+    [
+     "SFD-205",
+     13
+    ],
+    [
+     "UNL-193",
+     8
+    ],
+    [
+     "VEN-155",
+     8
+    ]
+   ]
+  },
   {
    "name": "China City Challenge 2026-12-19 - 234087",
    "dt": "2026-12-19",
@@ -301,6 +446,29 @@
     [
      "SFD-195",
      7
+    ]
+   ]
+  },
+  {
+   "name": "Nanning City Challenge 2026-12-19 - 233462 (China)",
+   "dt": "2026-12-19",
+   "players": 67,
+   "format": "Constructed",
+   "winner": "手工薯條烤老二",
+   "country": "CN",
+   "slug": "nanning-city-challenge-2026-12-19-233462-china",
+   "top": [
+    [
+     "UNL-197",
+     7
+    ],
+    [
+     "SFD-187",
+     4
+    ],
+    [
+     "VEN-155",
+     4
     ]
    ]
   },
