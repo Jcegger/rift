@@ -73,6 +73,9 @@ what to watch, ready swaps, rules corrections) is `notes/handover.md`. The cross
 
 ## Next
 
+**Paused 2026-12-28: Jay is taking a Riftbound break.** Nothing below is due, and dates in it have passed. The daily refresh still runs and still feeds the site's field report.
+When he's back, ask how the 11 Dec Nexus Night went (nothing is recorded here), then choose between a deck and the engine.
+
 **Fri 11 Dec, Nexus Night (Sip & Play, Bo3): Lillia, Bashful Bloom (Jay's pick of Evelynn / Rek'Sai / Lillia, 9 Dec).** Deck in the app:
 **Lillia net deck (China RO, 9 Dec)** = China Regional Open 2nd of 2,047 (`decklab/lillia-net.deck.txt`, worksheet
 `decklab/lillia-net.md`, gates 1-4 quoted) with two flex swaps (-Tomb-Raider Barbara +Twilight Shroud, -Back Off +Brutalizer).
