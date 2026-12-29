@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28",
+ "generatedAt": "2026-12-29",
  "source": "api.dotgg.gg/cgfw/getposts, filtered to riftbound.gg",
  "note": "Titles only; the endpoint carries no body text. Champion matching is done in the app so the name fold is not duplicated.",
  "pagesRead": 8,
@@ -7,8 +7,8 @@
  "cutShort": null,
  "carriedFromPrevious": 94,
  "tags": {
+  "Metagame": 30,
   "News": 66,
-  "Metagame": 29,
   "Events": 25,
   "Sets": 4,
   "Legends": 24,
@@ -16,6 +16,15 @@
   "Rules": 2
  },
  "posts": [
+  {
+   "title": "Riftbound Meta Report - Top Decks for Radiance - December 28, 2026",
+   "dt": "2026-12-28",
+   "url": "https://riftbound.gg/riftbound-meta-report-december-28-2026",
+   "tags": [
+    "Metagame"
+   ],
+   "author": "Den"
+  },
   {
    "title": "All Best-of Prizing Decks from the North American Championship in Las Vegas",
    "dt": "2026-12-18",
