@@ -3,23 +3,23 @@
  "source": "api.dotgg.gg/cgfw/gettournaments (riftbound.gg), paginated and accumulated",
  "note": "Player counts weight a deck's credibility. Coverage records how many events the deck snapshot actually has lists for, which is well short of all of them. Upstream's archive is North American and online only: claimedEvents counts events that decks name and this file has never heard of, and none of them have ever matched.",
  "coverage": {
-  "events": 2607,
-  "eventsWithDecks": 129,
-  "players": 86591,
-  "playersWithDecks": 19584,
+  "events": 2608,
+  "eventsWithDecks": 130,
+  "players": 86664,
+  "playersWithDecks": 19657,
   "unresolvedDeckEvents": [],
   "claimedEvents": 65,
   "claimedEventsUnmatched": 62,
   "claimedEventAliases": {},
   "claimedDecksByRegion": {
-   "Asia": 87,
+   "unknown": 126,
+   "Asia": 88,
    "Europe": 34,
-   "unknown": 125,
    "North America": 6,
    "Oceania": 3
   },
   "registryEventsByRegion": {
-   "Asia": 73,
+   "Asia": 74,
    "unknown": 2534
   },
   "unresolvedClaimEvents": [
@@ -139,6 +139,7 @@
    "China City Challenge 2026-12-06 - 228013": 60,
    "Guangzhou Tournament 2026-11-29 - 226182 (China)": 60,
    "Shenyang City Challenge 2026-11-29 - 224725 (China)": 60,
+   "China City Challenge 2026-12-26 - 236257": 59,
    "Guangzhou City Challenge 2026-11-29 - 224698 (China)": 59,
    "Guangzhou City Challenge 2026-12-19 - 233224 (China)": 58,
    "China City Challenge 2026-12-06 - 228015": 58,
@@ -353,6 +354,29 @@
     ],
     [
      "VEN-145",
+     7
+    ]
+   ]
+  },
+  {
+   "name": "China City Challenge 2026-12-26 - 236257",
+   "dt": "2026-12-26",
+   "players": 73,
+   "format": "Constructed",
+   "winner": "Solo | my",
+   "country": "CN",
+   "slug": "china-city-challenge-2026-12-26-236257",
+   "top": [
+    [
+     "UNL-189",
+     10
+    ],
+    [
+     "UNL-197",
+     9
+    ],
+    [
+     "OGS-019",
      7
     ]
    ]
