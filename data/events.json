@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30",
+ "generatedAt": "2026-12-31",
  "source": "api.dotgg.gg/cgfw/gettournaments (riftbound.gg), paginated and accumulated",
  "note": "Player counts weight a deck's credibility. Coverage records how many events the deck snapshot actually has lists for, which is well short of all of them. Upstream's archive is North American and online only: claimedEvents counts events that decks name and this file has never heard of, and none of them have ever matched.",
  "coverage": {
@@ -8,12 +8,12 @@
   "players": 86664,
   "playersWithDecks": 19657,
   "unresolvedDeckEvents": [],
-  "claimedEvents": 64,
-  "claimedEventsUnmatched": 61,
+  "claimedEvents": 63,
+  "claimedEventsUnmatched": 60,
   "claimedEventAliases": {},
   "claimedDecksByRegion": {
-   "unknown": 127,
-   "Asia": 85,
+   "unknown": 123,
+   "Asia": 83,
    "Europe": 33,
    "North America": 6,
    "Oceania": 3
@@ -51,7 +51,6 @@
    "OGN farewell",
    "Post Ban GoblinCon",
    "Riftbound Showdown Series $25k - CoolStuffCon Orlando 2026",
-   "Riftbound Showdown Series: Malmö",
    "Runes & Rift Invitational",
    "Runes & Rift Open 12",
    "Runes & Rift Open 25",
