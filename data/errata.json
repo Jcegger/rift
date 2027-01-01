@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-31",
+ "generatedAt": "2027-01-01",
  "source": "Riot's per-set errata pages, as tracked in data/rules.json",
  "note": "`new` is the current text and supersedes what data/cards.json carries for that card.",
- "catalogAt": "2026-12-31",
+ "catalogAt": "2027-01-01",
  "pages": [
   {
    "slug": "riftbound-origins-card-errata",
